@@ -1,0 +1,12 @@
+# Build output
+/target
+
+# Data and model files never go in git; small fixtures live in testdata/
+*.parquet
+*.osm.pbf
+*.safetensors
+*.fst
+*.duckdb
+*.duckdb.wal
+*.tar.zst
+!testdata/**
