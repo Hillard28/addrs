@@ -1,6 +1,9 @@
 # Build output
 /target
 
+# Local paths for this machine; see .env.example
+.env
+
 # Data and model files never go in git; small fixtures live in testdata/
 *.parquet
 *.osm.pbf
