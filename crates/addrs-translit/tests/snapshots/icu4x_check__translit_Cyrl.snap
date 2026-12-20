@@ -1,0 +1,40 @@
+---
+source: crates/addrs-translit/tests/icu4x_check.rs
+expression: out
+---
+cyrl-01 [ru] Москва
+  generic              und-Latn-t-und-cyrl: Moskva ✓
+  BGN/PCGN             ru-Latn-t-ru-m0-bgn: Moskva ✓
+cyrl-02 [ru] Санкт-Петербург
+  generic              und-Latn-t-und-cyrl: Sankt-Peterburg ✓
+  BGN/PCGN             ru-Latn-t-ru-m0-bgn: Sankt-Peterburg ✓
+cyrl-03 [ru] улица Ленина, дом 5
+  generic              und-Latn-t-und-cyrl: ulica Lenina, dom 5
+  BGN/PCGN             ru-Latn-t-ru-m0-bgn: ulitsa Lenina, dom 5 ✓
+cyrl-04 [ru] Новосибирск
+  generic              und-Latn-t-und-cyrl: Novosibirsk ✓
+  BGN/PCGN             ru-Latn-t-ru-m0-bgn: Novosibirsk ✓
+cyrl-05 [ru] проспект Мира 12, кв. 34
+  generic              und-Latn-t-und-cyrl: prospekt Mira 12, kv. 34 ✓
+  BGN/PCGN             ru-Latn-t-ru-m0-bgn: prospekt Mira 12, kv. 34 ✓
+cyrl-06 [ru] Нижний Новгород
+  generic              und-Latn-t-und-cyrl: Nižnij Novgorod
+  BGN/PCGN             ru-Latn-t-ru-m0-bgn: Nizhniy Novgorod ✓
+cyrl-07 [ru] Щёлково, Садовая улица 7
+  generic              und-Latn-t-und-cyrl: Ŝëlkovo, Sadovaâ ulica 7
+  BGN/PCGN             ru-Latn-t-ru-m0-bgn: Shchëlkovo, Sadovaya ulitsa 7 ✓
+cyrl-08 [ru] Екатеринбург
+  generic              und-Latn-t-und-cyrl: Ekaterinburg ✓
+  BGN/PCGN             ru-Latn-t-ru-m0-bgn: Yekaterinburg ✓
+cyrl-09 [uk] Київ, вулиця Хрещатик 22
+  generic              und-Latn-t-und-cyrl: Kií̈v, vulicâ Hreŝatik 22
+  BGN/PCGN             uk-Latn-t-uk-m0-bgn: Kyyiv, vulytsya Khreshchatyk 22 ✓
+cyrl-10 [uk] Харків
+  generic              und-Latn-t-und-cyrl: Harkív
+  BGN/PCGN             uk-Latn-t-uk-m0-bgn: Kharkiv ✓
+cyrl-11 [bg] София, булевард Витоша 15
+  generic              und-Latn-t-und-cyrl: Sofiâ, bulevard Vitoša 15
+  BGN/PCGN             bg-Latn-t-bg-m0-bgn: Sofiya, bulevard Vitosha 15 ✓
+cyrl-12 [sr] Београд, Кнеза Михаила 10
+  generic              und-Latn-t-und-cyrl: Beograd, Kneza Mihaila 10 ✓
+  BGN/PCGN             sr-Latn-t-sr-m0-bgn: Beograd, Kneza Mihaila 10 ✓

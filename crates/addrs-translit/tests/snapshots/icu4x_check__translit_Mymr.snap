@@ -1,0 +1,19 @@
+---
+source: crates/addrs-translit/tests/icu4x_check.rs
+expression: out
+---
+mymr-01 [my] ရန်ကုန်
+  generic              und-Latn-t-und-mymr: (not in ICU4X data)
+  CLDR my-Latn         my-Latn-t-my: raankone
+mymr-02 [my] မန္တလေး
+  generic              und-Latn-t-und-mymr: (not in ICU4X data)
+  CLDR my-Latn         my-Latn-t-my: mantalayy
+mymr-03 [my] နေပြည်တော်
+  generic              und-Latn-t-und-mymr: (not in ICU4X data)
+  CLDR my-Latn         my-Latn-t-my: naypyitaw ✓
+mymr-04 [my] ဗဟန်းမြို့နယ်
+  generic              und-Latn-t-und-mymr: (not in ICU4X data)
+  CLDR my-Latn         my-Latn-t-my: bahaannmyahoetnaal
+mymr-05 [my] ပြည်လမ်း
+  generic              und-Latn-t-und-mymr: (not in ICU4X data)
+  CLDR my-Latn         my-Latn-t-my: pyilam

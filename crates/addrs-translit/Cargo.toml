@@ -8,3 +8,19 @@ repository.workspace = true
 
 [lints]
 workspace = true
+
+[dependencies]
+icu_experimental = { workspace = true, features = ["compiled_data"] }
+icu_locale_core.workspace = true
+thiserror.workspace = true
+
+[dev-dependencies]
+# `datagen` makes ICU4X's data structs serializable, so the check program can
+# measure how many bytes each transliterator and segmenter model needs.
+icu_experimental = { workspace = true, features = ["compiled_data", "datagen"] }
+icu_normalizer = { workspace = true, features = ["compiled_data"] }
+icu_provider = { workspace = true, features = ["baked"] }
+icu_segmenter = { workspace = true, features = ["compiled_data", "auto", "datagen"] }
+insta.workspace = true
+postcard = { workspace = true, features = ["alloc"] }
+proptest.workspace = true

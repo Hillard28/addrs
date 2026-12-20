@@ -1,0 +1,16 @@
+---
+source: crates/addrs-translit/tests/icu4x_check.rs
+expression: out
+---
+thai-01 [th] กรุงเทพมหานคร
+  generic              und-Latn-t-und-thai: (not in ICU4X data)
+thai-02 [th] ถนนสุขุมวิท
+  generic              und-Latn-t-und-thai: (not in ICU4X data)
+thai-03 [th] เชียงใหม่
+  generic              und-Latn-t-und-thai: (not in ICU4X data)
+thai-04 [th] ภูเก็ต
+  generic              und-Latn-t-und-thai: (not in ICU4X data)
+thai-05 [th] แขวงคลองเตย
+  generic              und-Latn-t-und-thai: (not in ICU4X data)
+thai-06 [th] ขอนแก่น
+  generic              und-Latn-t-und-thai: (not in ICU4X data)

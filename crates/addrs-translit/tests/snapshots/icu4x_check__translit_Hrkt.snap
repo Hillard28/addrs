@@ -1,0 +1,44 @@
+---
+source: crates/addrs-translit/tests/icu4x_check.rs
+expression: out
+---
+hrkt-01 [ja] トウキョウ
+  generic (Katakana)   und-Latn-t-und-kana: toukyou
+  generic (Hiragana)   und-Latn-t-und-hira: トウキョウ
+  BGN/PCGN             ja-Latn-t-ja-hrkt-m0-bgn: tōkyō ✓
+hrkt-02 [ja] しんじゅく
+  generic (Katakana)   und-Latn-t-und-kana: しんじゅく
+  generic (Hiragana)   und-Latn-t-und-hira: shinjuku ✓
+  BGN/PCGN             ja-Latn-t-ja-hrkt-m0-bgn: shinjuku ✓
+hrkt-03 [ja] オオサカ
+  generic (Katakana)   und-Latn-t-und-kana: oosaka
+  generic (Hiragana)   und-Latn-t-und-hira: オオサカ
+  BGN/PCGN             ja-Latn-t-ja-hrkt-m0-bgn: oosaka
+hrkt-04 [ja] さっぽろ
+  generic (Katakana)   und-Latn-t-und-kana: さっぽろ
+  generic (Hiragana)   und-Latn-t-und-hira: sapporo ✓
+  BGN/PCGN             ja-Latn-t-ja-hrkt-m0-bgn: sapporo ✓
+hrkt-05 [ja] ヨコハマ
+  generic (Katakana)   und-Latn-t-und-kana: yokohama ✓
+  generic (Hiragana)   und-Latn-t-und-hira: ヨコハマ
+  BGN/PCGN             ja-Latn-t-ja-hrkt-m0-bgn: yokohama ✓
+hrkt-06 [ja] にほんばし
+  generic (Katakana)   und-Latn-t-und-kana: にほんばし
+  generic (Hiragana)   und-Latn-t-und-hira: nihonbashi ✓
+  BGN/PCGN             ja-Latn-t-ja-hrkt-m0-bgn: nihombashi
+hrkt-07 [ja] ギンザ
+  generic (Katakana)   und-Latn-t-und-kana: ginza ✓
+  generic (Hiragana)   und-Latn-t-und-hira: giンza
+  BGN/PCGN             ja-Latn-t-ja-hrkt-m0-bgn: ginza ✓
+hrkt-08 [ja] ちゅうおうく
+  generic (Katakana)   und-Latn-t-und-kana: ちゅうおうく
+  generic (Hiragana)   und-Latn-t-und-hira: chuuouku
+  BGN/PCGN             ja-Latn-t-ja-hrkt-m0-bgn: chūōku ✓
+hrkt-09 [ja] マンション
+  generic (Katakana)   und-Latn-t-und-kana: manshon ✓
+  generic (Hiragana)   und-Latn-t-und-hira: マンション
+  BGN/PCGN             ja-Latn-t-ja-hrkt-m0-bgn: manshon ✓
+hrkt-10 [ja] ビル
+  generic (Katakana)   und-Latn-t-und-kana: biru ✓
+  generic (Hiragana)   und-Latn-t-und-hira: biル
+  BGN/PCGN             ja-Latn-t-ja-hrkt-m0-bgn: biru ✓

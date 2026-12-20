@@ -1,0 +1,56 @@
+---
+source: crates/addrs-translit/tests/icu4x_check.rs
+expression: out
+---
+hani-01 [zh-Hans] 北京市
+  pinyin (Hans)        und-Latn-t-und-hans: běi jīng shì ✓
+  pinyin (Hant)        und-Latn-t-und-hant: běi jīng shì ✓
+  pinyin, names        und-Latn-t-und-hani-m0-prprname: běi jīng shì ✓
+hani-02 [zh-Hans] 上海市浦东新区
+  pinyin (Hans)        und-Latn-t-und-hans: shàng hǎi shì pǔ dōng xīn qū ✓
+  pinyin (Hant)        und-Latn-t-und-hant: shàng hǎi shì pǔ dōng xīn qū ✓
+  pinyin, names        und-Latn-t-und-hani-m0-prprname: shàng hǎi shì pǔ dōng xīn qū ✓
+hani-03 [zh-Hans] 朝阳区建国路88号
+  pinyin (Hans)        und-Latn-t-und-hans: cháo yáng qū jiàn guó lù88hào ✓
+  pinyin (Hant)        und-Latn-t-und-hant: cháo yáng qū jiàn guó lù88hào ✓
+  pinyin, names        und-Latn-t-und-hani-m0-prprname: cháo yáng qū jiàn guó lù88 hào ✓
+hani-04 [zh-Hans] 广州市天河区
+  pinyin (Hans)        und-Latn-t-und-hans: guǎng zhōu shì tiān hé qū ✓
+  pinyin (Hant)        und-Latn-t-und-hant: guǎng zhōu shì tiān hé qū ✓
+  pinyin, names        und-Latn-t-und-hani-m0-prprname: guǎng zhōu shì tiān hé qū ✓
+hani-05 [zh-Hans] 深圳
+  pinyin (Hans)        und-Latn-t-und-hans: shēn zhèn ✓
+  pinyin (Hant)        und-Latn-t-und-hant: shēn zhèn ✓
+  pinyin, names        und-Latn-t-und-hani-m0-prprname: shēn zhèn ✓
+hani-06 [zh-Hans] 重庆
+  pinyin (Hans)        und-Latn-t-und-hans: chóng qìng ✓
+  pinyin (Hant)        und-Latn-t-und-hant: chóng qìng ✓
+  pinyin, names        und-Latn-t-und-hani-m0-prprname: chóng qìng ✓
+hani-07 [zh-Hans] 长安街
+  pinyin (Hans)        und-Latn-t-und-hans: zhǎng ān jiē
+  pinyin (Hant)        und-Latn-t-und-hant: zhǎng ān jiē
+  pinyin, names        und-Latn-t-und-hani-m0-prprname: cháng ān jiē ✓
+hani-08 [zh-Hant] 臺北市中正區
+  pinyin (Hans)        und-Latn-t-und-hans: tái běi shì zhōng zhèng qū ✓
+  pinyin (Hant)        und-Latn-t-und-hant: tái běi shì zhōng zhèng qū ✓
+  pinyin, names        und-Latn-t-und-hani-m0-prprname: tái běi shì zhōng zhèng qū ✓
+hani-09 [zh-Hant] 高雄市
+  pinyin (Hans)        und-Latn-t-und-hans: gāo xióng shì ✓
+  pinyin (Hant)        und-Latn-t-und-hant: gāo xióng shì ✓
+  pinyin, names        und-Latn-t-und-hani-m0-prprname: gāo xióng shì ✓
+hani-10 [zh-Hant] 香港中環皇后大道
+  pinyin (Hans)        und-Latn-t-und-hans: xiāng gǎng zhōng huán huáng hòu dà dào ✓
+  pinyin (Hant)        und-Latn-t-und-hant: xiāng gǎng zhōng huán huáng hòu dà dào ✓
+  pinyin, names        und-Latn-t-und-hani-m0-prprname: xiāng gǎng zhōng huán huáng hòu dà dào ✓
+hani-11 [ja] 東京都新宿区
+  pinyin (Hans)        und-Latn-t-und-hans: dōng jīng dōu xīn sù qū
+  pinyin (Hant)        und-Latn-t-und-hant: dōng jīng dū xīn sù qū
+  pinyin, names        und-Latn-t-und-hani-m0-prprname: dōng jīng dōu xīn sù qū
+hani-12 [ja] 大阪市
+  pinyin (Hans)        und-Latn-t-und-hans: dà bǎn shì
+  pinyin (Hant)        und-Latn-t-und-hant: dà bǎn shì
+  pinyin, names        und-Latn-t-und-hani-m0-prprname: dà bǎn shì
+hani-13 [ja] 京都
+  pinyin (Hans)        und-Latn-t-und-hans: jīng dōu
+  pinyin (Hant)        und-Latn-t-und-hant: jīng dū
+  pinyin, names        und-Latn-t-und-hani-m0-prprname: jīng dōu

@@ -18,6 +18,17 @@ dotenvy = "0.15.7"
 # DuckDB 2.0.1 (crate version 1.MAJOR_MINOR_PATCH). Pinned exactly so the
 # extension's C API bindings change only when we choose to upgrade.
 duckdb = { version = "=1.20001.0", default-features = false }
+# ICU4X. `icu_experimental` holds the transliterator, which ICU4X still marks
+# unstable: pinned exactly, used only behind addrs-translit's own interface.
+# The other ICU4X crates follow the release it was built against (2.4).
+icu_experimental = { version = "=0.7.0", default-features = false }
+icu_locale_core = "2.4.0"
+icu_normalizer = "2.4.0"
+icu_provider = "2.4.0"
+icu_segmenter = { version = "=2.4.0", default-features = false }
+insta = "1.49.0"
+postcard = { version = "1.2.0", default-features = false }
+proptest = "1.12.0"
 thiserror = "2.0.21"
 
 [workspace.lints.rust]

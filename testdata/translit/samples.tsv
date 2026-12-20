@@ -1,0 +1,111 @@
+# Transliteration samples for the ICU4X check (issue #4).
+# Hand-written for this project: invented addresses and well-known place names,
+# not copied from any dataset. Columns are tab-separated.
+# expected: the usual Latin spelling(s), separated by "|". The check compares
+# them with the output after lower-casing, removing accents and keeping only
+# a-z and 0-9.
+id	script	lang	text	expected	source	license
+cyrl-01	Cyrl	ru	Москва	Moskva	hand-written	MIT OR Apache-2.0
+cyrl-02	Cyrl	ru	Санкт-Петербург	Sankt-Peterburg	hand-written	MIT OR Apache-2.0
+cyrl-03	Cyrl	ru	улица Ленина, дом 5	ulitsa Lenina, dom 5	hand-written	MIT OR Apache-2.0
+cyrl-04	Cyrl	ru	Новосибирск	Novosibirsk	hand-written	MIT OR Apache-2.0
+cyrl-05	Cyrl	ru	проспект Мира 12, кв. 34	prospekt Mira 12, kv. 34	hand-written	MIT OR Apache-2.0
+cyrl-06	Cyrl	ru	Нижний Новгород	Nizhniy Novgorod|Nizhny Novgorod	hand-written	MIT OR Apache-2.0
+cyrl-07	Cyrl	ru	Щёлково, Садовая улица 7	Shchyolkovo, Sadovaya ulitsa 7|Shchelkovo, Sadovaya ulitsa 7	hand-written	MIT OR Apache-2.0
+cyrl-08	Cyrl	ru	Екатеринбург	Yekaterinburg|Ekaterinburg	hand-written	MIT OR Apache-2.0
+cyrl-09	Cyrl	uk	Київ, вулиця Хрещатик 22	Kyiv, vulytsia Khreshchatyk 22|Kyyiv, vulytsya Khreshchatyk 22	hand-written	MIT OR Apache-2.0
+cyrl-10	Cyrl	uk	Харків	Kharkiv	hand-written	MIT OR Apache-2.0
+cyrl-11	Cyrl	bg	София, булевард Витоша 15	Sofia, bulevard Vitosha 15|Sofiya, bulevard Vitosha 15	hand-written	MIT OR Apache-2.0
+cyrl-12	Cyrl	sr	Београд, Кнеза Михаила 10	Beograd, Kneza Mihaila 10	hand-written	MIT OR Apache-2.0
+grek-01	Grek	el	Αθήνα	Athina	hand-written	MIT OR Apache-2.0
+grek-02	Grek	el	Θεσσαλονίκη	Thessaloniki	hand-written	MIT OR Apache-2.0
+grek-03	Grek	el	οδός Ερμού 12	odos Ermou 12	hand-written	MIT OR Apache-2.0
+grek-04	Grek	el	Πειραιάς	Peiraias|Pireas	hand-written	MIT OR Apache-2.0
+grek-05	Grek	el	Λεωφόρος Βασιλίσσης Σοφίας 5	Leoforos Vasilissis Sofias 5	hand-written	MIT OR Apache-2.0
+grek-06	Grek	el	Ηράκλειο	Irakleio|Iraklio	hand-written	MIT OR Apache-2.0
+grek-07	Grek	el	Πάτρα	Patra	hand-written	MIT OR Apache-2.0
+grek-08	Grek	el	Χαλκίδα	Chalkida|Halkida	hand-written	MIT OR Apache-2.0
+grek-09	Grek	el	πλατεία Συντάγματος	plateia Syntagmatos	hand-written	MIT OR Apache-2.0
+grek-10	Grek	el	Κηφισιά	Kifisia|Kifissia	hand-written	MIT OR Apache-2.0
+arab-01	Arab	ar	القاهرة	al-Qahira|al-Qahirah|Al Qahirah	hand-written	MIT OR Apache-2.0
+arab-02	Arab	ar	شارع التحرير	Shari al-Tahrir|Shari at-Tahrir|Sharia al-Tahrir	hand-written	MIT OR Apache-2.0
+arab-03	Arab	ar	الرياض	ar-Riyad|al-Riyad|ar-Riyadh|Ar Riyad	hand-written	MIT OR Apache-2.0
+arab-04	Arab	ar	دبي	Dubai|Dubayy	hand-written	MIT OR Apache-2.0
+arab-05	Arab	ar	بيروت	Beirut|Bayrut	hand-written	MIT OR Apache-2.0
+arab-06	Arab	ar	عمان	Amman	hand-written	MIT OR Apache-2.0
+arab-07	Arab	ar	شارع الملك فهد	Shari al-Malik Fahd	hand-written	MIT OR Apache-2.0
+arab-08	Arab	ar	الدار البيضاء	ad-Dar al-Bayda|Ad Dar al Bayda	hand-written	MIT OR Apache-2.0
+arab-09	Arab	fa	تهران، خیابان ولیعصر	Tehran, Khiyaban-e Valiasr|Tehran, Khiyaban Valiasr	hand-written	MIT OR Apache-2.0
+arab-10	Arab	fa	اصفهان	Esfahan|Isfahan	hand-written	MIT OR Apache-2.0
+hebr-01	Hebr	he	תל אביב	Tel Aviv	hand-written	MIT OR Apache-2.0
+hebr-02	Hebr	he	ירושלים	Yerushalayim	hand-written	MIT OR Apache-2.0
+hebr-03	Hebr	he	רחוב הרצל 10	Rehov Herzl 10|Rechov Herzl 10	hand-written	MIT OR Apache-2.0
+hebr-04	Hebr	he	חיפה	Haifa|Hefa	hand-written	MIT OR Apache-2.0
+hebr-05	Hebr	he	באר שבע	Beer Sheva|Be'er Sheva	hand-written	MIT OR Apache-2.0
+hebr-06	Hebr	he	שדרות רוטשילד	Sderot Rothschild	hand-written	MIT OR Apache-2.0
+hebr-07	Hebr	he	נתניה	Netanya	hand-written	MIT OR Apache-2.0
+hebr-08	Hebr	he	רמת גן	Ramat Gan	hand-written	MIT OR Apache-2.0
+hebr-09	Hebr	he	אילת	Eilat|Elat	hand-written	MIT OR Apache-2.0
+hebr-10	Hebr	he	רחוב יפו 5	Rehov Yafo 5|Rechov Yafo 5	hand-written	MIT OR Apache-2.0
+hani-01	Hani	zh-Hans	北京市	Beijing Shi	hand-written	MIT OR Apache-2.0
+hani-02	Hani	zh-Hans	上海市浦东新区	Shanghai Shi Pudong Xinqu	hand-written	MIT OR Apache-2.0
+hani-03	Hani	zh-Hans	朝阳区建国路88号	Chaoyang Qu Jianguo Lu 88 Hao	hand-written	MIT OR Apache-2.0
+hani-04	Hani	zh-Hans	广州市天河区	Guangzhou Shi Tianhe Qu	hand-written	MIT OR Apache-2.0
+hani-05	Hani	zh-Hans	深圳	Shenzhen	hand-written	MIT OR Apache-2.0
+hani-06	Hani	zh-Hans	重庆	Chongqing	hand-written	MIT OR Apache-2.0
+hani-07	Hani	zh-Hans	长安街	Chang'an Jie	hand-written	MIT OR Apache-2.0
+hani-08	Hani	zh-Hant	臺北市中正區	Taibei Shi Zhongzheng Qu	hand-written	MIT OR Apache-2.0
+hani-09	Hani	zh-Hant	高雄市	Gaoxiong Shi	hand-written	MIT OR Apache-2.0
+hani-10	Hani	zh-Hant	香港中環皇后大道	Xianggang Zhonghuan Huanghou Dadao	hand-written	MIT OR Apache-2.0
+hani-11	Hani	ja	東京都新宿区	Tokyo-to Shinjuku-ku	hand-written	MIT OR Apache-2.0
+hani-12	Hani	ja	大阪市	Osaka-shi	hand-written	MIT OR Apache-2.0
+hani-13	Hani	ja	京都	Kyoto	hand-written	MIT OR Apache-2.0
+hrkt-01	Hrkt	ja	トウキョウ	Tokyo	hand-written	MIT OR Apache-2.0
+hrkt-02	Hrkt	ja	しんじゅく	Shinjuku	hand-written	MIT OR Apache-2.0
+hrkt-03	Hrkt	ja	オオサカ	Osaka	hand-written	MIT OR Apache-2.0
+hrkt-04	Hrkt	ja	さっぽろ	Sapporo	hand-written	MIT OR Apache-2.0
+hrkt-05	Hrkt	ja	ヨコハマ	Yokohama	hand-written	MIT OR Apache-2.0
+hrkt-06	Hrkt	ja	にほんばし	Nihonbashi	hand-written	MIT OR Apache-2.0
+hrkt-07	Hrkt	ja	ギンザ	Ginza	hand-written	MIT OR Apache-2.0
+hrkt-08	Hrkt	ja	ちゅうおうく	Chuo-ku	hand-written	MIT OR Apache-2.0
+hrkt-09	Hrkt	ja	マンション	manshon	hand-written	MIT OR Apache-2.0
+hrkt-10	Hrkt	ja	ビル	biru	hand-written	MIT OR Apache-2.0
+hang-01	Hang	ko	서울특별시	Seoul Teukbyeolsi	hand-written	MIT OR Apache-2.0
+hang-02	Hang	ko	강남구 테헤란로 152	Gangnam-gu Teheran-ro 152	hand-written	MIT OR Apache-2.0
+hang-03	Hang	ko	부산광역시	Busan Gwangyeoksi	hand-written	MIT OR Apache-2.0
+hang-04	Hang	ko	종로구	Jongno-gu	hand-written	MIT OR Apache-2.0
+hang-05	Hang	ko	인천	Incheon	hand-written	MIT OR Apache-2.0
+hang-06	Hang	ko	대구	Daegu	hand-written	MIT OR Apache-2.0
+hang-07	Hang	ko	세종대로 110	Sejong-daero 110	hand-written	MIT OR Apache-2.0
+hang-08	Hang	ko	신림동	Sillim-dong	hand-written	MIT OR Apache-2.0
+hang-09	Hang	ko	경기도 수원시	Gyeonggi-do Suwon-si	hand-written	MIT OR Apache-2.0
+hang-10	Hang	ko	제주특별자치도	Jeju Teukbyeoljachido	hand-written	MIT OR Apache-2.0
+deva-01	Deva	hi	नई दिल्ली	Nai Dilli	hand-written	MIT OR Apache-2.0
+deva-02	Deva	hi	मुंबई	Mumbai	hand-written	MIT OR Apache-2.0
+deva-03	Deva	hi	महात्मा गांधी मार्ग	Mahatma Gandhi Marg	hand-written	MIT OR Apache-2.0
+deva-04	Deva	hi	जयपुर	Jaipur	hand-written	MIT OR Apache-2.0
+deva-05	Deva	hi	लखनऊ	Lakhnau|Lucknow	hand-written	MIT OR Apache-2.0
+deva-06	Deva	hi	गली नंबर 4	Gali Nambar 4|Gali Number 4	hand-written	MIT OR Apache-2.0
+deva-07	Deva	mr	पुणे	Pune	hand-written	MIT OR Apache-2.0
+deva-08	Deva	ne	काठमाडौं	Kathmandu|Kathmandau	hand-written	MIT OR Apache-2.0
+deva-09	Deva	hi	वाराणसी	Varanasi	hand-written	MIT OR Apache-2.0
+deva-10	Deva	hi	सेक्टर 15, नोएडा	Sektar 15, Noida|Sector 15, Noida	hand-written	MIT OR Apache-2.0
+thai-01	Thai	th	กรุงเทพมหานคร	Krung Thep Maha Nakhon	hand-written	MIT OR Apache-2.0
+thai-02	Thai	th	ถนนสุขุมวิท	Thanon Sukhumvit|Thanon Sukhumwit	hand-written	MIT OR Apache-2.0
+thai-03	Thai	th	เชียงใหม่	Chiang Mai	hand-written	MIT OR Apache-2.0
+thai-04	Thai	th	ภูเก็ต	Phuket	hand-written	MIT OR Apache-2.0
+thai-05	Thai	th	แขวงคลองเตย	Khwaeng Khlong Toei	hand-written	MIT OR Apache-2.0
+thai-06	Thai	th	ขอนแก่น	Khon Kaen	hand-written	MIT OR Apache-2.0
+laoo-01	Laoo	lo	ວຽງຈັນ	Viangchan|Vientiane	hand-written	MIT OR Apache-2.0
+laoo-02	Laoo	lo	ຫຼວງພະບາງ	Luang Prabang|Louangphabang	hand-written	MIT OR Apache-2.0
+laoo-03	Laoo	lo	ຖະໜົນລ້ານຊ້າງ	Thanon Lan Xang	hand-written	MIT OR Apache-2.0
+laoo-04	Laoo	lo	ສະຫວັນນະເຂດ	Savannakhet	hand-written	MIT OR Apache-2.0
+khmr-01	Khmr	km	ភ្នំពេញ	Phnom Penh	hand-written	MIT OR Apache-2.0
+khmr-02	Khmr	km	សៀមរាប	Siem Reap	hand-written	MIT OR Apache-2.0
+khmr-03	Khmr	km	បាត់ដំបង	Battambang|Batdambang	hand-written	MIT OR Apache-2.0
+khmr-04	Khmr	km	ផ្លូវព្រះនរោត្តម	Phlov Preah Norodom	hand-written	MIT OR Apache-2.0
+mymr-01	Mymr	my	ရန်ကုန်	Yangon	hand-written	MIT OR Apache-2.0
+mymr-02	Mymr	my	မန္တလေး	Mandalay	hand-written	MIT OR Apache-2.0
+mymr-03	Mymr	my	နေပြည်တော်	Nay Pyi Taw|Naypyidaw	hand-written	MIT OR Apache-2.0
+mymr-04	Mymr	my	ဗဟန်းမြို့နယ်	Bahan Myone|Bahan Myo Ne	hand-written	MIT OR Apache-2.0
+mymr-05	Mymr	my	ပြည်လမ်း	Pyay Lan|Pyi Lan	hand-written	MIT OR Apache-2.0
