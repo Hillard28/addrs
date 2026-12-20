@@ -17,6 +17,23 @@ Affects: plan sections, specs, crates or issues it touches.
 
 <!-- Entries go below this line. -->
 
+## 2026-12-20 — xtask loads `.env` like the other internal programs
+
+Context: `cargo xtask fetch-eval-data` needs `$ADDRS_EVAL_DIR`, but the
+"Local paths" row allowed only `datagen`, `addrs-train` and `addrs-eval` to
+load `.env`, so xtask needed `--eval-dir` or an exported variable (#33).
+
+Decision: xtask loads `.env` with `dotenvy` at the start of `main` and reads
+each path as a `clap` flag with an environment fallback (`--eval-dir`,
+`env = "ADDRS_EVAL_DIR"`): flag, then environment variable, then `.env`. The
+library, CLI and DuckDB extension still never load it.
+
+Reason: xtask is a developer program like the other three, run from the
+repository; the same path rules keep it consistent with them.
+
+Affects: [plan.md](plan.md) ("Workspace layout and conventions" →
+"Conventions" → "Local paths"); `.env.example`; `xtask`.
+
 ## 2026-12-20 — Evaluation data: pinned downloads, licenses as stated, libpostal through one unsafe module
 
 Context: #6 needs libpostal's default model, the Senzing model and the

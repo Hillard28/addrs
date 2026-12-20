@@ -120,7 +120,7 @@ flowchart TB
 | `unsafe` | Only in the DuckDB interface, memory-mapping and SIMD modules, and `addrs-eval`'s libpostal `ffi` module (behind its `libpostal` feature; see the [decision log](decision-log.md)); forbidden at compile time everywhere else |
 | Errors and logs | `thiserror` in libraries, `anyhow` in programs, `tracing` for logs |
 | Reproducibility | Seeded random number generators everywhere; seeds recorded in the manifest |
-| Local paths | Data folders come from `.env` in the repository root (ignored; `.env.example` is committed). Only the internal programs (`datagen`, `addrs-train`, `addrs-eval`) load it, with `dotenvy`, and read each path as a `clap` flag with an environment fallback: flag, then environment variable, then `.env`. The library, CLI and DuckDB extension never load `.env` |
+| Local paths | Data folders come from `.env` in the repository root (ignored; `.env.example` is committed). Only the internal programs (`datagen`, `addrs-train`, `addrs-eval`, `xtask`) load it, with `dotenvy`, and read each path as a `clap` flag with an environment fallback: flag, then environment variable, then `.env`. The library, CLI and DuckDB extension never load `.env` |
 | Commits and releases | Conventional Commits; one shared version for all crates until 1.0; `release-plz` for changelogs and releases; models versioned separately |
 | Documentation | rustdoc API docs; mdBook user guide; specs in `docs/spec/` as contracts for other tools |
 
