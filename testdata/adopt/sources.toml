@@ -1,0 +1,18 @@
+# Fixture source registry for datagen adopt tests. The demo/sample dataset is
+# synthetic and written for these tests; it holds no third-party data.
+
+[[source]]
+pipeline = "demo"
+product = "sample"
+name = "Demo sample (test fixture)"
+homepage = "https://github.com/Hillard28/addrs"
+license = "CC0-1.0"
+attribution = "Synthetic fixture written for addrs tests."
+attribution_from = "testdata/adopt/README.md"
+attribution_retrieved = 2026-01-01
+
+[[source.notice]]
+files = ["nested/beta.txt"]
+text = "Fixture notice for nested/beta.txt."
+from = "testdata/adopt/README.md"
+retrieved = 2026-01-01

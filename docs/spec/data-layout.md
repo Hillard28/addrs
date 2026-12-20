@@ -74,8 +74,9 @@ manifest lists.
 
 A file's path in a manifest is relative to its version folder. It:
 
-- uses `/` between components, on every platform
-- is valid UTF-8
+- uses `/` between components, on every platform, and never contains `\`
+- is valid UTF-8, with no NUL and no other control character
+  (U+0001–U+001F, U+007F)
 - has no empty component, no `.` or `..` component, and no leading `/`
 
 A path that breaks any of these rules is an error, so a manifest can never

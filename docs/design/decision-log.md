@@ -17,6 +17,104 @@ Affects: plan sections, specs, crates or issues it touches.
 
 <!-- Entries go below this line. -->
 
+## 2026-12-20 — Duplicate upstream address sources: the OpenAddresses copy by default
+
+Context: 101 of the 102 upstream sources behind Overture's
+`LicenseRef-Proprietary` address records are also in our OpenAddresses
+collection (#28), and an upstream source that arrives by both paths is kept
+once. Which path to keep was open (#29).
+
+Decision:
+
+- Deduplicate whole sources, not records. When an upstream source arrives
+  through both OpenAddresses and Overture, ingest drops all its records from
+  the path not preferred. A source that only one path has is kept from that
+  path.
+- The OpenAddresses copy is preferred by default.
+- Per-source overrides are allowed: a source entry in
+  `configs/upstream-sources.toml` names the source in both systems (its
+  OpenAddresses source ID, and how Overture records name it in `sources[]`)
+  and may set `prefer = "overture"` with a one-line reason.
+- The rejection report lists every source dropped as a duplicate, with
+  record counts.
+
+Reason: the OpenAddresses copy is closer to the upstream register, comes
+from a newer collection (2026-12-14, against Overture's 2026-11-18.0 build),
+and carries the license metadata the review list maps. Deduplicating whole
+sources keeps each source's records from one consistent snapshot; matching
+individual records across the two paths would be costly and error-prone.
+
+Affects: [manifest.md](../spec/manifest.md) ("Upstream address sources");
+#29.
+
+## 2026-12-20 — One reviewed list of upstream address sources
+
+Context: in Overture addresses 2026-11-18.0, every record has a
+`sources[].license`, but 181,604,446 records are labelled
+`LicenseRef-Proprietary` (#28). They come from 102 upstream sources: 101
+from OpenAddresses, every one of them also in our OpenAddresses collection
+(2026-12-14), and Iceland's Staðfangaskrá. The largest are national and
+state registers: `mx/countrywide` 30.7M, `br/sp/statewide` 17.4M,
+`au/countrywide` 15.7M, `ca/countrywide` 11.6M. The top 20 cover 81% of
+these records and the top 40 cover 97%. Overture's attribution page lists
+several of them under custom open licenses, so the label means "not on the
+SPDX list", not "closed". OpenAddresses' own `.meta` files give no SPDX
+license either.
+
+Decision:
+
+- These records are neither rejected wholesale nor treated as open.
+- The planned OpenAddresses allowlist becomes one reviewed list of upstream
+  address sources, `configs/upstream-sources.toml`, covering sources that
+  arrive through OpenAddresses or through Overture. Each entry gives the
+  upstream source, its license name, the URL of its terms, its attribution
+  copied verbatim with the URL and date, and the build profiles it may be
+  used in.
+- Ingest resolves through this list every OpenAddresses record (their
+  `.meta` files record a license text or URL, never an SPDX ID) and every
+  Overture record labelled `LicenseRef-Proprietary`. Share-alike sources
+  stay excluded until reviewed.
+- To keep the review tractable, the list has two kinds of entry, both
+  reviewed by the maintainer. A **license entry** maps one license text or
+  URL, exactly as OpenAddresses records it, to an SPDX or `LicenseRef-…` ID,
+  and covers every source with that license. A **source entry** covers one
+  upstream source with special terms and takes precedence over license
+  entries.
+- Anything not covered stays rejected and is counted in the rejection report
+  under its upstream source.
+- An upstream source that arrives by both paths is kept once.
+- Candidate entries are presented for review in order of the number of
+  records they would cover, largest first.
+
+Reason: rejecting every `LicenseRef-Proprietary` record would drop the
+largest national registers. Treating them as open would ship data whose
+terms nobody has read. One list for both paths means each upstream source's
+terms are reviewed once, whichever aggregator delivers it, and makes the
+overlap visible, so the same addresses aren't counted twice.
+
+Affects: [manifest.md](../spec/manifest.md) (new section "Upstream address
+sources"),
+[plan.md](plan.md) ("Share-alike sources" row; `configs/` row of Other
+folders), `configs/sources.toml` (`license_from` of `overture/addresses` and
+`openaddresses/global`); #28, #29. Replaces the
+`configs/openaddresses-allowlist.toml` of the entry "Source licenses in a
+committed registry; one adopted manifest per dataset version".
+
+## 2026-12-20 — Path rules exclude backslashes and control characters
+
+Context: `datagen adopt` rejected `\` and NUL in manifest paths as a reading
+of "uses `/` between components" ([data-layout.md](../spec/data-layout.md)).
+
+Decision: the path rules now say so explicitly. A path never contains `\`,
+NUL, or any other control character (U+0001–U+001F, U+007F).
+
+Reason: `\` is a separator on Windows, so it could split one component into
+two. Control characters can't be part of a portable file name, and they make
+reports and logs misleading.
+
+Affects: [data-layout.md](../spec/data-layout.md) (Paths inside a version
+folder), `addrs-datagen` (adopt's path check).
+
 ## 2026-12-20 — Source licenses in a committed registry; one adopted manifest per dataset version
 
 Context: issue #5 asks `datagen adopt` to fail on missing license info, but
