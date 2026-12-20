@@ -1,0 +1,87 @@
+# name: test/sql/addrs.test
+# description: Phase 0 go/no-go for the Rust extension on the v1 C API (issue #2)
+# group: [sql]
+
+# Before loading, the functions do not exist.
+statement error
+SELECT addrs_hello('world');
+----
+Catalog Error
+
+require addrs
+
+# addrs_hello: VARCHAR -> VARCHAR
+
+query T
+SELECT addrs_hello('world');
+----
+Hello, world
+
+query T
+SELECT addrs_hello(NULL);
+----
+NULL
+
+query IT
+SELECT i, addrs_hello(s) FROM (VALUES (1, 'Straße'), (2, NULL), (3, '')) t(i, s) ORDER BY i;
+----
+1	Hello, Straße
+2	NULL
+3	Hello, 
+
+# More rows than one DuckDB vector (2048), so the function sees several chunks.
+query II
+SELECT count(*), count(DISTINCT h) FROM (SELECT addrs_hello(i::VARCHAR) AS h FROM range(5000) t(i));
+----
+5000	5000
+
+# addrs_hello_struct: VARCHAR -> STRUCT
+
+query T
+SELECT typeof(addrs_hello_struct('x'));
+----
+STRUCT(house_number VARCHAR, road VARCHAR, confidence DOUBLE)
+
+query TTR
+SELECT s.house_number, s.road, s.confidence FROM (SELECT addrs_hello_struct('10 Downing Street') AS s);
+----
+10	Downing Street	0.9
+
+query TTR
+SELECT s.house_number, s.road, s.confidence FROM (SELECT addrs_hello_struct('Baker Street') AS s);
+----
+NULL	Baker Street	0.5
+
+query IT
+SELECT i, addrs_hello_struct(s) IS NULL FROM (VALUES (1, '7 Rue de Rivoli'), (2, NULL)) t(i, s) ORDER BY i;
+----
+1	false
+2	true
+
+query I
+SELECT count(*) FROM (SELECT addrs_hello_struct(i::VARCHAR || ' Main St') AS s FROM range(5000) t(i)) WHERE s.house_number IS NOT NULL;
+----
+5000
+
+# addrs_model_path: an extension-registered setting
+
+query TT
+SELECT value, description FROM duckdb_settings() WHERE name = 'addrs_model_path';
+----
+(empty)	Directory of the addrs model to load (empty: not set)
+
+statement ok
+SET addrs_model_path = '/models/addrs-full';
+
+query T
+SELECT current_setting('addrs_model_path');
+----
+/models/addrs-full
+
+statement ok
+RESET addrs_model_path;
+
+query T
+SELECT current_setting('addrs_model_path');
+----
+(empty)

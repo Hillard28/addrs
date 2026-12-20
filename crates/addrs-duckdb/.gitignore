@@ -1,0 +1,4 @@
+# make configure / make debug output
+/build/
+/configure/
+/duckdb_unittest_tempdir/

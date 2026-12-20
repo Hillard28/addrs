@@ -12,6 +12,9 @@ repository = "https://github.com/Hillard28/addrs"
 anyhow = "1.0.105"
 clap = { version = "4.6.10", features = ["derive", "env"] }
 dotenvy = "0.15.7"
+# DuckDB 2.0.1 (crate version 1.MAJOR_MINOR_PATCH). Pinned exactly so the
+# extension's C API bindings change only when we choose to upgrade.
+duckdb = { version = "=1.20001.0", default-features = false }
 
 [workspace.lints.rust]
 warnings = "deny"

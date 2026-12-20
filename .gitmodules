@@ -1,0 +1,4 @@
+[submodule "crates/addrs-duckdb/extension-ci-tools"]
+	path = crates/addrs-duckdb/extension-ci-tools
+	url = https://github.com/duckdb/extension-ci-tools
+	branch = v2.0-cyanoptera

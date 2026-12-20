@@ -1,0 +1,20 @@
+# Test tools for the DuckDB extension, managed with uv (`uv add`, `uv.lock`).
+# `make configure` installs them into configure/venv, the environment
+# extension-ci-tools' makefiles expect. Nothing here is shipped.
+[project]
+name = "addrs-duckdb-tests"
+version = "0.0.0"
+requires-python = ">=3.11"
+dependencies = [
+    # The DuckDB release the SQLLogicTests run against.
+    "duckdb==2.0.1",
+    # The runner extension-ci-tools (v2.0-cyanoptera) pins.
+    "duckdb-sqllogictest",
+    "packaging>=26.4",
+]
+
+[tool.uv]
+package = false
+
+[tool.uv.sources]
+duckdb-sqllogictest = { git = "https://github.com/duckdb/duckdb-sqllogictest-python", rev = "2ac8dbc012ddbd96a57dca37784fd8ee3c0eb021" }
