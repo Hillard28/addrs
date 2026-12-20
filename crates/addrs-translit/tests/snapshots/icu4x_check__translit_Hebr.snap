@@ -1,0 +1,34 @@
+---
+source: crates/addrs-translit/tests/icu4x_check.rs
+expression: out
+---
+hebr-01 [he] תל אביב
+  generic              und-Latn-t-und-hebr: ţl ʼbyb
+  BGN/PCGN             he-Latn-t-he-m0-bgn: tl ’vyv
+hebr-02 [he] ירושלים
+  generic              und-Latn-t-und-hebr: yrwşlym
+  BGN/PCGN             he-Latn-t-he-m0-bgn: yrwשlym
+hebr-03 [he] רחוב הרצל 10
+  generic              und-Latn-t-und-hebr: rẖwb hrẕl 10
+  BGN/PCGN             he-Latn-t-he-m0-bgn: rẖwv hrẕl 10
+hebr-04 [he] חיפה
+  generic              und-Latn-t-und-hebr: ẖyph
+  BGN/PCGN             he-Latn-t-he-m0-bgn: ẖyfh
+hebr-05 [he] באר שבע
+  generic              und-Latn-t-und-hebr: bʼr şbʻ
+  BGN/PCGN             he-Latn-t-he-m0-bgn: v’r שv‘
+hebr-06 [he] שדרות רוטשילד
+  generic              und-Latn-t-und-hebr: şdrwţ rwtşyld
+  BGN/PCGN             he-Latn-t-he-m0-bgn: שdrwt rwtשyld
+hebr-07 [he] נתניה
+  generic              und-Latn-t-und-hebr: nţnyh
+  BGN/PCGN             he-Latn-t-he-m0-bgn: ntnyh
+hebr-08 [he] רמת גן
+  generic              und-Latn-t-und-hebr: rmţ gn
+  BGN/PCGN             he-Latn-t-he-m0-bgn: rmt gn
+hebr-09 [he] אילת
+  generic              und-Latn-t-und-hebr: ʼylţ
+  BGN/PCGN             he-Latn-t-he-m0-bgn: ’ylt
+hebr-10 [he] רחוב יפו 5
+  generic              und-Latn-t-und-hebr: rẖwb ypw 5
+  BGN/PCGN             he-Latn-t-he-m0-bgn: rẖwv yfw 5

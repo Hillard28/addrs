@@ -1,0 +1,24 @@
+---
+source: crates/addrs-translit/tests/icu4x_check.rs
+expression: out
+---
+deva-01 [hi] नई दिल्ली
+  generic              und-Latn-t-und-deva: na'ī dillī ✓
+deva-02 [hi] मुंबई
+  generic              und-Latn-t-und-deva: mumba'ī ✓
+deva-03 [hi] महात्मा गांधी मार्ग
+  generic              und-Latn-t-und-deva: mahātmā gāndhī mārga
+deva-04 [hi] जयपुर
+  generic              und-Latn-t-und-deva: jayapura
+deva-05 [hi] लखनऊ
+  generic              und-Latn-t-und-deva: lakhana'ū
+deva-06 [hi] गली नंबर 4
+  generic              und-Latn-t-und-deva: galī nambara 4
+deva-07 [mr] पुणे
+  generic              und-Latn-t-und-deva: puṇē ✓
+deva-08 [ne] काठमाडौं
+  generic              und-Latn-t-und-deva: kāṭhamāḍauṁ
+deva-09 [hi] वाराणसी
+  generic              und-Latn-t-und-deva: vārāṇasī ✓
+deva-10 [hi] सेक्टर 15, नोएडा
+  generic              und-Latn-t-und-deva: sēkṭara 15, nō'ēḍā

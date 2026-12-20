@@ -1,0 +1,34 @@
+---
+source: crates/addrs-translit/tests/icu4x_check.rs
+expression: out
+---
+arab-01 [ar] القاهرة
+  generic              und-Latn-t-und-arab: ạlqạhrẗ
+  BGN/PCGN             ar-Latn-t-ar-m0-bgn: lqاhrh
+arab-02 [ar] شارع التحرير
+  generic              und-Latn-t-und-arab: sẖạrʿ ạltḥryr
+  BGN/PCGN             ar-Latn-t-ar-m0-bgn: shاr‘ ltḩrيr
+arab-03 [ar] الرياض
+  generic              und-Latn-t-und-arab: ạlryạḍ
+  BGN/PCGN             ar-Latn-t-ar-m0-bgn: lrياḑ
+arab-04 [ar] دبي
+  generic              und-Latn-t-und-arab: dby
+  BGN/PCGN             ar-Latn-t-ar-m0-bgn: dbي
+arab-05 [ar] بيروت
+  generic              und-Latn-t-und-arab: byrwt
+  BGN/PCGN             ar-Latn-t-ar-m0-bgn: bيrwt
+arab-06 [ar] عمان
+  generic              und-Latn-t-und-arab: ʿmạn
+  BGN/PCGN             ar-Latn-t-ar-m0-bgn: ‘mاn
+arab-07 [ar] شارع الملك فهد
+  generic              und-Latn-t-und-arab: sẖạrʿ ạlmlk fhd
+  BGN/PCGN             ar-Latn-t-ar-m0-bgn: shاr‘ lmlk fhd
+arab-08 [ar] الدار البيضاء
+  generic              und-Latn-t-und-arab: ạldạr ạlbyḍạʾ
+  BGN/PCGN             ar-Latn-t-ar-m0-bgn: ldاr lbيḑا’
+arab-09 [fa] تهران، خیابان ولیعصر
+  generic              und-Latn-t-und-arab: thrạn, kẖy̰ạbạn wly̰ʿṣr
+  BGN/PCGN             fa-Latn-t-fa-m0-bgn: thrاn, khyاbاn vly‘ṣr
+arab-10 [fa] اصفهان
+  generic              und-Latn-t-und-arab: ạṣfhạn
+  BGN/PCGN             fa-Latn-t-fa-m0-bgn: ṣfhاn

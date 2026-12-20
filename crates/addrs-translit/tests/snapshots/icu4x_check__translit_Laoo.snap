@@ -1,0 +1,12 @@
+---
+source: crates/addrs-translit/tests/icu4x_check.rs
+expression: out
+---
+laoo-01 [lo] ວຽງຈັນ
+  generic              und-Latn-t-und-laoo: (not in ICU4X data)
+laoo-02 [lo] ຫຼວງພະບາງ
+  generic              und-Latn-t-und-laoo: (not in ICU4X data)
+laoo-03 [lo] ຖະໜົນລ້ານຊ້າງ
+  generic              und-Latn-t-und-laoo: (not in ICU4X data)
+laoo-04 [lo] ສະຫວັນນະເຂດ
+  generic              und-Latn-t-und-laoo: (not in ICU4X data)

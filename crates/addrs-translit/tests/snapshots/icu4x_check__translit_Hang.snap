@@ -1,0 +1,34 @@
+---
+source: crates/addrs-translit/tests/icu4x_check.rs
+expression: out
+---
+hang-01 [ko] 서울특별시
+  generic              und-Latn-t-und-hang: seoulteugbyeolsi
+  BGN/PCGN             ko-Latn-t-ko-m0-bgn: 서울특별시
+hang-02 [ko] 강남구 테헤란로 152
+  generic              und-Latn-t-und-hang: gangnamgu tehelanlo 152
+  BGN/PCGN             ko-Latn-t-ko-m0-bgn: 강남구 테헤란로 152
+hang-03 [ko] 부산광역시
+  generic              und-Latn-t-und-hang: busangwang-yeogsi
+  BGN/PCGN             ko-Latn-t-ko-m0-bgn: 부산광역시
+hang-04 [ko] 종로구
+  generic              und-Latn-t-und-hang: jonglogu
+  BGN/PCGN             ko-Latn-t-ko-m0-bgn: 종로구
+hang-05 [ko] 인천
+  generic              und-Latn-t-und-hang: incheon ✓
+  BGN/PCGN             ko-Latn-t-ko-m0-bgn: 인천
+hang-06 [ko] 대구
+  generic              und-Latn-t-und-hang: daegu ✓
+  BGN/PCGN             ko-Latn-t-ko-m0-bgn: 대구
+hang-07 [ko] 세종대로 110
+  generic              und-Latn-t-und-hang: sejongdaelo 110
+  BGN/PCGN             ko-Latn-t-ko-m0-bgn: 세종대로 110
+hang-08 [ko] 신림동
+  generic              und-Latn-t-und-hang: sinlimdong
+  BGN/PCGN             ko-Latn-t-ko-m0-bgn: 신림동
+hang-09 [ko] 경기도 수원시
+  generic              und-Latn-t-und-hang: gyeong-gido suwonsi ✓
+  BGN/PCGN             ko-Latn-t-ko-m0-bgn: 경기도 수원시
+hang-10 [ko] 제주특별자치도
+  generic              und-Latn-t-und-hang: jejuteugbyeoljachido
+  BGN/PCGN             ko-Latn-t-ko-m0-bgn: 제주특별자치도

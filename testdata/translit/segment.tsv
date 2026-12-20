@@ -1,0 +1,35 @@
+# Word segmentation samples for the ICU4X segmenter check (issue #4).
+# Hand-written for this project: invented addresses and well-known place names,
+# not copied from any dataset. Columns are tab-separated.
+# words: the text with the expected word boundaries. "|" is a boundary the
+# segmenter must find, "¦" one it may find or not (not scored), and every space
+# is a boundary on both sides. Place names count as one word.
+id	script	lang	words	source	license
+thai-01	Thai	th	ถนน|สุขุมวิท แขวง|คลองเตย เขต|คลองเตย กรุงเทพมหานคร 10110	hand-written	MIT OR Apache-2.0
+thai-02	Thai	th	เลข¦ที่ 99 ซอย|สุขุมวิท 21 ถนน|สุขุมวิท	hand-written	MIT OR Apache-2.0
+thai-03	Thai	th	ถนน|สีลม|แขวง|สุริยวงศ์|เขต|บางรัก|กรุงเทพมหานคร	hand-written	MIT OR Apache-2.0
+thai-04	Thai	th	อำเภอ|เมือง|จังหวัด|เชียงใหม่	hand-written	MIT OR Apache-2.0
+thai-05	Thai	th	ตำบล|ในเมือง อำเภอ|เมือง|ขอนแก่น จังหวัด|ขอนแก่น	hand-written	MIT OR Apache-2.0
+thai-06	Thai	th	อาคาร|สาทร|ชั้น 12 ถนน|สาทร¦ใต้	hand-written	MIT OR Apache-2.0
+thai-07	Thai	th	หมู่บ้าน|สุขสันต์ หมู่ 5 ตำบล|บางพูด อำเภอ|ปากเกร็ด จังหวัด|นนทบุรี	hand-written	MIT OR Apache-2.0
+thai-08	Thai	th	ถนน|พหลโยธิน|แขวง|จตุจักร|เขต|จตุจักร	hand-written	MIT OR Apache-2.0
+thai-09	Thai	th	จังหวัด|ภูเก็ต	hand-written	MIT OR Apache-2.0
+thai-10	Thai	th	รหัส¦ไปรษณีย์ 10500	hand-written	MIT OR Apache-2.0
+laoo-01	Laoo	lo	ຖະໜົນ|ລ້ານຊ້າງ ນະຄອນຫຼວງ|ວຽງຈັນ	hand-written	MIT OR Apache-2.0
+laoo-02	Laoo	lo	ບ້ານ|ສີສະເກດ ເມືອງ|ຈັນທະບູລີ	hand-written	MIT OR Apache-2.0
+laoo-03	Laoo	lo	ແຂວງ|ຫຼວງພະບາງ	hand-written	MIT OR Apache-2.0
+laoo-04	Laoo	lo	ເມືອງ|ໄຊເສດຖາ|ນະຄອນຫຼວງ|ວຽງຈັນ	hand-written	MIT OR Apache-2.0
+laoo-05	Laoo	lo	ແຂວງ|ສະຫວັນນະເຂດ	hand-written	MIT OR Apache-2.0
+laoo-06	Laoo	lo	ແຂວງ|ຈຳປາສັກ	hand-written	MIT OR Apache-2.0
+khmr-01	Khmr	km	ផ្លូវ|ព្រះ¦នរោត្តម រាជធានី|ភ្នំពេញ	hand-written	MIT OR Apache-2.0
+khmr-02	Khmr	km	ផ្ទះ¦លេខ 12 ផ្លូវ 214 សង្កាត់|បឹងរាំង ខណ្ឌ|ដូនពេញ	hand-written	MIT OR Apache-2.0
+khmr-03	Khmr	km	ខេត្ត|សៀមរាប	hand-written	MIT OR Apache-2.0
+khmr-04	Khmr	km	ខេត្ត|បាត់ដំបង	hand-written	MIT OR Apache-2.0
+khmr-05	Khmr	km	ខណ្ឌ|ចំការមន|រាជធានី|ភ្នំពេញ	hand-written	MIT OR Apache-2.0
+khmr-06	Khmr	km	ខេត្ត|ព្រះ¦សីហនុ	hand-written	MIT OR Apache-2.0
+mymr-01	Mymr	my	ပြည်¦လမ်း ကမာရွတ်|မြို့နယ် ရန်ကုန်|မြို့	hand-written	MIT OR Apache-2.0
+mymr-02	Mymr	my	အမှတ် 25 ဗိုလ်ချုပ်¦အောင်ဆန်း¦လမ်း	hand-written	MIT OR Apache-2.0
+mymr-03	Mymr	my	ဗဟန်း|မြို့နယ်	hand-written	MIT OR Apache-2.0
+mymr-04	Mymr	my	မန္တလေး|မြို့	hand-written	MIT OR Apache-2.0
+mymr-05	Mymr	my	နေပြည်တော်	hand-written	MIT OR Apache-2.0
+mymr-06	Mymr	my	ရန်ကုန်|တိုင်း¦ဒေသကြီး	hand-written	MIT OR Apache-2.0

@@ -1,0 +1,12 @@
+---
+source: crates/addrs-translit/tests/icu4x_check.rs
+expression: out
+---
+khmr-01 [km] ភ្នំពេញ
+  generic              und-Latn-t-und-khmr: (not in ICU4X data)
+khmr-02 [km] សៀមរាប
+  generic              und-Latn-t-und-khmr: (not in ICU4X data)
+khmr-03 [km] បាត់ដំបង
+  generic              und-Latn-t-und-khmr: (not in ICU4X data)
+khmr-04 [km] ផ្លូវព្រះនរោត្តម
+  generic              und-Latn-t-und-khmr: (not in ICU4X data)

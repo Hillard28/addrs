@@ -1,0 +1,44 @@
+---
+source: crates/addrs-translit/tests/icu4x_check.rs
+expression: out
+---
+grek-01 [el] Αθήνα
+  generic              und-Latn-t-und-grek: Athḗna
+  UNGEGN               und-Latn-t-und-grek-m0-ungegn: Athí̱na ✓
+  BGN/PCGN             el-Latn-t-el-m0-bgn: Athína ✓
+grek-02 [el] Θεσσαλονίκη
+  generic              und-Latn-t-und-grek: Thessaloníkē
+  UNGEGN               und-Latn-t-und-grek-m0-ungegn: Thessaloníki̱ ✓
+  BGN/PCGN             el-Latn-t-el-m0-bgn: Thessaloníki ✓
+grek-03 [el] οδός Ερμού 12
+  generic              und-Latn-t-und-grek: odós Ermoú 12 ✓
+  UNGEGN               und-Latn-t-und-grek-m0-ungegn: odós Ermoú 12 ✓
+  BGN/PCGN             el-Latn-t-el-m0-bgn: odhós Ermoú 12
+grek-04 [el] Πειραιάς
+  generic              und-Latn-t-und-grek: Peiraiás ✓
+  UNGEGN               und-Latn-t-und-grek-m0-ungegn: Peiraiás ✓
+  BGN/PCGN             el-Latn-t-el-m0-bgn: Piraiás
+grek-05 [el] Λεωφόρος Βασιλίσσης Σοφίας 5
+  generic              und-Latn-t-und-grek: Leōphóros Basilíssēs Sophías 5
+  UNGEGN               und-Latn-t-und-grek-m0-ungegn: Leo̱fóros Vasilíssi̱s Sofías 5 ✓
+  BGN/PCGN             el-Latn-t-el-m0-bgn: Leofóros Vasilíssis Sofías 5 ✓
+grek-06 [el] Ηράκλειο
+  generic              und-Latn-t-und-grek: Ērákleio
+  UNGEGN               und-Latn-t-und-grek-m0-ungegn: I̱rákleio ✓
+  BGN/PCGN             el-Latn-t-el-m0-bgn: Iráklio ✓
+grek-07 [el] Πάτρα
+  generic              und-Latn-t-und-grek: Pátra ✓
+  UNGEGN               und-Latn-t-und-grek-m0-ungegn: Pátra ✓
+  BGN/PCGN             el-Latn-t-el-m0-bgn: Pátra ✓
+grek-08 [el] Χαλκίδα
+  generic              und-Latn-t-und-grek: Chalkída ✓
+  UNGEGN               und-Latn-t-und-grek-m0-ungegn: Chalkída ✓
+  BGN/PCGN             el-Latn-t-el-m0-bgn: Khalkídha
+grek-09 [el] πλατεία Συντάγματος
+  generic              und-Latn-t-und-grek: plateía Syntágmatos ✓
+  UNGEGN               und-Latn-t-und-grek-m0-ungegn: plateía Syntágmatos ✓
+  BGN/PCGN             el-Latn-t-el-m0-bgn: platía Sindágmatos
+grek-10 [el] Κηφισιά
+  generic              und-Latn-t-und-grek: Kēphisiá
+  UNGEGN               und-Latn-t-und-grek-m0-ungegn: Ki̱fisiá ✓
+  BGN/PCGN             el-Latn-t-el-m0-bgn: Kifisiá ✓
