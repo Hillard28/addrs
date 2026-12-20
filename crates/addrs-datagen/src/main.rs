@@ -33,7 +33,9 @@ enum Command {
 
 #[derive(Debug, Args)]
 struct AdoptArgs {
-    /// Raw `_manifest.json` to adopt; repeat or list several.
+    /// Raw `_manifest.json` to adopt, relative to ADDRS_RAW_DIR (for example
+    /// geonames/postal_codes/2026-12-16/_manifest.json); repeat or list
+    /// several. An absolute path must still be under ADDRS_RAW_DIR.
     #[arg(long = "manifest", value_name = "PATH", required = true, num_args = 1..)]
     manifests: Vec<PathBuf>,
 

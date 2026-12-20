@@ -1,10 +1,12 @@
 # Manifests and source licenses
 
-Three formats: the **raw manifest** (`_manifest.json`) that describes a raw
-version folder, the **source registry** (`configs/sources.toml`) that gives
-each source its license and attribution, and the **adopted-source manifest**
+Four formats: the **raw manifest** (`_manifest.json`) that describes a raw
+version folder; the **source registry** (`configs/sources.toml`) that gives
+each dataset its license and attribution; the **upstream address sources**
+(`configs/upstream-sources.toml`) that license the many sources inside the
+aggregated address datasets; and the **adopted-source manifest**
 (`manifest.toml`) that `datagen adopt` writes after checking a raw folder
-against both. Folder layout is in [data-layout.md](data-layout.md).
+against the first two. Folder layout is in [data-layout.md](data-layout.md).
 
 ```mermaid
 flowchart LR
@@ -98,6 +100,11 @@ recorded here.
 
 ## Source registry: `configs/sources.toml`
 
+**Difference from `upstream-sources.toml`:** `sources.toml` licenses whole
+datasets, one entry per `pipeline/product`, and is what `datagen adopt`
+checks; the upstream sources inside an aggregated address dataset are
+licensed in [`upstream-sources.toml`](#upstream-address-sources-configsupstream-sourcestoml).
+
 Committed to the repository. It gives every source that addrs uses its
 license and attribution, because raw manifests carry neither. A source
 needs an entry here before `datagen adopt` accepts any of its versions. One
@@ -159,30 +166,6 @@ Rules:
   resolve (licensing rule 1 under
   [Licensing and data provenance](../design/plan.md#licensing-and-data-provenance)).
   The entry has no `license` field, so there is nothing to fall back to.
-- **Upstream address sources are reviewed one by one.** Address data that
-  arrives through OpenAddresses or Overture addresses comes from many
-  upstream sources: national and state registers, counties, cities.
-  `configs/upstream-sources.toml` is one reviewed list of them, whichever
-  path they arrive by. Each entry gives the upstream source, its license
-  name, the URL of its terms, its attribution copied verbatim with the URL
-  and date, and the build profiles it may be used in. Ingest resolves a
-  record's license through this list when the record:
-  - comes from OpenAddresses, whose per-source `.meta` files don't name an
-    SPDX license. Share-alike sources stay excluded until reviewed (the
-    "Share-alike sources" row of the same section).
-  - comes from Overture with `sources[].license` set to
-    `LicenseRef-Proprietary`. Such records are neither rejected wholesale
-    nor treated as open.
-
-  A record whose upstream source isn't on the list is rejected and counted
-  in the rejection report under that upstream source. `sources.toml` holds
-  only the aggregators themselves, as per-record sources. The list's format,
-  and how an upstream source is matched across OpenAddresses' source names
-  and Overture's `sources[].dataset`, are specified with ingest.
-- **An upstream source that arrives by both paths is kept once.** When the
-  same upstream source reaches addrs through both OpenAddresses and Overture,
-  ingest keeps its records from one path only, so they are never counted
-  twice. Which path is kept is specified with ingest.
 - **`per_record` only when the provider has no single license.** If the
   provider licenses a dataset as a whole, its entry uses `license`, even if
   its records also carry a license of their own.
@@ -194,6 +177,56 @@ Rules:
 - Unknown fields, a missing required field, both or neither of `license`
   and `per_record`, a `notice.files` path that isn't in the dataset, and a
   duplicate `pipeline`/`product` pair are all errors.
+
+## Upstream address sources: `configs/upstream-sources.toml`
+
+**Difference from `sources.toml`:** `upstream-sources.toml` licenses the
+upstream sources *inside* the aggregated address datasets (OpenAddresses,
+Overture addresses), which `sources.toml` lists only as per-record sources;
+ingest reads it, not `datagen adopt`.
+
+Committed to the repository. Address data that arrives through OpenAddresses
+or Overture addresses comes from many upstream sources: national and state
+registers, counties, cities. This file is one reviewed list of them,
+whichever path they arrive by. Every entry is reviewed by the project
+maintainer before it is committed.
+
+Ingest resolves a record's license through this file when the record:
+
+- comes from OpenAddresses. Every OpenAddresses record resolves here: the
+  per-source `.meta` files record a license text or URL, never an SPDX ID.
+  Share-alike sources stay excluded until reviewed (the "Share-alike
+  sources" row under
+  [Licensing and data provenance](../design/plan.md#licensing-and-data-provenance)).
+- comes from Overture with `sources[].license` set to
+  `LicenseRef-Proprietary`. Such records are neither rejected wholesale nor
+  treated as open.
+
+Two kinds of entry keep the review tractable:
+
+| Kind | Covers | Gives |
+| --- | --- | --- |
+| **License entry** | Every upstream source whose license is recorded with one exact license text or URL, matched byte for byte as OpenAddresses records it | The SPDX or `LicenseRef-…` ID that text or URL means |
+| **Source entry** | One upstream source with special terms | The upstream source, its license name, the URL of its terms, its attribution copied verbatim with the URL and date, and the build profiles it may be used in |
+
+Rules:
+
+- **A source entry takes precedence** over any license entry that would
+  also cover that source.
+- **Nothing is covered by default.** A record whose upstream source is
+  covered by neither kind of entry is rejected, and counted in the rejection
+  report under that upstream source.
+- **Review goes in order of record count.** Candidate entries, license texts
+  or URLs and upstream sources alike, are presented for review largest
+  first, by the number of records they would cover.
+- **An upstream source that arrives by both paths is kept once.** When the
+  same upstream source reaches addrs through both OpenAddresses and Overture,
+  ingest keeps its records from one path only, so they are never counted
+  twice. Which path is kept is specified with ingest.
+
+The field names, how an upstream source is matched across OpenAddresses'
+source names and Overture's `sources[].dataset`, and the checks run on the
+file are specified with ingest (#29).
 
 ## Adopted-source manifest: `manifest.toml`
 
@@ -278,7 +311,10 @@ manifest.
 
 ### What `datagen adopt` checks
 
-`datagen adopt --manifest <path>...` takes one or more raw manifests. Each
+`datagen adopt --manifest <path>...` takes one or more raw manifests. A
+relative path is taken relative to `ADDRS_RAW_DIR`
+(`geonames/postal_codes/2026-12-16/_manifest.json`), so a command never
+writes out the root; an absolute path must still be under it. Each
 dataset is checked on its own: one that fails writes nothing and leaves any
 earlier `manifest.toml` for it untouched; the others still go ahead. The
 command exits with an error if any dataset failed.

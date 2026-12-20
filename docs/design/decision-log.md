@@ -40,12 +40,21 @@ Decision:
   upstream source, its license name, the URL of its terms, its attribution
   copied verbatim with the URL and date, and the build profiles it may be
   used in.
-- Ingest resolves through this list every OpenAddresses record and every
+- Ingest resolves through this list every OpenAddresses record (their
+  `.meta` files record a license text or URL, never an SPDX ID) and every
   Overture record labelled `LicenseRef-Proprietary`. Share-alike sources
-  stay excluded until reviewed. A record whose upstream source isn't on the
-  list is rejected and counted in the rejection report under that source.
+  stay excluded until reviewed.
+- To keep the review tractable, the list has two kinds of entry, both
+  reviewed by the maintainer. A **license entry** maps one license text or
+  URL, exactly as OpenAddresses records it, to an SPDX or `LicenseRef-…` ID,
+  and covers every source with that license. A **source entry** covers one
+  upstream source with special terms and takes precedence over license
+  entries.
+- Anything not covered stays rejected and is counted in the rejection report
+  under its upstream source.
 - An upstream source that arrives by both paths is kept once.
-- Review starts with the largest sources.
+- Candidate entries are presented for review in order of the number of
+  records they would cover, largest first.
 
 Reason: rejecting every `LicenseRef-Proprietary` record would drop the
 largest national registers. Treating them as open would ship data whose
@@ -53,7 +62,8 @@ terms nobody has read. One list for both paths means each upstream source's
 terms are reviewed once, whichever aggregator delivers it, and makes the
 overlap visible, so the same addresses aren't counted twice.
 
-Affects: [manifest.md](../spec/manifest.md) ("Source registry" rules),
+Affects: [manifest.md](../spec/manifest.md) (new section "Upstream address
+sources"),
 [plan.md](plan.md) ("Share-alike sources" row; `configs/` row of Other
 folders), `configs/sources.toml` (`license_from` of `overture/addresses` and
 `openaddresses/global`); #28, #29. Replaces the

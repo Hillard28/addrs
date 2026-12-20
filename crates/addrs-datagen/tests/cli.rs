@@ -25,7 +25,8 @@ fn adopt_exit_status_and_report() {
     let work = tmp.path().join("work");
     copy_dir(&fixture.join("raw"), &raw);
     fs::create_dir(&work).expect("work dir");
-    let manifest = raw.join("demo/sample/2026-01-01/_manifest.json");
+    // Relative to ADDRS_RAW_DIR: the command line never names the root.
+    let manifest = Path::new("demo/sample/2026-01-01/_manifest.json");
 
     let adopt = || {
         let mut cmd = Command::new(env!("CARGO_BIN_EXE_datagen"));
@@ -37,7 +38,7 @@ fn adopt_exit_status_and_report() {
             .arg("--sources")
             .arg(fixture.join("sources.toml"))
             .arg("--manifest")
-            .arg(&manifest);
+            .arg(manifest);
         cmd.output().expect("run datagen")
     };
 

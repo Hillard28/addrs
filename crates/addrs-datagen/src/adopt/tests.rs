@@ -561,6 +561,17 @@ fn one_bad_dataset_does_not_stop_the_others() {
 }
 
 #[test]
+fn relative_manifest_paths_are_under_raw_dir() {
+    let fixture = Fixture::new();
+    let mut report =
+        run(&fixture.options(vec![PathBuf::from(DIR).join("_manifest.json")])).expect("run");
+    let report = report.datasets.remove(0);
+    assert_eq!(report.problems, vec![]);
+    assert_eq!(report.manifest, fixture.manifest());
+    assert!(fixture.output().exists());
+}
+
+#[test]
 fn missing_roots_stop_the_run() {
     let fixture = Fixture::new();
     let mut options = fixture.options(vec![fixture.manifest()]);

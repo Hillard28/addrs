@@ -40,7 +40,8 @@ pub struct Options {
     pub work_dir: PathBuf,
     /// The source registry, `configs/sources.toml`.
     pub sources: PathBuf,
-    /// Raw `_manifest.json` files to adopt.
+    /// Raw `_manifest.json` files to adopt. A relative path is taken
+    /// relative to `raw_dir`.
     pub manifests: Vec<PathBuf>,
     /// Hashing threads; `None` uses one per CPU thread.
     pub threads: Option<usize>,
@@ -127,7 +128,10 @@ pub fn run(options: &Options) -> anyhow::Result<Report> {
 
     let mut seen = HashSet::new();
     let mut datasets = Vec::with_capacity(options.manifests.len());
-    for manifest_path in &options.manifests {
+    for given in &options.manifests {
+        // Relative paths name a dataset under ADDRS_RAW_DIR, so the root
+        // comes from the flag, environment or .env, never the command line.
+        let manifest_path = &options.raw_dir.join(given);
         let mut report = DatasetReport {
             manifest: manifest_path.clone(),
             dir: None,
