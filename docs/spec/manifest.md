@@ -165,6 +165,14 @@ Rules:
   reads; `sources.toml` holds only the OpenAddresses collection as a whole,
   as a per-record source. The allowlist's format is specified with the
   OpenAddresses ingest.
+- **`per_record` only when the provider has no single license.** If the
+  provider licenses a dataset as a whole, its entry uses `license`, even if
+  its records also carry a license of their own.
+- **Ingest reports what licensing rejected.** For a per-record source,
+  ingest counts the records it rejected for licensing, per dataset and per
+  upstream source (for example each Overture `sources[].dataset`, or each
+  OpenAddresses source), and puts the counts in its report. A per-record
+  dataset that loses all of its records is an error.
 - Unknown fields, a missing required field, both or neither of `license`
   and `per_record`, a `notice.files` path that isn't in the dataset, and a
   duplicate `pipeline`/`product` pair are all errors.
@@ -175,8 +183,9 @@ Written by `datagen adopt` at
 `$ADDRS_WORK_DIR/sources/<pipeline>/<product>/<version>/manifest.toml`, one
 per adopted dataset version. It records that every file listed in the raw
 manifest was present and matched its size and hash, together with the
-source's license. Later stages read their inputs through these files, and a
-run's manifest (licensing rule 4) will refer to them; that run manifest is
+source's license. Later stages read their inputs through these files, after
+the [cheap checks](data-layout.md#checks-before-a-later-stage-reads-a-dataset)
+in the layout spec, and a run's manifest (licensing rule 4) will refer to them; that run manifest is
 specified when the first stage that writes it is built.
 
 **Change from issue #5.** The issue described one `manifest.toml` under
@@ -268,15 +277,17 @@ Errors:
 - A file has no `sha256`, or one that isn't 64 lowercase hexadecimal
   characters.
 - `total_files` or `total_bytes` doesn't match `files`.
-- A listed file is missing or isn't a regular file.
+- A listed file is missing, isn't a regular file, or has a symlink anywhere
+  in its path ([symlink rule](data-layout.md#symlinks); nothing is
+  followed).
 - A file's size differs from `size`, or its hash differs from `sha256`.
 - `configs/sources.toml` has no entry for the dataset's `pipeline`/`product`,
   or the entry breaks a [registry rule](#source-registry-configssourcestoml).
 
 Warnings, named one by one in the report:
 
-- A data file in the version folder that the manifest doesn't list.
-  `datagen` never reads it.
+- A data file in the version folder that the manifest doesn't list, or a
+  symlink found there (not followed). `datagen` never reads either.
 
 The report gives, for each dataset and in total: files, bytes, hashes
 verified, warnings, time taken and read speed.

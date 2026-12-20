@@ -44,6 +44,16 @@ Decision:
   relative to `ADDRS_RAW_DIR`. This replaces the issue's single file.
 - Data files in a raw folder that its manifest doesn't list are warnings,
   each named in the report, not errors: `datagen` reads only listed files.
+- Symlinks are never followed: a symlink in a listed path is an error, and
+  the scan for unlisted files reports symlinks without following them.
+  Paths are compared byte for byte, with no Unicode normalization.
+- A source is `per_record` only if its provider doesn't license the dataset
+  as a whole. Ingest reports records rejected for licensing per dataset and
+  per upstream source; a per-record dataset that loses every record is an
+  error.
+- Adopt is the only step that hashes raw files in full. Before reading a
+  dataset, later stages check that `_manifest.json` still hashes to
+  `raw.manifest_sha256` and that every listed file's size matches.
 
 Reason: a registry in git keeps every license choice reviewed and versioned,
 and leaves eltr unchanged. Adding a license field to eltr's format (a format

@@ -81,6 +81,19 @@ A file's path in a manifest is relative to its version folder. It:
 A path that breaks any of these rules is an error, so a manifest can never
 point outside its own folder.
 
+Paths are compared **byte for byte**, with no Unicode normalization and no
+case folding. `café` written with a precomposed `é` and `café` written with
+`e` plus a combining accent are two different paths; a listed path matches a
+file on disk only if their bytes are equal.
+
+### Symlinks
+
+Symlinks are never followed. A listed file must be a regular file, checked
+without following symlinks, and no component of its path may be a symlink:
+a symlink anywhere in a listed path is an error. The scan for data files
+that a manifest doesn't list doesn't follow symlinks either; a symlink it
+finds is reported as unlisted, by name, and not read.
+
 ## Work layout: adopted sources
 
 ```
@@ -94,6 +107,22 @@ no data, only the record of what was checked (format in
 [manifest.md](manifest.md#adopted-source-manifest-manifesttoml)). These
 folders are tiny and need none of the btrfs settings in the plan's
 [Storage layout](../design/plan.md#storage-layout).
+
+### Checks before a later stage reads a dataset
+
+Adopting a dataset hashes every byte of it once. Later `datagen` stages read
+a raw dataset only through its adopted-source manifest, and before they
+read it they check, cheaply, that it hasn't changed since:
+
+1. `_manifest.json` in the raw folder still [hashes](manifest.md#hashing-rule)
+   to the adopted manifest's `raw.manifest_sha256`.
+2. Every listed file still exists as a regular file (under the
+   [symlink rule](#symlinks)), with the size recorded in the adopted
+   manifest.
+
+Either check failing is an error that names the dataset and says to run
+`datagen adopt` on it again. A full re-hash stays adopt's job; later stages
+never re-hash raw files.
 
 Later `datagen` stages add their own folders under `ADDRS_WORK_DIR`. Each is
 specified when that stage is built.
