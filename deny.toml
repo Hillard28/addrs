@@ -35,7 +35,20 @@ allow = [
 confidence-threshold = 0.93
 # The allowlist is policy, not a record of what is in use today.
 unused-allowed-license = "allow"
-exceptions = []
+# Licenses outside the allowlist, accepted one crate at a time. A new crate
+# with one of these licenses still fails the check until reviewed.
+exceptions = [
+    # MPL-2.0 (file-level copyleft): used unmodified. Any binary that ships
+    # them must say where their source is. `colored` is in burn-tensor, so it
+    # is part of neural CPU inference.
+    { allow = ["MPL-2.0"], crate = "colored" },
+    # MPL-2.0, through cubecl (Burn's GPU runtime) and its build tooling.
+    { allow = ["MPL-2.0"], crate = "buildid" },
+    { allow = ["MPL-2.0"], crate = "option-ext" },
+    # CDLA-Permissive-2.0 (Mozilla's root certificate list): build-time only,
+    # used by tracel-llvm-bundler to download LLVM for the CUDA backend.
+    { allow = ["CDLA-Permissive-2.0"], crate = "webpki-roots" },
+]
 
 [licenses.private]
 # Unpublished workspace crates are still checked: they carry the project license.

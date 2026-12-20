@@ -37,6 +37,12 @@ updates:
     groups:
       cargo:
         patterns: ["*"]
+    ignore:
+      # llvm-sys 231.0.6 hides LLVM_InitializeAll* behind a feature that
+      # cubecl-llvm turns on, which breaks pliron-llvm 0.19.0 and with it the
+      # `cuda` feature of addrs-neural. CI does not build that feature, so a
+      # bump would pass CI and still break it. Lift with the next Burn upgrade.
+      - dependency-name: llvm-sys
     commit-message:
       prefix: chore
       include: scope
