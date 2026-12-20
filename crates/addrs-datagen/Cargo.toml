@@ -1,0 +1,20 @@
+[package]
+name = "addrs-datagen"
+description = "Training data pipeline for addrs: adopt, fetch, ingest, normalize, enrich, generate"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+repository.workspace = true
+publish = false
+
+[lints]
+workspace = true
+
+[[bin]]
+name = "datagen"
+path = "src/main.rs"
+
+[dependencies]
+anyhow.workspace = true
+clap.workspace = true
+dotenvy.workspace = true

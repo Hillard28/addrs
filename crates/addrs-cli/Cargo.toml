@@ -1,0 +1,16 @@
+[package]
+name = "addrs-cli"
+description = "The addrs command-line tool"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+repository.workspace = true
+
+[lints]
+workspace = true
+
+[[bin]]
+name = "addrs"
+path = "src/main.rs"
+# The `addrs` library crate owns the `addrs` doc page.
+doc = false
