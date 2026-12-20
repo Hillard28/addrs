@@ -17,6 +17,48 @@ Affects: plan sections, specs, crates or issues it touches.
 
 <!-- Entries go below this line. -->
 
+## 2026-12-20 — Character ranges in code points; one test-set format; Senzing records placed or left out
+
+Context: #34 specifies one format for every frozen test set and converts
+Senzing's test set into it. The plan says "character ranges" for test sets
+and training data without fixing the unit. Senzing's file gives each label's
+text, lowercased, with no offsets, so the converter has to find each value in
+the string. Of its 12,868 records, 12,683 place unambiguously; 107 have a
+label whose text is not in the string, 12 have labels that cannot all be
+placed without overlapping, and 66 have one value under two labels (for
+example "Madrid Madrid" as city and state).
+
+Decision:
+
+- A character range is a pair of 0-based, end-exclusive offsets in Unicode
+  code points over the stored string, before any normalization. Normalization
+  keeps its own offset mapping and never rewrites stored ranges. A range must
+  start and end on an extended grapheme cluster boundary (UAX #29). This is
+  the unit for test sets and training data.
+- Records whose labels cannot be placed are left out of the set, listed in
+  `test-set.toml` by ID and reason code, with no address text. Every model,
+  libpostal included, is scored on the same reduced set, and reports state
+  how many were left out.
+- When one value sits under two labels, occurrences are assigned left to
+  right in libpostal's label order. Each such record is flagged `tie_filled`,
+  and reports give accuracy with and without them.
+- Reading the CSV and writing Parquet use `csv`, `arrow` and `parquet`
+  (features `arrow`, `zstd`), as workspace dependencies with default features
+  off.
+
+Reason: code points work unchanged in DuckDB, Python and Arrow and cannot
+split a character; UTF-8 bytes would suit only Rust. Grapheme boundaries keep
+a range from splitting a base character from its marks. Fixing the 119 records
+by hand would mean a corrections file built from test rows that may not be
+committed. Leaving the 66 ties out would lose records that label order
+settles correctly in every case checked. The pure-Rust Parquet crates are
+needed by training anyway; the `duckdb` crate with `bundled` would compile
+DuckDB's C++ on every CI platform.
+
+Affects: [plan.md](plan.md) ("Training data generation" → "Storage";
+"Evaluation, benchmarks and quality gates" → "Test sets");
+[test-sets.md](../spec/test-sets.md); `addrs-eval`; #34, #35, #36.
+
 ## 2026-12-20 — xtask loads `.env` like the other internal programs
 
 Context: `cargo xtask fetch-eval-data` needs `$ADDRS_EVAL_DIR`, but the
