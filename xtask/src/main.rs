@@ -2,32 +2,144 @@
 
 #![forbid(unsafe_code)]
 
-use std::process::ExitCode;
+mod eval_data;
 
-/// Every task, with a one-line description. Empty until the first task lands.
-const TASKS: &[(&str, &str)] = &[];
+use std::path::{Path, PathBuf};
 
-fn main() -> ExitCode {
-    let task = std::env::args().nth(1);
-    match task.as_deref() {
-        None | Some("help" | "-h" | "--help") => {
-            print_tasks();
-            ExitCode::SUCCESS
-        }
-        Some(other) => {
-            eprintln!("xtask: unknown task `{other}`");
-            print_tasks();
-            ExitCode::FAILURE
-        }
+use clap::{Args, Parser, Subcommand};
+
+/// Developer chores for the addrs workspace.
+///
+/// Paths come from their flag, then their environment variable. xtask does
+/// not load `.env` (see "Local paths" in docs/design/plan.md).
+#[derive(Debug, Parser)]
+#[command(name = "xtask", bin_name = "cargo xtask")]
+struct Cli {
+    #[command(subcommand)]
+    task: Task,
+}
+
+#[derive(Debug, Subcommand)]
+enum Task {
+    /// Download the evaluation-only data (libpostal's default model, the
+    /// Senzing model and test set) into $ADDRS_EVAL_DIR, checked against the
+    /// hashes in configs/eval-data.toml.
+    FetchEvalData(FetchEvalData),
+}
+
+#[derive(Debug, Args)]
+struct FetchEvalData {
+    /// Evaluation-only third-party data, never used for training.
+    #[arg(long, env = "ADDRS_EVAL_DIR", value_name = "DIR")]
+    eval_dir: PathBuf,
+
+    /// The list of files to fetch [default: configs/eval-data.toml in the
+    /// workspace].
+    #[arg(long, value_name = "FILE")]
+    list: Option<PathBuf>,
+
+    /// Record the hash, size and date of files that have no hash yet. Never
+    /// changes a recorded hash.
+    #[arg(long, conflicts_with = "repin")]
+    pin: bool,
+
+    /// Download every file again and record its hash, size and date,
+    /// replacing what is recorded.
+    #[arg(long)]
+    repin: bool,
+
+    /// A libpostal checkout: its commit is recorded in the eval manifest.
+    #[arg(long, value_name = "DIR")]
+    libpostal_src: Option<PathBuf>,
+}
+
+fn main() -> anyhow::Result<()> {
+    match Cli::parse().task {
+        Task::FetchEvalData(args) => fetch_eval_data(args),
     }
 }
 
-fn print_tasks() {
-    eprintln!("usage: cargo xtask <task>");
-    if TASKS.is_empty() {
-        eprintln!("no tasks yet");
+fn fetch_eval_data(args: FetchEvalData) -> anyhow::Result<()> {
+    let mode = match (args.pin, args.repin) {
+        (true, _) => eval_data::PinMode::Pin,
+        (_, true) => eval_data::PinMode::Repin,
+        _ => eval_data::PinMode::Check,
+    };
+    let opts = eval_data::Options {
+        list: args
+            .list
+            .unwrap_or_else(|| workspace_root().join("configs/eval-data.toml")),
+        eval_dir: args.eval_dir,
+        mode,
+        libpostal_src: args.libpostal_src,
+    };
+    let summary = eval_data::run(&opts)?;
+    eprintln!(
+        "done: {} present, {} downloaded, {} pinned, {} sets installed; manifest in {}",
+        summary.present,
+        summary.downloaded,
+        summary.pinned,
+        summary.installed,
+        opts.eval_dir.join("manifest.toml").display()
+    );
+    if summary.pinned > 0 {
+        eprintln!(
+            "{} changed: review it and open a pull request",
+            opts.list.display()
+        );
     }
-    for (name, about) in TASKS {
-        eprintln!("  {name:<20} {about}");
+    Ok(())
+}
+
+fn workspace_root() -> PathBuf {
+    let manifest_dir = Path::new(env!("CARGO_MANIFEST_DIR"));
+    manifest_dir.parent().unwrap_or(manifest_dir).to_path_buf()
+}
+
+#[cfg(test)]
+mod cli_tests {
+    use clap::CommandFactory as _;
+
+    use super::*;
+
+    #[test]
+    fn cli_is_well_formed() {
+        Cli::command().debug_assert();
+    }
+
+    #[test]
+    fn pin_and_repin_conflict() {
+        let err = Cli::try_parse_from([
+            "xtask",
+            "fetch-eval-data",
+            "--eval-dir",
+            "/e",
+            "--pin",
+            "--repin",
+        ])
+        .expect_err("--pin and --repin together are refused");
+        assert_eq!(err.kind(), clap::error::ErrorKind::ArgumentConflict);
+    }
+
+    #[test]
+    fn flags_set_paths() {
+        let cli = Cli::try_parse_from([
+            "xtask",
+            "fetch-eval-data",
+            "--eval-dir",
+            "/flag/eval",
+            "--libpostal-src",
+            "/src/libpostal",
+        ])
+        .expect("flags parse");
+        let Task::FetchEvalData(args) = cli.task;
+        assert_eq!(args.eval_dir, PathBuf::from("/flag/eval"));
+        assert_eq!(args.libpostal_src, Some(PathBuf::from("/src/libpostal")));
+        assert!(!args.pin && !args.repin);
+    }
+
+    #[test]
+    fn default_list_exists() {
+        assert!(workspace_root().join("configs/eval-data.toml").is_file());
     }
 }

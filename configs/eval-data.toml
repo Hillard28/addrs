@@ -1,0 +1,72 @@
+# Evaluation-only third-party data, fetched into $ADDRS_EVAL_DIR by
+# `cargo xtask fetch-eval-data`. Nothing listed here is ever used for
+# training, committed, shipped or published, test-set rows included.
+#
+# sha256, size and retrieved (the download date) are written by `--pin`, for
+# files that have no hash yet, and by `--repin`, for every file. Review changes
+# to them in a pull request. Those commands rewrite this file, so comments
+# other than this header are not kept.
+
+format = 1
+
+[[set]]
+id = "libpostal-default"
+name = "libpostal default model"
+homepage = "https://github.com/openvenues/libpostal"
+version = "v1.0.0"
+license = "No license stated for the model files. Code: MIT (libpostal repository). Training data: ODbL and CC-BY (v1.0.0 release notes)."
+
+[[set.file]]
+name = "libpostal_data.tar.gz"
+version = "v1.0.0"
+url = "https://github.com/openvenues/libpostal/releases/download/v1.0.0/libpostal_data.tar.gz"
+unpack = true
+
+[[set.file]]
+name = "parser.tar.gz"
+version = "v1.0.0"
+url = "https://github.com/openvenues/libpostal/releases/download/v1.0.0/parser.tar.gz"
+unpack = true
+
+[[set.file]]
+name = "language_classifier.tar.gz"
+version = "v1.0.0"
+url = "https://github.com/openvenues/libpostal/releases/download/v1.0.0/language_classifier.tar.gz"
+unpack = true
+
+[[set]]
+id = "libpostal-senzing"
+name = "Senzing model for libpostal"
+homepage = "https://github.com/Senzing/libpostal-data"
+version = "v1.2.0"
+license = "Apache-2.0 (repository license)."
+
+[[set.file]]
+name = "libpostal_data.tar.gz"
+version = "v1.1.0"
+url = "https://public-read-libpostal-data.s3.amazonaws.com/v1.1.0/libpostal_data.tar.gz"
+unpack = true
+
+[[set.file]]
+name = "parser.tar.gz"
+version = "v1.2.0"
+url = "https://public-read-libpostal-data.s3.amazonaws.com/v1.2.0/parser.tar.gz"
+unpack = true
+
+[[set.file]]
+name = "language_classifier.tar.gz"
+version = "v1.1.0"
+url = "https://public-read-libpostal-data.s3.amazonaws.com/v1.1.0/language_classifier.tar.gz"
+unpack = true
+
+[[set]]
+id = "senzing-test"
+name = "Senzing test set"
+homepage = "https://github.com/Senzing/libpostal-data"
+version = "v1.2.0"
+license = "Apache-2.0 (repository license); addresses derived from OpenStreetMap."
+
+[[set.file]]
+name = "test_data.csv"
+version = "v1.2.0"
+url = "https://raw.githubusercontent.com/Senzing/libpostal-data/c8ccb2b7f4af7e885f34ac54566db0a647a6a1c1/files/tests/v1.2.0/test_data.csv"
