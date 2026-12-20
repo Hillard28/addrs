@@ -104,7 +104,7 @@ flowchart TB
 | --- | --- |
 | `dictionaries/` | TOML dictionaries |
 | `templates/` | Pinned, vendored copy of OpenCage’s templates, with their license |
-| `configs/` | Build profiles, variation rates, country balancing settings |
+| `configs/` | Source licenses (`sources.toml`), the OpenAddresses allowlist, build profiles, variation rates, country balancing settings |
 | `testdata/` | Small fixtures only; large data never goes into git |
 | `docs/spec/` | Specs: data layout and manifest, model bundle format, dictionary schema |
 | `xtask/` | Developer chores as Rust programs |
@@ -367,6 +367,6 @@ Most risks are checked in Phase 0, before real work depends on them.
 
 Open questions:
 
-1. The exact manifest format of the Python pipeline: settled in Phase 0 from a sample.
+1. ~~The exact manifest format of the Python pipeline~~: settled in Phase 0; see [data-layout.md](../spec/data-layout.md) and [manifest.md](../spec/manifest.md).
 2. v1.0 targets: confirmed after the first baseline numbers.
 3. Whether `addrs` is free on crates.io, PyPI, GitHub and Hugging Face, and when to claim it.

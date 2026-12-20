@@ -17,6 +17,44 @@ Affects: plan sections, specs, crates or issues it touches.
 
 <!-- Entries go below this line. -->
 
+## 2026-12-20 — Source licenses in a committed registry; one adopted manifest per dataset version
+
+Context: issue #5 asks `datagen adopt` to fail on missing license info, but
+the Python pipeline's manifests (eltr format 1) carry no license field. The
+issue also described one `manifest.toml` under `$ADDRS_WORK_DIR`.
+
+Decision:
+
+- Licenses and attribution live in a committed registry,
+  `configs/sources.toml`, with one entry per `pipeline/product`. A source
+  with no entry can't be adopted. Each entry has either one SPDX `license`
+  expression (`LicenseRef-…` where SPDX has no identifier) or
+  `per_record = true`, for sources whose license varies by record
+  (OpenAddresses; Overture, whose records carry `sources[].license`).
+- For a per-record source, ingest rejects any record whose license it can't
+  resolve. There is no default to fall back to.
+- OpenAddresses share-alike sources stay excluded until reviewed, through a
+  separate `configs/openaddresses-allowlist.toml`, not inside
+  `sources.toml`.
+- Attribution and notice texts are copied verbatim from each source's own
+  documentation, with the URL and date recorded. The Royal Mail notice for
+  GeoNames' `GB_full` comes from GeoNames' readme.
+- `datagen adopt` writes one `manifest.toml` per adopted dataset version, at
+  `$ADDRS_WORK_DIR/sources/<pipeline>/<product>/<version>/`, with file paths
+  relative to `ADDRS_RAW_DIR`. This replaces the issue's single file.
+- Data files in a raw folder that its manifest doesn't list are warnings,
+  each named in the report, not errors: `datagen` reads only listed files.
+
+Reason: a registry in git keeps every license choice reviewed and versioned,
+and leaves eltr unchanged. Adding a license field to eltr's format (a format
+2) was rejected: the Python pipeline would then decide licensing for addrs.
+One manifest per dataset version means adopting one dataset never rewrites
+another's record, and each can be referred to by its own hash.
+
+Affects: [data-layout.md](../spec/data-layout.md),
+[manifest.md](../spec/manifest.md), [plan.md](plan.md) (Other folders,
+Open questions), `addrs-datagen`, `configs/`; issue #5.
+
 ## 2026-12-20 — zip 0.6.6 in Cargo.lock: never built, alerts dismissed
 
 Context: Dependabot reports two advisories for `zip` 0.6.6 in `Cargo.lock`:
