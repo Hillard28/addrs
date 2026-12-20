@@ -1,0 +1,42 @@
+# Dependabot version updates. Policy: docs/design/decision-log.md
+# ("Weekly grouped dependency updates").
+#
+# Each ecosystem gets at most one PR a week: every available bump is grouped
+# into it. Dependabot PRs run the normal CI, including `cargo deny check`.
+# Nothing is merged automatically.
+version: 2
+
+updates:
+  # Keeps the commit-SHA pins in .github/workflows/ and their version
+  # comments current.
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: weekly
+      day: monday
+    # Skip releases younger than a week, so a bad or compromised release has
+    # time to be found and pulled first.
+    cooldown:
+      default-days: 7
+    groups:
+      github-actions:
+        patterns: ["*"]
+    commit-message:
+      prefix: ci
+
+  # The workspace root: updates Cargo.toml requirements and Cargo.lock.
+  - package-ecosystem: cargo
+    directory: /
+    schedule:
+      interval: weekly
+      day: monday
+    cooldown:
+      default-days: 7
+    # Majors are grouped too: for 0.x crates a breaking release counts as a
+    # "minor" update, so splitting by update type would not isolate breakage.
+    groups:
+      cargo:
+        patterns: ["*"]
+    commit-message:
+      prefix: chore
+      include: scope

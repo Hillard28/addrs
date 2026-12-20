@@ -17,6 +17,28 @@ Affects: plan sections, specs, crates or issues it touches.
 
 <!-- Entries go below this line. -->
 
+## 2026-12-20 — Weekly grouped dependency updates
+
+Context: CI actions are pinned to commit SHAs and dependencies are locked in
+`Cargo.lock`. Without automation the pins go stale and miss security fixes
+(#8).
+
+Decision: Dependabot version updates (`.github/dependabot.yml`) for
+`github-actions` and `cargo`, weekly on Monday. Every bump in an ecosystem is
+grouped into one PR, majors included, so a week brings at most two PRs. Each
+waits 7 days after a release before proposing it. Commit titles are
+`ci: …` (actions) and `chore(deps): …` (cargo). Nothing is merged
+automatically; the PRs run the normal CI, including `cargo deny check`.
+
+Reason: Separate PRs per dependency mean many rebases and merges each week.
+Splitting majors into their own group was rejected: for 0.x crates a breaking
+release counts as a "minor" update, so it would not isolate breakage. If a
+large crate keeps blocking the batch, give it its own group. The cooldown
+leaves time for a bad or compromised release to be found and pulled.
+
+Affects: `.github/dependabot.yml`, CI. Follow-up #13 adds the
+`gitsubmodule` and `uv` ecosystems for the DuckDB extension.
+
 ## 2026-12-20 — DuckDB extension on the v1 C API: go
 
 Context: Phase 0 go/no-go (#2) for the "Extension API" decision in
