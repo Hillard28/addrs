@@ -1,0 +1,89 @@
+# Source registry: the license and attribution of every source addrs uses.
+# Format and rules: docs/spec/manifest.md, "Source registry".
+#
+# Attribution and notice texts are copied verbatim from the page named in
+# `attribution_from` / `from`, on the date given. Never paraphrase them or
+# write one from memory; when a source changes its text, copy it again and
+# update the date.
+
+[[source]]
+pipeline = "openstreetmap"
+product = "planet"
+name = "OpenStreetMap"
+homepage = "https://www.openstreetmap.org/"
+license = "ODbL-1.0"
+attribution = "© OpenStreetMap contributors"
+attribution_from = "https://osmfoundation.org/wiki/Licence/Attribution_Guidelines"
+attribution_retrieved = 2026-12-20
+
+[[source]]
+pipeline = "overture"
+product = "addresses"
+name = "Overture Maps addresses"
+homepage = "https://overturemaps.org/"
+per_record = true
+license_from = "sources[].license on each record: an SPDX ID or LicenseRef-…"
+
+[[source]]
+pipeline = "overture"
+product = "divisions"
+name = "Overture Maps divisions"
+homepage = "https://overturemaps.org/"
+license = "ODbL-1.0"
+attribution = """
+© OpenStreetMap contributors. Available under the Open Database License.
+geoBoundaries. Available under CC BY 4.0.
+Esri Community Maps contributors. Available under CC BY 4.0.
+Land Information New Zealand (LINZ). Available under CC BY 4.0."""
+attribution_from = "https://docs.overturemaps.org/attribution/"
+attribution_retrieved = 2026-12-20
+
+[[source]]
+pipeline = "overture"
+product = "places"
+name = "Overture Maps places"
+homepage = "https://overturemaps.org/"
+per_record = true
+license_from = "sources[].license on each record: an SPDX ID or LicenseRef-…"
+
+[[source]]
+pipeline = "openaddresses"
+product = "global"
+name = "OpenAddresses"
+homepage = "https://openaddresses.io/"
+per_record = true
+license_from = """
+The license block of each source's .geojson.meta file inside the collection \
+zip. Share-alike sources only once reviewed and listed in \
+configs/openaddresses-allowlist.toml."""
+
+[[source]]
+pipeline = "geonames"
+product = "gazetteer"
+name = "GeoNames gazetteer"
+homepage = "https://www.geonames.org/"
+license = "CC-BY-4.0"
+attribution = """
+This work is licensed under a Creative Commons Attribution 4.0 License,
+see https://creativecommons.org/licenses/by/4.0/"""
+attribution_from = "https://download.geonames.org/export/dump/readme.txt"
+attribution_retrieved = 2026-12-20
+
+[[source]]
+pipeline = "geonames"
+product = "postal_codes"
+name = "GeoNames postal codes"
+homepage = "https://www.geonames.org/export/zip/"
+license = "CC-BY-4.0"
+attribution = """
+This work is licensed under a Creative Commons Attribution 4.0 License.
+This means you can use the dump as long as you give credit to geonames (a link on your website to www.geonames.org is ok)
+see https://creativecommons.org/licenses/by/4.0/"""
+attribution_from = "https://download.geonames.org/export/zip/readme.txt"
+attribution_retrieved = 2026-12-20
+
+[[source.notice]]
+files = ["GB_full.csv.zip"]
+text = "Contains Royal Mail data Royal Mail copyright and database right 2026."
+from = "https://download.geonames.org/export/zip/readme.txt"
+retrieved = 2026-12-20

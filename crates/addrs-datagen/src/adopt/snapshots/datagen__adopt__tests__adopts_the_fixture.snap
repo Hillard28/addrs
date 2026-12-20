@@ -1,0 +1,46 @@
+---
+source: crates/addrs-datagen/src/adopt/tests.rs
+expression: adopted_text(&fixture)
+---
+format = 1
+pipeline = "demo"
+product = "sample"
+version = "2026-01-01"
+tool = "datagen [version]"
+
+[raw]
+dir = "demo/sample/2026-01-01"
+manifest_sha256 = "812c9cc104874b5efcaec4b2feb07ff89ebed8d7b6afbade316ea91611a1b8ef"
+code_version = "eltr@0000000"
+created_at = "2026-01-01T00:00:00Z"
+updated_at = "2026-01-01T00:00:00Z"
+note = "Synthetic fixture for datagen adopt tests."
+total_files = 2
+total_bytes = 104
+
+[raw.source]
+kind = "manual"
+
+[license]
+name = "Demo sample (test fixture)"
+homepage = "https://github.com/Hillard28/addrs"
+license = "CC0-1.0"
+attribution = "Synthetic fixture written for addrs tests."
+attribution_from = "testdata/adopt/README.md"
+attribution_retrieved = 2026-01-01
+
+[[license.notice]]
+files = ["nested/beta.txt"]
+text = "Fixture notice for nested/beta.txt."
+from = "testdata/adopt/README.md"
+retrieved = 2026-01-01
+
+[[file]]
+path = "demo/sample/2026-01-01/alpha.csv"
+size = 64
+sha256 = "ae82c262c21efffeee8bb6769a2d8bb37f599a5dbc6c243a3ffa92f9ba0b3d8d"
+
+[[file]]
+path = "demo/sample/2026-01-01/nested/beta.txt"
+size = 40
+sha256 = "6593f993c3d178b0bdd7f052e4e731e231769e4672f06b35522ac8855eb8ea80"

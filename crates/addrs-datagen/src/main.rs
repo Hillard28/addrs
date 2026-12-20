@@ -2,10 +2,12 @@
 
 #![forbid(unsafe_code)]
 
+mod adopt;
+
 use std::path::PathBuf;
 
-use anyhow::Context as _;
-use clap::Parser;
+use anyhow::{Context as _, bail};
+use clap::{Args, Parser, Subcommand};
 
 /// Training data pipeline for addrs.
 ///
@@ -14,24 +16,68 @@ use clap::Parser;
 #[derive(Debug, Parser)]
 #[command(name = "datagen", version)]
 struct Cli {
+    #[command(subcommand)]
+    command: Command,
+}
+
+#[derive(Debug, Subcommand)]
+enum Command {
+    /// Check raw datasets already downloaded and register them.
+    ///
+    /// Reads each raw `_manifest.json`, checks every listed file's size and
+    /// SHA-256 and the source's license entry, and writes
+    /// `$ADDRS_WORK_DIR/sources/<pipeline>/<product>/<version>/manifest.toml`.
+    /// Nothing is downloaded. See docs/spec/manifest.md.
+    Adopt(AdoptArgs),
+}
+
+#[derive(Debug, Args)]
+struct AdoptArgs {
+    /// Raw `_manifest.json` to adopt; repeat or list several.
+    #[arg(long = "manifest", value_name = "PATH", required = true, num_args = 1..)]
+    manifests: Vec<PathBuf>,
+
     /// Raw source data (read-only).
     #[arg(long, env = "ADDRS_RAW_DIR", value_name = "DIR")]
     raw_dir: PathBuf,
 
-    /// Intermediate Parquet, DuckDB spill and training shards.
+    /// Intermediate Parquet, DuckDB spill, training shards and adopted-source
+    /// manifests.
     #[arg(long, env = "ADDRS_WORK_DIR", value_name = "DIR")]
     work_dir: PathBuf,
 
-    /// Final models and published datasets.
-    #[arg(long, env = "ADDRS_ARTIFACTS_DIR", value_name = "DIR")]
-    artifacts_dir: PathBuf,
+    /// Source registry: each source's license and attribution.
+    #[arg(long, value_name = "FILE", default_value = "configs/sources.toml")]
+    sources: PathBuf,
+
+    /// Hashing threads [default: one per CPU thread].
+    #[arg(long, value_name = "N", value_parser = clap::value_parser!(u16).range(1..))]
+    threads: Option<u16>,
 }
 
 fn main() -> anyhow::Result<()> {
     load_dotenv()?;
     let cli = Cli::parse();
-    eprintln!("datagen: no commands yet");
-    eprintln!("{cli:#?}");
+    match cli.command {
+        Command::Adopt(args) => adopt(args),
+    }
+}
+
+fn adopt(args: AdoptArgs) -> anyhow::Result<()> {
+    let options = adopt::Options {
+        raw_dir: args.raw_dir,
+        work_dir: args.work_dir,
+        sources: args.sources,
+        manifests: args.manifests,
+        threads: args.threads.map(usize::from),
+        progress: true,
+    };
+    let report = adopt::run(&options)?;
+    print!("{report}");
+    let failed = report.failed();
+    if failed > 0 {
+        bail!("{failed} dataset(s) not adopted");
+    }
     Ok(())
 }
 
@@ -58,19 +104,36 @@ mod tests {
     }
 
     #[test]
-    fn flags_set_paths() {
+    fn adopt_flags() {
         let cli = Cli::try_parse_from([
             "datagen",
+            "adopt",
             "--raw-dir",
             "/flag/raw_dir",
             "--work-dir",
             "/flag/work_dir",
-            "--artifacts-dir",
-            "/flag/artifacts_dir",
+            "--manifest",
+            "/a/_manifest.json",
+            "/b/_manifest.json",
+            "--manifest",
+            "/c/_manifest.json",
+            "--threads",
+            "4",
         ])
         .expect("flags parse");
-        assert_eq!(cli.raw_dir, PathBuf::from("/flag/raw_dir"));
-        assert_eq!(cli.work_dir, PathBuf::from("/flag/work_dir"));
-        assert_eq!(cli.artifacts_dir, PathBuf::from("/flag/artifacts_dir"));
+        let Command::Adopt(args) = cli.command;
+        assert_eq!(args.raw_dir, PathBuf::from("/flag/raw_dir"));
+        assert_eq!(args.work_dir, PathBuf::from("/flag/work_dir"));
+        assert_eq!(args.sources, PathBuf::from("configs/sources.toml"));
+        assert_eq!(args.manifests.len(), 3);
+        assert_eq!(args.threads, Some(4));
+    }
+
+    #[test]
+    fn adopt_needs_a_manifest_and_positive_threads() {
+        let base = ["datagen", "adopt", "--raw-dir", "/r", "--work-dir", "/w"];
+        assert!(Cli::try_parse_from(base).is_err());
+        let zero = [&base[..], &["--manifest", "/m", "--threads", "0"]].concat();
+        assert!(Cli::try_parse_from(zero).is_err());
     }
 }
