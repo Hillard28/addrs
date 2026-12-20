@@ -296,8 +296,10 @@ fn libpostal_commit_is_carried_forward() {
     let path = fx.eval.join("manifest.toml");
     let mut manifest = fx.manifest();
     manifest.libpostal = Some(super::manifest::Libpostal {
+        description: super::manifest::Libpostal::describe("1.1.4", "master", &"0".repeat(40)),
+        version: "1.1.4".to_owned(),
+        built_from: "master".to_owned(),
         commit: "0".repeat(40),
-        describe: "v1.1".to_owned(),
         modified: false,
         recorded: date_from_days(0),
     });
@@ -437,11 +439,14 @@ fn libpostal_checkout_is_recorded() {
             .expect("git runs");
         assert!(status.success(), "git {args:?}");
     };
-    git(&["init", "--quiet"]);
-    fs::write(repo.join("README"), "libpostal\n").expect("file");
-    git(&["add", "README"]);
+    git(&["init", "--quiet", "--initial-branch=master"]);
+    fs::write(
+        repo.join("configure.ac"),
+        "AC_PREREQ([2.69])\n\nm4_define([LIBPOSTAL_VERSION], [1.1.4])\nAC_INIT([libpostal], LIBPOSTAL_VERSION)\n",
+    )
+    .expect("configure.ac");
+    git(&["add", "configure.ac"]);
     git(&["commit", "--quiet", "-m", "init"]);
-    git(&["tag", "v1.1"]);
 
     let opts = |mode| Options {
         list: fx.list.clone(),
@@ -452,15 +457,50 @@ fn libpostal_checkout_is_recorded() {
     run(&opts(PinMode::Pin)).expect("pin runs");
     let recorded = fx.manifest().libpostal.expect("libpostal recorded");
     assert_eq!(recorded.commit.len(), 40);
-    assert_eq!(recorded.describe, "v1.1");
+    assert_eq!(recorded.version, "1.1.4");
+    assert_eq!(recorded.built_from, "master");
+    assert_eq!(
+        recorded.description,
+        format!(
+            "libpostal 1.1.4 (built from master, commit {})",
+            recorded.commit
+        )
+    );
     assert!(!recorded.modified);
 
-    fs::write(repo.join("README"), "changed\n").expect("modify");
+    git(&["tag", "v1.1.4"]);
+    fs::write(
+        repo.join("configure.ac"),
+        "m4_define([LIBPOSTAL_VERSION], [1.1.4])\n# changed\n",
+    )
+    .expect("modify");
     run(&opts(PinMode::Check)).expect("check runs");
-    assert!(
-        fx.manifest()
-            .libpostal
-            .expect("libpostal recorded")
-            .modified
+    let recorded = fx.manifest().libpostal.expect("libpostal recorded");
+    assert_eq!(recorded.built_from, "tag v1.1.4");
+    assert_eq!(
+        recorded.description,
+        format!(
+            "libpostal 1.1.4 (built from tag v1.1.4, commit {})",
+            recorded.commit
+        )
+    );
+    assert!(recorded.modified);
+}
+
+#[test]
+fn configure_version_is_read() {
+    use super::tools::configure_version;
+    assert_eq!(
+        configure_version("x\nm4_define([LIBPOSTAL_VERSION], [1.1.4])\n").as_deref(),
+        Some("1.1.4")
+    );
+    assert_eq!(configure_version("m4_define([OTHER], [1.0])\n"), None);
+    assert_eq!(
+        configure_version("m4_define([LIBPOSTAL_VERSION], [])\n"),
+        None
+    );
+    assert_eq!(
+        configure_version("m4_define([LIBPOSTAL_VERSION], [1.1.4; rm])\n"),
+        None
     );
 }

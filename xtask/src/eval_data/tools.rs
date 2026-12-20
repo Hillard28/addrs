@@ -110,18 +110,66 @@ pub fn unpack_tar(archive: &Path, dir: &Path) -> anyhow::Result<()> {
     run(&mut cmd).with_context(|| format!("failed to unpack {}", archive.display()))
 }
 
-/// What `git` says about a libpostal checkout: full commit, `describe`, and
-/// whether tracked files differ from that commit.
-pub fn git_checkout(dir: &Path) -> anyhow::Result<(String, String, bool)> {
+/// What a libpostal checkout is.
+#[derive(Debug, Clone, PartialEq, Eq)]
+pub struct Checkout {
+    /// `LIBPOSTAL_VERSION` from `configure.ac`.
+    pub version: String,
+    /// `tag <name>` when HEAD is exactly a tag, otherwise the branch name.
+    pub built_from: String,
+    pub commit: String,
+    /// Whether tracked files differ from the commit.
+    pub modified: bool,
+}
+
+/// Reads a libpostal checkout: its version from `configure.ac`, and from git
+/// its commit, the tag or branch it is on, and whether it has local changes.
+pub fn libpostal_checkout(dir: &Path) -> anyhow::Result<Checkout> {
+    let configure = dir.join("configure.ac");
+    let text = fs::read_to_string(&configure)
+        .with_context(|| format!("failed to read {}", configure.display()))?;
+    let version = configure_version(&text).with_context(|| {
+        format!(
+            "no m4_define([LIBPOSTAL_VERSION], [...]) in {}",
+            configure.display()
+        )
+    })?;
     let commit = git(dir, &["rev-parse", "HEAD"])?;
     ensure!(
         commit.len() == 40 && commit.bytes().all(|b| b.is_ascii_hexdigit()),
         "unexpected commit hash `{commit}` from {}",
         dir.display()
     );
-    let describe = git(dir, &["describe", "--tags", "--always"])?;
+    let built_from = match git(dir, &["describe", "--tags", "--exact-match", "HEAD"]) {
+        Ok(tag) => format!("tag {tag}"),
+        Err(_) => {
+            let branch = git(dir, &["symbolic-ref", "--short", "HEAD"])
+                .context("HEAD is neither a tag nor a branch; check out one of them")?;
+            ensure!(!branch.is_empty(), "HEAD is not on a branch");
+            branch
+        }
+    };
     let status = git(dir, &["status", "--porcelain", "--untracked-files=no"])?;
-    Ok((commit, describe, !status.is_empty()))
+    Ok(Checkout {
+        version,
+        built_from,
+        commit,
+        modified: !status.is_empty(),
+    })
+}
+
+/// The version in `m4_define([LIBPOSTAL_VERSION], [1.1.4])`.
+pub fn configure_version(configure_ac: &str) -> Option<String> {
+    configure_ac.lines().find_map(|line| {
+        let rest = line
+            .trim()
+            .strip_prefix("m4_define([LIBPOSTAL_VERSION],")?
+            .trim()
+            .strip_prefix('[')?;
+        let version = rest.split(']').next()?.trim();
+        let valid = !version.is_empty() && version.bytes().all(|b| b.is_ascii_digit() || b == b'.');
+        valid.then(|| version.to_owned())
+    })
 }
 
 fn git(dir: &Path, args: &[&str]) -> anyhow::Result<String> {

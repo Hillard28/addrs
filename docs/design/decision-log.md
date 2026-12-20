@@ -33,7 +33,12 @@ Decision:
   date of files that have none, and refuses to change a recorded hash;
   `--repin` is required for that. Changes to the list are reviewed in a normal
   pull request. `$ADDRS_EVAL_DIR/manifest.toml` records what is installed and
-  the libpostal commit the baselines are built from (`--libpostal-src`).
+  the libpostal build the baselines run against (`--libpostal-src`),
+  recorded in reports and the manifest as
+  `libpostal 1.1.4 (built from <master | tag v1.1.4>, commit <hash>)`.
+  libpostal is found at `/usr/local/lib` (or `LIBPOSTAL_LIB_DIR`), never
+  through pkg-config, and each model gets an explicit data directory, never
+  libpostal's compiled-in one.
 - Pinned versions: libpostal's default model is the `v1.0.0` release data
   that libpostal's `versions/` files name. The Senzing model is `v1.1.0` base
   data and language classifier plus the `v1.2.0` parser. The test set is

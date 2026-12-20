@@ -270,16 +270,24 @@ fn remove_dir_if_present(dir: &Path) -> anyhow::Result<()> {
 }
 
 fn libpostal_checkout(dir: &Path) -> anyhow::Result<Libpostal> {
-    let (commit, describe, modified) = tools::git_checkout(dir)
+    let checkout = tools::libpostal_checkout(dir)
         .with_context(|| format!("failed to read the libpostal checkout in {}", dir.display()))?;
+    let description =
+        Libpostal::describe(&checkout.version, &checkout.built_from, &checkout.commit);
     eprintln!(
-        "libpostal: {describe} ({commit}){}",
-        if modified { ", with local changes" } else { "" }
+        "{description}{}",
+        if checkout.modified {
+            ", with local changes"
+        } else {
+            ""
+        }
     );
     Ok(Libpostal {
-        commit,
-        describe,
-        modified,
+        description,
+        version: checkout.version,
+        built_from: checkout.built_from,
+        commit: checkout.commit,
+        modified: checkout.modified,
         recorded: tools::today(),
     })
 }

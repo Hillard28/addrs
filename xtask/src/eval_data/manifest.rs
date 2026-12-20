@@ -35,13 +35,24 @@ pub struct EvalManifest {
 #[derive(Debug, Clone, PartialEq, Eq, Deserialize, Serialize)]
 #[serde(deny_unknown_fields)]
 pub struct Libpostal {
-    /// Full commit hash of the libpostal checkout.
+    /// How reports name the build:
+    /// `libpostal 1.1.4 (built from master, commit <hash>)`.
+    pub description: String,
+    /// `LIBPOSTAL_VERSION` from the checkout's `configure.ac`.
+    pub version: String,
+    /// `tag <name>` when HEAD is exactly a tag, otherwise the branch name.
+    pub built_from: String,
+    /// Full commit hash of the checkout.
     pub commit: String,
-    /// `git describe --tags --always` for the same checkout.
-    pub describe: String,
     /// Whether tracked files differed from the commit when it was recorded.
     pub modified: bool,
     pub recorded: Datetime,
+}
+
+impl Libpostal {
+    pub fn describe(version: &str, built_from: &str, commit: &str) -> String {
+        format!("libpostal {version} (built from {built_from}, commit {commit})")
+    }
 }
 
 #[derive(Debug, Clone, PartialEq, Eq, Deserialize, Serialize)]
