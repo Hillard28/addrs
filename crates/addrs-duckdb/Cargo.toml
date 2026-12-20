@@ -5,6 +5,16 @@ version.workspace = true
 edition.workspace = true
 license.workspace = true
 repository.workspace = true
+publish = false
+
+[lib]
+# Not `addrs`: the extension will depend on the `addrs` crate. The Makefile
+# copies the library to the file name DuckDB expects (addrs.duckdb_extension).
+name = "addrs_duckdb"
+crate-type = ["cdylib"]
+
+[dependencies]
+duckdb = { workspace = true, features = ["vscalar", "loadable-extension"] }
 
 [lints]
 workspace = true
