@@ -1,0 +1,10 @@
+[package]
+name = "addrs-model"
+description = "Model bundle format, manifest, version checks and loading for addrs"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+repository.workspace = true
+
+[lints]
+workspace = true
