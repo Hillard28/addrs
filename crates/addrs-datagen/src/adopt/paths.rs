@@ -100,22 +100,33 @@ pub fn check_listed(folder: &Path, rel: &str) -> Result<fs::Metadata, Problem> {
     })
 }
 
-/// Lists, without following symlinks, everything in a version folder that
-/// its manifest doesn't account for: unlisted data files, symlinks, special
-/// files and names that aren't UTF-8. Bookkeeping files are skipped.
-/// Warnings come out sorted by path.
-pub fn scan_unlisted(folder: &Path, listed: &HashSet<&str>) -> Vec<Warning> {
-    let mut warnings = Vec::new();
-    scan_dir(folder, "", listed, &mut warnings);
-    warnings
+/// What a walk of a version folder found.
+#[derive(Debug, Default)]
+pub struct Scan {
+    /// Every regular file reached without following a symlink, by its exact
+    /// stored name. Some file systems (APFS, case-insensitive volumes) also
+    /// open a file under a name that differs from the stored one; checking
+    /// listed paths against this set keeps the comparison byte for byte.
+    pub files: HashSet<String>,
+    /// Everything the manifest doesn't account for: unlisted data files,
+    /// symlinks, special files and names that aren't UTF-8, sorted by path.
+    /// Bookkeeping files are skipped.
+    pub warnings: Vec<Warning>,
 }
 
-fn scan_dir(dir: &Path, prefix: &str, listed: &HashSet<&str>, warnings: &mut Vec<Warning>) {
+/// Walks a version folder without following symlinks.
+pub fn scan(folder: &Path, listed: &HashSet<&str>) -> Scan {
+    let mut found = Scan::default();
+    scan_dir(folder, "", listed, &mut found);
+    found
+}
+
+fn scan_dir(dir: &Path, prefix: &str, listed: &HashSet<&str>, found: &mut Scan) {
     let shown_dir = if prefix.is_empty() { "." } else { prefix };
     let entries = match fs::read_dir(dir) {
         Ok(entries) => entries,
         Err(err) => {
-            warnings.push(Warning::ScanFailed {
+            found.warnings.push(Warning::ScanFailed {
                 path: shown_dir.to_owned(),
                 message: err.to_string(),
             });
@@ -125,7 +136,7 @@ fn scan_dir(dir: &Path, prefix: &str, listed: &HashSet<&str>, warnings: &mut Vec
     let mut entries: Vec<_> = match entries.collect::<Result<_, _>>() {
         Ok(entries) => entries,
         Err(err) => {
-            warnings.push(Warning::ScanFailed {
+            found.warnings.push(Warning::ScanFailed {
                 path: shown_dir.to_owned(),
                 message: err.to_string(),
             });
@@ -137,7 +148,7 @@ fn scan_dir(dir: &Path, prefix: &str, listed: &HashSet<&str>, warnings: &mut Vec
     for entry in entries {
         let name = entry.file_name();
         let Some(name) = name.to_str() else {
-            warnings.push(Warning::NonUtf8 {
+            found.warnings.push(Warning::NonUtf8 {
                 path: join(prefix, &name.to_string_lossy()),
             });
             continue;
@@ -147,7 +158,7 @@ fn scan_dir(dir: &Path, prefix: &str, listed: &HashSet<&str>, warnings: &mut Vec
         let file_type = match entry.file_type() {
             Ok(file_type) => file_type,
             Err(err) => {
-                warnings.push(Warning::ScanFailed {
+                found.warnings.push(Warning::ScanFailed {
                     path: rel,
                     message: err.to_string(),
                 });
@@ -155,13 +166,16 @@ fn scan_dir(dir: &Path, prefix: &str, listed: &HashSet<&str>, warnings: &mut Vec
             }
         };
         if file_type.is_symlink() {
-            warnings.push(Warning::Symlink { path: rel });
+            found.warnings.push(Warning::Symlink { path: rel });
         } else if file_type.is_dir() {
-            scan_dir(&entry.path(), &rel, listed, warnings);
+            scan_dir(&entry.path(), &rel, listed, found);
         } else if !file_type.is_file() {
-            warnings.push(Warning::Special { path: rel });
-        } else if !is_bookkeeping(name) && !listed.contains(rel.as_str()) {
-            warnings.push(Warning::Unlisted { path: rel });
+            found.warnings.push(Warning::Special { path: rel });
+        } else {
+            if !is_bookkeeping(name) && !listed.contains(rel.as_str()) {
+                found.warnings.push(Warning::Unlisted { path: rel.clone() });
+            }
+            found.files.insert(rel);
         }
     }
 }

@@ -97,6 +97,12 @@ impl Fixture {
         let path = folder_join(&self.dataset(), rel);
         fs::create_dir_all(path.parent().expect("parent")).expect("mkdir");
         fs::write(&path, contents).expect("write");
+        self.list_file(rel, contents);
+    }
+
+    /// Lists a file in the manifest with the hash of `contents`, without
+    /// writing it.
+    fn list_file(&self, rel: &str, contents: &[u8]) {
         let size = contents.len() as u64;
         let sha = hash::sha256_bytes(contents);
         self.edit_manifest(|v| {
@@ -401,14 +407,10 @@ fn unlisted_files_are_warnings() {
 fn paths_are_compared_byte_for_byte() {
     let fixture = Fixture::new();
     // The manifest lists "café.txt" precomposed (U+00E9); the file on disk
-    // is decomposed ("e" + U+0301). They are different paths.
-    fixture.add_listed_file("caf\u{e9}.txt", b"x");
-    let dataset = fixture.dataset();
-    fs::rename(
-        dataset.join("caf\u{e9}.txt"),
-        dataset.join("cafe\u{301}.txt"),
-    )
-    .expect("rename");
+    // is decomposed ("e" + U+0301). They are different paths, even on file
+    // systems that would open one under the other's name.
+    fixture.list_file("caf\u{e9}.txt", b"x");
+    fs::write(fixture.dataset().join("cafe\u{301}.txt"), b"x").expect("write");
     let report = fixture.run();
     assert_eq!(
         report.problems,
@@ -420,6 +422,26 @@ fn paths_are_compared_byte_for_byte() {
         report.warnings,
         vec![Warning::Unlisted {
             path: "cafe\u{301}.txt".to_owned()
+        }]
+    );
+}
+
+#[test]
+fn paths_are_case_sensitive() {
+    let fixture = Fixture::new();
+    fixture.list_file("Gamma.csv", b"x");
+    fs::write(fixture.dataset().join("gamma.csv"), b"x").expect("write");
+    let report = fixture.run();
+    assert_eq!(
+        report.problems,
+        vec![Problem::Missing {
+            path: "Gamma.csv".to_owned()
+        }]
+    );
+    assert_eq!(
+        report.warnings,
+        vec![Warning::Unlisted {
+            path: "gamma.csv".to_owned()
         }]
     );
 }

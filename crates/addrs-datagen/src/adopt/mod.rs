@@ -282,14 +282,23 @@ fn prepare(
         }
     }
 
-    // Each listed file: type and size, without following symlinks. Only
-    // paths that passed the path rules are touched.
+    // Walk the folder first: it names every file exactly as stored.
+    let listed: HashSet<&str> = manifest.files.iter().map(|f| f.path.as_str()).collect();
+    let scan = paths::scan(&folder, &listed);
+
+    // Each listed file: type and size, without following symlinks, under
+    // its exact name. Only paths that passed the path rules are touched.
     let mut checked = Vec::with_capacity(manifest.files.len());
     for file in &manifest.files {
         if paths::validate(&file.path).is_err() {
             continue;
         }
         match paths::check_listed(&folder, &file.path) {
+            // Opened under a name that isn't stored byte for byte (a
+            // normalization- or case-insensitive file system).
+            Ok(_) if !scan.files.contains(&file.path) => problems.push(Problem::Missing {
+                path: file.path.clone(),
+            }),
             Ok(meta) if meta.len() != file.size => problems.push(Problem::SizeMismatch {
                 path: file.path.clone(),
                 expected: file.size,
@@ -299,9 +308,7 @@ fn prepare(
             Err(problem) => problems.push(problem),
         }
     }
-
-    let listed: HashSet<&str> = manifest.files.iter().map(|f| f.path.as_str()).collect();
-    report.warnings = paths::scan_unlisted(&folder, &listed);
+    report.warnings = scan.warnings;
 
     if !report.problems.is_empty() {
         return None;

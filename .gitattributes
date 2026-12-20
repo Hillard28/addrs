@@ -1,0 +1,3 @@
+# Fixtures whose bytes are checked by size and SHA-256: never convert line
+# endings on checkout.
+testdata/adopt/raw/** -text
