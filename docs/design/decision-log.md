@@ -17,6 +17,36 @@ Affects: plan sections, specs, crates or issues it touches.
 
 <!-- Entries go below this line. -->
 
+## 2026-12-20 — zip 0.6.6 in Cargo.lock: never built, alerts dismissed
+
+Context: Dependabot reports two advisories for `zip` 0.6.6 in `Cargo.lock`:
+one critical (fixed in 9.0.0) and one medium (fixed in 9.0.5). The plan uses
+only Burn's CUDA and CPU backends, so any feature of ours that turns on
+Burn's libtorch (`tch`) backend was to be removed.
+
+Decision: nothing to remove. `zip` 0.6.6 stays in `Cargo.lock`, and its
+Dependabot alerts are dismissed as "vulnerable code is not actually used".
+`deny.toml` already has `all-features = true` under `[graph]` (since #7)
+and is unchanged.
+
+Reason: `cargo tree -i zip@0.6.6 -e features --all-features` prints nothing,
+with or without `--target all`. No build of the workspace, with any
+combination of our features, compiles `zip`. It is in the lockfile only
+because Cargo records every optional dependency of every package, whatever
+features are on. The chain is Burn's optional `tch` feature → `burn-core` /
+`burn-dispatch` → `burn-tch` → `tch` 0.22.0 and `torch-sys` 0.22.0 → `zip`
+0.6.6. `addrs-neural` uses `burn` with `default-features = false` and only
+the Flex and CUDA backends. Burn's other unused backends (`burn-wgpu`,
+`burn-rocm`, `burn-ndarray`) are in the lockfile for the same reason.
+
+`all-features` turns on every feature of the workspace's own crates, not of
+dependencies, so `cargo deny` checks the graph that can actually be built,
+while Dependabot reads every lockfile entry. No `deny.toml` setting makes
+the two agree. Check this again at each Burn upgrade, and if `tch` is ever
+turned on, it needs `zip` ≥ 9.0.5.
+
+Affects: Dependabot alerts only; `Cargo.lock` and `deny.toml` unchanged.
+
 ## 2026-12-20 — ICU4X transliteration and segmentation: partial go
 
 Context: Phase 0 go/no-go (#4) for the Transliteration row and the
