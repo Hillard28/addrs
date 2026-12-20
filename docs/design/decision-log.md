@@ -17,6 +17,122 @@ Affects: plan sections, specs, crates or issues it touches.
 
 <!-- Entries go below this line. -->
 
+## 2026-12-20 — ICU4X transliteration and segmentation: partial go
+
+Context: Phase 0 go/no-go (#4) for the Transliteration row and the
+segmenter part of the Tokenizer row in
+[plan.md](plan.md#normalization-expansion-and-language-detection). ICU4X's
+transliterator is `icu_experimental` `=0.7.0` (ICU4X 2.4 data, CLDR rules);
+the segmenter is `icu_segmenter` `=2.4.0`. The check is
+`cargo run --release -p addrs-translit --example translit_check`, over
+hand-written fixtures in `testdata/translit/` (104 transliteration samples,
+28 segmentation samples with hand-marked word boundaries). Quality was
+checked by hand on every output; "exact" counts outputs equal to the usual
+Latin spelling after lower-casing, removing accents and keeping only a-z
+and 0-9. Expected spellings and boundaries were written by a non-native
+speaker of these languages.
+
+Decision: **partial go.** ICU4X stays for the scripts where it passed. Han
+and Hangul get our own tables. The rest is not transliterated, at least in
+v1. ICU4X's dictionary segmenter (not its default LSTM models) splits Thai,
+Lao, Khmer and Burmese.
+
+Transliteration **never runs during parsing**: the parser works on the
+original script plus normalized forms. It is used only for expansion
+variants and data generation.
+
+| Script | Best ICU4X transform | Exact | ns/char | Rules KiB | Verdict |
+| --- | --- | --- | --- | --- | --- |
+| Cyrillic | `{lang}-Latn-t-{lang}-m0-bgn` (BGN/PCGN; ru, uk, bg, sr, mk, be, kk, ky, mn) | 12/12 | 240–300 | 26.5 (4 languages) | ICU4X; `und-Latn-t-und-cyrl` for other languages |
+| Greek | `und-Latn-t-und-grek-m0-ungegn` (UNGEGN, the ELOT 743 standard) | 10/10 | 1,200–1,600 | 44 | ICU4X |
+| Kana | `ja-Latn-t-ja-hrkt-m0-bgn` (both kana) | 8/10 | 900–1,600 | 10 | ICU4X |
+| Devanagari | `und-Latn-t-und-deva` (ISO 15919) | 4/10 | 4,000–6,800 | 13.5 | ICU4X for now; it keeps every inherent vowel (jayapura, not Jaipur) |
+| Han, Chinese | `und-Latn-t-und-hani-m0-prprname` (pinyin) | 10/13 (10/10 Chinese) | 73,000–112,000 | 314 | Own table, readings from CLDR |
+| Han, Japanese kanji | none (ICU4X gives Chinese readings: 東京 → dōng jīng) | 0/3 | – | – | Not done in v1 |
+| Hangul | `und-Latn-t-und-hang` | 3/10 | 3,300–5,300 | 4 | Own table: Revised Romanization |
+| Arabic | `und-Latn-t-und-arab` | 0/10 | 600–750 | 4 | Not needed; in-script normalization instead |
+| Hebrew | `und-Latn-t-und-hebr` | 0/10 | 180–270 | 2 | Not needed; in-script normalization instead |
+| Thai, Lao, Khmer | none in ICU4X's data | – | – | – | Deferred past v1 |
+| Burmese | `my-Latn-t-my` | 1/5 | 3,500–6,300 | 4 | Deferred past v1 |
+
+Speeds are per input character, one thread, release build, and vary by
+about ±40% between runs. Building a transliterator takes 0.5–2 µs. Rules
+KiB is the serialized rule data, including the rule sets each one calls.
+
+Details that hold from here on:
+
+- **Speed is ICU4X's weak point.** It applies CLDR rules one by one at every
+  position, and the cost grows linearly with input length: about 70 µs for
+  a 40-character Cyrillic address, and 73–112 µs *per character* for Han.
+  A lookup table is 10–100× faster. A transliteration benchmark next to
+  #6's libpostal baselines decides whether the ICU4X scripts meet the
+  speed target; any that miss get our own table.
+- **Han table.** Character-to-pinyin readings taken from CLDR's Han-Latin
+  rules (Unicode-3.0, credited in `NOTICE`; the table's license header names
+  it, and it goes in a model bundle's `LICENSES/` if it ships there). It is
+  applied only to Chinese addresses, chosen by language or country, and
+  never to Japanese kanji. A character with more than one reading gets one
+  reading, so the output will sometimes be wrong: 长安街 came out as
+  zhǎng ān jiē from the general rules and as cháng ān jiē from the
+  names variant.
+- **Hangul table.** Revised Romanization, the official system on Korean
+  address signs, follows from the syllable structure plus a small set of
+  sound-change rules. ICU4X romanizes letter by letter (jonglo, not
+  Jongno; tehelanlo, not Teheran-ro), and its Korean BGN transform returns
+  its input unchanged.
+- **Arabic and Hebrew: in-script normalization, not transliteration.**
+  Neither script writes short vowels, so no table can produce the usual
+  Latin spellings (القاهرة came out as ạlqạhrẗ, not al-Qahira). ICU4X's
+  BGN transforms for Arabic, Persian and Hebrew also leave letters
+  untransliterated. Instead, expansion gets a small in-script table:
+  Arabic removes short-vowel marks, folds alef variants, and maps ى → ي and
+  ة → ه; Hebrew removes vowel points.
+- **Thai, Lao, Khmer and Burmese transliteration is deferred:** a known v1
+  limitation, revisited after Phase 4's per-country results. ICU4X has no
+  rules for the first three, and its Burmese rules are poor (ရန်ကုန် came
+  out as raankone, not Yangon). Segmentation for these scripts is still
+  required.
+- **Japanese kanji are not romanized in v1;** kana keep ICU4X's BGN/PCGN
+  transform.
+- **Segmenter: the dictionary model.** Boundary F1 against the hand-marked
+  fixtures:
+
+  | Script | auto (LSTM) | dictionary | Data KiB, LSTM / dictionary |
+  | --- | --- | --- | --- |
+  | Thai | 0.83 | 0.98 | 70 / 129 |
+  | Lao | 0.70 | 0.71 | 70 / 164 |
+  | Khmer | 0.91 | 0.90 | 73 / 461 |
+  | Burmese | 0.75 | 0.83 | 89 / 258 |
+
+  The dictionary model is also 60–100× faster (under 1 µs per sample, against
+  45–75 µs for the LSTM). The LSTM splits common words (ถนน "road" became
+  ถ|นน). The cost is data: 1,012 KiB for the four languages, against 302 KiB.
+  `WordSegmenter::new_auto` uses the LSTM for these scripts, so the
+  tokenizer must ask for the dictionary model explicitly.
+- **Data size.** ICU4X's compiled data links all 416 transliterators
+  (about 2 MB), because the transform ID is chosen at run time. The ones kept
+  here come to about 100 KiB (with four Cyrillic languages). Shipping only
+  those needs our own ICU4X data export.
+- **Threads.** An ICU4X `Transliterator` is neither `Send` nor `Sync`, so
+  each thread builds its own. That takes 0.5–2 µs.
+- **No panics** in property tests on arbitrary strings or on random text
+  from the scripts under test, for any transliterator or segmenter.
+
+Reason: ICU4X's output is good where CLDR has a standard romanization
+(Cyrillic, Greek, kana), but its rule engine is far too slow for Han, and
+its rules are missing or weak for the rest. Tables of our own are fast and
+small where the mapping is regular (Han readings, Hangul). Where any
+romanization would be poor (abjads, scripts without word spaces), in-script
+normalization or deferral costs less than a bad transliteration.
+
+Affects: [plan.md](plan.md#normalization-expansion-and-language-detection)
+(Tokenizer, Unicode normalization and Transliteration rows), `addrs-translit`,
+`addrs-core` (tokenizer), `addrs-expand`, `NOTICE`, `Cargo.toml`;
+follow-ups #18 (speed benchmark next to #6), #19 (Han table), #20 (Hangul
+table), #21 (Arabic and Hebrew normalization), #22 (tokenizer segmentation),
+#23 (cut-down ICU4X data), #24 (Hindi inherent vowels) and #25 (revisit
+Thai, Lao, Khmer and Burmese after Phase 4).
+
 ## 2026-12-20 — Burn on CUDA for the neural track: go
 
 Context: Phase 0 go/no-go (#3) for "Neural tooling" in
