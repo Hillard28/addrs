@@ -117,7 +117,7 @@ flowchart TB
 | Tests | `cargo nextest`; `insta` snapshots; `proptest` property tests |
 | Fuzzing | `cargo-fuzz` on the tokenizer and parser: no panic on any input |
 | Dependencies | `cargo deny` checks licenses and security advisories |
-| `unsafe` | Only in the DuckDB interface, memory-mapping and SIMD modules; forbidden at compile time everywhere else |
+| `unsafe` | Only in the DuckDB interface, memory-mapping and SIMD modules, and `addrs-eval`'s libpostal `ffi` module (behind its `libpostal` feature; see the [decision log](decision-log.md)); forbidden at compile time everywhere else |
 | Errors and logs | `thiserror` in libraries, `anyhow` in programs, `tracing` for logs |
 | Reproducibility | Seeded random number generators everywhere; seeds recorded in the manifest |
 | Local paths | Data folders come from `.env` in the repository root (ignored; `.env.example` is committed). Only the internal programs (`datagen`, `addrs-train`, `addrs-eval`) load it, with `dotenvy`, and read each path as a `clap` flag with an environment fallback: flag, then environment variable, then `.env`. The library, CLI and DuckDB extension never load `.env` |
