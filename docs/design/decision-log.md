@@ -17,6 +17,36 @@ Affects: plan sections, specs, crates or issues it touches.
 
 <!-- Entries go below this line. -->
 
+## 2026-12-20 — Duplicate upstream address sources: the OpenAddresses copy by default
+
+Context: 101 of the 102 upstream sources behind Overture's
+`LicenseRef-Proprietary` address records are also in our OpenAddresses
+collection (#28), and an upstream source that arrives by both paths is kept
+once. Which path to keep was open (#29).
+
+Decision:
+
+- Deduplicate whole sources, not records. When an upstream source arrives
+  through both OpenAddresses and Overture, ingest drops all its records from
+  the path not preferred. A source that only one path has is kept from that
+  path.
+- The OpenAddresses copy is preferred by default.
+- Per-source overrides are allowed: a source entry in
+  `configs/upstream-sources.toml` names the source in both systems (its
+  OpenAddresses source ID, and how Overture records name it in `sources[]`)
+  and may set `prefer = "overture"` with a one-line reason.
+- The rejection report lists every source dropped as a duplicate, with
+  record counts.
+
+Reason: the OpenAddresses copy is closer to the upstream register, comes
+from a newer collection (2026-12-14, against Overture's 2026-11-18.0 build),
+and carries the license metadata the review list maps. Deduplicating whole
+sources keeps each source's records from one consistent snapshot; matching
+individual records across the two paths would be costly and error-prone.
+
+Affects: [manifest.md](../spec/manifest.md) ("Upstream address sources");
+#29.
+
 ## 2026-12-20 — One reviewed list of upstream address sources
 
 Context: in Overture addresses 2026-11-18.0, every record has a

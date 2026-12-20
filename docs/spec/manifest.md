@@ -207,7 +207,7 @@ Two kinds of entry keep the review tractable:
 | Kind | Covers | Gives |
 | --- | --- | --- |
 | **License entry** | Every upstream source whose license is recorded with one exact license text or URL, matched byte for byte as OpenAddresses records it | The SPDX or `LicenseRef-…` ID that text or URL means |
-| **Source entry** | One upstream source with special terms | The upstream source, its license name, the URL of its terms, its attribution copied verbatim with the URL and date, and the build profiles it may be used in |
+| **Source entry** | One upstream source with special terms | The upstream source, named in both systems (its OpenAddresses source ID, and how Overture records name it in `sources[]`); its license name; the URL of its terms; its attribution copied verbatim with the URL and date; the build profiles it may be used in; optionally `prefer = "overture"` with a one-line reason |
 
 Rules:
 
@@ -219,10 +219,18 @@ Rules:
 - **Review goes in order of record count.** Candidate entries, license texts
   or URLs and upstream sources alike, are presented for review largest
   first, by the number of records they would cover.
-- **An upstream source that arrives by both paths is kept once.** When the
-  same upstream source reaches addrs through both OpenAddresses and Overture,
-  ingest keeps its records from one path only, so they are never counted
-  twice. Which path is kept is specified with ingest.
+- **An upstream source that arrives by both paths is kept once.** Ingest
+  deduplicates whole sources, not records: when a source reaches addrs
+  through both OpenAddresses and Overture, it drops every record of that
+  source from the path not preferred.
+  - **The OpenAddresses copy is preferred by default.** It is closer to the
+    upstream register, comes from a newer collection, and carries the
+    license metadata that license entries map.
+  - **A source entry can override this** with `prefer = "overture"` and a
+    one-line reason.
+  - **A source that only one path has** is kept from that path.
+  - **The rejection report lists every source dropped as a duplicate,** with
+    its record counts.
 
 The field names, how an upstream source is matched across OpenAddresses'
 source names and Overture's `sources[].dataset`, and the checks run on the
