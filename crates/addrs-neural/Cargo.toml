@@ -9,3 +9,23 @@ publish = false
 
 [lints]
 workspace = true
+
+[features]
+default = []
+# Training (autodiff and optimizers). Runs on the CPU backend on its own.
+train = ["burn/autodiff", "burn/optim"]
+# The CUDA backend for training, with kernel fusion and autotuning (burn-cuda's
+# own defaults, which `default-features = false` on burn would otherwise drop).
+# Building it downloads a prebuilt LLVM toolchain once (tracel-llvm-bundler,
+# a build dependency of cubecl-cuda).
+cuda = ["train", "burn/cuda", "burn/fusion", "burn/autotune"]
+
+[dependencies]
+# Model definition, safetensors storage and the pure-Rust CPU backend (Flex),
+# which needs no native libraries. `simd` and `rayon` are Flex's own defaults.
+burn = { workspace = true, features = ["std", "flex", "simd", "rayon", "safetensors"] }
+thiserror.workspace = true
+
+[[example]]
+name = "cuda_check"
+required-features = ["cuda"]

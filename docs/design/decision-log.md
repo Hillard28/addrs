@@ -17,6 +17,78 @@ Affects: plan sections, specs, crates or issues it touches.
 
 <!-- Entries go below this line. -->
 
+## 2026-12-20 — Burn on CUDA for the neural track: go
+
+Context: Phase 0 go/no-go (#3) for "Neural tooling" in
+[plan.md](plan.md#parser-model): Burn must train a small tagger on CUDA on
+the development GPU (RTX 4070 SUPER, driver 620.85, CUDA 13.5), and the
+weights must load on a CPU backend for inference.
+
+Decision: **Go.** Burn `=0.22.1` trains a BiLSTM tagger on the CUDA backend;
+its safetensors weights load on the Flex CPU backend (pure Rust, no native
+libraries) and tag every held-out token the same as the GPU. The check is
+`cargo run --release -p addrs-neural --features cuda --example cuda_check --
+--out <dir>` (toy data: 32 token ids, 4 labels that depend on both
+neighbours; embed 32, hidden 64 per direction; 5 × 200 steps, batch 64 × 32
+tokens, Adam 3e-3).
+
+| Measure | Result |
+| --- | --- |
+| Training | loss 0.0016 after epoch 1, 0.0001 after epoch 5; held-out accuracy 1.0 on GPU and CPU |
+| Speed, CUDA | 24 steps/s at batch 64; 23.5 at 512; 22.6 at 2048 (≈1.5 M tokens/s) |
+| Speed, CPU (Flex, same model) | 32 steps/s at batch 64 |
+| Peak GPU memory | Burn allocator: 20 MiB reserved at batch 64, 125 MiB at 512, 503 MiB at 2048. Whole process (nvidia-smi): 2.25 GiB at batch 64, 2.7 GiB at 2048; about 2 GiB of that comes with fusion and autotune (204 MiB without them) |
+| CPU vs GPU scores | largest difference 3.9e-3 to 4.6e-3 across runs (scores up to 13.6); 0 tokens tagged differently |
+
+Details that hold from here on:
+
+- **Tolerance is TF32's, not f32's.** On tensor-core GPUs Burn's matmuls
+  round f32 inputs to TF32 (10-bit mantissa, unit roundoff 2^-11 ≈ 4.9e-4)
+  and Burn 0.22 has no switch to stop it. The measured error (≈3e-4 of the
+  largest score) fits that. The check's tolerance is
+  `|gpu − cpu| ≤ 5e-3 + 5e-3 × |cpu|` (about ten TF32 rounding units) plus
+  identical predicted labels; the worst score uses 0.47 of it. The 1e-4
+  proposed before the run assumed full f32 on the GPU; the TF32 tolerance
+  was accepted after the measurement. CPU inference, which
+  is what would ship, is full f32. GPU training is not bitwise
+  reproducible: autotune can pick different kernels on different runs.
+- **Speed is bound by per-step overhead, not GPU work.** A step takes
+  ~42 ms from batch 64 to 2048, and the CPU beats the GPU at batch 64.
+  Burn's LSTM runs every time step and each of the four gates as separate
+  small operations. Train with large batches; a fused LSTM cell of our own
+  is the first thing to try if training time matters (#16).
+- **What Burn has for a BiLSTM-CRF:** `Lstm`, `BiLstm`, `Gru`, `BiGru`
+  (checked against PyTorch in Burn's tests), embeddings, cross-entropy,
+  Adam, safetensors through `burn-store`. No CRF layer: ours, as expected.
+- **Features.** `burn` is used with `default-features = false`, which also
+  drops each backend's own defaults. `addrs-neural` restores them
+  explicitly: `simd` and `rayon` for Flex, `fusion` and `autotune` for CUDA
+  (without them CUDA trained at 15 steps/s). Crate features: none (model,
+  safetensors, CPU inference), `train` (autodiff and Adam, runs on the CPU),
+  `cuda` (adds the CUDA backend).
+- **Building `cuda` downloads LLVM.** `cubecl-cuda` depends on
+  `tracel-llvm-bundler`, which downloads a prebuilt LLVM (≈320 MB, cached
+  in `~/.local/share/tracel`) the first time it compiles. Checksums come
+  from the same release host. Burn 0.21 did not do this; staying on 0.22.1
+  was chosen anyway.
+- **llvm-sys is held at 231.0.5** in `Cargo.lock`. 231.0.6 hides
+  `LLVM_InitializeAll*` behind `disable-alltargets-init`, which
+  `cubecl-llvm` turns on, so `pliron-llvm` 0.19.0 no longer compiles.
+  Dependabot ignores `llvm-sys` until the next Burn upgrade.
+- **Licenses.** `deny.toml` gains per-crate exceptions: MPL-2.0 for
+  `colored` (in `burn-tensor`, so part of CPU inference), `buildid` and
+  `option-ext` (cubecl); CDLA-Permissive-2.0 for `webpki-roots` (used only
+  by the LLVM download at build time). A binary that ships the MPL crates
+  must say where their source is.
+
+Reason: every part of the check passed. Speed is enough for the neural
+track's purpose (comparison and data cleaning, not shipping), and the
+overhead has a known fix. The PyTorch fallback stays unused.
+
+Affects: `addrs-neural`, `deny.toml`, `.github/dependabot.yml`,
+`Cargo.lock`; follow-ups #15 (CI coverage of `train` and `cuda`) and #16
+(fused LSTM cell).
+
 ## 2026-12-20 — Weekly grouped dependency updates
 
 Context: CI actions are pinned to commit SHAs and dependencies are locked in
