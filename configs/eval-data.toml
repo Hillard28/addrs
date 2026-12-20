@@ -21,18 +21,27 @@ name = "libpostal_data.tar.gz"
 version = "v1.0.0"
 url = "https://github.com/openvenues/libpostal/releases/download/v1.0.0/libpostal_data.tar.gz"
 unpack = true
+sha256 = "d2ec50587bf3a7e46e18e5dcde32419134266f90774e3956f2c2f90d818ff9a1"
+size = 10190140
+retrieved = 2026-12-20
 
 [[set.file]]
 name = "parser.tar.gz"
 version = "v1.0.0"
 url = "https://github.com/openvenues/libpostal/releases/download/v1.0.0/parser.tar.gz"
 unpack = true
+sha256 = "7194e9b0095f71aecb861269f675e50703e73e352a0b9d41c60f8d8ef5a03624"
+size = 752483239
+retrieved = 2026-12-20
 
 [[set.file]]
 name = "language_classifier.tar.gz"
 version = "v1.0.0"
 url = "https://github.com/openvenues/libpostal/releases/download/v1.0.0/language_classifier.tar.gz"
 unpack = true
+sha256 = "16a6ecb6d37e7e25d8fe514255666852ab9dbd4d9cc762f64cf1e15b4369a277"
+size = 50334317
+retrieved = 2026-12-20
 
 [[set]]
 id = "libpostal-senzing"
@@ -46,18 +55,27 @@ name = "libpostal_data.tar.gz"
 version = "v1.1.0"
 url = "https://public-read-libpostal-data.s3.amazonaws.com/v1.1.0/libpostal_data.tar.gz"
 unpack = true
+sha256 = "f107e5139831cbac79d66ca231d7a2e2f657401e9149da81ab87bb8f7cfb32f9"
+size = 10068247
+retrieved = 2026-12-20
 
 [[set.file]]
 name = "parser.tar.gz"
 version = "v1.2.0"
 url = "https://public-read-libpostal-data.s3.amazonaws.com/v1.2.0/parser.tar.gz"
 unpack = true
+sha256 = "8d6379aafae2277e2aef75978b7fcb45d10841d8012a5e44288b93bb9c439e6a"
+size = 1317797827
+retrieved = 2026-12-20
 
 [[set.file]]
 name = "language_classifier.tar.gz"
 version = "v1.1.0"
 url = "https://public-read-libpostal-data.s3.amazonaws.com/v1.1.0/language_classifier.tar.gz"
 unpack = true
+sha256 = "16a6ecb6d37e7e25d8fe514255666852ab9dbd4d9cc762f64cf1e15b4369a277"
+size = 50334317
+retrieved = 2026-12-20
 
 [[set]]
 id = "senzing-test"
@@ -70,3 +88,6 @@ license = "Apache-2.0 (repository license); addresses derived from OpenStreetMap
 name = "test_data.csv"
 version = "v1.2.0"
 url = "https://raw.githubusercontent.com/Senzing/libpostal-data/c8ccb2b7f4af7e885f34ac54566db0a647a6a1c1/files/tests/v1.2.0/test_data.csv"
+sha256 = "db58065bf7508b862e9c6ee68774312bfc7e675192e21b8ee6aa9f7aa32ed51a"
+size = 1365248
+retrieved = 2026-12-20

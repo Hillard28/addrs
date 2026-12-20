@@ -6,12 +6,13 @@ mod eval_data;
 
 use std::path::{Path, PathBuf};
 
+use anyhow::Context as _;
 use clap::{Args, Parser, Subcommand};
 
 /// Developer chores for the addrs workspace.
 ///
-/// Paths come from their flag, then their environment variable. xtask does
-/// not load `.env` (see "Local paths" in docs/design/plan.md).
+/// Paths come from their flag, then their environment variable, then `.env`
+/// in the current directory or one of its parents.
 #[derive(Debug, Parser)]
 #[command(name = "xtask", bin_name = "cargo xtask")]
 struct Cli {
@@ -54,6 +55,7 @@ struct FetchEvalData {
 }
 
 fn main() -> anyhow::Result<()> {
+    load_dotenv()?;
     match Cli::parse().task {
         Task::FetchEvalData(args) => fetch_eval_data(args),
     }
@@ -94,6 +96,17 @@ fn fetch_eval_data(args: FetchEvalData) -> anyhow::Result<()> {
 fn workspace_root() -> PathBuf {
     let manifest_dir = Path::new(env!("CARGO_MANIFEST_DIR"));
     manifest_dir.parent().unwrap_or(manifest_dir).to_path_buf()
+}
+
+/// Loads `.env` into the environment without overriding variables that are
+/// already set. A missing `.env` is fine; one that can't be read or parsed is
+/// an error.
+fn load_dotenv() -> anyhow::Result<()> {
+    match dotenvy::dotenv() {
+        Ok(_) => Ok(()),
+        Err(err) if err.not_found() => Ok(()),
+        Err(err) => Err(err).context("failed to load .env"),
+    }
 }
 
 #[cfg(test)]

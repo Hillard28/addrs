@@ -8191,6 +8191,7 @@ version = "0.0.0"
 dependencies = [
  "anyhow",
  "clap",
+ "dotenvy",
  "serde",
  "sha2",
  "tempfile",
