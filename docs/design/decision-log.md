@@ -17,6 +17,60 @@ Affects: plan sections, specs, crates or issues it touches.
 
 <!-- Entries go below this line. -->
 
+## 2026-12-20 — Evaluation data: pinned downloads, licenses as stated, libpostal through one unsafe module
+
+Context: #6 needs libpostal's default model, the Senzing model and the
+Senzing test set, downloaded by `cargo xtask fetch-eval-data` and checked
+against SHA-256 hashes that nobody publishes. It also needs libpostal called
+from `addrs-eval`, which takes `unsafe`. #6 was split into #33 (download),
+#34 (test-set format and Senzing converter), #35 (libpostal adapter, metrics,
+reports) and #36 (baseline run and v1.0 targets; #18 attaches there).
+
+Decision:
+
+- The files are listed in `configs/eval-data.toml`, each with URL, version,
+  license, SHA-256, size and download date. `--pin` records the hash, size and
+  date of files that have none, and refuses to change a recorded hash;
+  `--repin` is required for that. Changes to the list are reviewed in a normal
+  pull request. `$ADDRS_EVAL_DIR/manifest.toml` records what is installed and
+  the libpostal build the baselines run against (`--libpostal-src`),
+  recorded in reports and the manifest as
+  `libpostal 1.1.4 (built from <master | tag v1.1.4>, commit <hash>)`.
+  libpostal is found at `/usr/local/lib` (or `LIBPOSTAL_LIB_DIR`), never
+  through pkg-config, and each model gets an explicit data directory, never
+  libpostal's compiled-in one.
+- Pinned versions: libpostal's default model is the `v1.0.0` release data
+  that libpostal's `versions/` files name. The Senzing model is `v1.1.0` base
+  data and language classifier plus the `v1.2.0` parser. The test set is
+  `files/tests/v1.2.0/test_data.csv` at Senzing/libpostal-data commit
+  `c8ccb2b`.
+- Licenses are recorded exactly as the sources state them:
+  - Default model: "No license stated for the model files. Code: MIT
+    (libpostal repository). Training data: ODbL and CC-BY (v1.0.0 release
+    notes)."
+  - Senzing model: "Apache-2.0 (repository license)."
+  - Senzing test set: "Apache-2.0 (repository license); addresses derived from
+    OpenStreetMap."
+- All three are evaluation-only: never committed, shipped or published, test
+  set rows included.
+- `unsafe` is allowed in one hand-written `ffi` module in `addrs-eval`, behind
+  a `libpostal` feature and wrapped in a small safe API. Every other module
+  keeps `#![forbid(unsafe_code)]`. The `libpostal` feature stays out of CI build
+  and test runs. libpostal's setup is global to the process, so each model
+  runs in its own child process.
+
+Reason: hashes recorded on first download (trust on first use) are the best
+available when the sources publish none, and the guards keep a recorded hash
+from changing unnoticed. Downloads use the system `curl` and `tar`, as
+libpostal's own script does, so no new dependency. Wording the licenses as
+stated avoids claiming a license nobody granted. The alternatives to the
+`ffi` module were the unmaintained `postal` crate (a new dependency) or a C
+wrapper program (more moving parts).
+
+Affects: [plan.md](plan.md) ("Workspace layout and conventions" → "Conventions" → `unsafe`;
+"Evaluation, benchmarks and quality gates"); `configs/eval-data.toml`,
+`xtask`, `addrs-eval`; #6, #33–#36.
+
 ## 2026-12-20 — Duplicate upstream address sources: the OpenAddresses copy by default
 
 Context: 101 of the 102 upstream sources behind Overture's
