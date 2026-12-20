@@ -48,7 +48,8 @@ Details that hold from here on:
   largest score) fits that. The check's tolerance is
   `|gpu − cpu| ≤ 5e-3 + 5e-3 × |cpu|` (about ten TF32 rounding units) plus
   identical predicted labels; the worst score uses 0.47 of it. The 1e-4
-  proposed before the run assumed full f32 on the GPU. CPU inference, which
+  proposed before the run assumed full f32 on the GPU; the TF32 tolerance
+  was accepted after the measurement. CPU inference, which
   is what would ship, is full f32. GPU training is not bitwise
   reproducible: autotune can pick different kernels on different runs.
 - **Speed is bound by per-step overhead, not GPU work.** A step takes
