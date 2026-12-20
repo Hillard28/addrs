@@ -21,8 +21,8 @@ pub fn validate(path: &str) -> Result<(), &'static str> {
     if path.contains('\\') {
         return Err("contains a backslash; components are separated by /");
     }
-    if path.contains('\0') {
-        return Err("contains a NUL character");
+    if path.chars().any(is_control) {
+        return Err("contains a control character (U+0000–U+001F or U+007F)");
     }
     for component in path.split('/') {
         match component {
@@ -32,6 +32,12 @@ pub fn validate(path: &str) -> Result<(), &'static str> {
         }
     }
     Ok(())
+}
+
+/// NUL and the other control characters the path rules exclude:
+/// U+0000–U+001F and U+007F.
+fn is_control(c: char) -> bool {
+    c <= '\u{1f}' || c == '\u{7f}'
 }
 
 /// Whether a file name (the last path component) marks a bookkeeping file
@@ -201,6 +207,17 @@ mod tests {
         }
     }
 
+    const CONTROL: &str = "contains a control character (U+0000–U+001F or U+007F)";
+
+    #[test]
+    fn control_character_bounds() {
+        // U+0020 (space) and U+0080 (a C1 control, outside the rule) pass.
+        assert_eq!(validate("a b"), Ok(()));
+        assert_eq!(validate("a\u{80}b"), Ok(()));
+        assert_eq!(validate("a\u{1f}b"), Err(CONTROL));
+        assert_eq!(validate("a\u{7f}b"), Err(CONTROL));
+    }
+
     #[test]
     fn invalid_paths() {
         for (path, reason) in [
@@ -210,7 +227,12 @@ mod tests {
                 "a\\b",
                 "contains a backslash; components are separated by /",
             ),
-            ("a\0b", "contains a NUL character"),
+            ("a\0b", CONTROL),
+            ("a\u{1}b", CONTROL),
+            ("tab\there", CONTROL),
+            ("line\nbreak", CONTROL),
+            ("a\u{1f}", CONTROL),
+            ("del\u{7f}", CONTROL),
             ("a//b", "has an empty component"),
             ("a/", "has an empty component"),
             ("../x", "has a . or .. component"),
@@ -247,10 +269,11 @@ mod tests {
 
     proptest! {
         #[test]
-        fn accepted_paths_stay_inside(path in "[a-z./\\\\_]{0,12}") {
+        fn accepted_paths_stay_inside(path in "[a-z./\\\\_\\x00-\\x1f\\x7f]{0,12}") {
             if validate(&path).is_ok() {
                 prop_assert!(!path.starts_with('/'));
                 prop_assert!(!path.contains('\\'));
+                prop_assert!(!path.chars().any(is_control));
                 for component in path.split('/') {
                     prop_assert!(!component.is_empty());
                     prop_assert!(component != "." && component != "..");

@@ -159,12 +159,30 @@ Rules:
   resolve (licensing rule 1 under
   [Licensing and data provenance](../design/plan.md#licensing-and-data-provenance)).
   The entry has no `license` field, so there is nothing to fall back to.
-- **OpenAddresses share-alike sources are excluded** until reviewed one by
-  one (the "Share-alike sources" row of the same section). Reviewed sources
-  go on `configs/openaddresses-allowlist.toml`, a separate file that ingest
-  reads; `sources.toml` holds only the OpenAddresses collection as a whole,
-  as a per-record source. The allowlist's format is specified with the
-  OpenAddresses ingest.
+- **Upstream address sources are reviewed one by one.** Address data that
+  arrives through OpenAddresses or Overture addresses comes from many
+  upstream sources: national and state registers, counties, cities.
+  `configs/upstream-sources.toml` is one reviewed list of them, whichever
+  path they arrive by. Each entry gives the upstream source, its license
+  name, the URL of its terms, its attribution copied verbatim with the URL
+  and date, and the build profiles it may be used in. Ingest resolves a
+  record's license through this list when the record:
+  - comes from OpenAddresses, whose per-source `.meta` files don't name an
+    SPDX license. Share-alike sources stay excluded until reviewed (the
+    "Share-alike sources" row of the same section).
+  - comes from Overture with `sources[].license` set to
+    `LicenseRef-Proprietary`. Such records are neither rejected wholesale
+    nor treated as open.
+
+  A record whose upstream source isn't on the list is rejected and counted
+  in the rejection report under that upstream source. `sources.toml` holds
+  only the aggregators themselves, as per-record sources. The list's format,
+  and how an upstream source is matched across OpenAddresses' source names
+  and Overture's `sources[].dataset`, are specified with ingest.
+- **An upstream source that arrives by both paths is kept once.** When the
+  same upstream source reaches addrs through both OpenAddresses and Overture,
+  ingest keeps its records from one path only, so they are never counted
+  twice. Which path is kept is specified with ingest.
 - **`per_record` only when the provider has no single license.** If the
   provider licenses a dataset as a whole, its entry uses `license`, even if
   its records also carry a license of their own.

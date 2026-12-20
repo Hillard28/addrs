@@ -22,7 +22,10 @@ product = "addresses"
 name = "Overture Maps addresses"
 homepage = "https://overturemaps.org/"
 per_record = true
-license_from = "sources[].license on each record: an SPDX ID or LicenseRef-…"
+license_from = """
+sources[].license on each record: an SPDX ID or LicenseRef-…. Records \
+labelled LicenseRef-Proprietary resolve through their upstream source's \
+entry in configs/upstream-sources.toml, and are rejected if it has none."""
 
 [[source]]
 pipeline = "overture"
@@ -53,9 +56,8 @@ name = "OpenAddresses"
 homepage = "https://openaddresses.io/"
 per_record = true
 license_from = """
-The license block of each source's .geojson.meta file inside the collection \
-zip. Share-alike sources only once reviewed and listed in \
-configs/openaddresses-allowlist.toml."""
+Each upstream source's entry in configs/upstream-sources.toml; a source \
+with no entry is rejected. Share-alike sources only once reviewed."""
 
 [[source]]
 pipeline = "geonames"

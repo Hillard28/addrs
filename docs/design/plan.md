@@ -21,7 +21,7 @@ The code ships as `MIT OR Apache-2.0`. Every training record carries its source 
 | --- | --- |
 | Code license | `MIT OR Apache-2.0`. libpostal’s MIT-licensed dictionaries and test cases may be reused, credited in `NOTICE`. |
 | Training sources | Option B: each record is tagged with source and license, and the dataset is built in profiles. `full` = OSM + permissive + attribution-only sources. `permissive` = everything except OSM. |
-| Share-alike sources | OpenAddresses share-alike sources are excluded until reviewed one by one; reviewed sources go on an allowlist file. |
+| Share-alike sources | Upstream address sources, arriving through OpenAddresses or Overture, are reviewed one by one into one list (`configs/upstream-sources.toml`); share-alike sources stay excluded until reviewed, and unreviewed sources are rejected. See the [decision log](decision-log.md). |
 | Model packaging | Weights ship under the project license with an attribution file. Gazetteers and dictionaries ship as separate files, each under its source’s license; any gazetteer built from OSM ships under ODbL. |
 | What gets published | The pipeline code and a manifest of source versions, URLs and SHA-256 hashes, so anyone can rebuild. The OSM-derived training set is published under ODbL only if hosting it is practical. |
 | Attribution | The pipeline generates `ATTRIBUTION.md` from the source tags. The Rust API and the DuckDB extension expose it (`postal_attribution()`). |
@@ -104,7 +104,7 @@ flowchart TB
 | --- | --- |
 | `dictionaries/` | TOML dictionaries |
 | `templates/` | Pinned, vendored copy of OpenCage’s templates, with their license |
-| `configs/` | Source licenses (`sources.toml`), the OpenAddresses allowlist, build profiles, variation rates, country balancing settings |
+| `configs/` | Source licenses (`sources.toml`), reviewed upstream address sources (`upstream-sources.toml`), build profiles, variation rates, country balancing settings |
 | `testdata/` | Small fixtures only; large data never goes into git |
 | `docs/spec/` | Specs: data layout and manifest, model bundle format, dictionary schema |
 | `xtask/` | Developer chores as Rust programs |
