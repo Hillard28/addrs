@@ -1,0 +1,60 @@
+# cargo-deny configuration. Run `cargo deny check`.
+# Reference: https://embarkstudios.github.io/cargo-deny/
+
+[graph]
+# Check the dependency graph of every platform CI builds on.
+targets = [
+    "x86_64-unknown-linux-gnu",
+    "aarch64-apple-darwin",
+    "x86_64-pc-windows-msvc",
+]
+all-features = true
+
+[advisories]
+# Known vulnerabilities and unsound crates are always errors. Unmaintained
+# crates are errors when we depend on them directly; yanked versions warn.
+unmaintained = "workspace"
+yanked = "warn"
+ignore = []
+
+[licenses]
+# Permissive licenses only. Ask before adding MPL-2.0 or any copyleft license.
+allow = [
+    "0BSD",
+    "Apache-2.0",
+    "Apache-2.0 WITH LLVM-exception",
+    "BSD-2-Clause",
+    "BSD-3-Clause",
+    "BSL-1.0",
+    "CC0-1.0",
+    "ISC",
+    "MIT",
+    "Unicode-3.0",
+    "Zlib",
+]
+confidence-threshold = 0.93
+# The allowlist is policy, not a record of what is in use today.
+unused-allowed-license = "allow"
+exceptions = []
+
+[licenses.private]
+# Unpublished workspace crates are still checked: they carry the project license.
+ignore = false
+
+[bans]
+multiple-versions = "warn"
+wildcards = "deny"
+# Path dependencies between workspace crates have no version; that is fine.
+allow-wildcard-paths = true
+highlight = "all"
+deny = []
+skip = []
+skip-tree = []
+
+[sources]
+# crates.io only. Any other registry or a git dependency must be added here
+# deliberately.
+unknown-registry = "deny"
+unknown-git = "deny"
+allow-registry = ["https://github.com/rust-lang/crates.io-index"]
+allow-git = []
