@@ -10,6 +10,7 @@ is a deliberate, reviewed decision.
 | [eval-data.md](eval-data.md) | The evaluation data list (`configs/eval-data.toml`), the layout of `$ADDRS_EVAL_DIR`, the eval manifest (`manifest.toml`), libpostal data folders |
 | [test-sets.md](test-sets.md) | Character ranges, the test-set record format (`records.zstd.parquet`), set folders and `test-set.toml`, converting the Senzing test set |
 | [dictionaries.md](dictionaries.md) | Dictionary files (`dictionaries/<lang>/<category>.toml`), dictionary sources and licenses, categories, the dictionary checks, the lookup files (`<lang>.fst`) and their header, the Parquet export, converting libpostal's dictionaries |
+| [records.md](records.md) | The shared address record format (`records`), the GeoNames tables (`postcodes`, `countries`, `places`, `place_names`), the datasets a record draws on, the ingest work layout, the rejection report (`rejections.toml`) |
 
 Planned specs:
 

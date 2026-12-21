@@ -126,7 +126,8 @@ Either check failing is an error that names the dataset and says to run
 never re-hash raw files.
 
 Later `datagen` stages add their own folders under `ADDRS_WORK_DIR`. Each is
-specified when that stage is built.
+specified when that stage is built. Ingest's folders (`ingest/<pipeline>/<product>/<version>/`)
+are in [records.md](records.md#work-layout).
 
 ## Datasets adopted for development
 

@@ -1,6 +1,6 @@
 # addrs: implementation plan
 
-Agreed design, last updated 2026-12-20. Changes to these decisions are recorded here.
+Agreed design, last updated 2026-12-21. Changes to these decisions are recorded here.
 
 ## Summary
 
@@ -30,7 +30,7 @@ The code ships as `MIT OR Apache-2.0`. Every training record carries its source 
 Rules the code must enforce:
 
 1. Ingest rejects any record without a source ID and license tag.
-2. A profile build fails if any record’s license is outside that profile’s allowlist.
+2. A profile build fails if any record’s license is outside that profile’s allowlist. A record draws on its own dataset and, once enriched, the dataset of its admin hierarchy; the build checks every one of them, and admin names whose license is outside the allowlist are not used (see the [record spec](../spec/records.md#datasets-a-record-draws-on)).
 3. Every gazetteer or dictionary file written to a model bundle carries a license header naming its sources.
 4. The manifest records the profile, source hashes and random seeds, so a build can be reproduced exactly.
 
@@ -140,8 +140,8 @@ A Rust command-line tool, `datagen`, turns the raw downloads into training data.
 | Item | Decision |
 | --- | --- |
 | Engine | DuckDB embedded in `datagen` for table work and point-in-polygon joins (DuckDB 1.3+ has a dedicated `SPATIAL_JOIN` operator). Rust for OSM PBF reading and training-example generation. |
-| Shared record format | Every source is first converted to one Parquet record: source ID, license, original record ID, country, address parts under libpostal’s labels, point location, admin hierarchy (added later). Later stages read only this format. |
-| Compression | ZSTD Parquet (`.zstd.parquet`). Fast levels (1–3) for intermediate stages, a higher level for published datasets. Memory-mapped model files stay uncompressed. |
+| Shared record format | Every source is first converted to one Parquet record: source ID, license, original record ID, country, address parts under libpostal’s labels, point location, admin hierarchy (added later), with the dataset it came from. Later stages read only this format. GeoNames postal codes and place names get their own tables. See the [record spec](../spec/records.md). |
+| Compression | ZSTD Parquet (`.zstd.parquet`). Level 3 for intermediate stages, a higher level for published datasets. Memory-mapped model files stay uncompressed. |
 | Admin hierarchy | Point-in-polygon against Overture divisions (ODbL, built mainly from OSM plus geoBoundaries). |
 | Venue names (`house` label) | Overture places (CDLA Permissive 2.0 and Apache 2.0, no OSM data). |
 | OSM extraction | Two-pass reader in pure Rust with the `osmpbf` crate: pass 1 collects addresses and the node IDs that address-tagged outlines need, pass 2 fetches those nodes’ coordinates. Fallback: osmium-tool as a pre-filter. |
