@@ -20,11 +20,11 @@ The code ships as `MIT OR Apache-2.0`. Every training record carries its source 
 | Item | Decision |
 | --- | --- |
 | Code license | `MIT OR Apache-2.0`. libpostal’s MIT-licensed dictionaries and test cases may be reused, credited in `NOTICE`. |
-| Training sources | Option B: each record is tagged with source and license, and the dataset is built in profiles. `full` = OSM + permissive + attribution-only sources. `permissive` = everything except OSM. |
+| Training sources | Each record is tagged with source and license, and the dataset is built in profiles. `full` = OSM + permissive + attribution-only sources. `permissive` = everything except OSM. |
 | Share-alike sources | Upstream address sources, arriving through OpenAddresses or Overture, are reviewed one by one into one list (`configs/upstream-sources.toml`); share-alike sources stay excluded until reviewed, and unreviewed sources are rejected. See the [decision log](decision-log.md). |
 | Model packaging | Weights ship under the project license with an attribution file. Gazetteers and dictionaries ship as separate files, each under its source’s license; any gazetteer built from OSM ships under ODbL. |
 | What gets published | The pipeline code and a manifest of source versions, URLs and SHA-256 hashes, so anyone can rebuild. The OSM-derived training set is published under ODbL only if hosting it is practical. |
-| Attribution | The pipeline generates `ATTRIBUTION.md` from the source tags. The Rust API and the DuckDB extension expose it (`postal_attribution()`). |
+| Attribution | The pipeline generates `ATTRIBUTION.md` from the source tags. The Rust API and the DuckDB extension expose it (`addrs_attribution()`). |
 | Before release | A lawyer or the OSMF Licensing Working Group confirms the model packaging. |
 
 Rules the code must enforce:
@@ -146,7 +146,7 @@ A Rust command-line tool, `datagen`, turns the raw downloads into training data.
 | Venue names (`house` label) | Overture places (CDLA Permissive 2.0 and Apache 2.0, no OSM data). |
 | OSM extraction | Two-pass reader in pure Rust with the `osmpbf` crate: pass 1 collects addresses and the node IDs that address-tagged outlines need, pass 2 fetches those nodes’ coordinates. Fallback: osmium-tool as a pre-filter. |
 | Zipped inputs | OpenAddresses and GeoNames are streamed straight out of their zip files and written to Parquet; nothing is extracted to disk. |
-| Stages | ingest → normalize → enrich with admin areas → generate examples. Each stage skips itself when its inputs’ content hashes are unchanged, and the run writes the manifest from Decision 1. No workflow scheduler. |
+| Stages | ingest → normalize → enrich with admin areas → generate examples. Each stage skips itself when its inputs’ content hashes are unchanged, and the run writes the per-build manifest (rule 4 under [Licensing and data provenance](#licensing-and-data-provenance)). No workflow scheduler. |
 | Download stage | Downloading moves into this project, in Rust, so a public rebuild needs one tool. (1) The data layout and manifest format are written down as a spec in the repo. (2) `datagen adopt` comes first: it reads the existing Python pipeline’s manifests, checks file hashes and registers the files already collected, with nothing downloaded again. (3) `datagen fetch` comes before the public release and writes the same layout and manifest. The Python pipeline stays a separate project and can be used interchangeably. |
 
 ### Postal codes
@@ -186,7 +186,7 @@ The generator turns shared-format records into address strings written the way e
 | Item | Decision |
 | --- | --- |
 | Rendering | OpenCage’s address-formatting templates (MIT, YAML settings with Mustache templates), pinned to a commit recorded in the manifest. Our own Rust renderer supports only the Mustache features the templates use, plus OpenCage’s `{#first}` section and cleanup rules. It records which character range came from which field; those ranges are the labels. It passes every upstream template test case. |
-| Variations | Applied in turn, with per-country rates in a config file; each example records which were applied. Before rendering (change fields): dropped fields, partial queries (city only, postal code only, street + city), abbreviations, names in other languages, synthetic units / floors / entrances / PO boxes, venue names. After rendering (edit the string, ranges updated): case, punctuation, line breaks, light typo noise. Transliteration depends on Decision 6. |
+| Variations | Applied in turn, with per-country rates in a config file; each example records which were applied. Before rendering (change fields): dropped fields, partial queries (city only, postal code only, street + city), abbreviations, names in other languages, synthetic units / floors / entrances / PO boxes, venue names. After rendering (edit the string, ranges updated): case, punctuation, line breaks, light typo noise. Transliterated variants follow the Transliteration row under [Normalization, expansion and language detection](#normalization-expansion-and-language-detection): data generation may use ICU4X. |
 | Country balancing | Temperature sampling: each country’s share grows with the square root of its record count, with a cap and a floor per country. Duplicate strings are removed. |
 | Train / test split | Whole geographic areas held out by H3 cell, plus a few whole sources held out. Test sets are frozen and versioned. |
 | Storage | Raw string + character ranges per label (0-based, end-exclusive Unicode code points over the stored string, on grapheme cluster boundaries; see [test-sets.md](../spec/test-sets.md#character-ranges)), with country, language, source and license tags, variations applied and synthetic flags. Sharded ZSTD Parquet, read by both the CRF and the Burn model. |
@@ -252,7 +252,7 @@ The project is named `addrs`. v1.0 ships a Rust crate, an `addrs` command-line t
 | Item | Decision |
 | --- | --- |
 | Extension API | DuckDB’s v1 C extension API through the official Rust crate (`duckdb`, `loadable-extension` feature) and `extension-template-rs`, behind a thin layer of our own so a later move to the v2 API is contained. v2 (new in DuckDB 2.0) is not yet stable and has no Rust bindings. |
-| First check | Before real extension work: a minimal Rust “hello” extension on the v1 API must load in DuckDB 2.0.1. If it does not, this decision is revisited. |
+| First check | Passed in Phase 0: a minimal Rust extension on the v1 API loads in DuckDB 2.0.1, with a VARCHAR function, a STRUCT-returning function and the `addrs_model_path` setting working. See the [decision log](decision-log.md#2026-12-20--duckdb-extension-on-the-v1-c-api-go). |
 | Supported DuckDB lines | DuckDB 2.x only (2.0 is supported to at least October 2027). DuckDB’s community repository builds only for the latest stable release; any DuckDB 1.5 build would come from our own signed repository, on request. |
 | Model location | `SET addrs_model_path = '…'` (extension-registered setting, stable since DuckDB 1.5.6). |
 | Model loading | On first use, once per database, shared read-only across all threads. If no model is found, the error names the exact command to run. |
@@ -329,11 +329,11 @@ Basis: [Senzing libpostal-data](https://github.com/Senzing/libpostal-data) (test
 
 ## Roadmap
 
-Gates, not dates, decide when a phase is done. Phase 0 produces the first real numbers to plan from.
+Gates, not dates, decide when a phase is done. Phase 0 is done: the go/no-go checks passed (ICU4X transliteration only in part; see the Transliteration row), the libpostal baselines are recorded in `docs/baselines/`, and the v1.0 targets are confirmed. See the [decision log](decision-log.md).
 
 ```mermaid
 flowchart TB
-  p0["Phase 0 · Foundations<br/>Gate: four go/no-go tests pass; baselines recorded; v1.0 targets confirmed"]
+  p0["Phase 0 · Foundations ✓ done<br/>Gate: four go/no-go tests pass; baselines recorded; v1.0 targets confirmed"]
   p1["Phase 1 · Text core<br/>Gate: expand tests pass; fuzzing clean"]
   p2["Phase 2 · Data pipeline<br/>Gate: identical hashes; template tests pass"]
   p3["Phase 3 · CRF parser<br/>Gate: beats libpostal; size and speed targets met"]
@@ -357,12 +357,14 @@ Phase 3 needs both Phase 1 and Phase 2. With one session at a time, Phase 1 and 
 
 ## Open questions and risks
 
-Most risks are checked in Phase 0, before real work depends on them.
+Phase 0 has checked the riskiest assumptions; each row it could check states what the check found, and the others are still open.
 
 | Risk | Impact | Mitigation |
 | --- | --- | --- |
-| A Rust v1 extension may not load in DuckDB 2.0 | The extension plan changes | Phase 0 test; fallback is the v2 API once it has Rust support |
-| Young dependencies change: DuckDB C API v2, ICU4X transliteration (experimental), Burn (before 1.0) | Rework after upgrades | Pinned versions behind thin wrappers of our own |
+| ~~A Rust v1 extension may not load in DuckDB 2.0~~ | The extension plan changes | Checked in Phase 0: it loads in DuckDB 2.0.1 (see the [decision log](decision-log.md#2026-12-20--duckdb-extension-on-the-v1-c-api-go)); the fallback would have been the v2 API once it has Rust support |
+| Young dependency: ICU4X transliteration (experimental) | Rework after upgrades | Checked in Phase 0: no longer on the runtime path. Expansion uses our own tables; ICU4X, pinned to one version, is their test reference and may be used in data generation. See the decision log: [ICU4X check](decision-log.md#2026-12-20--icu4x-transliteration-and-segmentation-partial-go), [speed](decision-log.md#2026-12-20--transliteration-speed-against-libpostal) |
+| Young dependency: Burn (before 1.0) | Rework after upgrades | Go in Phase 0: trains on CUDA, and the weights load on a CPU backend for inference (see the [decision log](decision-log.md#2026-12-20--burn-on-cuda-for-the-neural-track-go)). Pinned to one version behind a thin wrapper of our own |
+| Young dependency: DuckDB C API v2 | Rework when the extension moves to v2 | v2 is still unstable; we build on v1, which passed the Phase 0 load check (see the [decision log](decision-log.md#2026-12-20--duckdb-extension-on-the-v1-c-api-go)). Our own thin layer contains a later move to v2 |
 | The geographic split makes accuracy look lower than libpostal’s 99.45% | Misleading comparisons | Report random and geographic splits; run libpostal on the same frozen sets |
 | Synthetic training data differs from real messy input | Weak results on real data | Hard-case test set, typo variations, a corrections file fed by user reports after release |
 | Model size target missed | Slow downloads, high memory | Tune hash size, pruning and quantization against measurements; regional models as fallback |
