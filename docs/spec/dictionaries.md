@@ -1,0 +1,566 @@
+# Dictionaries
+
+The format of the TOML dictionaries in `dictionaries/`, the checks every
+file must pass, the two outputs the build generates from them, and how
+libpostal's dictionaries are converted into them. Dictionaries hold the
+words and phrases that addresses are built from (street types, unit and
+level words, directionals, stopwords and the like), each with its standard
+(canonical) form and its other written forms (variants).
+
+```mermaid
+flowchart LR
+  lp["libpostal resources/dictionaries<br/>commit 25099c50, MIT"] --> conv["cargo xtask convert-libpostal-dicts<br/>run once"]
+  conv --> toml["dictionaries/&lt;lang&gt;/&lt;category&gt;.toml<br/>committed, checked"]
+  conv --> sum["dictionaries/libpostal-conversion.toml<br/>coverage summary"]
+  toml --> build["dictionary build in addrs-dict<br/>(#67)"]
+  build --> fst["&lt;lang&gt;.fst<br/>runtime lookups, license header"]
+  build --> pq["dictionaries.zstd.parquet<br/>DuckDB queries, datagen"]
+```
+
+Not covered here: rules for numbers written as words (#78 decides their
+format), and the accent-free, plain-ASCII, Arabic and Hebrew forms the
+plan's Unicode normalization row adds at expansion time. Those are made by
+code and never listed in a dictionary.
+
+## Terms
+
+- **Stored text:** a string exactly as it is written in the TOML file.
+- **Match form:** what lookups compare. The stored text with NFKC applied,
+  then full case folding (Unicode `CaseFolding.txt`, statuses C and F),
+  then NFKC again, then every run of `White_Space` characters replaced by
+  one U+0020 SPACE. This is the plan's matching normalization (NFKC plus
+  case folding, built in `addrs-core`), so a dictionary phrase and the
+  address text it should match get the same match form. Example: `Straße`,
+  `straße` and `strasse` all have the match form `strasse`; `№` has `no`.
+- **Phrase:** an entry's canonical form or one of its variants. A phrase
+  may be several words (`p.o. box`); lookups match it against tokens.
+- **Directory:** one folder under `dictionaries/`, either a language or
+  `all`.
+
+## File layout
+
+```
+dictionaries/
+  README.md
+  libpostal-conversion.toml     the conversion summary (see below)
+  all/<category>.toml           language-independent lists
+  <lang>/<category>.toml        one file per category per language
+```
+
+- `<lang>` is a lowercase BCP 47 primary language subtag: the ISO 639-1
+  code where one exists, otherwise the ISO 639-3 code (`ast`, `fil`, `gsw`,
+  `pap`). These are libpostal's folder names. One file holds every script
+  the language is written in; there are no script or region subtags.
+- `all/` holds lists that apply to every language (shop and restaurant
+  chains, a few abbreviations for well-known people). At run time, the
+  `all` directory is loaded along with every language. The checks treat it
+  as part of every language's scope (see [Ambiguity](#ambiguity)).
+- `<category>` is one of the [categories](#categories).
+- No other files or folders. `README.md` and `libpostal-conversion.toml`
+  are the only files at the top level.
+
+## File format
+
+```toml
+[meta]
+language = "en"
+category = "street_types"
+sources = ["libpostal"]
+license = "MIT"
+upstream_commit = "25099c506612b34b23b1bfe286ca6321fcf06f35"
+upstream_files = [
+  "resources/dictionaries/en/street_types.txt",
+  "resources/dictionaries/en/ambiguous_expansions.txt",
+]
+
+[[entry]]
+canonical = "avenue"
+variants = ["av", "ave", "avn"]
+
+# … more entries …
+
+[[entry]]
+canonical = "street"
+variants = ["st", "str"]
+also_literal = ["st"]
+ambiguous_with = [{ category = "personal_titles", canonical = "saint" }]
+```
+
+UTF-8, no byte order mark, LF line endings. Files are formatted by taplo
+with the repository's taplo configuration.
+
+### `[meta]`
+
+| Field | Type | Required | Meaning |
+| --- | --- | --- | --- |
+| `language` | string | yes | The directory name: a language subtag, or `all` |
+| `category` | string | yes | The file name without `.toml` |
+| `sources` | array of strings | yes | The [dictionary sources](#dictionary-sources) the file's entries come from, in that table's order, without repeats |
+| `license` | string | yes | SPDX license expression for the whole file. Must be the one the sources table gives for this list of sources |
+| `upstream_commit` | string | when `sources` has `libpostal` | The full 40-character lowercase hexadecimal libpostal commit the entries were converted from |
+| `upstream_files` | array of strings | when `sources` has `libpostal` | The libpostal files the entries were converted from, as paths from the root of the libpostal repository. The category file first, then `ambiguous_expansions.txt` if it supplied any `also_literal` value. A list, because both files feed the entries, and provenance names every file used |
+
+`upstream_commit` and `upstream_files` are forbidden when `sources` does
+not include `libpostal`.
+
+### `[[entry]]`
+
+At least one per file.
+
+| Field | Type | Required | Meaning |
+| --- | --- | --- | --- |
+| `canonical` | string | yes | The standard form. Expansion produces it for any phrase of the entry |
+| `variants` | array of strings | no | Other written forms: abbreviations, spellings, forms with or without punctuation. Leave it out for an entry that is only recognized, never expanded (most stopwords, most chains) |
+| `also_literal` | array of strings | no | Phrases of this entry (the canonical form or variants) that may also be ordinary text and should be kept as written, as well as expanded. For example `st` may be "street", or part of a name. Each value is written exactly as the phrase it marks. This is libpostal's `ambiguous_expansions` |
+| `ambiguous_with` | array of tables | no | The other entries this entry shares a phrase with, when their canonical forms differ (see [Ambiguity](#ambiguity)) |
+
+Each `ambiguous_with` table names one entry:
+
+| Key | Type | Required | Meaning |
+| --- | --- | --- | --- |
+| `category` | string | yes | The other entry's category |
+| `canonical` | string | yes | The other entry's canonical form, written exactly as it is stored |
+| `language` | string | no | Only `"all"`, to name an entry in `all/` from a language file. Left out, the entry is in the same directory |
+
+References are tables, not `category/canonical` strings, because canonical
+forms may contain `/` (libpostal has `магазин аудио/видео аппаратуры`).
+
+An optional array is left out rather than written empty.
+
+## Dictionary sources
+
+Every file lists where its entries come from. Adding a source to this
+table is a change to this spec.
+
+| Source | What | License of its entries |
+| --- | --- | --- |
+| `libpostal` | libpostal's `resources/dictionaries`, converted once (see [Converting libpostal's dictionaries](#converting-libpostals-dictionaries)). Credited in `NOTICE` with libpostal's copyright notice and the commit | `MIT` |
+| `addrs` | Written for this project. Contributions come in under the project license | `MIT OR Apache-2.0` |
+
+The only allowed combinations:
+
+| `sources` | `license` |
+| --- | --- |
+| `["libpostal"]` | `"MIT"` |
+| `["addrs"]` | `"MIT OR Apache-2.0"` |
+| `["libpostal", "addrs"]` | `"MIT"` |
+
+A libpostal file that later gains our own entries lists both sources and
+stays `MIT`: our entries are offered under `MIT OR Apache-2.0`, so MIT is
+available for them, and the file as a whole is MIT.
+
+## Categories
+
+39 categories. The names are libpostal's file names, so the mapping is one
+to one:
+
+| Group | Categories |
+| --- | --- |
+| Streets | `street_types`, `street_names`, `concatenated_suffixes_separable`, `concatenated_suffixes_inseparable`, `concatenated_prefixes_separable`, `cross_streets`, `directionals`, `near`, `elisions` |
+| Numbers and postal | `number`, `house_numbers`, `no_number`, `post_office`, `postcodes` |
+| Units, levels and entrances | `unit_types_numbered`, `unit_types_standalone`, `unit_directions`, `level_types_numbered`, `level_types_standalone`, `level_types_basement`, `level_types_sub_basement`, `level_types_mezzanine`, `staircases`, `entrances` |
+| Places and buildings | `building_types`, `place_names`, `qualifiers`, `toponyms`, `chains`, `company_types` |
+| People | `personal_titles`, `personal_suffixes`, `academic_degrees`, `given_names`, `surnames`, `people` |
+| Other | `stopwords`, `synonyms`, `nulls` |
+
+What each category holds is as described in libpostal's
+`resources/dictionaries/README.md`. Three entries in that table need a
+note:
+
+- `stopwords` (prepositions, articles and other very common words) is an
+  ordinary category: mostly entries with no variants, plus a few with some
+  (`and` with variant `&`).
+- `synonyms` holds plain replacements with no address meaning (`bros` →
+  `brothers`).
+- `nulls` holds strings that mean "no value" in data (`null`,
+  `not applicable`).
+
+libpostal's 40th file name, `ambiguous_expansions`, is not a category. It
+lists phrases that may also be ordinary text; that is a property of a
+phrase, so it becomes the `also_literal` field. libpostal also declares
+three dictionary types that have no files (`categories`,
+`categories_plural`, `organizations`). They are not categories here.
+Adding a category is a change to this spec.
+
+## Checks
+
+`addrs-dict` runs every check over every file under `dictionaries/`, and the
+build fails on any failure. Each error names the file, the entry (by its
+canonical form) and the rule's ID.
+
+### Layout and fields
+
+- **L1.** Every file under `dictionaries/` is `README.md` or
+  `libpostal-conversion.toml` at the top level, or `<dir>/<category>.toml`
+  one folder down. There are no other files and no deeper folders.
+- **L2.** `<dir>` is `all` or two or three lowercase ASCII letters.
+  `<category>` is one of the 39 [categories](#categories).
+- **L3.** The file is valid TOML in UTF-8, with no byte order mark.
+- **L4.** The only top-level keys are `meta` and `entry`. `[meta]` and
+  `[[entry]]` hold only the fields in their tables, `ambiguous_with` tables
+  hold only `category`, `canonical` and `language`, and every value has
+  the type given. Unknown fields fail; missing required ones fail.
+- **L5.** `meta.language` equals `<dir>`, and `meta.category` equals
+  `<category>`.
+- **L6.** `meta.sources` and `meta.license` are one row of the
+  [allowed combinations](#dictionary-sources).
+- **L7.** `upstream_commit` and `upstream_files` are present exactly when
+  `sources` includes `libpostal`. `upstream_commit` is 40 lowercase
+  hexadecimal characters. Each `upstream_files` value starts with
+  `resources/dictionaries/` and ends with `.txt`.
+- **L8.** The file has at least one `[[entry]]`. No optional array is
+  empty.
+
+### Text
+
+These apply to every phrase (`canonical`, every variant), every
+`also_literal` value and every `ambiguous_with.canonical`.
+
+- **T1.** The string is not empty.
+- **T2.** The string does not begin or end with a `White_Space`
+  character. Inside it, words are separated by exactly one U+0020 SPACE.
+  No other `White_Space` character appears (tabs, no-break spaces and
+  ideographic spaces fail).
+- **T3.** No control character (general category `Cc`). Format characters
+  (`Cf`) are allowed, except the two in T4: ZERO WIDTH NON-JOINER (U+200C)
+  and ZERO WIDTH JOINER (U+200D) are part of correct spelling in Persian
+  and several Indic scripts. (libpostal's `fa` and `hi` files hold none
+  today.)
+- **T4.** No ZERO WIDTH SPACE (U+200B) and no ZERO WIDTH NO-BREAK SPACE
+  (U+FEFF, the byte order mark) anywhere. Both are `Cf`, but neither is
+  part of any spelling: they arrive by copy and paste and make a phrase
+  that can never match. This rule keeps the two strays the conversion
+  removed from coming back. ZWNJ and ZWJ stay allowed.
+- **T5.** The string is in NFC: it equals its own NFC normalization.
+- **T6.** The string is lowercase: it equals its own Unicode default
+  lowercase mapping (Rust's `str::to_lowercase`). This keeps written
+  distinctions that case folding would erase: `ß`, Greek final `ς`, `№`,
+  `ª` all stay as written.
+
+### Entries
+
+- **E1.** No two phrases of one entry are identical as stored. Phrases
+  that differ as stored but share a match form (`straße` and `strasse`,
+  `№` and `no`) are allowed. Both are real written forms, and datagen's
+  abbreviation variations use them.
+- **E2.** No two entries in one file have canonical forms with the same
+  match form.
+- **E3.** Every `also_literal` value is identical as stored to a phrase of
+  the same entry. No value appears twice.
+
+### Ambiguity
+
+A phrase is ambiguous when it stands for more than one standard form, for
+example `st` for "street" (`street_types`) and "saint"
+(`personal_titles`). The check looks for these across every category of a
+language at once.
+
+- **Scope.** A language directory's scope is every entry in that
+  directory plus every entry in `all/`. The `all` directory's own scope is
+  just its own entries.
+- **Collision.** Two different entries in one scope collide when a phrase
+  of one and a phrase of the other share a match form, and the two
+  entries' canonical forms have different match forms. So:
+  - Phrases of one entry that share a match form never collide: they
+    point to the same canonical form.
+  - Entries with the same canonical form in different categories never
+    collide (`planta` in both `level_types_numbered` and `place_names`).
+    The phrase means the same thing in both, and the lookup reports both
+    categories.
+
+The rules:
+
+- **A1.** When two entries in the same directory collide, each names the
+  other in `ambiguous_with`.
+- **A2.** When an entry in a language directory collides with an entry in
+  `all/`, the language entry names the `all/` entry, with
+  `language = "all"`. That one link covers both directions: the `all/`
+  entry is not required to name it back, and cannot (`all/` entries never
+  use `language`).
+- **A3.** Every `ambiguous_with` reference resolves. It names an entry in
+  the given directory and category whose canonical form is identical as
+  stored, and that entry collides with the referring entry. A reference to
+  an entry that no longer collides fails, so markings cannot go stale.
+- **A4.** An entry never names itself, and never names the same entry
+  twice.
+
+### Formatting
+
+- **F1.** `taplo fmt --check` passes on the file with the repository's
+  taplo configuration. How CI installs taplo is decided in #63.
+
+## Compiled outputs
+
+`addrs-dict` builds two outputs from `dictionaries/`. Both are generated,
+never edited by hand, and never committed. The build writes them to the
+folder given by `--out-dir`. Two builds of the same files with the same
+`addrs-dict` version give byte-identical outputs: no timestamps, absolute
+paths, host names or unordered maps go into either.
+
+### Lookup files: `<dir>.fst`
+
+One file per directory: `en.fst`, `de.fst`, …, `all.fst`. Lookups for a
+language use its file plus `all.fst`. One file per directory, not per
+category or per source, because a lookup asks every category of a
+language at once, and the header can still name every source. In a model
+bundle they sit under `dictionaries/`, as the plan's Bundle contents row
+says.
+
+The file starts with a fixed prefix and a TOML header, so the sources and
+license can be read without the FST library (`head -c` shows them). All
+integers are little-endian.
+
+| Offset | Size | Content |
+| --- | --- | --- |
+| 0 | 8 | Magic: the ASCII bytes `ADDRSDIC` |
+| 8 | 2 | Container version, `u16`. This spec defines version `1`. A reader refuses any other |
+| 10 | 4 | Header length `N` in bytes, `u32` |
+| 14 | `N` | Header: UTF-8 TOML, no byte order mark |
+| 14 + `N` | to end | Body: the FST and the tables its values point into |
+
+The header:
+
+```toml
+language = "en"
+license = "MIT"
+categories = ["directionals", "street_types"]
+entries = 1234
+keys = 4321
+inputs_sha256 = "…64 lowercase hexadecimal characters…"
+built_by = "addrs-dict 0.1.0"
+body_version = 1
+
+[[source]]
+name = "libpostal"
+license = "MIT"
+upstream_commit = "25099c506612b34b23b1bfe286ca6321fcf06f35"
+```
+
+| Field | Meaning |
+| --- | --- |
+| `language` | The directory: a language subtag, or `all` |
+| `license` | SPDX expression for the file: the [sources table](#dictionary-sources) applied to the union of the sources of the directory's files, in the table's order. This is the same rule as for a TOML file that mixes sources: a directory with only `libpostal` files is `MIT`, one with only `addrs` files is `MIT OR Apache-2.0`, and one with both is `MIT` |
+| `categories` | The categories with a file in the directory, sorted |
+| `entries` | Number of entries across the directory's files |
+| `keys` | Number of keys in the FST |
+| `inputs_sha256` | The [input hash](#input-hash) of the directory's files |
+| `built_by` | `addrs-dict` and its version |
+| `body_version` | Version of the body layout. A reader refuses a version it does not know |
+| `[[source]]` | One per source in the union of the input files' sources, in the sources table's order: `name`, `license`, and `upstream_commit` for `libpostal` |
+
+A reader refuses a file that has the wrong magic, an unknown container or
+body version, a header length that runs past the end of the file, a header
+that is not valid TOML, or a header missing any field above.
+
+The body is internal to `addrs-dict`, which both writes and reads it;
+`body_version` is raised whenever its layout changes. What it holds is
+fixed here:
+
+- One FST key per distinct phrase match form in the directory, as UTF-8
+  bytes.
+- Each key's value points to the key's readings: one per entry with a
+  phrase of that match form. A reading gives the category, the canonical
+  form (stored text) and two flags:
+  - `canonical`: set when the canonical form's match form is the key.
+  - `also_literal`: set when any of the entry's phrases with that match
+    form is in `also_literal`.
+
+  Phrases of one entry that share a match form collapse into one reading.
+- `ambiguous_with` is not stored. A key with readings for more than one
+  canonical form is ambiguous by definition, so the readings already say
+  everything a lookup needs. The checks guarantee every such case is
+  marked in the TOML files, and the Parquet export keeps the markings for
+  queries.
+
+#### Input hash
+
+`inputs_sha256` is SHA-256 over this byte sequence, for each of the
+directory's `.toml` files in order of their relative path:
+
+1. The relative path from `dictionaries/`, with `/` separators (for
+   example `en/street_types.toml`), as UTF-8. Paths are sorted by
+   byte-wise comparison of that UTF-8.
+2. For each file in that order: the path's length in bytes as a `u64`
+   (little-endian), the path's bytes, the file's length in bytes as a
+   `u64` (little-endian), then the file's exact bytes, as in the
+   [hashing rule](manifest.md#hashing-rule).
+
+The length prefixes make the sequence unambiguous. The hash changes
+whenever a file is added, removed, renamed or edited.
+
+### Parquet export: `dictionaries.zstd.parquet`
+
+One file per build, covering every directory, ZSTD-compressed. One row per
+phrase per entry, the canonical form included, with stored phrases as
+written (not collapsed by match form). DuckDB queries and datagen's
+abbreviation variations read it.
+
+| Column | Arrow type | Null | Meaning |
+| --- | --- | --- | --- |
+| `language` | `Utf8` | no | The directory: a language subtag, or `all` |
+| `category` | `Utf8` | no | The category |
+| `canonical` | `Utf8` | no | The entry's canonical form, stored text |
+| `phrase` | `Utf8` | no | The phrase, stored text |
+| `is_canonical` | `Boolean` | no | True on the row whose `phrase` is the canonical form |
+| `match_form` | `Utf8` | no | The phrase's [match form](#terms) |
+| `also_literal` | `Boolean` | no | True when the phrase is in the entry's `also_literal` |
+| `ambiguous_with` | `List<Struct<language: Utf8, category: Utf8, canonical: Utf8>>` | no | The entry's `ambiguous_with`, with `language` filled in (the entry's own directory when the file leaves it out). Empty for most entries. The same on every row of the entry |
+| `sources` | `List<Utf8>` | no | The file's `meta.sources` |
+| `license` | `Utf8` | no | The file's `meta.license` |
+| `file` | `Utf8` | no | The file's path from `dictionaries/`, for example `en/street_types.toml` |
+
+Rows are sorted by `file`, then by the entry's position in the file, then
+by the phrase's position (canonical form first, then variants in order).
+An entry is identified by `language`, `category` and `canonical` (E2).
+
+## Converting libpostal's dictionaries
+
+`cargo xtask convert-libpostal-dicts --libpostal-src <dir>` (#65) reads
+`resources/dictionaries` from a libpostal checkout at commit
+`25099c506612b34b23b1bfe286ca6321fcf06f35` and writes `dictionaries/`. It
+runs once. After that, the TOML files are edited by hand and the converter
+is kept only so its coverage test can run. Its output must pass every
+[check](#checks).
+
+### Reading
+
+A libpostal file has one entry per non-empty line: phrases separated by
+`|`, the first one the canonical form. A line with one phrase is an entry
+with no variants. The converter refuses a file whose name is not one of
+libpostal's 40 file names, and a line with an empty phrase.
+
+### Text fixes
+
+Applied to every phrase, in this order: remove leading and trailing
+whitespace, replace runs of whitespace with one space, remove U+200B ZERO
+WIDTH SPACE (it is never part of a spelling, and [T4](#text) rejects
+it), apply NFC, lowercase, apply NFC again. Each phrase the fixes
+change is listed in the summary with its old and new text. Survey of
+commit 25099c50, for scale: 9 phrases with stray spaces, 2 not in NFC,
+5 with capitals outside the dropped name lists (in `be`, `bg` and `ru`,
+one of them in `ru/ambiguous_expansions.txt`),
+and 2 stray U+200B in `da/near.txt`, both in one phrase before
+the word `mig`.
+
+### Mapping
+
+- Each `<lang>/<category>.txt` becomes `<lang>/<category>.toml`, with
+  `sources = ["libpostal"]`, `license = "MIT"`, the commit and the upstream
+  files. Entries keep libpostal's line order; variants keep their order
+  within the line.
+- **Repeated canonical forms.** Lines in one file whose canonical forms
+  share a match form are merged into one entry: the first line's position
+  and canonical form, then every later line's phrases appended in order.
+  Each merge is listed in the summary. (At commit 25099c50 there are 26
+  such lines outside the name lists, and all of them repeat the canonical
+  form exactly.)
+- **Repeated phrases.** After merging, a phrase identical as stored to an
+  earlier phrase of the same entry is dropped (reason
+  `repeated_phrase`).
+- **`ambiguous_expansions.txt`.** Each phrase in a directory's file is
+  matched by match form against the phrases of every entry in the same
+  directory, in any category. Every phrase it matches is added to that
+  entry's `also_literal`, written as the entry's own phrase, and that
+  entry's file lists `ambiguous_expansions.txt` in `upstream_files`. A phrase that
+  matches no entry is dropped (reason `no_entry`); it would mark nothing.
+  At commit 25099c50: 555 phrases in 43 files, 539 matched, and 16 matched
+  nothing (`en`: `b h k m p q t v y z`; `fr`: `pe`; `id`: `l`, `pu`,
+  `r r`; `nb` and `sv`: `k`).
+- **`ambiguous_with`.** The converter adds the references that
+  [A1 and A2](#ambiguity) require, sorted by language, category and
+  canonical form. Survey at commit 25099c50, under that scope: 580 phrase
+  match forms are ambiguous, 1,077 entries get `ambiguous_with`, and 11
+  phrases involve an `all/` entry (for example `ing` in the `de`, `es`,
+  `it` and `sk` personal titles against the chain `ing`). By comparison,
+  libpostal's own `ambiguous_expansions` marks only 93 of these.
+- **Name lists dropped.** `all/given_names.txt` (12,715 lines) and
+  `all/surnames.txt` (49,375 lines) are not converted (reason
+  `share_alike_source`). libpostal's README says they were taken from
+  Wikipedia, whose text is CC BY-SA, a share-alike license, so relicensing
+  a list taken from it under MIT is doubtful. The per-language
+  `given_names` and `surnames` files are abbreviations (`mª` for María)
+  and are converted.
+
+### Summary: `dictionaries/libpostal-conversion.toml`
+
+Committed with the converted files. It records what was read, what was
+written and what was dropped, so the coverage test is an exact count and
+runs in CI without a libpostal checkout.
+
+```toml
+libpostal_commit = "25099c506612b34b23b1bfe286ca6321fcf06f35"
+
+[[file]]
+upstream = "resources/dictionaries/en/street_types.txt"
+output = "en/street_types.toml"
+output_sha256 = "…64 lowercase hexadecimal characters…"
+lines_read = 301
+phrases_read = 1412
+lines_merged = 1
+entries_written = 300
+phrases_written = 1408
+
+[[file.dropped]]
+reason = "repeated_phrase"
+count = 4
+
+[[file.merged]]
+canonical = "avenue"
+lines = 2
+
+[[file.changed]]
+from = " cll"
+to = "cll"
+```
+
+(The numbers above are made up.)
+
+| Field | Meaning |
+| --- | --- |
+| `libpostal_commit` | The commit converted |
+| `[[file]]` | One per libpostal file read, sorted by `upstream` |
+| `upstream` | The file's path from the libpostal repository root |
+| `output` | The TOML file written. Left out for a file that produced no file of its own: `ambiguous_expansions.txt`, which feeds `also_literal`, and a dropped name list |
+| `output_sha256` | SHA-256 of the output file as the conversion wrote it, taplo-formatted, as in the [hashing rule](manifest.md#hashing-rule). Present exactly when `output` is |
+| `lines_read`, `phrases_read` | Non-empty lines and phrases read |
+| `lines_merged` | Lines merged into an earlier entry of the same file |
+| `entries_written`, `phrases_written` | Entries and phrases (canonical forms plus variants) written for this file. For a file with no `output`, `entries_written` is 0; for `ambiguous_expansions.txt`, `phrases_written` is the number of its phrases that matched an entry |
+| `[[file.dropped]]` | One per reason with a count above zero: `reason` and `count` |
+| `[[file.merged]]` | One per merged entry: its `canonical` form, and `lines`, the number of libpostal lines it was made from (2 or more) |
+| `[[file.changed]]` | One per phrase the text fixes changed: `from` and `to` |
+
+Drop reasons, all counted in phrases:
+
+| Reason | Meaning |
+| --- | --- |
+| `share_alike_source` | The whole file was not converted: `all/given_names.txt` and `all/surnames.txt` |
+| `repeated_phrase` | A phrase identical, after the text fixes, to an earlier phrase of the same entry |
+| `no_entry` | An `ambiguous_expansions` phrase that matches no phrase in its directory |
+
+The coverage test checks, for every `[[file]]`:
+
+- **C1.** `phrases_read` = `phrases_written` + the sum of its `dropped`
+  counts, so every phrase read is either written or dropped for a stated
+  reason.
+- **C2.** For a file with an `output`: `lines_read` = `entries_written` +
+  `lines_merged`, and the `lines` of its `merged` items add up to
+  `lines_merged` plus the number of `merged` items.
+- **C3.** For a file with an `output` whose committed bytes still have the
+  SHA-256 `output_sha256`: the file's entries and phrases, counted now,
+  equal `entries_written` and `phrases_written`.
+- **C4.** For a file with an `output` whose committed bytes no longer have
+  that SHA-256: the file has been edited by hand and now holds our
+  changes, so its `meta.sources` must include `addrs`
+  (`["libpostal", "addrs"]`, still `MIT`). C1 and C2 still apply; C3 does
+  not. The test's output lists every such edited file.
+- **C5.** Every `.toml` file under `dictionaries/` whose `meta.sources`
+  includes `libpostal` is the `output` of exactly one `[[file]]`.
+
+With a libpostal checkout (locally, not in CI), the test also re-reads each
+upstream file and checks `lines_read` and `phrases_read`.
+
+Why a hash: comparing the committed files with the summary's counts would
+fail at the first hand edit, and editing the summary to follow would make
+it stop recording what the conversion did. The hash tells an untouched
+file, whose counts must still agree, from an edited one, which must say so
+in its sources. The summary is never edited after the conversion.

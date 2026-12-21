@@ -17,6 +17,101 @@ Affects: plan sections, specs, crates or issues it touches.
 
 <!-- Entries go below this line. -->
 
+## 2026-12-21 — Dictionary schema: NFC lowercase text, ambiguity across a language, libpostal's name lists dropped
+
+Context: #58 asked for the dictionary schema before any dictionary code, so
+the checks (#63), the libpostal conversion (#65), the compiled outputs
+(#67) and datagen's abbreviation variations follow one contract. The plan's
+Dictionaries, Dictionary checks and Dictionary outputs rows left the
+details open. A survey of libpostal's `resources/dictionaries` at commit
+25099c50 (833 files, 62 folders) shaped them.
+
+Decision (full text in [the dictionary spec](../spec/dictionaries.md)):
+
+- **Layout.** `dictionaries/<lang>/<category>.toml`, where `<lang>` is the
+  lowercase BCP 47 language subtag (ISO 639-1, else 639-3, as libpostal's
+  folders). Language-independent lists go in `dictionaries/all/`, loaded
+  with every language.
+- **Text.** Stored in NFC and lowercase, otherwise as written. Checks and
+  lookups compare the match form: NFKC, case folding, NFKC, whitespace
+  runs collapsed (the plan's matching normalization). Control characters
+  (`Cc`) are rejected, and so are U+200B ZERO WIDTH SPACE and U+FEFF
+  (never part of a spelling; the converter strips libpostal's two stray
+  U+200B). Other format characters, such as ZWNJ and ZWJ, are allowed,
+  since Persian and several Indic scripts need them.
+- **Sources and licenses in `[meta]`.** `sources` comes from a table in the
+  spec: `libpostal` (MIT, credited in `NOTICE` with the commit) and `addrs`
+  (`MIT OR Apache-2.0`). The allowed combinations are `libpostal` → `MIT`,
+  `addrs` → `MIT OR Apache-2.0`, and both → `MIT`. Converted files also
+  record the libpostal commit and upstream files. Adding a source (CLDR,
+  the OSM wiki, …) is a spec change.
+- **Entries.** `canonical`, plus optional `variants`, `also_literal` and
+  `ambiguous_with`. `also_literal` replaces libpostal's
+  `ambiguous_expansions` file: phrases of an entry that may also be
+  ordinary text.
+- **Categories.** 39: libpostal's 40 file names minus
+  `ambiguous_expansions`. The three types libpostal declares without files
+  (`categories`, `categories_plural`, `organizations`) are left out.
+  `stopwords`, `synonyms` and `nulls` are ordinary categories.
+- **Duplicates.** Compared on stored text: no two phrases of one entry are
+  identical as stored. Two spellings with the same match form (`straße`
+  and `strasse`, `№` and `no`) may both stay. The lookup file collapses
+  them into one key. Canonical forms are unique by match form within a
+  file. The converter merges libpostal's repeated canonical lines.
+- **Ambiguity across a language.** A phrase that stands for two different
+  canonical forms anywhere in a language's directory, or between it and
+  `all/`, must be marked. Within one directory both entries name each
+  other. Between a language and `all/` only the language entry names the
+  `all/` entry (`language = "all"`), and that link covers both directions.
+  References are `{category, canonical}` tables, because canonical forms
+  may contain `/`. Same-entry collisions, and the same canonical form in
+  two categories, are not ambiguous.
+- **Lookup files.** One `<lang>.fst` per directory: the magic `ADDRSDIC`, a
+  `u16` container version and a `u32` header length (little-endian), then
+  a TOML header (sources, licenses, categories, counts, input hash,
+  builder). The input hash is SHA-256 over the sorted relative paths, each
+  with its length prefix, followed by the file's length and bytes. The
+  body layout is internal to `addrs-dict`, under its own version. One
+  file per directory, because a lookup asks every category of a language
+  at once. Its license is the sources table applied to the union of the
+  directory's sources, the same rule as for a mixed TOML file.
+  `ambiguous_with` is not stored: a key with more than one canonical form
+  is ambiguous by definition. The Parquet export keeps the markings.
+- **Parquet export.** `dictionaries.zstd.parquet`, one row per phrase per
+  entry, with match form, flags, references, sources, license and file.
+- **libpostal's `all/given_names` and `all/surnames` are not converted**
+  (62,090 lines). libpostal's README says they were taken from Wikipedia,
+  whose text is CC BY-SA. A share-alike license means relicensing a list
+  taken from it under MIT is doubtful. The per-language `given_names` and
+  `surnames` files are abbreviations and are converted. The conversion
+  summary counts the dropped lists, and the 16 `ambiguous_expansions`
+  phrases that match no entry, as expected drops with their reasons, so
+  the coverage test stays exact.
+- **Conversion record.** Converted files list every libpostal file they
+  used in `upstream_files`: the category file, plus
+  `ambiguous_expansions.txt` when it supplied `also_literal` values. The
+  summary records each output's SHA-256 and is never edited after the
+  conversion. While a file's hash matches, its counts must match the
+  summary. Once it differs, the file has been edited by hand, and its
+  `meta.sources` must include `addrs`. The coverage test lists such
+  files.
+
+Reason: Storing the match form itself was rejected because case folding
+turns Greek final ς into σ and ß into ss, and NFKC turns № into "no", which
+editors cannot read. Duplicates compared by match form would have dropped
+134 real spellings that datagen's variations use. Ambiguity within one file
+only would miss the cases that matter, such as `st` as a street type and as
+"saint". libpostal's own file marks 93 of the 580 ambiguous phrases the
+language-wide check finds. Keeping libpostal's `ambiguous_expansions` as a
+category was rejected: it marks a phrase, not a canonical form.
+
+Affects: [docs/spec/dictionaries.md](../spec/dictionaries.md) (new),
+[docs/spec/README.md](../spec/README.md),
+[plan.md](plan.md#licensing-and-data-provenance) Code license row,
+[plan.md](plan.md#normalization-expansion-and-language-detection)
+Dictionaries, Dictionary checks and Dictionary outputs rows; `addrs-dict`;
+#58, #63, #65, #67, #73, #75.
+
 ## 2026-12-20 — CI checks the train and cuda features of addrs-neural
 
 Context: CI ran clippy and nextest with default features only, so the
