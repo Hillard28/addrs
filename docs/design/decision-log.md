@@ -17,6 +17,114 @@ Affects: plan sections, specs, crates or issues it touches.
 
 <!-- Entries go below this line. -->
 
+## 2026-12-20 — Transliteration speed against libpostal
+
+Context: #4 kept ICU4X's transliterator for Cyrillic, Greek, kana and
+Devanagari, subject to a speed benchmark next to the libpostal baselines
+(#18). The plan's Transliteration row gives any ICU4X script that misses
+"the speed target" a table of our own, but no target was set: the v1.0
+targets cover parsing only.
+
+Decision:
+
+- **Target.** Each ICU4X transform is at least as fast per character as
+  libpostal's matching transliterator, on the same samples, with the same
+  timing loop, on one thread. Up to 1.5× slower is a near miss, reported
+  for a decision. Slower than that gets an issue for a table of our own
+  in Phase 1.
+- **When a script gets its own table, ICU4X becomes the reference:** the
+  table's outputs must equal ICU4X's on the fixtures in `testdata/translit/`,
+  apart from deliberate differences listed in this log. Data generation may
+  keep using ICU4X.
+- **Measurement.** `addrs-eval translit-speed` times both sides on the
+  fixture samples of the four scripts (42 of 104) and writes
+  `translit-speed.md` and `.json` into `--out-dir`. Each call is repeated
+  in batches: the batch size doubles until a batch takes 5 ms, then the
+  median time per call over 21 batches is kept. Time per character is a
+  script's total time divided by its input code points. ICU4X runs in the
+  parent through `addrs-translit`, libpostal in a child process with only
+  its base data set up. `libpostal_expand_address` with the sample's
+  language is timed too, for scale. The report states the build kind,
+  since a debug build makes ICU4X 34–51× slower.
+- **Matching transforms.**
+
+  | Script | ICU4X | libpostal |
+  | --- | --- | --- |
+  | Cyrillic | `{lang}-Latn-t-{lang}-m0-bgn` (ru, uk, bg, sr, mk, be, kk, ky, mn), else `und-Latn-t-und-cyrl` | `<language>-latin-bgn`, else `cyrillic-latin` |
+  | Greek | `und-Latn-t-und-grek-m0-ungegn` | `greek-latin-ungegn` |
+  | Kana | `ja-Latn-t-ja-hrkt-m0-bgn` | `katakana-latin-bgn`; `hiragana-latin` for text with hiragana (libpostal has no BGN/PCGN hiragana transform) |
+  | Devanagari | `und-Latn-t-und-deva` | `devanagari-latin` |
+
+- **libpostal's `transliterate()`.** libpostal's public API runs
+  transliteration only inside expansion:
+  `LIBPOSTAL_NORMALIZE_STRING_TRANSLITERATE` is accepted by
+  `libpostal_normalize_string` but never read. The library exports the
+  internal `char *transliterate(char *trans_name, char *str, size_t len)`,
+  so `libpostal::ffi` declares it with the signature copied from
+  `src/transliterate.h:154` at the recorded commit, and frees its result
+  with the C library's `free`, declared in the same module. Before timing,
+  the worker checks a known output (`russian-latin-bgn`: Москва → Moskva)
+  and stops if it differs.
+- **criterion** 0.8.2 is a dev-dependency of `addrs-translit`, with default
+  features off: no plots (plotters) and no rayon. Its
+  `cargo_bench_support` feature is not needed: 0.8.2 declares it but no
+  code reads it. The `transliterate` benchmark (one group per kept
+  transform, plus building each transliterator) is the per-PR regression
+  check. Numbers from CI runners only catch large regressions; headline
+  numbers come from `translit-speed` on the reference desktop.
+
+Results, release build, AMD Ryzen 9 7950X3D, three runs, ICU4X
+`icu_experimental` 0.7.0, libpostal 1.1.4 (master 25099c50), data from
+`libpostal-default` (the Senzing model's `transliteration.dat` is the same
+file):
+
+| Script | Samples | ICU4X ns/char | libpostal ns/char | ICU4X ÷ libpostal | Verdict |
+| --- | ---: | ---: | ---: | ---: | --- |
+| Cyrillic | 12 | 623–628 | 146–155 | 4.1–4.3× | misses (#45) |
+| Greek | 10 | 1,168–1,299 | 169–178 | 6.6–7.3× | misses (#46) |
+| Kana | 10 | 911–964 | 313–329 | 2.9–3.0× | misses (#47) |
+| Devanagari | 10 | 3,778–3,941 | 305–320 | 12.3–12.4× | misses (#48) |
+
+Median time per address (sample), in µs:
+
+| Script | ICU4X | libpostal transliterate | libpostal whole expansion |
+| --- | ---: | ---: | ---: |
+| Cyrillic | 12.0–12.3 | 2.8–2.9 | 31–36 |
+| Greek | 8.9–9.4 | 1.3–1.4 | 22–23 |
+| Kana | 3.1–3.2 | 0.6 | 12 |
+| Devanagari | 25.9–27.0 | 2.4–2.5 | 10 |
+
+Notes from the run:
+
+- ICU4X's Devanagari alone takes longer per address than libpostal's whole
+  expansion of the same text.
+- ICU4X's cost depends on the rule set, not only on length: per
+  character, Serbian ran at about 143 ns, Bulgarian 190 ns, Ukrainian
+  280 ns and Russian 660–1,120 ns, against 118–202 ns for libpostal. Even
+  the Serbian sample is 1.2× libpostal's time.
+- libpostal's outputs are worse on some samples (quality is not what
+  this measures): `greek-latin-ungegn` adds a macron below to s
+  (Thes̱s̱aloníki̱) and once left a Greek ν in place (Syνntágmatos);
+  `katakana-latin-bgn` leaves voicing marks unjoined on precomposed kana
+  (ギンザ → ki゙nsa゙); `russian-latin-bgn` gives Ekaterinburg where ICU4X
+  gives Yekaterinburg.
+
+Reason: the plan aims to beat libpostal on speed, and transliteration is
+one step of expansion, so each transform is held to libpostal's own speed
+rather than to the budget of the whole expansion, which would hide its
+cost. A margin of 1.5× leaves room for measurement noise (about ±10%
+between runs) without letting a clear miss through. Timing
+`transliterate()` directly measures libpostal's transliterator alone;
+timing expansion with and without the script's language would have been
+indirect and noisy. Keeping ICU4X as the reference keeps CLDR's
+romanization standards while the tables provide the speed.
+
+Affects: [plan.md](plan.md#normalization-expansion-and-language-detection)
+(Transliteration row), `addrs-translit` (`kept_transform`, `ICU4X`,
+`benches/transliterate.rs`), `addrs-eval` (`translit-speed`,
+`libpostal::ffi`), `Cargo.toml`; #18, #24, #36 (the report section for
+the baseline report), #45, #46, #47, #48.
+
 ## 2026-12-20 — Postal marks trimmed in scoring; the number sign kept
 
 Context: on #35's fixture, libpostal kept the postal mark in a Japanese

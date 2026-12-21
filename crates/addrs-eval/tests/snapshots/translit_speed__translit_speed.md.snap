@@ -1,0 +1,89 @@
+---
+source: crates/addrs-eval/tests/translit_speed.rs
+expression: report.to_markdown()
+---
+# Transliteration speed: ICU4X against libpostal
+
+- Target (decision log: "Transliteration speed against libpostal"): each ICU4X transform at least as fast per character as libpostal's matching transform. Up to 1.5× slower is a near miss, left for a decision.
+- Samples: `testdata/translit/samples.tsv`, 42 timed (scripts that stay on ICU4X); 62 of other scripts left out.
+- ICU4X: icu_experimental 0.7.0 (ICU4X 2.4 data, CLDR rules), through addrs-translit.
+- libpostal: libpostal 1.1.4 (test build); `transliterate` with data from `libpostal-default` (base data set up in 0.40 s).
+- Timing: one thread. Each call is repeated in batches of at least 5000 µs; the median of 21 batches is kept. Characters are the input's code points.
+- CPU: Test CPU
+- Written by addrs-eval 0.0.0.
+
+## By script
+
+| Script | Samples | Characters | ICU4X ns/char | libpostal ns/char | ICU4X ÷ libpostal | Verdict |
+| --- | ---: | ---: | ---: | ---: | ---: | --- |
+| Cyrillic (`Cyrl`) | 12 | 206 | 100 | 150 | 0.7× | meets |
+| Greek (`Grek`) | 10 | 111 | 200 | 150 | 1.3× | near miss |
+| Kana (`Hrkt`) | 10 | 43 | 300 | 150 | 2.0× | misses |
+| Devanagari (`Deva`) | 10 | 87 | 150 | 150 | 1.0× | meets |
+
+## Per address
+
+Microseconds per sample: minimum / median / maximum over the script's samples. libpostal's whole expansion (`libpostal_expand_address`, language given) is shown for scale.
+
+| Script | ICU4X | libpostal transliterate | libpostal expand |
+| --- | ---: | ---: | ---: |
+| Cyrillic | 0.60 / 1.50 / 2.50 | 0.90 / 2.25 / 3.75 | 13.00 / 17.50 / 22.50 |
+| Greek | 1.00 / 1.60 / 5.60 | 0.75 / 1.20 / 4.20 | 12.50 / 14.00 / 24.00 |
+| Kana | 0.60 / 1.20 / 1.80 | 0.30 / 0.60 / 0.90 | 11.00 / 12.00 / 13.00 |
+| Devanagari | 0.60 / 1.05 / 2.85 | 0.60 / 1.05 / 2.85 | 12.00 / 13.50 / 19.50 |
+
+## Transforms
+
+| Script | ICU4X | libpostal |
+| --- | --- | --- |
+| Cyrillic | `ru-Latn-t-ru-m0-bgn`, `uk-Latn-t-uk-m0-bgn`, `bg-Latn-t-bg-m0-bgn`, `sr-Latn-t-sr-m0-bgn` | `russian-latin-bgn`, `ukrainian-latin-bgn`, `bulgarian-latin-bgn`, `serbian-latin-bgn` |
+| Greek | `und-Latn-t-und-grek-m0-ungegn` | `greek-latin-ungegn` |
+| Kana | `ja-Latn-t-ja-hrkt-m0-bgn` | `katakana-latin-bgn`, `hiragana-latin` |
+| Devanagari | `und-Latn-t-und-deva` | `devanagari-latin` |
+
+## Samples
+
+| ID | Language | Characters | ICU4X ns | libpostal ns | Ratio | ICU4X output | libpostal output |
+| --- | --- | ---: | ---: | ---: | ---: | --- | --- |
+| cyrl-01 | ru | 6 | 600 | 900 | 0.7× | Moskva | libpostal cyrl-01 |
+| cyrl-02 | ru | 15 | 1500 | 2250 | 0.7× | Sankt-Peterburg | libpostal cyrl-02 |
+| cyrl-03 | ru | 19 | 1900 | 2850 | 0.7× | ulitsa Lenina, dom 5 | libpostal cyrl-03 |
+| cyrl-04 | ru | 11 | 1100 | 1650 | 0.7× | Novosibirsk | libpostal cyrl-04 |
+| cyrl-05 | ru | 24 | 2400 | 3600 | 0.7× | prospekt Mira 12, kv. 34 | libpostal cyrl-05 |
+| cyrl-06 | ru | 15 | 1500 | 2250 | 0.7× | Nizhniy Novgorod | libpostal cyrl-06 |
+| cyrl-07 | ru | 24 | 2400 | 3600 | 0.7× | Shchëlkovo, Sadovaya ulitsa 7 | libpostal cyrl-07 |
+| cyrl-08 | ru | 12 | 1200 | 1800 | 0.7× | Yekaterinburg | libpostal cyrl-08 |
+| cyrl-09 | uk | 24 | 2400 | 3600 | 0.7× | Kyyiv, vulytsya Khreshchatyk 22 | libpostal cyrl-09 |
+| cyrl-10 | uk | 6 | 600 | 900 | 0.7× | Kharkiv | libpostal cyrl-10 |
+| cyrl-11 | bg | 25 | 2500 | 3750 | 0.7× | Sofiya, bulevard Vitosha 15 | libpostal cyrl-11 |
+| cyrl-12 | sr | 25 | 2500 | 3750 | 0.7× | Beograd, Kneza Mihaila 10 | libpostal cyrl-12 |
+| grek-01 | el | 5 | 1000 | 750 | 1.3× | Athí̱na | libpostal grek-01 |
+| grek-02 | el | 11 | 2200 | 1650 | 1.3× | Thessaloníki̱ | libpostal grek-02 |
+| grek-03 | el | 13 | 2600 | 1950 | 1.3× | odós Ermoú 12 | libpostal grek-03 |
+| grek-04 | el | 8 | 1600 | 1200 | 1.3× | Peiraiás | libpostal grek-04 |
+| grek-05 | el | 28 | 5600 | 4200 | 1.3× | Leo̱fóros Vasilíssi̱s Sofías 5 | libpostal grek-05 |
+| grek-06 | el | 8 | 1600 | 1200 | 1.3× | I̱rákleio | libpostal grek-06 |
+| grek-07 | el | 5 | 1000 | 750 | 1.3× | Pátra | libpostal grek-07 |
+| grek-08 | el | 7 | 1400 | 1050 | 1.3× | Chalkída | libpostal grek-08 |
+| grek-09 | el | 19 | 3800 | 2850 | 1.3× | plateía Syntágmatos | libpostal grek-09 |
+| grek-10 | el | 7 | 1400 | 1050 | 1.3× | Ki̱fisiá | libpostal grek-10 |
+| hrkt-01 | ja | 5 | 1500 | 750 | 2.0× | tōkyō | libpostal hrkt-01 |
+| hrkt-02 | ja | 5 | 1500 | 750 | 2.0× | shinjuku | libpostal hrkt-02 |
+| hrkt-03 | ja | 4 | 1200 | 600 | 2.0× | oosaka | libpostal hrkt-03 |
+| hrkt-04 | ja | 4 | 1200 | 600 | 2.0× | sapporo | libpostal hrkt-04 |
+| hrkt-05 | ja | 4 | 1200 | 600 | 2.0× | yokohama | libpostal hrkt-05 |
+| hrkt-06 | ja | 5 | 1500 | 750 | 2.0× | nihombashi | libpostal hrkt-06 |
+| hrkt-07 | ja | 3 | 900 | 450 | 2.0× | ginza | libpostal hrkt-07 |
+| hrkt-08 | ja | 6 | 1800 | 900 | 2.0× | chūōku | libpostal hrkt-08 |
+| hrkt-09 | ja | 5 | 1500 | 750 | 2.0× | manshon | libpostal hrkt-09 |
+| hrkt-10 | ja | 2 | 600 | 300 | 2.0× | biru | libpostal hrkt-10 |
+| deva-01 | hi | 9 | 1350 | 1350 | 1.0× | na'ī dillī | libpostal deva-01 |
+| deva-02 | hi | 5 | 750 | 750 | 1.0× | mumba'ī | libpostal deva-02 |
+| deva-03 | hi | 19 | 2850 | 2850 | 1.0× | mahātmā gāndhī mārga | libpostal deva-03 |
+| deva-04 | hi | 5 | 750 | 750 | 1.0× | jayapura | libpostal deva-04 |
+| deva-05 | hi | 4 | 600 | 600 | 1.0× | lakhana'ū | libpostal deva-05 |
+| deva-06 | hi | 10 | 1500 | 1500 | 1.0× | galī nambara 4 | libpostal deva-06 |
+| deva-07 | mr | 4 | 600 | 600 | 1.0× | puṇē | libpostal deva-07 |
+| deva-08 | ne | 8 | 1200 | 1200 | 1.0× | kāṭhamāḍauṁ | libpostal deva-08 |
+| deva-09 | hi | 7 | 1050 | 1050 | 1.0× | vārāṇasī | libpostal deva-09 |
+| deva-10 | hi | 16 | 2400 | 2400 | 1.0× | sēkṭara 15, nō'ēḍā | libpostal deva-10 |

@@ -26,4 +26,6 @@ pub mod senzing;
 #[forbid(unsafe_code)]
 pub mod testset;
 #[forbid(unsafe_code)]
+pub mod translit_speed;
+#[forbid(unsafe_code)]
 pub mod unicode;

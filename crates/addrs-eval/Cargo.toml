@@ -17,6 +17,7 @@ libpostal = []
 
 [dependencies]
 addrs-core.workspace = true
+addrs-translit.workspace = true
 anyhow.workspace = true
 arrow.workspace = true
 clap.workspace = true
