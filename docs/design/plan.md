@@ -187,7 +187,7 @@ The generator turns shared-format records into address strings written the way e
 | Variations | Applied in turn, with per-country rates in a config file; each example records which were applied. Before rendering (change fields): dropped fields, partial queries (city only, postal code only, street + city), abbreviations, names in other languages, synthetic units / floors / entrances / PO boxes, venue names. After rendering (edit the string, ranges updated): case, punctuation, line breaks, light typo noise. Transliteration depends on Decision 6. |
 | Country balancing | Temperature sampling: each country’s share grows with the square root of its record count, with a cap and a floor per country. Duplicate strings are removed. |
 | Train / test split | Whole geographic areas held out by H3 cell, plus a few whole sources held out. Test sets are frozen and versioned. |
-| Storage | Raw string + character ranges per label, with country, language, source and license tags, variations applied and synthetic flags. Sharded ZSTD Parquet, read by both the CRF and the Burn model. |
+| Storage | Raw string + character ranges per label (0-based, end-exclusive Unicode code points over the stored string, on grapheme cluster boundaries; see [test-sets.md](../spec/test-sets.md#character-ranges)), with country, language, source and license tags, variations applied and synthetic flags. Sharded ZSTD Parquet, read by both the CRF and the Burn model. |
 | Comparing with libpostal | libpostal reports 99.45% on addresses removed from its own training set; its split method is not documented. Our harness reports accuracy on both a random split and the geographic split, and runs libpostal on the same frozen test sets, so the numbers are comparable. |
 
 Basis: [OpenCage address-formatting](https://github.com/OpenCageData/address-formatting), [Statistical NLP on OpenStreetMap, part 2](https://medium.com/@albarrentine/statistical-nlp-on-openstreetmap-part-2-80405b988718), [libpostal README](https://github.com/openvenues/libpostal) (Senzing test set).
@@ -285,6 +285,8 @@ Basis: [DuckDB 2.0 announcement](https://duckdb.org/2026/10/21/announcing-duckdb
 Every release is measured against libpostal’s default model and Senzing’s model on five frozen test sets, with per-label, per-country, calibration and speed results, and ships with a published report.
 
 ### Test sets (frozen, versioned)
+
+Every set uses one format, specified in [test-sets.md](../spec/test-sets.md). Records whose labels cannot be placed in the string are left out, by ID and reason, and every model is scored on the same remaining records.
 
 | Set | Purpose |
 | --- | --- |
