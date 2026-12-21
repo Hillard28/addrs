@@ -1,0 +1,1091 @@
+---
+source: crates/addrs-eval/tests/run.rs
+expression: "std::fs::read_to_string(&summary.json).expect(\"json\")"
+---
+{
+  "format": 1,
+  "tool": "addrs-eval 0.0.0",
+  "test_set": {
+    "id": "fixture",
+    "version": 1,
+    "label_set": 1,
+    "license": "CC0-1.0 (made-up test fixture)",
+    "records": 8,
+    "excluded": {
+      "label_not_found": 1,
+      "labels_overlap": 1
+    },
+    "tie_filled": 1
+  },
+  "libpostal": "libpostal 1.1.4 (built from master, commit 25099c506612b34b23b1bfe286ca6321fcf06f35)",
+  "models": [
+    {
+      "id": "libpostal-default",
+      "name": "libpostal default model",
+      "version": "v1.0.0",
+      "license": "Stated license (fixture).",
+      "files": [
+        {
+          "name": "parser.tar.gz",
+          "version": "v1.0.0"
+        }
+      ],
+      "size": {
+        "data_dir_bytes": 7000,
+        "parser_dir_bytes": 4000
+      },
+      "load": {
+        "first_run_seconds": 2.5,
+        "warm_seconds": 1.25
+      },
+      "speed": {
+        "records": 8,
+        "parse_seconds": 0.000327,
+        "records_per_second": 24464.831804281348,
+        "median_microseconds": 38.0,
+        "p99_microseconds": 53.0
+      },
+      "peak_memory_bytes": 1966071808,
+      "alignment": {
+        "records_with_unplaced": 0,
+        "components_unplaced": 0,
+        "records_share": 0.0,
+        "over_limit": false,
+        "example_record_ids": []
+      },
+      "failures": {
+        "records": 0,
+        "example_record_ids": []
+      },
+      "accuracy": {
+        "all": {
+          "records": 8,
+          "full_parses": 7,
+          "full_parse_accuracy": 0.875,
+          "tokens": 55,
+          "tokens_correct": 54,
+          "token_accuracy": 0.9818181818181818,
+          "overall": {
+            "label": "all",
+            "support": 37,
+            "true_positives": 35,
+            "false_positives": 1,
+            "false_negatives": 2,
+            "precision": 0.9722222222222222,
+            "recall": 0.9459459459459459,
+            "f1": 0.958904109589041
+          },
+          "labels": [
+            {
+              "label": "house",
+              "support": 0,
+              "true_positives": 0,
+              "false_positives": 0,
+              "false_negatives": 0,
+              "precision": null,
+              "recall": null,
+              "f1": null
+            },
+            {
+              "label": "category",
+              "support": 0,
+              "true_positives": 0,
+              "false_positives": 0,
+              "false_negatives": 0,
+              "precision": null,
+              "recall": null,
+              "f1": null
+            },
+            {
+              "label": "near",
+              "support": 0,
+              "true_positives": 0,
+              "false_positives": 0,
+              "false_negatives": 0,
+              "precision": null,
+              "recall": null,
+              "f1": null
+            },
+            {
+              "label": "house_number",
+              "support": 8,
+              "true_positives": 7,
+              "false_positives": 0,
+              "false_negatives": 1,
+              "precision": 1.0,
+              "recall": 0.875,
+              "f1": 0.9333333333333333
+            },
+            {
+              "label": "road",
+              "support": 7,
+              "true_positives": 7,
+              "false_positives": 0,
+              "false_negatives": 0,
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1": 1.0
+            },
+            {
+              "label": "unit",
+              "support": 2,
+              "true_positives": 1,
+              "false_positives": 1,
+              "false_negatives": 1,
+              "precision": 0.5,
+              "recall": 0.5,
+              "f1": 0.5
+            },
+            {
+              "label": "level",
+              "support": 0,
+              "true_positives": 0,
+              "false_positives": 0,
+              "false_negatives": 0,
+              "precision": null,
+              "recall": null,
+              "f1": null
+            },
+            {
+              "label": "staircase",
+              "support": 0,
+              "true_positives": 0,
+              "false_positives": 0,
+              "false_negatives": 0,
+              "precision": null,
+              "recall": null,
+              "f1": null
+            },
+            {
+              "label": "entrance",
+              "support": 0,
+              "true_positives": 0,
+              "false_positives": 0,
+              "false_negatives": 0,
+              "precision": null,
+              "recall": null,
+              "f1": null
+            },
+            {
+              "label": "po_box",
+              "support": 0,
+              "true_positives": 0,
+              "false_positives": 0,
+              "false_negatives": 0,
+              "precision": null,
+              "recall": null,
+              "f1": null
+            },
+            {
+              "label": "postcode",
+              "support": 6,
+              "true_positives": 6,
+              "false_positives": 0,
+              "false_negatives": 0,
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1": 1.0
+            },
+            {
+              "label": "suburb",
+              "support": 1,
+              "true_positives": 1,
+              "false_positives": 0,
+              "false_negatives": 0,
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1": 1.0
+            },
+            {
+              "label": "city_district",
+              "support": 0,
+              "true_positives": 0,
+              "false_positives": 0,
+              "false_negatives": 0,
+              "precision": null,
+              "recall": null,
+              "f1": null
+            },
+            {
+              "label": "city",
+              "support": 8,
+              "true_positives": 8,
+              "false_positives": 0,
+              "false_negatives": 0,
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1": 1.0
+            },
+            {
+              "label": "island",
+              "support": 0,
+              "true_positives": 0,
+              "false_positives": 0,
+              "false_negatives": 0,
+              "precision": null,
+              "recall": null,
+              "f1": null
+            },
+            {
+              "label": "state_district",
+              "support": 0,
+              "true_positives": 0,
+              "false_positives": 0,
+              "false_negatives": 0,
+              "precision": null,
+              "recall": null,
+              "f1": null
+            },
+            {
+              "label": "state",
+              "support": 4,
+              "true_positives": 4,
+              "false_positives": 0,
+              "false_negatives": 0,
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1": 1.0
+            },
+            {
+              "label": "country_region",
+              "support": 0,
+              "true_positives": 0,
+              "false_positives": 0,
+              "false_negatives": 0,
+              "precision": null,
+              "recall": null,
+              "f1": null
+            },
+            {
+              "label": "country",
+              "support": 1,
+              "true_positives": 1,
+              "false_positives": 0,
+              "false_negatives": 0,
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1": 1.0
+            },
+            {
+              "label": "world_region",
+              "support": 0,
+              "true_positives": 0,
+              "false_positives": 0,
+              "false_negatives": 0,
+              "precision": null,
+              "recall": null,
+              "f1": null
+            }
+          ]
+        },
+        "without_tie_filled": {
+          "records": 7,
+          "full_parses": 6,
+          "full_parse_accuracy": 0.8571428571428571,
+          "tokens": 50,
+          "tokens_correct": 49,
+          "token_accuracy": 0.98,
+          "overall": {
+            "label": "all",
+            "support": 33,
+            "true_positives": 31,
+            "false_positives": 1,
+            "false_negatives": 2,
+            "precision": 0.96875,
+            "recall": 0.9393939393939394,
+            "f1": 0.9538461538461539
+          },
+          "labels": [
+            {
+              "label": "house",
+              "support": 0,
+              "true_positives": 0,
+              "false_positives": 0,
+              "false_negatives": 0,
+              "precision": null,
+              "recall": null,
+              "f1": null
+            },
+            {
+              "label": "category",
+              "support": 0,
+              "true_positives": 0,
+              "false_positives": 0,
+              "false_negatives": 0,
+              "precision": null,
+              "recall": null,
+              "f1": null
+            },
+            {
+              "label": "near",
+              "support": 0,
+              "true_positives": 0,
+              "false_positives": 0,
+              "false_negatives": 0,
+              "precision": null,
+              "recall": null,
+              "f1": null
+            },
+            {
+              "label": "house_number",
+              "support": 7,
+              "true_positives": 6,
+              "false_positives": 0,
+              "false_negatives": 1,
+              "precision": 1.0,
+              "recall": 0.8571428571428571,
+              "f1": 0.9230769230769231
+            },
+            {
+              "label": "road",
+              "support": 6,
+              "true_positives": 6,
+              "false_positives": 0,
+              "false_negatives": 0,
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1": 1.0
+            },
+            {
+              "label": "unit",
+              "support": 2,
+              "true_positives": 1,
+              "false_positives": 1,
+              "false_negatives": 1,
+              "precision": 0.5,
+              "recall": 0.5,
+              "f1": 0.5
+            },
+            {
+              "label": "level",
+              "support": 0,
+              "true_positives": 0,
+              "false_positives": 0,
+              "false_negatives": 0,
+              "precision": null,
+              "recall": null,
+              "f1": null
+            },
+            {
+              "label": "staircase",
+              "support": 0,
+              "true_positives": 0,
+              "false_positives": 0,
+              "false_negatives": 0,
+              "precision": null,
+              "recall": null,
+              "f1": null
+            },
+            {
+              "label": "entrance",
+              "support": 0,
+              "true_positives": 0,
+              "false_positives": 0,
+              "false_negatives": 0,
+              "precision": null,
+              "recall": null,
+              "f1": null
+            },
+            {
+              "label": "po_box",
+              "support": 0,
+              "true_positives": 0,
+              "false_positives": 0,
+              "false_negatives": 0,
+              "precision": null,
+              "recall": null,
+              "f1": null
+            },
+            {
+              "label": "postcode",
+              "support": 6,
+              "true_positives": 6,
+              "false_positives": 0,
+              "false_negatives": 0,
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1": 1.0
+            },
+            {
+              "label": "suburb",
+              "support": 1,
+              "true_positives": 1,
+              "false_positives": 0,
+              "false_negatives": 0,
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1": 1.0
+            },
+            {
+              "label": "city_district",
+              "support": 0,
+              "true_positives": 0,
+              "false_positives": 0,
+              "false_negatives": 0,
+              "precision": null,
+              "recall": null,
+              "f1": null
+            },
+            {
+              "label": "city",
+              "support": 7,
+              "true_positives": 7,
+              "false_positives": 0,
+              "false_negatives": 0,
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1": 1.0
+            },
+            {
+              "label": "island",
+              "support": 0,
+              "true_positives": 0,
+              "false_positives": 0,
+              "false_negatives": 0,
+              "precision": null,
+              "recall": null,
+              "f1": null
+            },
+            {
+              "label": "state_district",
+              "support": 0,
+              "true_positives": 0,
+              "false_positives": 0,
+              "false_negatives": 0,
+              "precision": null,
+              "recall": null,
+              "f1": null
+            },
+            {
+              "label": "state",
+              "support": 3,
+              "true_positives": 3,
+              "false_positives": 0,
+              "false_negatives": 0,
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1": 1.0
+            },
+            {
+              "label": "country_region",
+              "support": 0,
+              "true_positives": 0,
+              "false_positives": 0,
+              "false_negatives": 0,
+              "precision": null,
+              "recall": null,
+              "f1": null
+            },
+            {
+              "label": "country",
+              "support": 1,
+              "true_positives": 1,
+              "false_positives": 0,
+              "false_negatives": 0,
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1": 1.0
+            },
+            {
+              "label": "world_region",
+              "support": 0,
+              "true_positives": 0,
+              "false_positives": 0,
+              "false_negatives": 0,
+              "precision": null,
+              "recall": null,
+              "f1": null
+            }
+          ]
+        }
+      },
+      "countries": [
+        {
+          "country": "US",
+          "records": 2,
+          "full_parse_accuracy": 0.5,
+          "token_accuracy": 0.9285714285714286,
+          "f1": 0.8571428571428571
+        },
+        {
+          "country": "DE",
+          "records": 1,
+          "full_parse_accuracy": 1.0,
+          "token_accuracy": 1.0,
+          "f1": 1.0
+        },
+        {
+          "country": "ES",
+          "records": 1,
+          "full_parse_accuracy": 1.0,
+          "token_accuracy": 1.0,
+          "f1": 1.0
+        },
+        {
+          "country": "FR",
+          "records": 1,
+          "full_parse_accuracy": 1.0,
+          "token_accuracy": 1.0,
+          "f1": 1.0
+        },
+        {
+          "country": "GB",
+          "records": 1,
+          "full_parse_accuracy": 1.0,
+          "token_accuracy": 1.0,
+          "f1": 1.0
+        },
+        {
+          "country": "JP",
+          "records": 1,
+          "full_parse_accuracy": 1.0,
+          "token_accuracy": 1.0,
+          "f1": 1.0
+        },
+        {
+          "country": "none",
+          "records": 1,
+          "full_parse_accuracy": 1.0,
+          "token_accuracy": 1.0,
+          "f1": 1.0
+        }
+      ]
+    },
+    {
+      "id": "libpostal-senzing",
+      "name": "Senzing model for libpostal",
+      "version": "v1.2.0",
+      "license": "Apache-2.0 (fixture).",
+      "files": [
+        {
+          "name": "parser.tar.gz",
+          "version": "v1.2.0"
+        }
+      ],
+      "size": {
+        "data_dir_bytes": 7000,
+        "parser_dir_bytes": 4000
+      },
+      "load": {
+        "first_run_seconds": 2.5,
+        "warm_seconds": 1.25
+      },
+      "speed": {
+        "records": 7,
+        "parse_seconds": 0.000289,
+        "records_per_second": 24221.453287197233,
+        "median_microseconds": 39.0,
+        "p99_microseconds": 53.0
+      },
+      "peak_memory_bytes": 1966071808,
+      "alignment": {
+        "records_with_unplaced": 1,
+        "components_unplaced": 1,
+        "records_share": 0.125,
+        "over_limit": true,
+        "example_record_ids": [
+          "xx-1"
+        ]
+      },
+      "failures": {
+        "records": 1,
+        "example_record_ids": [
+          "fr-1"
+        ]
+      },
+      "accuracy": {
+        "all": {
+          "records": 8,
+          "full_parses": 5,
+          "full_parse_accuracy": 0.625,
+          "tokens": 55,
+          "tokens_correct": 46,
+          "token_accuracy": 0.8363636363636363,
+          "overall": {
+            "label": "all",
+            "support": 37,
+            "true_positives": 30,
+            "false_positives": 3,
+            "false_negatives": 7,
+            "precision": 0.9090909090909091,
+            "recall": 0.8108108108108109,
+            "f1": 0.8571428571428571
+          },
+          "labels": [
+            {
+              "label": "house",
+              "support": 0,
+              "true_positives": 0,
+              "false_positives": 0,
+              "false_negatives": 0,
+              "precision": null,
+              "recall": null,
+              "f1": null
+            },
+            {
+              "label": "category",
+              "support": 0,
+              "true_positives": 0,
+              "false_positives": 0,
+              "false_negatives": 0,
+              "precision": null,
+              "recall": null,
+              "f1": null
+            },
+            {
+              "label": "near",
+              "support": 0,
+              "true_positives": 0,
+              "false_positives": 0,
+              "false_negatives": 0,
+              "precision": null,
+              "recall": null,
+              "f1": null
+            },
+            {
+              "label": "house_number",
+              "support": 8,
+              "true_positives": 7,
+              "false_positives": 0,
+              "false_negatives": 1,
+              "precision": 1.0,
+              "recall": 0.875,
+              "f1": 0.9333333333333333
+            },
+            {
+              "label": "road",
+              "support": 7,
+              "true_positives": 5,
+              "false_positives": 1,
+              "false_negatives": 2,
+              "precision": 0.8333333333333334,
+              "recall": 0.7142857142857143,
+              "f1": 0.7692307692307693
+            },
+            {
+              "label": "unit",
+              "support": 2,
+              "true_positives": 2,
+              "false_positives": 0,
+              "false_negatives": 0,
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1": 1.0
+            },
+            {
+              "label": "level",
+              "support": 0,
+              "true_positives": 0,
+              "false_positives": 0,
+              "false_negatives": 0,
+              "precision": null,
+              "recall": null,
+              "f1": null
+            },
+            {
+              "label": "staircase",
+              "support": 0,
+              "true_positives": 0,
+              "false_positives": 0,
+              "false_negatives": 0,
+              "precision": null,
+              "recall": null,
+              "f1": null
+            },
+            {
+              "label": "entrance",
+              "support": 0,
+              "true_positives": 0,
+              "false_positives": 0,
+              "false_negatives": 0,
+              "precision": null,
+              "recall": null,
+              "f1": null
+            },
+            {
+              "label": "po_box",
+              "support": 0,
+              "true_positives": 0,
+              "false_positives": 0,
+              "false_negatives": 0,
+              "precision": null,
+              "recall": null,
+              "f1": null
+            },
+            {
+              "label": "postcode",
+              "support": 6,
+              "true_positives": 5,
+              "false_positives": 0,
+              "false_negatives": 1,
+              "precision": 1.0,
+              "recall": 0.8333333333333334,
+              "f1": 0.9090909090909091
+            },
+            {
+              "label": "suburb",
+              "support": 1,
+              "true_positives": 1,
+              "false_positives": 0,
+              "false_negatives": 0,
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1": 1.0
+            },
+            {
+              "label": "city_district",
+              "support": 0,
+              "true_positives": 0,
+              "false_positives": 0,
+              "false_negatives": 0,
+              "precision": null,
+              "recall": null,
+              "f1": null
+            },
+            {
+              "label": "city",
+              "support": 8,
+              "true_positives": 6,
+              "false_positives": 1,
+              "false_negatives": 2,
+              "precision": 0.8571428571428571,
+              "recall": 0.75,
+              "f1": 0.8
+            },
+            {
+              "label": "island",
+              "support": 0,
+              "true_positives": 0,
+              "false_positives": 0,
+              "false_negatives": 0,
+              "precision": null,
+              "recall": null,
+              "f1": null
+            },
+            {
+              "label": "state_district",
+              "support": 0,
+              "true_positives": 0,
+              "false_positives": 0,
+              "false_negatives": 0,
+              "precision": null,
+              "recall": null,
+              "f1": null
+            },
+            {
+              "label": "state",
+              "support": 4,
+              "true_positives": 3,
+              "false_positives": 1,
+              "false_negatives": 1,
+              "precision": 0.75,
+              "recall": 0.75,
+              "f1": 0.75
+            },
+            {
+              "label": "country_region",
+              "support": 0,
+              "true_positives": 0,
+              "false_positives": 0,
+              "false_negatives": 0,
+              "precision": null,
+              "recall": null,
+              "f1": null
+            },
+            {
+              "label": "country",
+              "support": 1,
+              "true_positives": 1,
+              "false_positives": 0,
+              "false_negatives": 0,
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1": 1.0
+            },
+            {
+              "label": "world_region",
+              "support": 0,
+              "true_positives": 0,
+              "false_positives": 0,
+              "false_negatives": 0,
+              "precision": null,
+              "recall": null,
+              "f1": null
+            }
+          ]
+        },
+        "without_tie_filled": {
+          "records": 7,
+          "full_parses": 5,
+          "full_parse_accuracy": 0.7142857142857143,
+          "tokens": 50,
+          "tokens_correct": 43,
+          "token_accuracy": 0.86,
+          "overall": {
+            "label": "all",
+            "support": 33,
+            "true_positives": 28,
+            "false_positives": 1,
+            "false_negatives": 5,
+            "precision": 0.9655172413793104,
+            "recall": 0.8484848484848485,
+            "f1": 0.9032258064516129
+          },
+          "labels": [
+            {
+              "label": "house",
+              "support": 0,
+              "true_positives": 0,
+              "false_positives": 0,
+              "false_negatives": 0,
+              "precision": null,
+              "recall": null,
+              "f1": null
+            },
+            {
+              "label": "category",
+              "support": 0,
+              "true_positives": 0,
+              "false_positives": 0,
+              "false_negatives": 0,
+              "precision": null,
+              "recall": null,
+              "f1": null
+            },
+            {
+              "label": "near",
+              "support": 0,
+              "true_positives": 0,
+              "false_positives": 0,
+              "false_negatives": 0,
+              "precision": null,
+              "recall": null,
+              "f1": null
+            },
+            {
+              "label": "house_number",
+              "support": 7,
+              "true_positives": 6,
+              "false_positives": 0,
+              "false_negatives": 1,
+              "precision": 1.0,
+              "recall": 0.8571428571428571,
+              "f1": 0.9230769230769231
+            },
+            {
+              "label": "road",
+              "support": 6,
+              "true_positives": 4,
+              "false_positives": 1,
+              "false_negatives": 2,
+              "precision": 0.8,
+              "recall": 0.6666666666666666,
+              "f1": 0.7272727272727273
+            },
+            {
+              "label": "unit",
+              "support": 2,
+              "true_positives": 2,
+              "false_positives": 0,
+              "false_negatives": 0,
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1": 1.0
+            },
+            {
+              "label": "level",
+              "support": 0,
+              "true_positives": 0,
+              "false_positives": 0,
+              "false_negatives": 0,
+              "precision": null,
+              "recall": null,
+              "f1": null
+            },
+            {
+              "label": "staircase",
+              "support": 0,
+              "true_positives": 0,
+              "false_positives": 0,
+              "false_negatives": 0,
+              "precision": null,
+              "recall": null,
+              "f1": null
+            },
+            {
+              "label": "entrance",
+              "support": 0,
+              "true_positives": 0,
+              "false_positives": 0,
+              "false_negatives": 0,
+              "precision": null,
+              "recall": null,
+              "f1": null
+            },
+            {
+              "label": "po_box",
+              "support": 0,
+              "true_positives": 0,
+              "false_positives": 0,
+              "false_negatives": 0,
+              "precision": null,
+              "recall": null,
+              "f1": null
+            },
+            {
+              "label": "postcode",
+              "support": 6,
+              "true_positives": 5,
+              "false_positives": 0,
+              "false_negatives": 1,
+              "precision": 1.0,
+              "recall": 0.8333333333333334,
+              "f1": 0.9090909090909091
+            },
+            {
+              "label": "suburb",
+              "support": 1,
+              "true_positives": 1,
+              "false_positives": 0,
+              "false_negatives": 0,
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1": 1.0
+            },
+            {
+              "label": "city_district",
+              "support": 0,
+              "true_positives": 0,
+              "false_positives": 0,
+              "false_negatives": 0,
+              "precision": null,
+              "recall": null,
+              "f1": null
+            },
+            {
+              "label": "city",
+              "support": 7,
+              "true_positives": 6,
+              "false_positives": 0,
+              "false_negatives": 1,
+              "precision": 1.0,
+              "recall": 0.8571428571428571,
+              "f1": 0.9230769230769231
+            },
+            {
+              "label": "island",
+              "support": 0,
+              "true_positives": 0,
+              "false_positives": 0,
+              "false_negatives": 0,
+              "precision": null,
+              "recall": null,
+              "f1": null
+            },
+            {
+              "label": "state_district",
+              "support": 0,
+              "true_positives": 0,
+              "false_positives": 0,
+              "false_negatives": 0,
+              "precision": null,
+              "recall": null,
+              "f1": null
+            },
+            {
+              "label": "state",
+              "support": 3,
+              "true_positives": 3,
+              "false_positives": 0,
+              "false_negatives": 0,
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1": 1.0
+            },
+            {
+              "label": "country_region",
+              "support": 0,
+              "true_positives": 0,
+              "false_positives": 0,
+              "false_negatives": 0,
+              "precision": null,
+              "recall": null,
+              "f1": null
+            },
+            {
+              "label": "country",
+              "support": 1,
+              "true_positives": 1,
+              "false_positives": 0,
+              "false_negatives": 0,
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1": 1.0
+            },
+            {
+              "label": "world_region",
+              "support": 0,
+              "true_positives": 0,
+              "false_positives": 0,
+              "false_negatives": 0,
+              "precision": null,
+              "recall": null,
+              "f1": null
+            }
+          ]
+        }
+      },
+      "countries": [
+        {
+          "country": "US",
+          "records": 2,
+          "full_parse_accuracy": 1.0,
+          "token_accuracy": 1.0,
+          "f1": 1.0
+        },
+        {
+          "country": "DE",
+          "records": 1,
+          "full_parse_accuracy": 1.0,
+          "token_accuracy": 1.0,
+          "f1": 1.0
+        },
+        {
+          "country": "ES",
+          "records": 1,
+          "full_parse_accuracy": 0.0,
+          "token_accuracy": 0.6,
+          "f1": 0.5
+        },
+        {
+          "country": "FR",
+          "records": 1,
+          "full_parse_accuracy": 0.0,
+          "token_accuracy": 0.0,
+          "f1": 0.0
+        },
+        {
+          "country": "GB",
+          "records": 1,
+          "full_parse_accuracy": 1.0,
+          "token_accuracy": 1.0,
+          "f1": 1.0
+        },
+        {
+          "country": "JP",
+          "records": 1,
+          "full_parse_accuracy": 1.0,
+          "token_accuracy": 1.0,
+          "f1": 1.0
+        },
+        {
+          "country": "none",
+          "records": 1,
+          "full_parse_accuracy": 0.0,
+          "token_accuracy": 0.6666666666666666,
+          "f1": 0.6666666666666666
+        }
+      ]
+    }
+  ]
+}

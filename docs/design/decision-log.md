@@ -46,7 +46,9 @@ Decision:
 - **Lining up libpostal's output.** libpostal returns each part as normalized
   text. Parts are matched left to right against `raw`, comparing text after
   NFKC and full case folding, so libpostal's own normalization is not counted
-  as an error. A part that cannot be placed counts as a false positive for its
+  as an error. Two characters that are both punctuation or symbols (neither
+  letters, digits nor whitespace) also match each other, since libpostal
+  rewrites those one for one (`’` → `'`, `–` → `-`) before parsing. A part that cannot be placed counts as a false positive for its
   label and makes its record wrong. Reports give the number of such records
   and up to ten example record IDs (IDs only, never address text). If more
   than 1% of a set's records have such a part, the report says so, and the
