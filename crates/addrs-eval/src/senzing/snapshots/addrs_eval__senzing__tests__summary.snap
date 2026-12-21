@@ -1,0 +1,5 @@
+---
+source: crates/addrs-eval/src/senzing/tests.rs
+expression: summary.to_string()
+---
+senzing-test 1: 14 read, 8 written, 6 excluded (2 label_not_found, 1 labels_overlap, 1 ambiguous, 2 invalid_field), 1 tie_filled, 8 countries

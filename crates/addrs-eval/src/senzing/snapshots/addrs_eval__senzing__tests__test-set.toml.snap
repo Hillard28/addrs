@@ -1,0 +1,59 @@
+---
+source: crates/addrs-eval/src/senzing/tests.rs
+expression: "set_record.render().expect(\"renders\")"
+---
+format = 1
+id = "senzing-test"
+version = 1
+label_set = 1
+tool = "addrs-eval 0.0.0"
+publishable = false
+
+[input]
+eval_set = "senzing-test"
+file = "senzing-test/test_data.csv"
+source_version = "v1.2.0"
+size = 1493
+sha256 = "08c8a85a97ae94aee81c885dceb7d8eca700b09c208d6dab9823b3dda65f9c44"
+license = "MIT OR Apache-2.0 (made-up fixture rows)."
+
+[output]
+file = "records.zstd.parquet"
+size = 0
+sha256 = "<checked above>"
+
+[counts]
+read = 14
+written = 8
+tie_filled = 1
+countries = 8
+
+[counts.excluded]
+label_not_found = 2
+labels_overlap = 1
+ambiguous = 1
+invalid_field = 2
+
+[[excluded]]
+record_id = "5"
+reason = "label_not_found"
+
+[[excluded]]
+record_id = "6"
+reason = "labels_overlap"
+
+[[excluded]]
+record_id = "7"
+reason = "ambiguous"
+
+[[excluded]]
+record_id = "8"
+reason = "invalid_field"
+
+[[excluded]]
+record_id = "10"
+reason = "label_not_found"
+
+[[excluded]]
+record_id = "14"
+reason = "invalid_field"

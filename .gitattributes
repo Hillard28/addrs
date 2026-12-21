@@ -4,3 +4,6 @@ testdata/adopt/raw/** -text
 # Rewritten by `cargo xtask fetch-eval-data --pin` with LF line endings; a
 # test checks it round-trips byte-for-byte.
 configs/eval-data.toml text eol=lf
+# addrs-eval fixtures: test_data.csv is checked against the size and SHA-256
+# in eval-data.toml, and snapshots record both.
+testdata/eval/** -text

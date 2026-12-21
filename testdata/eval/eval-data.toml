@@ -1,0 +1,20 @@
+# Fixture for addrs-eval: stands in for configs/eval-data.toml. The rows in
+# senzing-test/test_data.csv are made up, in the Senzing test set's columns;
+# none comes from the real file. sha256 and size match that fixture.
+
+format = 1
+
+[[set]]
+id = "senzing-test"
+name = "Senzing test set (made-up fixture)"
+homepage = "https://github.com/Senzing/libpostal-data"
+version = "v1.2.0"
+license = "MIT OR Apache-2.0 (made-up fixture rows)."
+
+[[set.file]]
+name = "test_data.csv"
+version = "v1.2.0"
+url = "https://example.invalid/test_data.csv"
+sha256 = "08c8a85a97ae94aee81c885dceb7d8eca700b09c208d6dab9823b3dda65f9c44"
+size = 1493
+retrieved = 2026-12-20

@@ -9,11 +9,17 @@ license = "MIT OR Apache-2.0"
 repository = "https://github.com/Hillard28/addrs"
 
 [workspace.dependencies]
+addrs-core = { path = "crates/addrs-core", version = "0.0.0" }
 anyhow = "1.0.105"
+# Arrow and Parquet: the record format of test sets and training data
+# (docs/spec/test-sets.md). Default features off; each crate turns on only
+# what it needs.
+arrow = { version = "60.2.0", default-features = false }
 # Burn 0.22.1, the version docs/design/plan.md was checked against. Pinned
 # exactly: Burn is before 1.0 and its API changes between minor releases.
 burn = { version = "=0.22.1", default-features = false }
 clap = { version = "4.6.10", features = ["derive", "env"] }
+csv = "1.4.0"
 dotenvy = "0.15.7"
 # DuckDB 2.0.1 (crate version 1.MAJOR_MINOR_PATCH). Pinned exactly so the
 # extension's C API bindings change only when we choose to upgrade.
@@ -27,6 +33,7 @@ icu_normalizer = "2.4.0"
 icu_provider = "2.4.0"
 icu_segmenter = { version = "=2.4.0", default-features = false }
 insta = "1.49.0"
+parquet = { version = "60.2.0", default-features = false }
 postcard = { version = "1.2.0", default-features = false }
 proptest = "1.12.0"
 rayon = "1.12.0"
