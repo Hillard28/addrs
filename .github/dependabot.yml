@@ -43,6 +43,55 @@ updates:
       # `cuda` feature of addrs-neural. CI does not build that feature, so a
       # bump would pass CI and still break it. Lift with the next Burn upgrade.
       - dependency-name: llvm-sys
+      # A DuckDB minor upgrade moves the Rust crate, the extension-ci-tools
+      # branch and the test runner together, by hand (decision log). The crate
+      # puts the DuckDB version into its own minor (1.20001.0 is DuckDB
+      # 2.0.1), so a semver-minor ignore would block DuckDB patches too: the
+      # range below lets 2.0.x through. Raise it with each DuckDB minor.
+      - dependency-name: duckdb
+        versions: [">=1.20100.0"]
+    commit-message:
+      prefix: chore
+      include: scope
+
+  # crates/addrs-duckdb/extension-ci-tools. It follows the branch set in
+  # .gitmodules (v2.0-cyanoptera): Dependabot moves the pinned commit to the
+  # tip of that branch and never changes the branch itself.
+  - package-ecosystem: gitsubmodule
+    directory: /
+    schedule:
+      interval: weekly
+      day: monday
+    cooldown:
+      default-days: 7
+    groups:
+      gitsubmodule:
+        patterns: ["*"]
+    commit-message:
+      prefix: chore
+      include: scope
+
+  # The DuckDB extension's test tools: pyproject.toml and uv.lock.
+  - package-ecosystem: uv
+    directory: /crates/addrs-duckdb
+    schedule:
+      interval: weekly
+      day: monday
+    cooldown:
+      default-days: 7
+    groups:
+      uv:
+        patterns: ["*"]
+    ignore:
+      # The DuckDB the SQLLogicTests run against moves to a new minor together
+      # with the Rust crate (see the cargo entry); patches still come through.
+      - dependency-name: duckdb
+        update-types:
+          - version-update:semver-major
+          - version-update:semver-minor
+      # Pinned to the commit extension-ci-tools installs; it moves with the
+      # submodule, not with the runner's own repository.
+      - dependency-name: duckdb-sqllogictest
     commit-message:
       prefix: chore
       include: scope
