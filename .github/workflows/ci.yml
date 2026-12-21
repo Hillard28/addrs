@@ -18,7 +18,8 @@ env:
   CARGO_INCREMENTAL: 0
 
 # Job names are stable so branch protection on `main` can require them:
-# fmt, deny, clippy / {linux,macos,windows}, test / {linux,macos,windows}.
+# fmt, deny, clippy / {linux,macos,windows}, test / {linux,macos,windows},
+# cuda / linux.
 jobs:
   fmt:
     name: fmt
@@ -57,6 +58,9 @@ jobs:
           components: clippy
       - uses: Swatinem/rust-cache@d1527c8f67ef9af357290475d4af4b0fab8f12e0 # v2.9.3
       - run: cargo clippy --workspace --all-targets --locked -- -D warnings
+      # Training in addrs-neural (autodiff and Adam, CPU only). Off by default,
+      # so the workspace run above does not compile it.
+      - run: cargo clippy -p addrs-neural --all-targets --features train --locked -- -D warnings
 
   test:
     name: test / ${{ matrix.name }}
@@ -78,5 +82,42 @@ jobs:
         with:
           tool: cargo-nextest
       - run: cargo nextest run --workspace --locked
+      - run: cargo nextest run -p addrs-neural --features train --locked
       # nextest does not run doctests.
       - run: cargo test --workspace --doc --locked
+
+  # The CUDA backend of addrs-neural. Compiling it needs no GPU and no CUDA
+  # toolkit (CUDA is loaded at run time), and its tests run on the CPU backend;
+  # building them also checks that the bundled LLVM links. Linux only: training
+  # runs on the Linux development machine. Policy: docs/design/decision-log.md
+  # ("CI checks the train and cuda features of addrs-neural").
+  cuda:
+    name: cuda / linux
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: dtolnay/rust-toolchain@e3de266d830a87de7ef0d2a8fd0427848d6e58f1 # stable
+        with:
+          toolchain: stable
+          components: clippy
+      - uses: Swatinem/rust-cache@d1527c8f67ef9af357290475d4af4b0fab8f12e0 # v2.9.3
+      # tracel-llvm-bundler (a build dependency of cubecl-cuda) downloads a
+      # prebuilt LLVM archive (~44 MB) into ~/.cache/tracel and unpacks it into
+      # ~/.local/share/tracel. Keep the archive between runs, keyed by the
+      # bundler version in Cargo.lock.
+      - name: LLVM bundle version
+        id: llvm
+        shell: bash
+        run: |
+          version=$(grep -A1 '^name = "tracel-llvm-bundler"$' Cargo.lock | sed -n 's/^version = "\(.*\)"$/\1/p')
+          test -n "$version"
+          echo "version=$version" >> "$GITHUB_OUTPUT"
+      - uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: ~/.cache/tracel
+          key: tracel-llvm-${{ runner.os }}-${{ runner.arch }}-${{ steps.llvm.outputs.version }}
+      - uses: taiki-e/install-action@8ec25d6ca4de8cb6c8261af8377a9b9bab4fa112 # v2.91.5
+        with:
+          tool: cargo-nextest
+      - run: cargo clippy -p addrs-neural --all-targets --features cuda --locked -- -D warnings
+      - run: cargo nextest run -p addrs-neural --features cuda --locked
