@@ -346,6 +346,7 @@ url = "https://example.org/f.csv"
         ("format = 1", "format = 2", "format"),
         ("id = \"a\"", "id = \"A\"", "id must be"),
         ("id = \"a\"", "id = \"downloads\"", "reserved"),
+        ("id = \"a\"", "id = \"test-sets\"", "reserved"),
         ("name = \"f.csv\"", "name = \"../f.csv\"", "plain file name"),
         ("name = \"f.csv\"", "name = \"..\"", "plain file name"),
         ("url = \"https", "url = \"http", "https://"),

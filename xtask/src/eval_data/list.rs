@@ -30,7 +30,7 @@ pub const HEADER: &str = "\
 ";
 
 /// Set ids that would collide with the eval directory's own entries.
-const RESERVED_IDS: &[&str] = &["downloads"];
+const RESERVED_IDS: &[&str] = &["downloads", "test-sets"];
 
 #[derive(Debug, Clone, PartialEq, Eq, Deserialize, Serialize)]
 #[serde(deny_unknown_fields)]
