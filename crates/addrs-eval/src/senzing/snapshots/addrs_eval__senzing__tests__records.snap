@@ -1,0 +1,50 @@
+---
+source: crates/addrs-eval/src/senzing/tests.rs
+expression: render(&records)
+---
+1 [US] origin=osm flags=[]
+  raw: "12 Quillon Lane, Marrowfield, OR 41205"
+  house_number    0..2  "12"
+  road            3..15 "Quillon Lane"
+  city           17..28 "Marrowfield"
+  state          30..32 "OR"
+  postcode       33..38 "41205"
+2 [ES] origin=osm flags=["tie_filled"]
+  raw: "Calle Ficticia 3, 28999 Villanueva Villanueva"
+  road            0..14 "Calle Ficticia"
+  house_number   15..16 "3"
+  postcode       18..23 "28999"
+  city           24..34 "Villanueva"
+  state          35..45 "Villanueva"
+3 [GB] origin=osm flags=[]
+  raw: "Bramblecote House, 5 Tern Road, Bramblecote"
+  house           0..17 "Bramblecote House"
+  house_number   19..20 "5"
+  road           21..30 "Tern Road"
+  city           32..43 "Bramblecote"
+4 [JP] origin=osm flags=[]
+  raw: "東京都架空区1丁目2番3号"
+  state           0..3  "東京都"
+  city_district   3..6  "架空区"
+  house_number    6..13 "1丁目2番3号"
+9 [TR] origin=osm flags=[]
+  raw: "İnönü Sokağı 4, İzdere"
+  road            0..12 "İnönü Sokağı"
+  house_number   13..14 "4"
+  city           16..22 "İzdere"
+11 [FR] origin=osm flags=[]
+  raw: "Rue Rene\u{301} 9, Lyonnet"
+  road            0..9  "Rue Rene\u{301}"
+  house_number   10..11 "9"
+  city           13..20 "Lyonnet"
+12 [DE] origin=Libpostal-bug flags=[]
+  raw: "Cafés near \"Kleine Mühle\" Vorstadt"
+  category        0..5  "Cafés"
+  near            6..10 "near"
+  house          12..24 "Kleine Mühle"
+  suburb         26..34 "Vorstadt"
+13 [GR] origin=osm flags=[]
+  raw: "ΟΔΟΣ ΦΑΝΤΑΣΙΑΣ 10, ΠΟΥΘΕΝΑ"
+  road            0..14 "ΟΔΟΣ ΦΑΝΤΑΣΙΑΣ"
+  house_number   15..17 "10"
+  city           19..26 "ΠΟΥΘΕΝΑ"

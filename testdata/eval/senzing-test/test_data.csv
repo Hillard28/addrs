@@ -1,0 +1,15 @@
+record_id,full_address,house,house_number,road,po_box,unit,level,staircase,suburb,city_district,city,state_district,state,postcode,country,world_region,category,near,country_code,source
+1,"12 Quillon Lane, Marrowfield, OR 41205",,12,quillon lane,,,,,,,marrowfield,,or,41205,,,,,us,osm
+2,"Calle Ficticia 3, 28999 Villanueva Villanueva",,3,calle ficticia,,,,,,,villanueva,,villanueva,28999,,,,,es,osm
+3,"Bramblecote House, 5 Tern Road, Bramblecote",bramblecote house,5,tern road,,,,,,,bramblecote,,,,,,,,gb,osm
+4,東京都架空区1丁目2番3号,,1丁目2番3号,,,,,,,架空区,,,東京都,,,,,,jp,osm
+5,"Café Imaginaire, 8 Rue Fictive, Nulleville",cafe imaginaire,8,rue fictive,,,,,,,nulleville,,,,,,,,fr,osm
+6,"Выдуманная улица 1, Нигдеград",,1,выдуманная улица,,,1,,,,нигдеград,,,,,,,,ru,osm
+7,"7 Elm Row 7, Flat 7, Ashby Parva",,7,elm row,,7,,,,,ashby parva,,,,,,,,gb,libpostal
+8,"1 Nowhere Plaza, Faketown",,1,nowhere plaza,,,,,,,faketown,,,,,,,,usa,osm
+9,"İnönü Sokağı 4, İzdere",,4,i̇nönü sokağı,,,,,,,i̇zdere,,,,,,,,tr,osm
+10,"Rue René 9, Lyonnet",,9,rue rene,,,,,,,lyonnet,,,,,,,,fr,osm
+11,"Rue René 9, Lyonnet",,9,rue rené,,,,,,,lyonnet,,,,,,,,fr,osm
+12,"Cafés near ""Kleine Mühle"" Vorstadt",kleine mühle,,,,,,,vorstadt,,,,,,,,cafés,near,de,Libpostal-bug
+13,"ΟΔΟΣ ΦΑΝΤΑΣΙΑΣ 10, ΠΟΥΘΕΝΑ",,10,οδος φαντασιας,,,,,,,πουθενα,,,,,,,,gr,osm
+14,Somewhere,,,,,,,,,,,,,,,,,,us,osm
