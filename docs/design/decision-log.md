@@ -17,6 +17,72 @@ Affects: plan sections, specs, crates or issues it touches.
 
 <!-- Entries go below this line. -->
 
+## 2026-12-21 — Shared record format: parts as a list, line-based OpenAddresses IDs, every dataset a record draws on checked by profile builds
+
+Context: #59 asked for the one Parquet format every address source is
+converted into, the GeoNames tables, the ingest work layout and the
+rejection report, before any ingest code. The plan's "Shared record format"
+row lists the fields but not their types, how repeated labels and names in
+several languages are held, or the licensing of values that enrich adds
+from another dataset. Samples of the adopted data (OpenAddresses
+2026-12-14, Overture addresses 2026-11-18.0, GeoNames 2026-12-16) shaped
+the details.
+
+Decision (full text in [the record spec](../spec/records.md)):
+
+- **Provenance columns on every table.** `dataset` (the adopted dataset as
+  `<pipeline>/<product>/<version>`), `file` (the raw data file, so
+  `sources.toml` notices such as Royal Mail's follow their rows),
+  `license` (an SPDX expression, never a default) and `record_id`.
+  Address records add `upstream_source`, null exactly for fixed-license
+  datasets: the OpenAddresses `source_name`, or the `dataset` of the
+  Overture record's whole-record `sources[]` entry. The two are the same
+  string for OpenAddresses-delivered Overture records.
+- **Address parts** are one list of `{label, value, language}`. Each pair
+  of label and language appears once per record; names in other languages
+  are extra parts with a language tag. Values are stored as the source
+  gives them; normalize cleans them. There is no record-level language.
+- **Points** are `lon`/`lat` doubles (WGS 84), nullable together.
+- **Datasets a record draws on.** A record draws on its own dataset and,
+  once enriched, `admin_dataset`, each with its license. A profile build
+  checks every one of them: a record whose own license is outside the
+  allowlist is not selected, and admin values outside it are not used.
+  Overture divisions are ODbL and OSM-derived, so `permissive` records keep
+  only their own admin parts. #72 sets the allowlists only.
+- **OpenAddresses record IDs** are the GeoJSON file's path inside the
+  collection plus the 1-based line number. OpenAddresses' own `id` and
+  `hash` are kept as columns when present.
+- **GeoNames tables.** `postcodes` (CA, GB and NL from the `_full` files
+  only), `countries` (from `countryInfo.txt`, with the postal code formats
+  and languages), `places` (feature classes A and P, the island codes of
+  class T, and L.RGN) and `place_names` (real language codes and `abbr`,
+  with GeoNames' preferred, short, colloquial and historic flags).
+  Language tags use ISO 639-1 where one exists, as the dictionaries do.
+- **Work layout.** `$ADDRS_WORK_DIR/ingest/<pipeline>/<product>/<version>/
+  <table>/part-NNNNN.zstd.parquet`, ZSTD level 3 for every intermediate
+  stage, and `rejections.toml` beside the tables: counts per table, per
+  upstream source (every source seen) and per reason, sources dropped as
+  duplicates named with the dataset kept, no address text.
+
+Reason: one list of parts handles repeated labels and languages without
+twenty nullable columns per language, and matches the test sets' spans.
+OpenAddresses' `id` and `hash` repeat within a source (in
+`za/wc/george-addresses-city.geojson`, 22,596 distinct `id` values and
+39,891 distinct `hash` values across 39,894 features), so neither can be
+the record ID. Admin names from an ODbL dataset would otherwise put
+OSM-derived text into `permissive` records; checking every dataset a
+record draws on keeps that decision in one rule rather than in each stage.
+The postal code formats live in the gazetteer's `countryInfo.txt`, not in
+the postal-code files, so that table belongs to the gazetteer ingest. The
+kept GeoNames features (about 5.98 million of 13.5 million) are the ones
+that address labels name; island and region codes give `island`,
+`country_region` and `world_region` some examples.
+
+Affects: [records.md](../spec/records.md) (new),
+[data-layout.md](../spec/data-layout.md) (pointer to the ingest layout),
+[plan.md](plan.md) (licensing rule 2; "Data pipeline" → Shared record
+format and Compression); #30, #62, #69, #72, #79, #81, #82, #84, #88, #89.
+
 ## 2026-12-21 — Dictionary schema: NFC lowercase text, ambiguity across a language, libpostal's name lists dropped
 
 Context: #58 asked for the dictionary schema before any dictionary code, so
