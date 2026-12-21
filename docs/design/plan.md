@@ -312,9 +312,9 @@ Confirmed after the first baselines; numbers, floors and reasons in the [decisio
 
 1. Full-parse accuracy at least 1 point higher than libpostal’s default model on the geographic hold-out and on Senzing’s set (Senzing’s set: at least 86.57%). libpostal is measured on the geographic hold-out once it exists (Phase 2), with the same scoring. Senzing’s model (92.58%) is a reported stretch goal, not a v1.0 blocker.
 2. No country more than 1 point worse than libpostal’s default model in full-parse accuracy, among countries with at least 200 test addresses (11 countries on Senzing’s set).
-3. At least libpostal’s single-thread speed (28,949 records per second on Senzing’s set), and on 16 threads, one per physical core, at least 12× our own single-thread speed (the two CCDs have different caches, so scaling may be uneven).
+3. At least libpostal’s single-thread speed (29,917 records per second on Senzing’s set in the baseline run; compared within one run), and on 16 threads, one per physical core, at least 12× our own single-thread speed (the two CCDs have different caches, so scaling may be uneven).
 4. Whole model bundle under 25% of libpostal’s default-model data folder (1.98 GB): under 495 MB.
-5. Model loads in under 1 second, warm (libpostal: 1.36 s); a cold number comes from #41.
+5. Model loads in under 1 second, warm (libpostal: 1.41 s); a cold number comes from #41.
 6. Peak memory under 660 MB, a third of libpostal’s 1.98 GB, measured the same way (`VmHWM` of one process parsing Senzing’s set). Memory shared across processes is reported, not targeted.
 
 ### Quality gates

@@ -1,0 +1,2233 @@
+{
+  "format": 1,
+  "tool": "addrs-eval 0.0.0",
+  "test_set": {
+    "id": "senzing-test",
+    "version": 1,
+    "label_set": 1,
+    "license": "Apache-2.0 (repository license); addresses derived from OpenStreetMap.",
+    "records": 12755,
+    "excluded": {
+      "label_not_found": 101,
+      "labels_overlap": 12
+    },
+    "tie_filled": 66
+  },
+  "libpostal": "libpostal 1.1.4 (built from master, commit 25099c506612b34b23b1bfe286ca6321fcf06f35)",
+  "models": [
+    {
+      "id": "libpostal-default",
+      "name": "libpostal default model",
+      "version": "v1.0.0",
+      "license": "No license stated for the model files. Code: MIT (libpostal repository). Training data: ODbL and CC-BY (v1.0.0 release notes).",
+      "files": [
+        {
+          "name": "libpostal_data.tar.gz",
+          "version": "v1.0.0"
+        },
+        {
+          "name": "parser.tar.gz",
+          "version": "v1.0.0"
+        },
+        {
+          "name": "language_classifier.tar.gz",
+          "version": "v1.0.0"
+        }
+      ],
+      "size": {
+        "data_dir_bytes": 1979250174,
+        "parser_dir_bytes": 1872722323
+      },
+      "load": {
+        "first_run_seconds": 1.366066795,
+        "warm_seconds": 1.414523643
+      },
+      "speed": {
+        "records": 12755,
+        "parse_seconds": 0.426349216,
+        "records_per_second": 29916.790089746526,
+        "median_microseconds": 31.769,
+        "p99_microseconds": 71.16
+      },
+      "peak_memory_bytes": 1975894016,
+      "alignment": {
+        "records_with_unplaced": 0,
+        "components_unplaced": 0,
+        "records_share": 0.0,
+        "over_limit": false,
+        "example_record_ids": []
+      },
+      "failures": {
+        "records": 0,
+        "example_record_ids": []
+      },
+      "accuracy": {
+        "all": {
+          "records": 12755,
+          "full_parses": 10914,
+          "full_parse_accuracy": 0.8556644453155625,
+          "tokens": 76183,
+          "tokens_correct": 72372,
+          "token_accuracy": 0.9499757163671685,
+          "overall": {
+            "label": "all",
+            "support": 55377,
+            "true_positives": 51757,
+            "false_positives": 2772,
+            "false_negatives": 3620,
+            "precision": 0.9491646646738433,
+            "recall": 0.9346299005002077,
+            "f1": 0.9418412097610686
+          },
+          "labels": [
+            {
+              "label": "house",
+              "support": 81,
+              "true_positives": 57,
+              "false_positives": 205,
+              "false_negatives": 24,
+              "precision": 0.21755725190839695,
+              "recall": 0.7037037037037037,
+              "f1": 0.3323615160349854
+            },
+            {
+              "label": "category",
+              "support": 2,
+              "true_positives": 2,
+              "false_positives": 0,
+              "false_negatives": 0,
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1": 1.0
+            },
+            {
+              "label": "near",
+              "support": 2,
+              "true_positives": 2,
+              "false_positives": 0,
+              "false_negatives": 0,
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1": 1.0
+            },
+            {
+              "label": "house_number",
+              "support": 12698,
+              "true_positives": 12257,
+              "false_positives": 354,
+              "false_negatives": 441,
+              "precision": 0.9719292680992784,
+              "recall": 0.9652701212789415,
+              "f1": 0.968588249239401
+            },
+            {
+              "label": "road",
+              "support": 12688,
+              "true_positives": 11866,
+              "false_positives": 1024,
+              "false_negatives": 822,
+              "precision": 0.9205585725368503,
+              "recall": 0.9352143757881463,
+              "f1": 0.92782860270545
+            },
+            {
+              "label": "unit",
+              "support": 230,
+              "true_positives": 31,
+              "false_positives": 9,
+              "false_negatives": 199,
+              "precision": 0.775,
+              "recall": 0.13478260869565217,
+              "f1": 0.22962962962962963
+            },
+            {
+              "label": "level",
+              "support": 293,
+              "true_positives": 13,
+              "false_positives": 10,
+              "false_negatives": 280,
+              "precision": 0.5652173913043478,
+              "recall": 0.04436860068259386,
+              "f1": 0.08227848101265822
+            },
+            {
+              "label": "staircase",
+              "support": 2,
+              "true_positives": 1,
+              "false_positives": 0,
+              "false_negatives": 1,
+              "precision": 1.0,
+              "recall": 0.5,
+              "f1": 0.6666666666666666
+            },
+            {
+              "label": "entrance",
+              "support": 0,
+              "true_positives": 0,
+              "false_positives": 0,
+              "false_negatives": 0,
+              "precision": null,
+              "recall": null,
+              "f1": null
+            },
+            {
+              "label": "po_box",
+              "support": 2,
+              "true_positives": 2,
+              "false_positives": 0,
+              "false_negatives": 0,
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1": 1.0
+            },
+            {
+              "label": "postcode",
+              "support": 9681,
+              "true_positives": 9566,
+              "false_positives": 17,
+              "false_negatives": 115,
+              "precision": 0.9982260252530523,
+              "recall": 0.9881210618737734,
+              "f1": 0.9931478405315615
+            },
+            {
+              "label": "suburb",
+              "support": 678,
+              "true_positives": 374,
+              "false_positives": 138,
+              "false_negatives": 304,
+              "precision": 0.73046875,
+              "recall": 0.551622418879056,
+              "f1": 0.6285714285714286
+            },
+            {
+              "label": "city_district",
+              "support": 254,
+              "true_positives": 79,
+              "false_positives": 195,
+              "false_negatives": 175,
+              "precision": 0.28832116788321166,
+              "recall": 0.3110236220472441,
+              "f1": 0.29924242424242425
+            },
+            {
+              "label": "city",
+              "support": 12708,
+              "true_positives": 11800,
+              "false_positives": 534,
+              "false_negatives": 908,
+              "precision": 0.9567050429706503,
+              "recall": 0.9285489455461127,
+              "f1": 0.9424167398770066
+            },
+            {
+              "label": "island",
+              "support": 0,
+              "true_positives": 0,
+              "false_positives": 0,
+              "false_negatives": 0,
+              "precision": null,
+              "recall": null,
+              "f1": null
+            },
+            {
+              "label": "state_district",
+              "support": 214,
+              "true_positives": 88,
+              "false_positives": 66,
+              "false_negatives": 126,
+              "precision": 0.5714285714285714,
+              "recall": 0.411214953271028,
+              "f1": 0.4782608695652174
+            },
+            {
+              "label": "state",
+              "support": 2052,
+              "true_positives": 1874,
+              "false_positives": 140,
+              "false_negatives": 178,
+              "precision": 0.9304865938430983,
+              "recall": 0.9132553606237817,
+              "f1": 0.9217904574520414
+            },
+            {
+              "label": "country_region",
+              "support": 0,
+              "true_positives": 0,
+              "false_positives": 1,
+              "false_negatives": 0,
+              "precision": 0.0,
+              "recall": null,
+              "f1": 0.0
+            },
+            {
+              "label": "country",
+              "support": 3790,
+              "true_positives": 3743,
+              "false_positives": 79,
+              "false_negatives": 47,
+              "precision": 0.9793301936159079,
+              "recall": 0.987598944591029,
+              "f1": 0.9834471886495008
+            },
+            {
+              "label": "world_region",
+              "support": 2,
+              "true_positives": 2,
+              "false_positives": 0,
+              "false_negatives": 0,
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1": 1.0
+            }
+          ]
+        },
+        "without_tie_filled": {
+          "records": 12689,
+          "full_parses": 10886,
+          "full_parse_accuracy": 0.8579084246197494,
+          "tokens": 75685,
+          "tokens_correct": 71990,
+          "token_accuracy": 0.9511792297020546,
+          "overall": {
+            "label": "all",
+            "support": 55029,
+            "true_positives": 51509,
+            "false_positives": 2694,
+            "false_negatives": 3520,
+            "precision": 0.9502979539877866,
+            "recall": 0.9360337276708645,
+            "f1": 0.9431119085982129
+          },
+          "labels": [
+            {
+              "label": "house",
+              "support": 75,
+              "true_positives": 57,
+              "false_positives": 203,
+              "false_negatives": 18,
+              "precision": 0.21923076923076923,
+              "recall": 0.76,
+              "f1": 0.3402985074626866
+            },
+            {
+              "label": "category",
+              "support": 2,
+              "true_positives": 2,
+              "false_positives": 0,
+              "false_negatives": 0,
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1": 1.0
+            },
+            {
+              "label": "near",
+              "support": 2,
+              "true_positives": 2,
+              "false_positives": 0,
+              "false_negatives": 0,
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1": 1.0
+            },
+            {
+              "label": "house_number",
+              "support": 12632,
+              "true_positives": 12201,
+              "false_positives": 344,
+              "false_negatives": 431,
+              "precision": 0.9725787166201674,
+              "recall": 0.965880303989867,
+              "f1": 0.9692179370059976
+            },
+            {
+              "label": "road",
+              "support": 12622,
+              "true_positives": 11818,
+              "false_positives": 988,
+              "false_negatives": 804,
+              "precision": 0.9228486646884273,
+              "recall": 0.9363016954523847,
+              "f1": 0.9295265062136228
+            },
+            {
+              "label": "unit",
+              "support": 228,
+              "true_positives": 31,
+              "false_positives": 8,
+              "false_negatives": 197,
+              "precision": 0.7948717948717948,
+              "recall": 0.13596491228070176,
+              "f1": 0.23220973782771537
+            },
+            {
+              "label": "level",
+              "support": 282,
+              "true_positives": 12,
+              "false_positives": 10,
+              "false_negatives": 270,
+              "precision": 0.5454545454545454,
+              "recall": 0.0425531914893617,
+              "f1": 0.07894736842105263
+            },
+            {
+              "label": "staircase",
+              "support": 2,
+              "true_positives": 1,
+              "false_positives": 0,
+              "false_negatives": 1,
+              "precision": 1.0,
+              "recall": 0.5,
+              "f1": 0.6666666666666666
+            },
+            {
+              "label": "entrance",
+              "support": 0,
+              "true_positives": 0,
+              "false_positives": 0,
+              "false_negatives": 0,
+              "precision": null,
+              "recall": null,
+              "f1": null
+            },
+            {
+              "label": "po_box",
+              "support": 2,
+              "true_positives": 2,
+              "false_positives": 0,
+              "false_negatives": 0,
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1": 1.0
+            },
+            {
+              "label": "postcode",
+              "support": 9644,
+              "true_positives": 9530,
+              "false_positives": 17,
+              "false_negatives": 114,
+              "precision": 0.998219335917042,
+              "recall": 0.9881791787639983,
+              "f1": 0.9931738835912668
+            },
+            {
+              "label": "suburb",
+              "support": 663,
+              "true_positives": 369,
+              "false_positives": 137,
+              "false_negatives": 294,
+              "precision": 0.7292490118577075,
+              "recall": 0.5565610859728507,
+              "f1": 0.6313088109495295
+            },
+            {
+              "label": "city_district",
+              "support": 254,
+              "true_positives": 79,
+              "false_positives": 194,
+              "false_negatives": 175,
+              "precision": 0.2893772893772894,
+              "recall": 0.3110236220472441,
+              "f1": 0.2998102466793169
+            },
+            {
+              "label": "city",
+              "support": 12642,
+              "true_positives": 11750,
+              "false_positives": 509,
+              "false_negatives": 892,
+              "precision": 0.9584794844603964,
+              "recall": 0.9294415440594842,
+              "f1": 0.9437371993092647
+            },
+            {
+              "label": "island",
+              "support": 0,
+              "true_positives": 0,
+              "false_positives": 0,
+              "false_negatives": 0,
+              "precision": null,
+              "recall": null,
+              "f1": null
+            },
+            {
+              "label": "state_district",
+              "support": 195,
+              "true_positives": 84,
+              "false_positives": 65,
+              "false_negatives": 111,
+              "precision": 0.5637583892617449,
+              "recall": 0.4307692307692308,
+              "f1": 0.4883720930232558
+            },
+            {
+              "label": "state",
+              "support": 2027,
+              "true_positives": 1861,
+              "false_positives": 139,
+              "false_negatives": 166,
+              "precision": 0.9305,
+              "recall": 0.9181055747409965,
+              "f1": 0.924261236652595
+            },
+            {
+              "label": "country_region",
+              "support": 0,
+              "true_positives": 0,
+              "false_positives": 1,
+              "false_negatives": 0,
+              "precision": 0.0,
+              "recall": null,
+              "f1": 0.0
+            },
+            {
+              "label": "country",
+              "support": 3755,
+              "true_positives": 3708,
+              "false_positives": 79,
+              "false_negatives": 47,
+              "precision": 0.9791391602851862,
+              "recall": 0.9874833555259653,
+              "f1": 0.9832935560859188
+            },
+            {
+              "label": "world_region",
+              "support": 2,
+              "true_positives": 2,
+              "false_positives": 0,
+              "false_negatives": 0,
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1": 1.0
+            }
+          ]
+        }
+      },
+      "countries": [
+        {
+          "country": "US",
+          "records": 2232,
+          "full_parse_accuracy": 0.9045698924731183,
+          "token_accuracy": 0.9833220796758947,
+          "f1": 0.9696801626918099
+        },
+        {
+          "country": "DE",
+          "records": 2014,
+          "full_parse_accuracy": 0.8957298907646475,
+          "token_accuracy": 0.9795600207864196,
+          "f1": 0.9725378305395629
+        },
+        {
+          "country": "NL",
+          "records": 1150,
+          "full_parse_accuracy": 0.9973913043478261,
+          "token_accuracy": 0.9994287890327495,
+          "f1": 0.9992373896938664
+        },
+        {
+          "country": "PL",
+          "records": 627,
+          "full_parse_accuracy": 0.9760765550239234,
+          "token_accuracy": 0.9955686853766618,
+          "f1": 0.9920940604094871
+        },
+        {
+          "country": "RU",
+          "records": 521,
+          "full_parse_accuracy": 0.9213051823416507,
+          "token_accuracy": 0.9715953307392996,
+          "f1": 0.9712565015056118
+        },
+        {
+          "country": "CA",
+          "records": 432,
+          "full_parse_accuracy": 0.8379629629629629,
+          "token_accuracy": 0.9582817017761256,
+          "f1": 0.9230769230769231
+        },
+        {
+          "country": "IT",
+          "records": 336,
+          "full_parse_accuracy": 0.9672619047619048,
+          "token_accuracy": 0.9885823025689819,
+          "f1": 0.9897920604914934
+        },
+        {
+          "country": "DK",
+          "records": 303,
+          "full_parse_accuracy": 0.9834983498349835,
+          "token_accuracy": 0.9932639314145744,
+          "f1": 0.9950511382382052
+        },
+        {
+          "country": "NO",
+          "records": 287,
+          "full_parse_accuracy": 0.9686411149825784,
+          "token_accuracy": 0.9892116182572614,
+          "f1": 0.9886759581881533
+        },
+        {
+          "country": "GB",
+          "records": 252,
+          "full_parse_accuracy": 0.7817460317460317,
+          "token_accuracy": 0.9574726609963548,
+          "f1": 0.9209911173445535
+        },
+        {
+          "country": "AT",
+          "records": 227,
+          "full_parse_accuracy": 0.947136563876652,
+          "token_accuracy": 0.9817767653758542,
+          "f1": 0.9804456571168713
+        },
+        {
+          "country": "TW",
+          "records": 177,
+          "full_parse_accuracy": 0.2711864406779661,
+          "token_accuracy": 0.8317953020134228,
+          "f1": 0.6174863387978142
+        },
+        {
+          "country": "CH",
+          "records": 136,
+          "full_parse_accuracy": 0.8823529411764706,
+          "token_accuracy": 0.9690444145356663,
+          "f1": 0.9609120521172638
+        },
+        {
+          "country": "FR",
+          "records": 136,
+          "full_parse_accuracy": 0.9705882352941176,
+          "token_accuracy": 0.9924812030075187,
+          "f1": 0.9897483690587139
+        },
+        {
+          "country": "LT",
+          "records": 126,
+          "full_parse_accuracy": 0.9682539682539683,
+          "token_accuracy": 0.9930313588850174,
+          "f1": 0.9851851851851852
+        },
+        {
+          "country": "BE",
+          "records": 118,
+          "full_parse_accuracy": 0.9067796610169492,
+          "token_accuracy": 0.9779086892488954,
+          "f1": 0.9662487945998072
+        },
+        {
+          "country": "HU",
+          "records": 101,
+          "full_parse_accuracy": 0.9603960396039604,
+          "token_accuracy": 0.9895104895104895,
+          "f1": 0.9869513641755635
+        },
+        {
+          "country": "UY",
+          "records": 88,
+          "full_parse_accuracy": 0.9090909090909091,
+          "token_accuracy": 0.974757281553398,
+          "f1": 0.9730496453900709
+        },
+        {
+          "country": "ES",
+          "records": 78,
+          "full_parse_accuracy": 0.8205128205128205,
+          "token_accuracy": 0.9562043795620438,
+          "f1": 0.9228529839883551
+        },
+        {
+          "country": "AU",
+          "records": 76,
+          "full_parse_accuracy": 0.8157894736842105,
+          "token_accuracy": 0.9622266401590457,
+          "f1": 0.9450261780104712
+        },
+        {
+          "country": "AR",
+          "records": 75,
+          "full_parse_accuracy": 0.6666666666666666,
+          "token_accuracy": 0.8864097363083164,
+          "f1": 0.8820960698689956
+        },
+        {
+          "country": "SE",
+          "records": 62,
+          "full_parse_accuracy": 0.9516129032258065,
+          "token_accuracy": 0.990990990990991,
+          "f1": 0.9823943661971831
+        },
+        {
+          "country": "KZ",
+          "records": 58,
+          "full_parse_accuracy": 0.896551724137931,
+          "token_accuracy": 0.9743589743589743,
+          "f1": 0.9627791563275434
+        },
+        {
+          "country": "CO",
+          "records": 54,
+          "full_parse_accuracy": 0.48148148148148145,
+          "token_accuracy": 0.8313609467455622,
+          "f1": 0.7692307692307693
+        },
+        {
+          "country": "EE",
+          "records": 52,
+          "full_parse_accuracy": 0.9615384615384616,
+          "token_accuracy": 0.9933993399339934,
+          "f1": 0.9900199600798403
+        },
+        {
+          "country": "FI",
+          "records": 52,
+          "full_parse_accuracy": 1.0,
+          "token_accuracy": 1.0,
+          "f1": 1.0
+        },
+        {
+          "country": "IL",
+          "records": 52,
+          "full_parse_accuracy": 0.9230769230769231,
+          "token_accuracy": 0.9820627802690582,
+          "f1": 0.9615384615384616
+        },
+        {
+          "country": "RO",
+          "records": 52,
+          "full_parse_accuracy": 0.9615384615384616,
+          "token_accuracy": 0.9803921568627451,
+          "f1": 0.9778869778869779
+        },
+        {
+          "country": "BR",
+          "records": 51,
+          "full_parse_accuracy": 0.8627450980392157,
+          "token_accuracy": 0.9686746987951808,
+          "f1": 0.9633251833740831
+        },
+        {
+          "country": "IE",
+          "records": 51,
+          "full_parse_accuracy": 0.43137254901960786,
+          "token_accuracy": 0.8467432950191571,
+          "f1": 0.7336956521739131
+        },
+        {
+          "country": "LI",
+          "records": 51,
+          "full_parse_accuracy": 1.0,
+          "token_accuracy": 1.0,
+          "f1": 1.0
+        },
+        {
+          "country": "MY",
+          "records": 51,
+          "full_parse_accuracy": 0.6078431372549019,
+          "token_accuracy": 0.8737864077669902,
+          "f1": 0.7909090909090909
+        },
+        {
+          "country": "NC",
+          "records": 51,
+          "full_parse_accuracy": 0.9411764705882353,
+          "token_accuracy": 0.9863481228668942,
+          "f1": 0.9714285714285714
+        },
+        {
+          "country": "NZ",
+          "records": 51,
+          "full_parse_accuracy": 0.9215686274509803,
+          "token_accuracy": 0.9846153846153847,
+          "f1": 0.9752066115702479
+        },
+        {
+          "country": "ZA",
+          "records": 51,
+          "full_parse_accuracy": 0.49019607843137253,
+          "token_accuracy": 0.8387096774193549,
+          "f1": 0.7575057736720554
+        },
+        {
+          "country": "AE",
+          "records": 50,
+          "full_parse_accuracy": 0.06,
+          "token_accuracy": 0.5587188612099644,
+          "f1": 0.11612903225806452
+        },
+        {
+          "country": "AZ",
+          "records": 50,
+          "full_parse_accuracy": 0.4,
+          "token_accuracy": 0.7569721115537849,
+          "f1": 0.7430340557275542
+        },
+        {
+          "country": "BA",
+          "records": 50,
+          "full_parse_accuracy": 0.8,
+          "token_accuracy": 0.9560439560439561,
+          "f1": 0.9417040358744395
+        },
+        {
+          "country": "BG",
+          "records": 50,
+          "full_parse_accuracy": 0.92,
+          "token_accuracy": 0.98,
+          "f1": 0.9707317073170731
+        },
+        {
+          "country": "BY",
+          "records": 50,
+          "full_parse_accuracy": 0.74,
+          "token_accuracy": 0.9327731092436975,
+          "f1": 0.8841463414634146
+        },
+        {
+          "country": "CN",
+          "records": 50,
+          "full_parse_accuracy": 0.18,
+          "token_accuracy": 0.6491228070175439,
+          "f1": 0.6195899772209568
+        },
+        {
+          "country": "CY",
+          "records": 50,
+          "full_parse_accuracy": 0.82,
+          "token_accuracy": 0.9368029739776952,
+          "f1": 0.912751677852349
+        },
+        {
+          "country": "CZ",
+          "records": 50,
+          "full_parse_accuracy": 1.0,
+          "token_accuracy": 1.0,
+          "f1": 1.0
+        },
+        {
+          "country": "EC",
+          "records": 50,
+          "full_parse_accuracy": 0.64,
+          "token_accuracy": 0.8431372549019608,
+          "f1": 0.8070175438596491
+        },
+        {
+          "country": "EG",
+          "records": 50,
+          "full_parse_accuracy": 0.0,
+          "token_accuracy": 0.5311973018549747,
+          "f1": 0.42790697674418604
+        },
+        {
+          "country": "FO",
+          "records": 50,
+          "full_parse_accuracy": 1.0,
+          "token_accuracy": 1.0,
+          "f1": 1.0
+        },
+        {
+          "country": "GE",
+          "records": 50,
+          "full_parse_accuracy": 0.78,
+          "token_accuracy": 0.9532163742690059,
+          "f1": 0.8939393939393939
+        },
+        {
+          "country": "GR",
+          "records": 50,
+          "full_parse_accuracy": 0.96,
+          "token_accuracy": 0.9872881355932204,
+          "f1": 0.9903381642512077
+        },
+        {
+          "country": "HR",
+          "records": 50,
+          "full_parse_accuracy": 0.98,
+          "token_accuracy": 0.9925650557620818,
+          "f1": 0.9955156950672646
+        },
+        {
+          "country": "ID",
+          "records": 50,
+          "full_parse_accuracy": 0.48,
+          "token_accuracy": 0.782967032967033,
+          "f1": 0.7525773195876289
+        },
+        {
+          "country": "IS",
+          "records": 50,
+          "full_parse_accuracy": 0.94,
+          "token_accuracy": 0.9754901960784313,
+          "f1": 0.9702970297029703
+        },
+        {
+          "country": "KG",
+          "records": 50,
+          "full_parse_accuracy": 0.9,
+          "token_accuracy": 0.9497907949790795,
+          "f1": 0.9495548961424333
+        },
+        {
+          "country": "KW",
+          "records": 50,
+          "full_parse_accuracy": 0.88,
+          "token_accuracy": 0.9553264604810997,
+          "f1": 0.9502487562189055
+        },
+        {
+          "country": "LU",
+          "records": 50,
+          "full_parse_accuracy": 0.88,
+          "token_accuracy": 0.9809523809523809,
+          "f1": 0.972972972972973
+        },
+        {
+          "country": "LV",
+          "records": 50,
+          "full_parse_accuracy": 0.82,
+          "token_accuracy": 0.9553072625698324,
+          "f1": 0.9596774193548387
+        },
+        {
+          "country": "MD",
+          "records": 50,
+          "full_parse_accuracy": 0.92,
+          "token_accuracy": 0.9686274509803922,
+          "f1": 0.9523809523809523
+        },
+        {
+          "country": "MK",
+          "records": 50,
+          "full_parse_accuracy": 0.98,
+          "token_accuracy": 0.9962546816479401,
+          "f1": 0.9953917050691244
+        },
+        {
+          "country": "PE",
+          "records": 50,
+          "full_parse_accuracy": 0.54,
+          "token_accuracy": 0.8600682593856656,
+          "f1": 0.8287292817679558
+        },
+        {
+          "country": "PH",
+          "records": 50,
+          "full_parse_accuracy": 0.72,
+          "token_accuracy": 0.9136690647482014,
+          "f1": 0.8845208845208845
+        },
+        {
+          "country": "PR",
+          "records": 50,
+          "full_parse_accuracy": 0.04,
+          "token_accuracy": 0.8720626631853786,
+          "f1": 0.8016528925619835
+        },
+        {
+          "country": "RE",
+          "records": 50,
+          "full_parse_accuracy": 0.72,
+          "token_accuracy": 0.9212598425196851,
+          "f1": 0.8976744186046511
+        },
+        {
+          "country": "RS",
+          "records": 50,
+          "full_parse_accuracy": 0.74,
+          "token_accuracy": 0.9446494464944649,
+          "f1": 0.9336384439359268
+        },
+        {
+          "country": "SG",
+          "records": 50,
+          "full_parse_accuracy": 0.8,
+          "token_accuracy": 0.9352750809061489,
+          "f1": 0.9324324324324325
+        },
+        {
+          "country": "SI",
+          "records": 50,
+          "full_parse_accuracy": 1.0,
+          "token_accuracy": 1.0,
+          "f1": 1.0
+        },
+        {
+          "country": "SK",
+          "records": 50,
+          "full_parse_accuracy": 0.84,
+          "token_accuracy": 0.974025974025974,
+          "f1": 0.952808988764045
+        },
+        {
+          "country": "SM",
+          "records": 50,
+          "full_parse_accuracy": 1.0,
+          "token_accuracy": 1.0,
+          "f1": 1.0
+        },
+        {
+          "country": "SR",
+          "records": 50,
+          "full_parse_accuracy": 0.82,
+          "token_accuracy": 0.9479768786127167,
+          "f1": 0.9403973509933775
+        },
+        {
+          "country": "TJ",
+          "records": 50,
+          "full_parse_accuracy": 0.58,
+          "token_accuracy": 0.8561643835616438,
+          "f1": 0.8148148148148148
+        },
+        {
+          "country": "TT",
+          "records": 50,
+          "full_parse_accuracy": 0.98,
+          "token_accuracy": 0.9967948717948718,
+          "f1": 0.9924812030075187
+        },
+        {
+          "country": "UA",
+          "records": 50,
+          "full_parse_accuracy": 0.94,
+          "token_accuracy": 0.9841269841269841,
+          "f1": 0.9772727272727273
+        },
+        {
+          "country": "XK",
+          "records": 50,
+          "full_parse_accuracy": 0.1,
+          "token_accuracy": 0.5735849056603773,
+          "f1": 0.5913978494623656
+        },
+        {
+          "country": "AM",
+          "records": 49,
+          "full_parse_accuracy": 0.9183673469387755,
+          "token_accuracy": 0.9817518248175182,
+          "f1": 0.9671052631578947
+        },
+        {
+          "country": "GT",
+          "records": 49,
+          "full_parse_accuracy": 0.7551020408163265,
+          "token_accuracy": 0.8866279069767442,
+          "f1": 0.8387096774193549
+        },
+        {
+          "country": "IN",
+          "records": 49,
+          "full_parse_accuracy": 0.2857142857142857,
+          "token_accuracy": 0.6814814814814815,
+          "f1": 0.5817307692307693
+        },
+        {
+          "country": "MX",
+          "records": 49,
+          "full_parse_accuracy": 0.7142857142857143,
+          "token_accuracy": 0.830238726790451,
+          "f1": 0.8337595907928389
+        },
+        {
+          "country": "PT",
+          "records": 49,
+          "full_parse_accuracy": 0.9387755102040817,
+          "token_accuracy": 0.9928057553956835,
+          "f1": 0.9744897959183674
+        },
+        {
+          "country": "TR",
+          "records": 49,
+          "full_parse_accuracy": 0.30612244897959184,
+          "token_accuracy": 0.8475177304964538,
+          "f1": 0.7193877551020408
+        },
+        {
+          "country": "TZ",
+          "records": 49,
+          "full_parse_accuracy": 0.7959183673469388,
+          "token_accuracy": 0.9198473282442748,
+          "f1": 0.9152542372881356
+        },
+        {
+          "country": "UZ",
+          "records": 49,
+          "full_parse_accuracy": 0.8979591836734694,
+          "token_accuracy": 0.9683794466403162,
+          "f1": 0.9520958083832335
+        },
+        {
+          "country": "VN",
+          "records": 48,
+          "full_parse_accuracy": 0.2708333333333333,
+          "token_accuracy": 0.7194388777555111,
+          "f1": 0.6018099547511312
+        },
+        {
+          "country": "BD",
+          "records": 47,
+          "full_parse_accuracy": 0.2553191489361702,
+          "token_accuracy": 0.8254847645429363,
+          "f1": 0.6648936170212766
+        },
+        {
+          "country": "JM",
+          "records": 46,
+          "full_parse_accuracy": 0.9565217391304348,
+          "token_accuracy": 0.9681274900398407,
+          "f1": 0.9683544303797469
+        },
+        {
+          "country": "KR",
+          "records": 46,
+          "full_parse_accuracy": 0.13043478260869565,
+          "token_accuracy": 0.7765567765567766,
+          "f1": 0.6058981233243967
+        },
+        {
+          "country": "IM",
+          "records": 44,
+          "full_parse_accuracy": 0.3409090909090909,
+          "token_accuracy": 0.8461538461538461,
+          "f1": 0.7567567567567568
+        },
+        {
+          "country": "PK",
+          "records": 44,
+          "full_parse_accuracy": 0.3409090909090909,
+          "token_accuracy": 0.7267267267267268,
+          "f1": 0.7370892018779343
+        },
+        {
+          "country": "JP",
+          "records": 33,
+          "full_parse_accuracy": 0.21212121212121213,
+          "token_accuracy": 0.6720554272517321,
+          "f1": 0.563573883161512
+        },
+        {
+          "country": "CL",
+          "records": 23,
+          "full_parse_accuracy": 0.30434782608695654,
+          "token_accuracy": 0.696551724137931,
+          "f1": 0.6918238993710691
+        },
+        {
+          "country": "QA",
+          "records": 1,
+          "full_parse_accuracy": 1.0,
+          "token_accuracy": 1.0,
+          "f1": 1.0
+        }
+      ]
+    },
+    {
+      "id": "libpostal-senzing",
+      "name": "Senzing model for libpostal",
+      "version": "v1.2.0",
+      "license": "Apache-2.0 (repository license).",
+      "files": [
+        {
+          "name": "libpostal_data.tar.gz",
+          "version": "v1.1.0"
+        },
+        {
+          "name": "parser.tar.gz",
+          "version": "v1.2.0"
+        },
+        {
+          "name": "language_classifier.tar.gz",
+          "version": "v1.1.0"
+        }
+      ],
+      "size": {
+        "data_dir_bytes": 3089461023,
+        "parser_dir_bytes": 2982942347
+      },
+      "load": {
+        "first_run_seconds": 1.823608317,
+        "warm_seconds": 2.001773641
+      },
+      "speed": {
+        "records": 12755,
+        "parse_seconds": 0.438698415,
+        "records_per_second": 29074.643454091347,
+        "median_microseconds": 32.57,
+        "p99_microseconds": 75.799
+      },
+      "peak_memory_bytes": 3098083328,
+      "alignment": {
+        "records_with_unplaced": 0,
+        "components_unplaced": 0,
+        "records_share": 0.0,
+        "over_limit": false,
+        "example_record_ids": []
+      },
+      "failures": {
+        "records": 0,
+        "example_record_ids": []
+      },
+      "accuracy": {
+        "all": {
+          "records": 12755,
+          "full_parses": 11809,
+          "full_parse_accuracy": 0.9258330066640533,
+          "tokens": 76183,
+          "tokens_correct": 74570,
+          "token_accuracy": 0.9788272974285602,
+          "overall": {
+            "label": "all",
+            "support": 55377,
+            "true_positives": 53833,
+            "false_positives": 1244,
+            "false_negatives": 1544,
+            "precision": 0.9774134393667048,
+            "recall": 0.972118388500641,
+            "f1": 0.9747587230883444
+          },
+          "labels": [
+            {
+              "label": "house",
+              "support": 81,
+              "true_positives": 52,
+              "false_positives": 105,
+              "false_negatives": 29,
+              "precision": 0.33121019108280253,
+              "recall": 0.6419753086419753,
+              "f1": 0.4369747899159664
+            },
+            {
+              "label": "category",
+              "support": 2,
+              "true_positives": 2,
+              "false_positives": 0,
+              "false_negatives": 0,
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1": 1.0
+            },
+            {
+              "label": "near",
+              "support": 2,
+              "true_positives": 2,
+              "false_positives": 0,
+              "false_negatives": 0,
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1": 1.0
+            },
+            {
+              "label": "house_number",
+              "support": 12698,
+              "true_positives": 12493,
+              "false_positives": 218,
+              "false_negatives": 205,
+              "precision": 0.9828495004326961,
+              "recall": 0.9838557253110726,
+              "f1": 0.9833523554645992
+            },
+            {
+              "label": "road",
+              "support": 12688,
+              "true_positives": 12395,
+              "false_positives": 345,
+              "false_negatives": 293,
+              "precision": 0.9729199372056515,
+              "recall": 0.9769073139974779,
+              "f1": 0.9749095485291804
+            },
+            {
+              "label": "unit",
+              "support": 230,
+              "true_positives": 199,
+              "false_positives": 135,
+              "false_negatives": 31,
+              "precision": 0.5958083832335329,
+              "recall": 0.8652173913043478,
+              "f1": 0.7056737588652482
+            },
+            {
+              "label": "level",
+              "support": 293,
+              "true_positives": 14,
+              "false_positives": 1,
+              "false_negatives": 279,
+              "precision": 0.9333333333333333,
+              "recall": 0.04778156996587031,
+              "f1": 0.09090909090909091
+            },
+            {
+              "label": "staircase",
+              "support": 2,
+              "true_positives": 1,
+              "false_positives": 0,
+              "false_negatives": 1,
+              "precision": 1.0,
+              "recall": 0.5,
+              "f1": 0.6666666666666666
+            },
+            {
+              "label": "entrance",
+              "support": 0,
+              "true_positives": 0,
+              "false_positives": 0,
+              "false_negatives": 0,
+              "precision": null,
+              "recall": null,
+              "f1": null
+            },
+            {
+              "label": "po_box",
+              "support": 2,
+              "true_positives": 2,
+              "false_positives": 1,
+              "false_negatives": 0,
+              "precision": 0.6666666666666666,
+              "recall": 1.0,
+              "f1": 0.8
+            },
+            {
+              "label": "postcode",
+              "support": 9681,
+              "true_positives": 9577,
+              "false_positives": 10,
+              "false_negatives": 104,
+              "precision": 0.998956920830291,
+              "recall": 0.9892573081293254,
+              "f1": 0.9940834544322192
+            },
+            {
+              "label": "suburb",
+              "support": 678,
+              "true_positives": 510,
+              "false_positives": 52,
+              "false_negatives": 168,
+              "precision": 0.9074733096085409,
+              "recall": 0.7522123893805309,
+              "f1": 0.8225806451612904
+            },
+            {
+              "label": "city_district",
+              "support": 254,
+              "true_positives": 219,
+              "false_positives": 126,
+              "false_negatives": 35,
+              "precision": 0.6347826086956522,
+              "recall": 0.8622047244094488,
+              "f1": 0.7312186978297162
+            },
+            {
+              "label": "city",
+              "support": 12708,
+              "true_positives": 12444,
+              "false_positives": 106,
+              "false_negatives": 264,
+              "precision": 0.9915537848605578,
+              "recall": 0.9792256846081209,
+              "f1": 0.9853511758650725
+            },
+            {
+              "label": "island",
+              "support": 0,
+              "true_positives": 0,
+              "false_positives": 0,
+              "false_negatives": 0,
+              "precision": null,
+              "recall": null,
+              "f1": null
+            },
+            {
+              "label": "state_district",
+              "support": 214,
+              "true_positives": 193,
+              "false_positives": 50,
+              "false_negatives": 21,
+              "precision": 0.7942386831275721,
+              "recall": 0.9018691588785047,
+              "f1": 0.8446389496717724
+            },
+            {
+              "label": "state",
+              "support": 2052,
+              "true_positives": 1956,
+              "false_positives": 29,
+              "false_negatives": 96,
+              "precision": 0.985390428211587,
+              "recall": 0.9532163742690059,
+              "f1": 0.9690364131781025
+            },
+            {
+              "label": "country_region",
+              "support": 0,
+              "true_positives": 0,
+              "false_positives": 1,
+              "false_negatives": 0,
+              "precision": 0.0,
+              "recall": null,
+              "f1": 0.0
+            },
+            {
+              "label": "country",
+              "support": 3790,
+              "true_positives": 3772,
+              "false_positives": 65,
+              "false_negatives": 18,
+              "precision": 0.983059682043263,
+              "recall": 0.9952506596306069,
+              "f1": 0.9891176084961322
+            },
+            {
+              "label": "world_region",
+              "support": 2,
+              "true_positives": 2,
+              "false_positives": 0,
+              "false_negatives": 0,
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1": 1.0
+            }
+          ]
+        },
+        "without_tie_filled": {
+          "records": 12689,
+          "full_parses": 11776,
+          "full_parse_accuracy": 0.9280479155173773,
+          "tokens": 75685,
+          "tokens_correct": 74130,
+          "token_accuracy": 0.979454317235912,
+          "overall": {
+            "label": "all",
+            "support": 55029,
+            "true_positives": 53549,
+            "false_positives": 1193,
+            "false_negatives": 1480,
+            "precision": 0.9782068612765336,
+            "recall": 0.9731050900434316,
+            "f1": 0.9756493062830802
+          },
+          "labels": [
+            {
+              "label": "house",
+              "support": 75,
+              "true_positives": 52,
+              "false_positives": 104,
+              "false_negatives": 23,
+              "precision": 0.3333333333333333,
+              "recall": 0.6933333333333334,
+              "f1": 0.45021645021645024
+            },
+            {
+              "label": "category",
+              "support": 2,
+              "true_positives": 2,
+              "false_positives": 0,
+              "false_negatives": 0,
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1": 1.0
+            },
+            {
+              "label": "near",
+              "support": 2,
+              "true_positives": 2,
+              "false_positives": 0,
+              "false_negatives": 0,
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1": 1.0
+            },
+            {
+              "label": "house_number",
+              "support": 12632,
+              "true_positives": 12435,
+              "false_positives": 211,
+              "false_negatives": 197,
+              "precision": 0.9833148821761822,
+              "recall": 0.9844046865104497,
+              "f1": 0.9838594825539996
+            },
+            {
+              "label": "road",
+              "support": 12622,
+              "true_positives": 12342,
+              "false_positives": 326,
+              "false_negatives": 280,
+              "precision": 0.9742658667508683,
+              "recall": 0.9778165108540643,
+              "f1": 0.9760379596678529
+            },
+            {
+              "label": "unit",
+              "support": 228,
+              "true_positives": 198,
+              "false_positives": 133,
+              "false_negatives": 30,
+              "precision": 0.5981873111782477,
+              "recall": 0.868421052631579,
+              "f1": 0.7084078711985689
+            },
+            {
+              "label": "level",
+              "support": 282,
+              "true_positives": 13,
+              "false_positives": 1,
+              "false_negatives": 269,
+              "precision": 0.9285714285714286,
+              "recall": 0.04609929078014184,
+              "f1": 0.08783783783783784
+            },
+            {
+              "label": "staircase",
+              "support": 2,
+              "true_positives": 1,
+              "false_positives": 0,
+              "false_negatives": 1,
+              "precision": 1.0,
+              "recall": 0.5,
+              "f1": 0.6666666666666666
+            },
+            {
+              "label": "entrance",
+              "support": 0,
+              "true_positives": 0,
+              "false_positives": 0,
+              "false_negatives": 0,
+              "precision": null,
+              "recall": null,
+              "f1": null
+            },
+            {
+              "label": "po_box",
+              "support": 2,
+              "true_positives": 2,
+              "false_positives": 1,
+              "false_negatives": 0,
+              "precision": 0.6666666666666666,
+              "recall": 1.0,
+              "f1": 0.8
+            },
+            {
+              "label": "postcode",
+              "support": 9644,
+              "true_positives": 9540,
+              "false_positives": 10,
+              "false_negatives": 104,
+              "precision": 0.9989528795811519,
+              "recall": 0.9892160929075072,
+              "f1": 0.9940606439512347
+            },
+            {
+              "label": "suburb",
+              "support": 663,
+              "true_positives": 502,
+              "false_positives": 50,
+              "false_negatives": 161,
+              "precision": 0.9094202898550725,
+              "recall": 0.7571644042232277,
+              "f1": 0.8263374485596707
+            },
+            {
+              "label": "city_district",
+              "support": 254,
+              "true_positives": 219,
+              "false_positives": 125,
+              "false_negatives": 35,
+              "precision": 0.6366279069767442,
+              "recall": 0.8622047244094488,
+              "f1": 0.7324414715719063
+            },
+            {
+              "label": "city",
+              "support": 12642,
+              "true_positives": 12388,
+              "false_positives": 92,
+              "false_negatives": 254,
+              "precision": 0.9926282051282052,
+              "recall": 0.9799082423667141,
+              "f1": 0.9862272112092986
+            },
+            {
+              "label": "island",
+              "support": 0,
+              "true_positives": 0,
+              "false_positives": 0,
+              "false_negatives": 0,
+              "precision": null,
+              "recall": null,
+              "f1": null
+            },
+            {
+              "label": "state_district",
+              "support": 195,
+              "true_positives": 179,
+              "false_positives": 50,
+              "false_negatives": 16,
+              "precision": 0.7816593886462883,
+              "recall": 0.9179487179487179,
+              "f1": 0.8443396226415094
+            },
+            {
+              "label": "state",
+              "support": 2027,
+              "true_positives": 1935,
+              "false_positives": 24,
+              "false_negatives": 92,
+              "precision": 0.9877488514548239,
+              "recall": 0.9546127281697089,
+              "f1": 0.9708981435022579
+            },
+            {
+              "label": "country_region",
+              "support": 0,
+              "true_positives": 0,
+              "false_positives": 1,
+              "false_negatives": 0,
+              "precision": 0.0,
+              "recall": null,
+              "f1": 0.0
+            },
+            {
+              "label": "country",
+              "support": 3755,
+              "true_positives": 3737,
+              "false_positives": 65,
+              "false_negatives": 18,
+              "precision": 0.9829037348763808,
+              "recall": 0.9952063914780293,
+              "f1": 0.989016805610692
+            },
+            {
+              "label": "world_region",
+              "support": 2,
+              "true_positives": 2,
+              "false_positives": 0,
+              "false_negatives": 0,
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1": 1.0
+            }
+          ]
+        }
+      },
+      "countries": [
+        {
+          "country": "US",
+          "records": 2232,
+          "full_parse_accuracy": 0.9592293906810035,
+          "token_accuracy": 0.9931802835921675,
+          "f1": 0.9897257132373177
+        },
+        {
+          "country": "DE",
+          "records": 2014,
+          "full_parse_accuracy": 0.9399205561072492,
+          "token_accuracy": 0.988913909579075,
+          "f1": 0.9871065989847716
+        },
+        {
+          "country": "NL",
+          "records": 1150,
+          "full_parse_accuracy": 0.9973913043478261,
+          "token_accuracy": 0.9992383853769993,
+          "f1": 0.9992372234935164
+        },
+        {
+          "country": "PL",
+          "records": 627,
+          "full_parse_accuracy": 0.9856459330143541,
+          "token_accuracy": 0.9946824224519941,
+          "f1": 0.9937132427499493
+        },
+        {
+          "country": "RU",
+          "records": 521,
+          "full_parse_accuracy": 0.9846449136276392,
+          "token_accuracy": 0.9949416342412452,
+          "f1": 0.9945145364783324
+        },
+        {
+          "country": "CA",
+          "records": 432,
+          "full_parse_accuracy": 0.9467592592592593,
+          "token_accuracy": 0.9880214787277984,
+          "f1": 0.9767277856135402
+        },
+        {
+          "country": "IT",
+          "records": 336,
+          "full_parse_accuracy": 0.9910714285714286,
+          "token_accuracy": 0.9971455756422455,
+          "f1": 0.9962178517397882
+        },
+        {
+          "country": "DK",
+          "records": 303,
+          "full_parse_accuracy": 1.0,
+          "token_accuracy": 1.0,
+          "f1": 1.0
+        },
+        {
+          "country": "NO",
+          "records": 287,
+          "full_parse_accuracy": 1.0,
+          "token_accuracy": 1.0,
+          "f1": 1.0
+        },
+        {
+          "country": "GB",
+          "records": 252,
+          "full_parse_accuracy": 0.7936507936507936,
+          "token_accuracy": 0.9580801944106926,
+          "f1": 0.9317865429234339
+        },
+        {
+          "country": "AT",
+          "records": 227,
+          "full_parse_accuracy": 0.9427312775330396,
+          "token_accuracy": 0.9779802581624905,
+          "f1": 0.9791099000908265
+        },
+        {
+          "country": "TW",
+          "records": 177,
+          "full_parse_accuracy": 0.8757062146892656,
+          "token_accuracy": 0.9798657718120806,
+          "f1": 0.9602605863192183
+        },
+        {
+          "country": "CH",
+          "records": 136,
+          "full_parse_accuracy": 0.9632352941176471,
+          "token_accuracy": 0.9919246298788694,
+          "f1": 0.9893529893529893
+        },
+        {
+          "country": "FR",
+          "records": 136,
+          "full_parse_accuracy": 0.9705882352941176,
+          "token_accuracy": 0.9924812030075187,
+          "f1": 0.9906716417910447
+        },
+        {
+          "country": "LT",
+          "records": 126,
+          "full_parse_accuracy": 0.9682539682539683,
+          "token_accuracy": 0.9930313588850174,
+          "f1": 0.9851851851851852
+        },
+        {
+          "country": "BE",
+          "records": 118,
+          "full_parse_accuracy": 0.923728813559322,
+          "token_accuracy": 0.9837997054491899,
+          "f1": 0.9730250481695568
+        },
+        {
+          "country": "HU",
+          "records": 101,
+          "full_parse_accuracy": 0.9603960396039604,
+          "token_accuracy": 0.9912587412587412,
+          "f1": 0.9893238434163701
+        },
+        {
+          "country": "UY",
+          "records": 88,
+          "full_parse_accuracy": 0.9772727272727273,
+          "token_accuracy": 0.996116504854369,
+          "f1": 0.9928876244665719
+        },
+        {
+          "country": "ES",
+          "records": 78,
+          "full_parse_accuracy": 0.8589743589743589,
+          "token_accuracy": 0.9708029197080292,
+          "f1": 0.9479768786127167
+        },
+        {
+          "country": "AU",
+          "records": 76,
+          "full_parse_accuracy": 0.9868421052631579,
+          "token_accuracy": 0.9980119284294234,
+          "f1": 0.9961389961389961
+        },
+        {
+          "country": "AR",
+          "records": 75,
+          "full_parse_accuracy": 0.9733333333333334,
+          "token_accuracy": 0.9918864097363083,
+          "f1": 0.9941520467836257
+        },
+        {
+          "country": "SE",
+          "records": 62,
+          "full_parse_accuracy": 0.9516129032258065,
+          "token_accuracy": 0.990990990990991,
+          "f1": 0.9823943661971831
+        },
+        {
+          "country": "KZ",
+          "records": 58,
+          "full_parse_accuracy": 0.9827586206896551,
+          "token_accuracy": 0.9963369963369964,
+          "f1": 0.995
+        },
+        {
+          "country": "CO",
+          "records": 54,
+          "full_parse_accuracy": 0.8888888888888888,
+          "token_accuracy": 0.9615384615384616,
+          "f1": 0.9458823529411765
+        },
+        {
+          "country": "EE",
+          "records": 52,
+          "full_parse_accuracy": 1.0,
+          "token_accuracy": 1.0,
+          "f1": 1.0
+        },
+        {
+          "country": "FI",
+          "records": 52,
+          "full_parse_accuracy": 1.0,
+          "token_accuracy": 1.0,
+          "f1": 1.0
+        },
+        {
+          "country": "IL",
+          "records": 52,
+          "full_parse_accuracy": 0.9230769230769231,
+          "token_accuracy": 0.9820627802690582,
+          "f1": 0.9648562300319489
+        },
+        {
+          "country": "RO",
+          "records": 52,
+          "full_parse_accuracy": 0.9807692307692307,
+          "token_accuracy": 0.9803921568627451,
+          "f1": 0.9852216748768473
+        },
+        {
+          "country": "BR",
+          "records": 51,
+          "full_parse_accuracy": 0.9215686274509803,
+          "token_accuracy": 0.9855421686746988,
+          "f1": 0.975609756097561
+        },
+        {
+          "country": "IE",
+          "records": 51,
+          "full_parse_accuracy": 0.49019607843137253,
+          "token_accuracy": 0.8888888888888888,
+          "f1": 0.8505154639175257
+        },
+        {
+          "country": "LI",
+          "records": 51,
+          "full_parse_accuracy": 1.0,
+          "token_accuracy": 1.0,
+          "f1": 1.0
+        },
+        {
+          "country": "MY",
+          "records": 51,
+          "full_parse_accuracy": 0.6862745098039216,
+          "token_accuracy": 0.9150485436893204,
+          "f1": 0.8525345622119815
+        },
+        {
+          "country": "NC",
+          "records": 51,
+          "full_parse_accuracy": 0.9411764705882353,
+          "token_accuracy": 0.9897610921501706,
+          "f1": 0.98005698005698
+        },
+        {
+          "country": "NZ",
+          "records": 51,
+          "full_parse_accuracy": 0.9803921568627451,
+          "token_accuracy": 0.9969230769230769,
+          "f1": 0.9958847736625515
+        },
+        {
+          "country": "ZA",
+          "records": 51,
+          "full_parse_accuracy": 0.7254901960784313,
+          "token_accuracy": 0.9290322580645162,
+          "f1": 0.9024943310657596
+        },
+        {
+          "country": "AE",
+          "records": 50,
+          "full_parse_accuracy": 0.86,
+          "token_accuracy": 0.9466192170818505,
+          "f1": 0.9171974522292994
+        },
+        {
+          "country": "AZ",
+          "records": 50,
+          "full_parse_accuracy": 0.76,
+          "token_accuracy": 0.8326693227091634,
+          "f1": 0.8867924528301887
+        },
+        {
+          "country": "BA",
+          "records": 50,
+          "full_parse_accuracy": 0.94,
+          "token_accuracy": 0.9816849816849816,
+          "f1": 0.9820627802690582
+        },
+        {
+          "country": "BG",
+          "records": 50,
+          "full_parse_accuracy": 0.94,
+          "token_accuracy": 0.984,
+          "f1": 0.9829683698296837
+        },
+        {
+          "country": "BY",
+          "records": 50,
+          "full_parse_accuracy": 0.76,
+          "token_accuracy": 0.9243697478991597,
+          "f1": 0.8888888888888888
+        },
+        {
+          "country": "CN",
+          "records": 50,
+          "full_parse_accuracy": 0.74,
+          "token_accuracy": 0.9421052631578948,
+          "f1": 0.9030927835051547
+        },
+        {
+          "country": "CY",
+          "records": 50,
+          "full_parse_accuracy": 0.88,
+          "token_accuracy": 0.9702602230483272,
+          "f1": 0.9621380846325167
+        },
+        {
+          "country": "CZ",
+          "records": 50,
+          "full_parse_accuracy": 1.0,
+          "token_accuracy": 1.0,
+          "f1": 1.0
+        },
+        {
+          "country": "EC",
+          "records": 50,
+          "full_parse_accuracy": 0.84,
+          "token_accuracy": 0.9607843137254902,
+          "f1": 0.9283667621776505
+        },
+        {
+          "country": "EG",
+          "records": 50,
+          "full_parse_accuracy": 0.94,
+          "token_accuracy": 0.9915682967959528,
+          "f1": 0.9868995633187773
+        },
+        {
+          "country": "FO",
+          "records": 50,
+          "full_parse_accuracy": 0.82,
+          "token_accuracy": 0.8949416342412452,
+          "f1": 0.921161825726141
+        },
+        {
+          "country": "GE",
+          "records": 50,
+          "full_parse_accuracy": 0.64,
+          "token_accuracy": 0.9035087719298246,
+          "f1": 0.8255528255528255
+        },
+        {
+          "country": "GR",
+          "records": 50,
+          "full_parse_accuracy": 0.98,
+          "token_accuracy": 0.9957627118644068,
+          "f1": 0.9951690821256038
+        },
+        {
+          "country": "HR",
+          "records": 50,
+          "full_parse_accuracy": 1.0,
+          "token_accuracy": 1.0,
+          "f1": 1.0
+        },
+        {
+          "country": "ID",
+          "records": 50,
+          "full_parse_accuracy": 0.82,
+          "token_accuracy": 0.9478021978021978,
+          "f1": 0.921875
+        },
+        {
+          "country": "IS",
+          "records": 50,
+          "full_parse_accuracy": 0.94,
+          "token_accuracy": 0.9803921568627451,
+          "f1": 0.9753694581280788
+        },
+        {
+          "country": "KG",
+          "records": 50,
+          "full_parse_accuracy": 0.98,
+          "token_accuracy": 0.9874476987447699,
+          "f1": 0.9941176470588236
+        },
+        {
+          "country": "KW",
+          "records": 50,
+          "full_parse_accuracy": 1.0,
+          "token_accuracy": 1.0,
+          "f1": 1.0
+        },
+        {
+          "country": "LU",
+          "records": 50,
+          "full_parse_accuracy": 0.88,
+          "token_accuracy": 0.9809523809523809,
+          "f1": 0.972972972972973
+        },
+        {
+          "country": "LV",
+          "records": 50,
+          "full_parse_accuracy": 0.52,
+          "token_accuracy": 0.8659217877094972,
+          "f1": 0.902834008097166
+        },
+        {
+          "country": "MD",
+          "records": 50,
+          "full_parse_accuracy": 0.8,
+          "token_accuracy": 0.9254901960784314,
+          "f1": 0.8835820895522388
+        },
+        {
+          "country": "MK",
+          "records": 50,
+          "full_parse_accuracy": 1.0,
+          "token_accuracy": 1.0,
+          "f1": 1.0
+        },
+        {
+          "country": "PE",
+          "records": 50,
+          "full_parse_accuracy": 0.92,
+          "token_accuracy": 0.9590443686006825,
+          "f1": 0.9562841530054644
+        },
+        {
+          "country": "PH",
+          "records": 50,
+          "full_parse_accuracy": 0.78,
+          "token_accuracy": 0.9496402877697842,
+          "f1": 0.9313725490196079
+        },
+        {
+          "country": "PR",
+          "records": 50,
+          "full_parse_accuracy": 0.06,
+          "token_accuracy": 0.8668407310704961,
+          "f1": 0.8016528925619835
+        },
+        {
+          "country": "RE",
+          "records": 50,
+          "full_parse_accuracy": 0.96,
+          "token_accuracy": 0.989501312335958,
+          "f1": 0.9863636363636363
+        },
+        {
+          "country": "RS",
+          "records": 50,
+          "full_parse_accuracy": 0.94,
+          "token_accuracy": 0.988929889298893,
+          "f1": 0.9862385321100917
+        },
+        {
+          "country": "SG",
+          "records": 50,
+          "full_parse_accuracy": 0.98,
+          "token_accuracy": 0.9935275080906149,
+          "f1": 0.9955947136563876
+        },
+        {
+          "country": "SI",
+          "records": 50,
+          "full_parse_accuracy": 1.0,
+          "token_accuracy": 1.0,
+          "f1": 1.0
+        },
+        {
+          "country": "SK",
+          "records": 50,
+          "full_parse_accuracy": 0.9,
+          "token_accuracy": 0.9837662337662337,
+          "f1": 0.9664429530201343
+        },
+        {
+          "country": "SM",
+          "records": 50,
+          "full_parse_accuracy": 1.0,
+          "token_accuracy": 1.0,
+          "f1": 1.0
+        },
+        {
+          "country": "SR",
+          "records": 50,
+          "full_parse_accuracy": 1.0,
+          "token_accuracy": 1.0,
+          "f1": 1.0
+        },
+        {
+          "country": "TJ",
+          "records": 50,
+          "full_parse_accuracy": 0.78,
+          "token_accuracy": 0.9315068493150684,
+          "f1": 0.8934010152284264
+        },
+        {
+          "country": "TT",
+          "records": 50,
+          "full_parse_accuracy": 0.98,
+          "token_accuracy": 0.9967948717948718,
+          "f1": 0.9924812030075187
+        },
+        {
+          "country": "UA",
+          "records": 50,
+          "full_parse_accuracy": 1.0,
+          "token_accuracy": 1.0,
+          "f1": 1.0
+        },
+        {
+          "country": "XK",
+          "records": 50,
+          "full_parse_accuracy": 0.02,
+          "token_accuracy": 0.33962264150943394,
+          "f1": 0.3653250773993808
+        },
+        {
+          "country": "AM",
+          "records": 49,
+          "full_parse_accuracy": 1.0,
+          "token_accuracy": 1.0,
+          "f1": 1.0
+        },
+        {
+          "country": "GT",
+          "records": 49,
+          "full_parse_accuracy": 0.4897959183673469,
+          "token_accuracy": 0.9156976744186046,
+          "f1": 0.7692307692307693
+        },
+        {
+          "country": "IN",
+          "records": 49,
+          "full_parse_accuracy": 0.5102040816326531,
+          "token_accuracy": 0.8567901234567902,
+          "f1": 0.780952380952381
+        },
+        {
+          "country": "MX",
+          "records": 49,
+          "full_parse_accuracy": 0.8163265306122449,
+          "token_accuracy": 0.896551724137931,
+          "f1": 0.8905472636815921
+        },
+        {
+          "country": "PT",
+          "records": 49,
+          "full_parse_accuracy": 0.9795918367346939,
+          "token_accuracy": 0.9976019184652278,
+          "f1": 0.9923664122137404
+        },
+        {
+          "country": "TR",
+          "records": 49,
+          "full_parse_accuracy": 0.9387755102040817,
+          "token_accuracy": 0.9822695035460993,
+          "f1": 0.9714285714285714
+        },
+        {
+          "country": "TZ",
+          "records": 49,
+          "full_parse_accuracy": 1.0,
+          "token_accuracy": 1.0,
+          "f1": 1.0
+        },
+        {
+          "country": "UZ",
+          "records": 49,
+          "full_parse_accuracy": 0.9591836734693877,
+          "token_accuracy": 0.9920948616600791,
+          "f1": 0.9818181818181818
+        },
+        {
+          "country": "VN",
+          "records": 48,
+          "full_parse_accuracy": 0.4375,
+          "token_accuracy": 0.9038076152304609,
+          "f1": 0.7716186252771619
+        },
+        {
+          "country": "BD",
+          "records": 47,
+          "full_parse_accuracy": 0.8085106382978723,
+          "token_accuracy": 0.9445983379501385,
+          "f1": 0.9090909090909091
+        },
+        {
+          "country": "JM",
+          "records": 46,
+          "full_parse_accuracy": 0.9565217391304348,
+          "token_accuracy": 0.9880478087649402,
+          "f1": 0.9810126582278481
+        },
+        {
+          "country": "KR",
+          "records": 46,
+          "full_parse_accuracy": 0.5217391304347826,
+          "token_accuracy": 0.8901098901098901,
+          "f1": 0.835
+        },
+        {
+          "country": "IM",
+          "records": 44,
+          "full_parse_accuracy": 0.38636363636363635,
+          "token_accuracy": 0.8426573426573427,
+          "f1": 0.7914438502673797
+        },
+        {
+          "country": "PK",
+          "records": 44,
+          "full_parse_accuracy": 0.5909090909090909,
+          "token_accuracy": 0.8588588588588588,
+          "f1": 0.8314087759815243
+        },
+        {
+          "country": "JP",
+          "records": 33,
+          "full_parse_accuracy": 0.3333333333333333,
+          "token_accuracy": 0.8475750577367206,
+          "f1": 0.7508305647840532
+        },
+        {
+          "country": "CL",
+          "records": 23,
+          "full_parse_accuracy": 0.7391304347826086,
+          "token_accuracy": 0.9586206896551724,
+          "f1": 0.9146341463414634
+        },
+        {
+          "country": "QA",
+          "records": 1,
+          "full_parse_accuracy": 0.0,
+          "token_accuracy": 0.5,
+          "f1": 0.0
+        }
+      ]
+    }
+  ]
+}

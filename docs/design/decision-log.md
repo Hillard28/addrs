@@ -44,14 +44,19 @@ Decision:
   | Full parse, without `tie_filled` | 85.79% (10,886 / 12,689) | 92.80% (11,776 / 12,689) |
   | Precision / recall / F1, all labels | 94.92% / 93.46% / 94.18% | 97.74% / 97.21% / 97.48% |
   | Token accuracy | 95.00% | 97.88% |
-  | Records per second, one thread | 28,949 | 29,276 |
-  | Median / p99 per record | 32.8 / 73.6 µs | 32.5 / 73.9 µs |
-  | Load, warm | 1.36 s | 1.75 s |
+  | Records per second, one thread | 29,917 | 29,075 |
+  | Median / p99 per record | 31.8 / 71.2 µs | 32.6 / 75.8 µs |
+  | Load, warm | 1.41 s | 2.00 s |
   | Peak memory (`VmHWM`) | 1.98 GB | 3.10 GB |
   | Data folder / parser folder on disk | 1.98 GB / 1.87 GB | 3.09 GB / 2.98 GB |
 
+  These are the committed reports' numbers. An earlier run the same day
+  gave the same accuracy, size and memory; speed differed by up to 3%
+  (28,949 and 29,276 records per second) and warm load by up to 0.25 s
+  (1.36 s and 1.75 s), which is why speed is compared within one run.
   Transliteration: see "Transliteration speed against libpostal"; its
-  report sits in the same folder.
+  report sits in the same folder, and its ratios fall inside the ranges
+  recorded there.
 - **v1.0 targets.** Each is measured against libpostal's default model,
   with the same scoring and harness, on the reference desktop, in the same
   run as libpostal where the measure is speed:
@@ -81,14 +86,14 @@ Decision:
      | AT | 227 | 94.71% | 93.71% |
 
   3. **Speed.** At least libpostal's single-thread speed on the Senzing set
-     (28,949 records per second, measured in the same run), and at least
+     (29,917 records per second here, measured in the same run), and at least
      12× our own single-thread speed on 16 threads, one per physical core
      (not 32 hardware threads).
   4. **Size.** The whole model bundle on disk, everything `addrs` loads for
      parsing, expansion and language detection, under 25% of libpostal's
      whole default-model data folder (1,979,250,174 bytes): under 495 MB.
   5. **Load.** Ready to parse in under 1 second, warm, measured as for
-     libpostal (1.36 s). A cold number comes from #41.
+     libpostal (1.41 s). A cold number comes from #41.
   6. **Memory.** Peak memory under 660 MB, one third of libpostal's
      1.98 GB, measured the same way: `VmHWM` of one process parsing the
      Senzing set. Memory shared across processes (a mapped model) may be
