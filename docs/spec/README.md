@@ -7,6 +7,7 @@ is a deliberate, reviewed decision.
 | --- | --- |
 | [data-layout.md](data-layout.md) | Raw source folders, bookkeeping files, path rules, adopted-source folders |
 | [manifest.md](manifest.md) | Hashing rule, raw manifest (`_manifest.json`), source registry (`configs/sources.toml`), adopted-source manifest (`manifest.toml`), what `datagen adopt` checks |
+| [eval-data.md](eval-data.md) | The evaluation data list (`configs/eval-data.toml`), the layout of `$ADDRS_EVAL_DIR`, the eval manifest (`manifest.toml`), libpostal data folders |
 | [test-sets.md](test-sets.md) | Character ranges, the test-set record format (`records.zstd.parquet`), set folders and `test-set.toml`, converting the Senzing test set |
 
 Planned specs:

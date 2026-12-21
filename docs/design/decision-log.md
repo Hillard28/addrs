@@ -17,6 +17,72 @@ Affects: plan sections, specs, crates or issues it touches.
 
 <!-- Entries go below this line. -->
 
+## 2026-12-20 — How evaluation reports score parses and measure speed; `--out-dir` for output folders
+
+Context: #35 scores libpostal's default model and Senzing's model on the
+frozen test sets. The plan's "Measures" row names the measures but not how a
+predicted part is matched to an expected one, how libpostal's output (which
+has no offsets) becomes character ranges, or how load time is taken.
+
+Decision:
+
+- **Matching.** A predicted span counts only if its label, start and end all
+  equal an expected span's. Before comparing, both expected and predicted
+  spans are trimmed of leading and trailing whitespace (Unicode
+  `White_Space`) and punctuation (General_Category `P*`). A span with nothing
+  left after trimming is dropped. Text the set leaves unlabelled but a model
+  labels counts as an extra span.
+- **Measures.** Full-parse accuracy (a record whose predicted spans equal its
+  expected spans) is the headline. Alongside it: precision, recall and F1 per
+  label and over all labels; results per country; and token-level accuracy as
+  a secondary number. Each is given for the whole set and for the set without
+  records flagged `tie_filled`.
+- **Tokens.** A token is a UAX #29 word segment holding at least one letter or
+  digit, except that Han, Hiragana and Katakana are split one character per
+  token, as the plan's Tokenizer row does. Thai, Lao, Khmer and Burmese use
+  ICU4X's dictionary segmenter. A token gets the label of the span holding
+  its first code point, or none. Token-level accuracy is the share of tokens
+  whose predicted label equals the expected one, "none" included.
+- **Lining up libpostal's output.** libpostal returns each part as normalized
+  text. Parts are matched left to right against `raw`, comparing text after
+  NFKC and full case folding, so libpostal's own normalization is not counted
+  as an error. A part that cannot be placed counts as a false positive for its
+  label and makes its record wrong. Reports give the number of such records
+  and up to ten example record IDs (IDs only, never address text). If more
+  than 1% of a set's records have such a part, the report says so, and the
+  alignment is investigated before any baseline is recorded.
+- **Speed and size.** Each model is loaded twice, each time in its own child
+  process. The first load is reported as "first run, cache state unknown",
+  the second as warm. The second process parses the set. Load time is the
+  time to set libpostal up for parsing (the language classifier is not
+  loaded). Speed is records per second over the time spent inside the parse
+  call, on one thread, plus median and p99 time per record. Peak memory is
+  the parsing process's peak resident set (`VmHWM`). Size on disk is
+  given for the whole installed data folder and for its parser folder. A real
+  cold load time comes in Phase 3 (#41).
+- **Reports.** Markdown and JSON, written into the folder `--out-dir` names.
+  The JSON format is documented in `addrs-eval` until a quality gate reads it
+  (#42).
+- **Command-line flags.** A flag naming an output folder is `--out-dir`; a
+  flag naming one output file is `-o` / `--output`, as in rustc and cargo.
+  Every command follows this.
+- `addrs-eval` takes `icu_casemap`, `icu_properties` and `icu_normalizer`
+  (ICU4X 2.4, already in `Cargo.lock` through `icu_experimental`) for case
+  folding, General_Category and NFKC.
+
+Reason: exact ranges are the strictest comparison the test-set format allows,
+and trimming the same way on both sides keeps a trailing "." or a quote from
+deciding a match. Splitting Chinese and Japanese per character keeps token
+counts stable when a later ICU4X version changes its dictionaries. Lining up
+on normalized text keeps libpostal's lowercasing and ASCII folding from being
+counted against it; the 1% limit catches an alignment bug before it becomes a
+baseline. Two loads in separate processes give a warm number without root
+access; a cold one needs page-cache eviction, left for Phase 3.
+
+Affects: [plan.md](plan.md) ("Workspace layout and conventions" →
+"Conventions"; "Evaluation, benchmarks and quality gates" → "Measures");
+[eval-data.md](../spec/eval-data.md); `addrs-eval`; #35, #36, #41, #42.
+
 ## 2026-12-20 — Character ranges in code points; one test-set format; Senzing records placed or left out
 
 Context: #34 specifies one format for every frozen test set and converts

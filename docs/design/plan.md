@@ -118,6 +118,7 @@ flowchart TB
 | Fuzzing | `cargo-fuzz` on the tokenizer and parser: no panic on any input |
 | Dependencies | `cargo deny` checks licenses and security advisories |
 | `unsafe` | Only in the DuckDB interface, memory-mapping and SIMD modules, and `addrs-eval`'s libpostal `ffi` module (behind its `libpostal` feature; see the [decision log](decision-log.md)); forbidden at compile time everywhere else |
+| Command-line flags | A flag naming an output folder is `--out-dir`; one naming a single output file is `-o` / `--output` (see the [decision log](decision-log.md)) |
 | Errors and logs | `thiserror` in libraries, `anyhow` in programs, `tracing` for logs |
 | Reproducibility | Seeded random number generators everywhere; seeds recorded in the manifest |
 | Local paths | Data folders come from `.env` in the repository root (ignored; `.env.example` is committed). Only the internal programs (`datagen`, `addrs-train`, `addrs-eval`, `xtask`) load it, with `dotenvy`, and read each path as a `clap` flag with an environment fallback: flag, then environment variable, then `.env`. The library, CLI and DuckDB extension never load `.env` |
@@ -300,8 +301,8 @@ Every set uses one format, specified in [test-sets.md](../spec/test-sets.md). Re
 
 | Kind | Measures |
 | --- | --- |
-| Accuracy | Full-parse accuracy; precision, recall and F1 per label; per-country results with countries better and worse than the last release; confidence calibration; expand recall (two writings of one address share a variant); language detection accuracy per language |
-| Speed and size | Addresses per second per thread and scaling across threads; model load time (cold and warm); memory use; model size on disk; end-to-end DuckDB run over N million rows |
+| Accuracy | Full-parse accuracy (the headline); precision, recall and F1 per label; token-level accuracy (secondary); per-country results with countries better and worse than the last release; confidence calibration; expand recall (two writings of one address share a variant); language detection accuracy per language |
+| Speed and size | Addresses per second per thread, median and p99 time per address, and scaling across threads; model load time (cold and warm); memory use; model size on disk; end-to-end DuckDB run over N million rows |
 | Models compared | libpostal default, Senzing, our CRF, our neural model: all on the same frozen sets, one table per release |
 
 ### v1.0 targets
