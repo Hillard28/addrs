@@ -1,0 +1,79 @@
+---
+source: crates/addrs-eval/tests/run.rs
+expression: "std::fs::read_to_string(&summary.markdown).expect(\"md\")"
+---
+# Evaluation on fixture version 1
+
+- Test set: `fixture` version 1, label set 1. 8 records scored; 2 excluded (1 label_not_found, 1 labels_overlap); 1 flagged `tie_filled`.
+- Test set license: CC0-1.0 (made-up test fixture)
+- libpostal: libpostal 1.1.4 (built from master, commit 25099c506612b34b23b1bfe286ca6321fcf06f35)
+- Written by addrs-eval 0.0.0.
+
+## Models
+
+| Model | Name | Version | Files | License |
+| --- | --- | --- | --- | --- |
+| `libpostal-default` | libpostal default model | v1.0.0 | parser.tar.gz v1.0.0 | Stated license (fixture). |
+| `libpostal-senzing` | Senzing model for libpostal | v1.2.0 | parser.tar.gz v1.2.0 | Apache-2.0 (fixture). |
+
+## Accuracy
+
+Spans match on label and exact range, after trimming whitespace, punctuation (except # and ＃) and postal marks (〒 〶) from both ends.
+
+| Model | Full parse | Full parse, without `tie_filled` | Precision | Recall | F1 | Token accuracy |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| `libpostal-default` | 87.50% (7/8) | 85.71% (6/7) | 97.22% | 94.59% | 95.89% | 98.18% |
+| `libpostal-senzing` | 62.50% (5/8) | 71.43% (5/7) | 90.91% | 81.08% | 85.71% | 83.64% |
+
+## Speed and size
+
+One thread; time inside the parse call. Load times come from two processes run one after the other.
+
+| Model | Records/s | Median | p99 | Load, first run (cache state unknown) | Load, warm | Peak memory | Data folder | Parser folder |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| `libpostal-default` | 24465 | 38.0 µs | 53.0 µs | 2.50 s | 1.25 s | 1.97 GB | 7.0 kB | 4.0 kB |
+| `libpostal-senzing` | 24221 | 39.0 µs | 53.0 µs | 2.50 s | 1.25 s | 1.97 GB | 7.0 kB | 4.0 kB |
+
+## Alignment and failures
+
+Parts of a model's output that could not be lined up with the address count as false positives and make the record wrong.
+
+| Model | Records with an unplaced part | Parts unplaced | Share of records | Records the parser failed on |
+| --- | ---: | ---: | ---: | ---: |
+| `libpostal-default` | 0 | 0 | 0.00% | 0 |
+| `libpostal-senzing` | 1 | 1 | 12.50% | 1 |
+
+**Warning:** more than 1% of records have a part of `libpostal-senzing`'s output that could not be placed. Investigate the alignment before recording a baseline.
+
+Records with an unplaced part, `libpostal-senzing` (examples): `xx-1`
+
+Records `libpostal-senzing` failed on (examples): `fr-1`
+
+## Per label (whole set)
+
+Precision / recall / F1. Support is the number of expected spans.
+
+| Label | Support | `libpostal-default` | `libpostal-senzing` |
+| --- | ---: | ---: | ---: |
+| house_number | 8 | 100.00% / 87.50% / 93.33% | 100.00% / 87.50% / 93.33% |
+| road | 7 | 100.00% / 100.00% / 100.00% | 83.33% / 71.43% / 76.92% |
+| unit | 2 | 50.00% / 50.00% / 50.00% | 100.00% / 100.00% / 100.00% |
+| postcode | 6 | 100.00% / 100.00% / 100.00% | 100.00% / 83.33% / 90.91% |
+| suburb | 1 | 100.00% / 100.00% / 100.00% | 100.00% / 100.00% / 100.00% |
+| city | 8 | 100.00% / 100.00% / 100.00% | 85.71% / 75.00% / 80.00% |
+| state | 4 | 100.00% / 100.00% / 100.00% | 75.00% / 75.00% / 75.00% |
+| country | 1 | 100.00% / 100.00% / 100.00% | 100.00% / 100.00% / 100.00% |
+
+## Per country (whole set)
+
+Full-parse accuracy, then F1.
+
+| Country | Records | `libpostal-default` | `libpostal-senzing` |
+| --- | ---: | ---: | ---: |
+| US | 2 | 50.00% / 85.71% | 100.00% / 100.00% |
+| DE | 1 | 100.00% / 100.00% | 100.00% / 100.00% |
+| ES | 1 | 100.00% / 100.00% | 0.00% / 50.00% |
+| FR | 1 | 100.00% / 100.00% | 0.00% / 0.00% |
+| GB | 1 | 100.00% / 100.00% | 100.00% / 100.00% |
+| JP | 1 | 100.00% / 100.00% | 100.00% / 100.00% |
+| none | 1 | 100.00% / 100.00% | 0.00% / 66.67% |

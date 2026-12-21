@@ -4,7 +4,8 @@
 
 use std::path::PathBuf;
 
-use addrs_eval::senzing;
+use addrs_eval::libpostal::runner::WorkerCommand;
+use addrs_eval::{run, senzing, testset};
 use anyhow::Context as _;
 use clap::{Args, Parser, Subcommand};
 
@@ -28,6 +29,58 @@ enum Command {
     /// `$ADDRS_EVAL_DIR/test-sets/senzing-test/<version>/`. See
     /// docs/spec/test-sets.md.
     ConvertSenzing(ConvertSenzingArgs),
+
+    /// Score libpostal models on a test set and write a report.
+    ///
+    /// Each model is loaded twice, each time in its own child process: the
+    /// first load is reported as "first run, cache state unknown", the
+    /// second as warm, and the second process parses the set. Writes
+    /// `<set>-<version>.md` and `.json` into `--out-dir`. Needs a build with
+    /// the `libpostal` feature.
+    Run(RunArgs),
+
+    /// Child process of `run`: loads one libpostal model and parses a set,
+    /// writing one JSON line per record to standard output.
+    #[cfg(feature = "libpostal")]
+    #[command(hide = true)]
+    LibpostalWorker(WorkerArgs),
+}
+
+#[derive(Debug, Args)]
+struct RunArgs {
+    /// Evaluation-only third-party data, never used for training.
+    #[arg(long, env = "ADDRS_EVAL_DIR", value_name = "DIR")]
+    eval_dir: PathBuf,
+
+    /// The test set's ID, under `$ADDRS_EVAL_DIR/test-sets/`.
+    #[arg(long, value_name = "ID")]
+    set: String,
+
+    /// The test set's version.
+    #[arg(long, value_name = "N",
+          value_parser = clap::value_parser!(u32).range(1..))]
+    set_version: u32,
+
+    /// A model's set ID in the eval manifest. Repeat for several.
+    #[arg(long = "model", value_name = "ID",
+          default_values_t = ["libpostal-default".to_owned(), "libpostal-senzing".to_owned()])]
+    models: Vec<String>,
+
+    /// Folder for the Markdown and JSON reports; created if missing.
+    #[arg(long, value_name = "DIR")]
+    out_dir: PathBuf,
+}
+
+#[cfg(feature = "libpostal")]
+#[derive(Debug, Args)]
+struct WorkerArgs {
+    /// The libpostal data folder.
+    #[arg(long, value_name = "DIR")]
+    data_dir: PathBuf,
+
+    /// The set's records.zstd.parquet; without it the model is only loaded.
+    #[arg(long, value_name = "FILE")]
+    records: Option<PathBuf>,
 }
 
 #[derive(Debug, Args)]
@@ -61,7 +114,42 @@ fn main() -> anyhow::Result<()> {
             eprintln!("written to {}", summary.dir.display());
             Ok(())
         }
+        Command::Run(args) => run_models(args),
+        #[cfg(feature = "libpostal")]
+        Command::LibpostalWorker(args) => {
+            let stdout = std::io::stdout();
+            let mut out = std::io::BufWriter::new(stdout.lock());
+            addrs_eval::libpostal::worker::run(&args.data_dir, args.records.as_deref(), &mut out)
+        }
     }
+}
+
+fn run_models(args: RunArgs) -> anyhow::Result<()> {
+    if !cfg!(feature = "libpostal") {
+        anyhow::bail!(
+            "this addrs-eval was built without libpostal; rebuild with `--features libpostal`"
+        );
+    }
+    let exe = std::env::current_exe().context("failed to find this program's path")?;
+    let set_dir = testset::set_dir(&args.eval_dir, &args.set).join(args.set_version.to_string());
+    let summary = run::run(
+        &run::Options {
+            eval_dir: args.eval_dir,
+            set_dir,
+            models: args.models,
+            out_dir: args.out_dir,
+        },
+        &WorkerCommand { exe },
+    )?;
+    println!("{}", summary.markdown.display());
+    println!("{}", summary.json.display());
+    for model in &summary.over_limit {
+        eprintln!(
+            "warning: more than 1% of records have a part of {model}'s output that could not be placed; \
+             investigate the alignment before recording a baseline"
+        );
+    }
+    Ok(())
 }
 
 /// Loads `.env` into the environment without overriding variables that are
@@ -97,10 +185,53 @@ mod tests {
             "2",
         ])
         .expect("flags parse");
-        let Command::ConvertSenzing(args) = cli.command;
+        let Command::ConvertSenzing(args) = cli.command else {
+            panic!("convert-senzing");
+        };
         assert_eq!(args.eval_dir, PathBuf::from("/flag/eval_dir"));
         assert_eq!(args.eval_data, PathBuf::from("configs/eval-data.toml"));
         assert_eq!(args.set_version, 2);
+    }
+
+    #[test]
+    fn run_flags_and_default_models() {
+        let cli = Cli::try_parse_from([
+            "addrs-eval",
+            "run",
+            "--eval-dir",
+            "/e",
+            "--set",
+            "senzing-test",
+            "--set-version",
+            "1",
+            "--out-dir",
+            "/out",
+        ])
+        .expect("flags parse");
+        let Command::Run(args) = cli.command else {
+            panic!("run");
+        };
+        assert_eq!(args.models, ["libpostal-default", "libpostal-senzing"]);
+        assert_eq!(args.out_dir, PathBuf::from("/out"));
+        let one = Cli::try_parse_from([
+            "addrs-eval",
+            "run",
+            "--eval-dir",
+            "/e",
+            "--set",
+            "s",
+            "--set-version",
+            "2",
+            "--model",
+            "libpostal-senzing",
+            "--out-dir",
+            "/o",
+        ])
+        .expect("flags parse");
+        let Command::Run(args) = one.command else {
+            panic!("run");
+        };
+        assert_eq!(args.models, ["libpostal-senzing"]);
     }
 
     #[test]

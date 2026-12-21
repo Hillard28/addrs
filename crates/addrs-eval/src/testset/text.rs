@@ -64,6 +64,26 @@ impl<'a> Text<'a> {
         self.boundary.get(at).copied().unwrap_or(false)
     }
 
+    /// The string itself.
+    pub fn raw(&self) -> &'a str {
+        self.raw
+    }
+
+    /// The code point offset of byte offset `at` (`0..=` the string's byte
+    /// length), or `None` if `at` is not at the start of a code point.
+    pub fn char_offset(&self, at: usize) -> Option<usize> {
+        self.bytes.binary_search(&at).ok()
+    }
+
+    /// The code point offsets (`0..=len`) where grapheme clusters start and
+    /// end, in order.
+    pub fn boundaries(&self) -> impl Iterator<Item = usize> + '_ {
+        self.boundary
+            .iter()
+            .enumerate()
+            .filter_map(|(at, &is)| is.then_some(at))
+    }
+
     /// The text from code point `start` to `end`, or `None` if out of
     /// bounds or reversed.
     pub fn slice(&self, start: u32, end: u32) -> Option<&'a str> {

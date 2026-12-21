@@ -1,0 +1,57 @@
+# Made-up addresses for addrs-eval's scoring tests and the local libpostal
+# check. None is a real record. Written for these tests, released under
+# CC0-1.0.
+#
+# Each span is [label, text]: the text is found in `raw` left to right, so
+# list spans in the order they occur.
+
+license = "CC0-1.0 (made-up test fixture)"
+origin = "addrs testdata"
+
+[[record]]
+id = "us-1"
+raw = "12 Oak St., Elmton, CA 90210"
+country = "US"
+spans = [["house_number", "12"], ["road", "Oak St."], ["city", "Elmton"], ["state", "CA"], ["postcode", "90210"]]
+
+[[record]]
+id = "us-2"
+raw = "Apt 4B, 77 Birch Avenue, Fairview, OR 97024"
+country = "US"
+spans = [["unit", "Apt 4B"], ["house_number", "77"], ["road", "Birch Avenue"], ["city", "Fairview"], ["state", "OR"], ["postcode", "97024"]]
+
+[[record]]
+id = "de-1"
+raw = "Lindenweg 5, 12345 Musterstadt, Deutschland"
+country = "DE"
+spans = [["road", "Lindenweg"], ["house_number", "5"], ["postcode", "12345"], ["city", "Musterstadt"], ["country", "Deutschland"]]
+
+[[record]]
+id = "fr-1"
+raw = "8 rue des Lilas, 75011 Paris"
+country = "FR"
+spans = [["house_number", "8"], ["road", "rue des Lilas"], ["postcode", "75011"], ["city", "Paris"]]
+
+[[record]]
+id = "gb-1"
+raw = "Flat 2, 9 Mill Lane, Ashby, AB1 2CD"
+country = "GB"
+spans = [["unit", "Flat 2"], ["house_number", "9"], ["road", "Mill Lane"], ["city", "Ashby"], ["postcode", "AB1 2CD"]]
+
+[[record]]
+id = "jp-1"
+raw = "〒150-0001 東京都渋谷区神宮前1-2-3"
+country = "JP"
+spans = [["postcode", "150-0001"], ["state", "東京都"], ["city", "渋谷区"], ["suburb", "神宮前"], ["house_number", "1-2-3"]]
+
+[[record]]
+id = "es-1"
+raw = "Calle Mayor 3, Madrid, Madrid"
+country = "ES"
+flags = ["tie_filled"]
+spans = [["road", "Calle Mayor"], ["house_number", "3"], ["city", "Madrid"], ["state", "Madrid"]]
+
+[[record]]
+id = "xx-1"
+raw = "Ærøvej 14, Nordby"
+spans = [["road", "Ærøvej"], ["house_number", "14"], ["city", "Nordby"]]

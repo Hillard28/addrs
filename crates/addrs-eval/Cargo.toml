@@ -10,6 +10,11 @@ publish = false
 [lints]
 workspace = true
 
+[features]
+# Link libpostal (built from source, in /usr/local/lib or LIBPOSTAL_LIB_DIR)
+# to run its models as baselines. Kept out of CI builds and test runs.
+libpostal = []
+
 [dependencies]
 addrs-core.workspace = true
 anyhow.workspace = true
@@ -17,9 +22,13 @@ arrow.workspace = true
 clap.workspace = true
 csv.workspace = true
 dotenvy.workspace = true
+icu_casemap = { workspace = true, features = ["compiled_data"] }
+icu_normalizer = { workspace = true, features = ["compiled_data"] }
+icu_properties = { workspace = true, features = ["compiled_data"] }
 icu_segmenter = { workspace = true, features = ["compiled_data"] }
 parquet = { workspace = true, features = ["arrow", "zstd"] }
 serde.workspace = true
+serde_json.workspace = true
 sha2.workspace = true
 thiserror.workspace = true
 toml.workspace = true

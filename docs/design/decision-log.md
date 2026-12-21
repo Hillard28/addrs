@@ -17,6 +17,47 @@ Affects: plan sections, specs, crates or issues it touches.
 
 <!-- Entries go below this line. -->
 
+## 2026-12-20 — Postal marks trimmed in scoring; the number sign kept
+
+Context: on #35's fixture, libpostal kept the postal mark in a Japanese
+postcode (`〒150-0001`). `〒` is a symbol (General_Category `So`), not
+punctuation, so the scoring rules left it on the span and the postcode
+could never match one written without it. Trimming every symbol was
+rejected: `№` is content. Checking that showed `#` (`Po`) was being trimmed
+as punctuation, so `#5` scored as `5`, although `#5` is a unit.
+
+Decision:
+
+- Scoring keeps two explicit lists, applied the same way to expected and
+  predicted spans (`addrs_eval::unicode`):
+  - **Postal marks**, trimmed like punctuation: U+3012 `〒` POSTAL MARK and
+    U+3036 `〶` CIRCLED POSTAL MARK.
+  - **Punctuation kept as content**, never trimmed: U+0023 `#` NUMBER SIGN
+    and U+FF03 `＃` FULLWIDTH NUMBER SIGN.
+- Any later addition to either list gets its own entry here, naming the
+  characters, why they are a writing convention rather than content (or the
+  reverse), and how many test records it changes.
+- Records changed in Senzing's set (`senzing-test` version 1, 12,755
+  records):
+  - Postal marks: 3 records, all `JP`, contain `〒` (none contain `〶`); in
+    each the expected postcode starts with it. Those 3 expected spans now
+    lose it.
+  - Number sign: 18 expected spans in 18 records (14 `unit`, 4
+    `house_number`, 3 countries) start or end with `#` or `＃`; they now keep
+    it.
+  - How a model's own spans change shows up in the first full run (#36).
+
+Reason: `〒` and `〶` are a Japanese writing convention that marks the next
+number as a postcode, like the "Postcode:" a form prints, not part of the
+code; models and sources disagree on including it. `#` reads as "number"
+in a unit or house number ("#5", "Apt #2"), so dropping it changes what the
+part says. An explicit list states exactly what is trimmed, where a whole
+Unicode category would sweep in content.
+
+Affects: the entry "How evaluation reports score parses and measure speed;
+`--out-dir` for output folders" (Matching); `addrs-eval` (`unicode`,
+`score`, `report`); #35, #36.
+
 ## 2026-12-20 — How evaluation reports score parses and measure speed; `--out-dir` for output folders
 
 Context: #35 scores libpostal's default model and Senzing's model on the
@@ -29,8 +70,10 @@ Decision:
 - **Matching.** A predicted span counts only if its label, start and end all
   equal an expected span's. Before comparing, both expected and predicted
   spans are trimmed of leading and trailing whitespace (Unicode
-  `White_Space`) and punctuation (General_Category `P*`). A span with nothing
-  left after trimming is dropped. Text the set leaves unlabelled but a model
+  `White_Space`), punctuation (General_Category `P*`) except the number
+  signs `#` and `＃`, and the postal marks `〒` and `〶` (see "Postal marks
+  trimmed in scoring; the number sign kept"). A span with nothing left after
+  trimming is dropped. Text the set leaves unlabelled but a model
   labels counts as an extra span.
 - **Measures.** Full-parse accuracy (a record whose predicted spans equal its
   expected spans) is the headline. Alongside it: precision, recall and F1 per
@@ -46,7 +89,9 @@ Decision:
 - **Lining up libpostal's output.** libpostal returns each part as normalized
   text. Parts are matched left to right against `raw`, comparing text after
   NFKC and full case folding, so libpostal's own normalization is not counted
-  as an error. A part that cannot be placed counts as a false positive for its
+  as an error. Two characters that are both punctuation or symbols (neither
+  letters, digits nor whitespace) also match each other, since libpostal
+  rewrites those one for one (`’` → `'`, `–` → `-`) before parsing. A part that cannot be placed counts as a false positive for its
   label and makes its record wrong. Reports give the number of such records
   and up to ten example record IDs (IDs only, never address text). If more
   than 1% of a set's records have such a part, the report says so, and the
