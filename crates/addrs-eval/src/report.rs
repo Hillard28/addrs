@@ -316,7 +316,7 @@ impl Report {
         }
 
         md.push_str(
-            "\n## Accuracy\n\nSpans match on label and exact range, after trimming whitespace and punctuation from both ends.\n\n\
+            "\n## Accuracy\n\nSpans match on label and exact range, after trimming whitespace, punctuation (except # and ＃) and postal marks (〒 〶) from both ends.\n\n\
              | Model | Full parse | Full parse, without `tie_filled` | Precision | Recall | F1 | Token accuracy |\n\
              | --- | ---: | ---: | ---: | ---: | ---: | ---: |\n",
         );

@@ -18,7 +18,7 @@ expression: "std::fs::read_to_string(&summary.markdown).expect(\"md\")"
 
 ## Accuracy
 
-Spans match on label and exact range, after trimming whitespace and punctuation from both ends.
+Spans match on label and exact range, after trimming whitespace, punctuation (except # and ＃) and postal marks (〒 〶) from both ends.
 
 | Model | Full parse | Full parse, without `tie_filled` | Precision | Recall | F1 | Token accuracy |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: |

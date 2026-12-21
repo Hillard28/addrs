@@ -2,7 +2,10 @@
 //! evaluation reports score parses and measure speed").
 //!
 //! - Expected and predicted spans are both trimmed of leading and trailing
-//!   whitespace and punctuation; a span with nothing left is dropped.
+//!   whitespace, punctuation (except the number signs `#` and `＃`, which are
+//!   [content](crate::unicode::KEPT_PUNCTUATION)) and
+//!   [postal marks](crate::unicode::POSTAL_MARKS) (`〒`, `〶`); a span with
+//!   nothing left is dropped.
 //! - A predicted span counts only if its label, start and end all equal an
 //!   expected span's.
 //! - A record is a full parse when its predicted spans equal its expected
@@ -206,8 +209,8 @@ pub fn score_record(record: &Record, prediction: &Prediction) -> RecordScore {
     }
 }
 
-/// Spans trimmed of leading and trailing whitespace and punctuation, empty
-/// ones dropped, sorted by start.
+/// Spans trimmed of leading and trailing whitespace, punctuation and postal
+/// marks, empty ones dropped, sorted by start.
 pub fn trimmed(text: &Text<'_>, spans: &[Span]) -> Vec<Span> {
     let chars = text.chars();
     let mut out: Vec<Span> = spans

@@ -57,6 +57,36 @@ fn trimming_applies_to_both_sides() {
 }
 
 #[test]
+fn postal_marks_are_trimmed_but_other_symbols_are_content() {
+    // A model that keeps 〒 in the postcode matches an expected postcode
+    // without it, and the other way round.
+    let jp = record(
+        "jp",
+        "〒150-0001 東京都",
+        vec![span(Postcode, 1, 9), span(State, 10, 13)],
+        Some("JP"),
+        false,
+    );
+    let with_mark = predicted(vec![span(Postcode, 0, 9), span(State, 10, 13)]);
+    assert!(score_record(&jp, &with_mark).full_parse);
+    let circled = Text::new("〶123-4567");
+    assert_eq!(
+        trimmed(&circled, &[span(Postcode, 0, 9)]),
+        [span(Postcode, 1, 9)]
+    );
+
+    // "#", "＃" and "№" are content: "#5" is a unit, not "5". "#" is
+    // punctuation (Po), kept by name; "№" is a symbol, never trimmed.
+    let text = Text::new("#5 ＃6 №7");
+    assert_eq!(trimmed(&text, &[span(Unit, 0, 2)]), [span(Unit, 0, 2)]);
+    assert_eq!(trimmed(&text, &[span(Unit, 3, 5)]), [span(Unit, 3, 5)]);
+    assert_eq!(trimmed(&text, &[span(Unit, 6, 8)]), [span(Unit, 6, 8)]);
+    // A model that drops the "#" misses the span.
+    let unit = record("u", "#5", vec![span(Unit, 0, 2)], None, false);
+    assert!(!score_record(&unit, &predicted(vec![span(Unit, 1, 2)])).full_parse);
+}
+
+#[test]
 fn a_perfect_prediction_is_a_full_parse() {
     let r = oak();
     let score = score_record(&r, &predicted(r.spans.clone()));

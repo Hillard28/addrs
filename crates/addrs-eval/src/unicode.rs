@@ -18,10 +18,30 @@ pub fn is_punctuation(c: char) -> bool {
     GeneralCategoryGroup::Punctuation.contains(CodePointMapData::<GeneralCategory>::new().get(c))
 }
 
-/// What span trimming removes from either end: Unicode `White_Space` or
-/// punctuation.
+/// Postal marks: symbols written before a postcode by convention, not part
+/// of it. Trimmed like punctuation. Each addition needs a decision-log
+/// entry naming the characters, why they are a writing convention rather
+/// than content, and how many test records it changes (first entry:
+/// "Postal marks trimmed in scoring; the number sign kept").
+///
+/// - U+3012 `〒` POSTAL MARK
+/// - U+3036 `〶` CIRCLED POSTAL MARK
+pub const POSTAL_MARKS: &[char] = &['\u{3012}', '\u{3036}'];
+
+/// Punctuation that is address content and is never trimmed: `#5` is a
+/// unit, not `5`. Changes follow the same rule as [`POSTAL_MARKS`].
+///
+/// - U+0023 `#` NUMBER SIGN
+/// - U+FF03 `＃` FULLWIDTH NUMBER SIGN
+pub const KEPT_PUNCTUATION: &[char] = &['#', '\u{FF03}'];
+
+/// What span trimming removes from either end: Unicode `White_Space`,
+/// punctuation other than [`KEPT_PUNCTUATION`], or a
+/// [postal mark](POSTAL_MARKS).
 pub fn is_trimmed(c: char) -> bool {
-    c.is_whitespace() || is_punctuation(c)
+    c.is_whitespace()
+        || (is_punctuation(c) && !KEPT_PUNCTUATION.contains(&c))
+        || POSTAL_MARKS.contains(&c)
 }
 
 /// Han, Hiragana or Katakana, by `Script_Extensions` (so the prolonged
