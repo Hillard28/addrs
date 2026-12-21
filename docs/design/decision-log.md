@@ -34,9 +34,11 @@ Decision (full text in [the dictionary spec](../spec/dictionaries.md)):
   with every language.
 - **Text.** Stored in NFC and lowercase, otherwise as written. Checks and
   lookups compare the match form: NFKC, case folding, NFKC, whitespace
-  runs collapsed (the plan's matching normalization). Only control
-  characters (`Cc`) are rejected. Format characters such as ZWNJ and ZWJ
-  are allowed, since Persian and several Indic scripts need them.
+  runs collapsed (the plan's matching normalization). Control characters
+  (`Cc`) are rejected, and so are U+200B ZERO WIDTH SPACE and U+FEFF
+  (never part of a spelling; the converter strips libpostal's two stray
+  U+200B). Other format characters, such as ZWNJ and ZWJ, are allowed,
+  since Persian and several Indic scripts need them.
 - **Sources and licenses in `[meta]`.** `sources` comes from a table in the
   spec: `libpostal` (MIT, credited in `NOTICE` with the commit) and `addrs`
   (`MIT OR Apache-2.0`). The allowed combinations are `libpostal` → `MIT`,
@@ -69,7 +71,12 @@ Decision (full text in [the dictionary spec](../spec/dictionaries.md)):
   a TOML header (sources, licenses, categories, counts, input hash,
   builder). The input hash is SHA-256 over the sorted relative paths, each
   with its length prefix, followed by the file's length and bytes. The
-  body layout is internal to `addrs-dict`, under its own version.
+  body layout is internal to `addrs-dict`, under its own version. One
+  file per directory, because a lookup asks every category of a language
+  at once. Its license is the sources table applied to the union of the
+  directory's sources, the same rule as for a mixed TOML file.
+  `ambiguous_with` is not stored: a key with more than one canonical form
+  is ambiguous by definition. The Parquet export keeps the markings.
 - **Parquet export.** `dictionaries.zstd.parquet`, one row per phrase per
   entry, with match form, flags, references, sources, license and file.
 - **libpostal's `all/given_names` and `all/surnames` are not converted**
@@ -80,6 +87,14 @@ Decision (full text in [the dictionary spec](../spec/dictionaries.md)):
   summary counts the dropped lists, and the 16 `ambiguous_expansions`
   phrases that match no entry, as expected drops with their reasons, so
   the coverage test stays exact.
+- **Conversion record.** Converted files list every libpostal file they
+  used in `upstream_files`: the category file, plus
+  `ambiguous_expansions.txt` when it supplied `also_literal` values. The
+  summary records each output's SHA-256 and is never edited after the
+  conversion. While a file's hash matches, its counts must match the
+  summary. Once it differs, the file has been edited by hand, and its
+  `meta.sources` must include `addrs`. The coverage test lists such
+  files.
 
 Reason: Storing the match form itself was rejected because case folding
 turns Greek final ς into σ and ß into ss, and NFKC turns № into "no", which

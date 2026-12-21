@@ -98,7 +98,7 @@ with the repository's taplo configuration.
 | `sources` | array of strings | yes | The [dictionary sources](#dictionary-sources) the file's entries come from, in that table's order, without repeats |
 | `license` | string | yes | SPDX license expression for the whole file. Must be the one the sources table gives for this list of sources |
 | `upstream_commit` | string | when `sources` has `libpostal` | The full 40-character lowercase hexadecimal libpostal commit the entries were converted from |
-| `upstream_files` | array of strings | when `sources` has `libpostal` | The libpostal files the entries were converted from, as paths from the root of the libpostal repository. The category file first, then `ambiguous_expansions.txt` if it supplied any `also_literal` value |
+| `upstream_files` | array of strings | when `sources` has `libpostal` | The libpostal files the entries were converted from, as paths from the root of the libpostal repository. The category file first, then `ambiguous_expansions.txt` if it supplied any `also_literal` value. A list, because both files feed the entries, and provenance names every file used |
 
 `upstream_commit` and `upstream_files` are forbidden when `sources` does
 not include `libpostal`.
@@ -222,11 +222,17 @@ These apply to every phrase (`canonical`, every variant), every
   No other `White_Space` character appears (tabs, no-break spaces and
   ideographic spaces fail).
 - **T3.** No control character (general category `Cc`). Format characters
-  (`Cf`) are allowed: ZERO WIDTH NON-JOINER (U+200C) and ZERO WIDTH JOINER
-  (U+200D) are part of correct spelling in Persian and several Indic
-  scripts. (libpostal's `fa` and `hi` files hold none today.)
-- **T4.** The string is in NFC: it equals its own NFC normalization.
-- **T5.** The string is lowercase: it equals its own Unicode default
+  (`Cf`) are allowed, except the two in T4: ZERO WIDTH NON-JOINER (U+200C)
+  and ZERO WIDTH JOINER (U+200D) are part of correct spelling in Persian
+  and several Indic scripts. (libpostal's `fa` and `hi` files hold none
+  today.)
+- **T4.** No ZERO WIDTH SPACE (U+200B) and no ZERO WIDTH NO-BREAK SPACE
+  (U+FEFF, the byte order mark) anywhere. Both are `Cf`, but neither is
+  part of any spelling: they arrive by copy and paste and make a phrase
+  that can never match. This rule keeps the two strays the conversion
+  removed from coming back. ZWNJ and ZWJ stay allowed.
+- **T5.** The string is in NFC: it equals its own NFC normalization.
+- **T6.** The string is lowercase: it equals its own Unicode default
   lowercase mapping (Rust's `str::to_lowercase`). This keeps written
   distinctions that case folding would erase: `ß`, Greek final `ς`, `№`,
   `ª` all stay as written.
@@ -294,8 +300,11 @@ paths, host names or unordered maps go into either.
 ### Lookup files: `<dir>.fst`
 
 One file per directory: `en.fst`, `de.fst`, …, `all.fst`. Lookups for a
-language use its file plus `all.fst`. In a model bundle they sit under
-`dictionaries/`, as the plan's Bundle contents row says.
+language use its file plus `all.fst`. One file per directory, not per
+category or per source, because a lookup asks every category of a
+language at once, and the header can still name every source. In a model
+bundle they sit under `dictionaries/`, as the plan's Bundle contents row
+says.
 
 The file starts with a fixed prefix and a TOML header, so the sources and
 license can be read without the FST library (`head -c` shows them). All
@@ -330,7 +339,7 @@ upstream_commit = "25099c506612b34b23b1bfe286ca6321fcf06f35"
 | Field | Meaning |
 | --- | --- |
 | `language` | The directory: a language subtag, or `all` |
-| `license` | SPDX expression for the file: the [allowed combination](#dictionary-sources)'s license for the union of the input files' sources |
+| `license` | SPDX expression for the file: the [sources table](#dictionary-sources) applied to the union of the sources of the directory's files, in the table's order. This is the same rule as for a TOML file that mixes sources: a directory with only `libpostal` files is `MIT`, one with only `addrs` files is `MIT OR Apache-2.0`, and one with both is `MIT` |
 | `categories` | The categories with a file in the directory, sorted |
 | `entries` | Number of entries across the directory's files |
 | `keys` | Number of keys in the FST |
@@ -358,8 +367,10 @@ fixed here:
 
   Phrases of one entry that share a match form collapse into one reading.
 - `ambiguous_with` is not stored. A key with readings for more than one
-  canonical form is ambiguous, and the checks guarantee every such case is
-  marked in the source files.
+  canonical form is ambiguous by definition, so the readings already say
+  everything a lookup needs. The checks guarantee every such case is
+  marked in the TOML files, and the Parquet export keeps the markings for
+  queries.
 
 #### Input hash
 
@@ -422,7 +433,8 @@ libpostal's 40 file names, and a line with an empty phrase.
 
 Applied to every phrase, in this order: remove leading and trailing
 whitespace, replace runs of whitespace with one space, remove U+200B ZERO
-WIDTH SPACE, apply NFC, lowercase, apply NFC again. Each phrase the fixes
+WIDTH SPACE (it is never part of a spelling, and [T4](#text) rejects
+it), apply NFC, lowercase, apply NFC again. Each phrase the fixes
 change is listed in the summary with its old and new text. Survey of
 commit 25099c50, for scale: 9 phrases with stray spaces, 2 not in NFC,
 5 with capitals outside the dropped name lists (in `be`, `bg` and `ru`,
@@ -527,18 +539,28 @@ Drop reasons, all counted in phrases:
 
 The coverage test checks, for every `[[file]]`:
 
-- `phrases_read` = `phrases_written` + the sum of its `dropped` counts, so
-  every phrase read is either written or dropped for a stated reason.
-- For a file with an `output`: `lines_read` = `entries_written` +
+- **C1.** `phrases_read` = `phrases_written` + the sum of its `dropped`
+  counts, so every phrase read is either written or dropped for a stated
+  reason.
+- **C2.** For a file with an `output`: `lines_read` = `entries_written` +
   `lines_merged`, and the `lines` of its `merged` items add up to
   `lines_merged` plus the number of `merged` items.
-- For a file with an `output` whose committed bytes still have the SHA-256
-  `output_sha256`: the file's entries and phrases, counted now, equal
-  `entries_written` and `phrases_written`. Once a converted file is edited
-  by hand its hash differs, and only the two checks above apply to it. The
-  summary is never edited to follow hand edits; it records the conversion.
-- Every `.toml` file under `dictionaries/` whose `meta.sources` includes
-  `libpostal` is the `output` of exactly one `[[file]]`.
+- **C3.** For a file with an `output` whose committed bytes still have the
+  SHA-256 `output_sha256`: the file's entries and phrases, counted now,
+  equal `entries_written` and `phrases_written`.
+- **C4.** For a file with an `output` whose committed bytes no longer have
+  that SHA-256: the file has been edited by hand and now holds our
+  changes, so its `meta.sources` must include `addrs`
+  (`["libpostal", "addrs"]`, still `MIT`). C1 and C2 still apply; C3 does
+  not. The test's output lists every such edited file.
+- **C5.** Every `.toml` file under `dictionaries/` whose `meta.sources`
+  includes `libpostal` is the `output` of exactly one `[[file]]`.
 
 With a libpostal checkout (locally, not in CI), the test also re-reads each
 upstream file and checks `lines_read` and `phrases_read`.
+
+Why a hash: comparing the committed files with the summary's counts would
+fail at the first hand edit, and editing the summary to follow would make
+it stop recording what the conversion did. The hash tells an untouched
+file, whose counts must still agree, from an edited one, which must say so
+in its sources. The summary is never edited after the conversion.
