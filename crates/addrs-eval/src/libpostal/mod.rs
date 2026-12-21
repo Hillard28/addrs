@@ -5,10 +5,11 @@
 //! - [`protocol`]: what a worker writes to its standard output.
 //! - [`runner`]: starts a worker and reads its output.
 //! - `ffi` and `worker` (feature `libpostal`): the binding and the worker
-//!   itself. `ffi` is the only module of this crate with `unsafe` code.
+//!   itself. `ffi` is the only module of this crate with `unsafe` code; the
+//!   transliteration worker (`translit_speed`) uses it too.
 
 #[cfg(feature = "libpostal")]
-mod ffi;
+pub(crate) mod ffi;
 #[forbid(unsafe_code)]
 pub mod protocol;
 #[forbid(unsafe_code)]

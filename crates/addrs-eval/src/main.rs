@@ -5,7 +5,9 @@
 use std::path::PathBuf;
 
 use addrs_eval::libpostal::runner::WorkerCommand;
-use addrs_eval::{run, senzing, testset};
+use addrs_eval::translit_speed::report::Verdict;
+use addrs_eval::translit_speed::timing::Timing;
+use addrs_eval::{run, senzing, testset, translit_speed};
 use anyhow::Context as _;
 use clap::{Args, Parser, Subcommand};
 
@@ -39,11 +41,89 @@ enum Command {
     /// the `libpostal` feature.
     Run(RunArgs),
 
+    /// Time ICU4X's kept transliterators against libpostal's.
+    ///
+    /// Times the samples of each script that stays on ICU4X (Cyrillic,
+    /// Greek, kana, Devanagari) with ICU4X and with libpostal's matching
+    /// transliterator, one thread, and writes `translit-speed.md` and `.json`
+    /// into `--out-dir`. libpostal runs in a child process. Needs a build
+    /// with the `libpostal` feature.
+    TranslitSpeed(TranslitSpeedArgs),
+
     /// Child process of `run`: loads one libpostal model and parses a set,
     /// writing one JSON line per record to standard output.
     #[cfg(feature = "libpostal")]
     #[command(hide = true)]
     LibpostalWorker(WorkerArgs),
+
+    /// Child process of `translit-speed`: sets libpostal's base data up and
+    /// times its transliterators, writing one JSON line per sample.
+    #[cfg(feature = "libpostal")]
+    #[command(hide = true)]
+    LibpostalTranslitWorker(TranslitWorkerArgs),
+}
+
+#[derive(Debug, Args)]
+struct TranslitSpeedArgs {
+    /// Evaluation-only third-party data, never used for training.
+    #[arg(long, env = "ADDRS_EVAL_DIR", value_name = "DIR")]
+    eval_dir: PathBuf,
+
+    /// The eval manifest set whose data folder libpostal is set up from.
+    #[arg(long, value_name = "ID", default_value = "libpostal-default")]
+    model: String,
+
+    /// Tab-separated samples: id, script, lang and text columns first.
+    #[arg(
+        long,
+        value_name = "FILE",
+        default_value = "testdata/translit/samples.tsv"
+    )]
+    samples: PathBuf,
+
+    /// Folder for the Markdown and JSON reports; created if missing.
+    #[arg(long, value_name = "DIR")]
+    out_dir: PathBuf,
+
+    #[command(flatten)]
+    timing: TimingArgs,
+}
+
+#[derive(Debug, Args)]
+struct TimingArgs {
+    /// The shortest timed batch of calls, in microseconds.
+    #[arg(long, value_name = "N", default_value_t = Timing::default().batch_micros,
+          value_parser = clap::value_parser!(u64).range(1..))]
+    batch_micros: u64,
+
+    /// Batches timed per call; the median is kept.
+    #[arg(long, value_name = "N", default_value_t = Timing::default().rounds,
+          value_parser = clap::value_parser!(u32).range(1..))]
+    rounds: u32,
+}
+
+impl TimingArgs {
+    fn timing(&self) -> Timing {
+        Timing {
+            batch_micros: self.batch_micros,
+            rounds: self.rounds,
+        }
+    }
+}
+
+#[cfg(feature = "libpostal")]
+#[derive(Debug, Args)]
+struct TranslitWorkerArgs {
+    /// The libpostal data folder.
+    #[arg(long, value_name = "DIR")]
+    data_dir: PathBuf,
+
+    /// The sample file.
+    #[arg(long, value_name = "FILE")]
+    samples: PathBuf,
+
+    #[command(flatten)]
+    timing: TimingArgs,
 }
 
 #[derive(Debug, Args)]
@@ -115,13 +195,52 @@ fn main() -> anyhow::Result<()> {
             Ok(())
         }
         Command::Run(args) => run_models(args),
+        Command::TranslitSpeed(args) => translit_speed(args),
         #[cfg(feature = "libpostal")]
         Command::LibpostalWorker(args) => {
             let stdout = std::io::stdout();
             let mut out = std::io::BufWriter::new(stdout.lock());
             addrs_eval::libpostal::worker::run(&args.data_dir, args.records.as_deref(), &mut out)
         }
+        #[cfg(feature = "libpostal")]
+        Command::LibpostalTranslitWorker(args) => {
+            let stdout = std::io::stdout();
+            let mut out = std::io::BufWriter::new(stdout.lock());
+            translit_speed::worker::run(
+                &args.data_dir,
+                &args.samples,
+                args.timing.timing(),
+                &mut out,
+            )
+        }
     }
+}
+
+fn translit_speed(args: TranslitSpeedArgs) -> anyhow::Result<()> {
+    if !cfg!(feature = "libpostal") {
+        anyhow::bail!(
+            "this addrs-eval was built without libpostal; rebuild with `--features libpostal`"
+        );
+    }
+    let exe = std::env::current_exe().context("failed to find this program's path")?;
+    let summary = translit_speed::run(
+        &translit_speed::Options {
+            eval_dir: args.eval_dir,
+            model: args.model,
+            samples: args.samples,
+            out_dir: args.out_dir,
+            timing: args.timing.timing(),
+        },
+        &translit_speed::runner::WorkerCommand { exe },
+    )?;
+    println!("{}", summary.markdown.display());
+    println!("{}", summary.json.display());
+    for (script, verdict) in &summary.verdicts {
+        if *verdict != Verdict::Meets {
+            eprintln!("{script}: {}", verdict.as_str());
+        }
+    }
+    Ok(())
 }
 
 fn run_models(args: RunArgs) -> anyhow::Result<()> {
@@ -232,6 +351,36 @@ mod tests {
             panic!("run");
         };
         assert_eq!(args.models, ["libpostal-senzing"]);
+    }
+
+    #[test]
+    fn translit_speed_flags_and_defaults() {
+        let cli = Cli::try_parse_from([
+            "addrs-eval",
+            "translit-speed",
+            "--eval-dir",
+            "/e",
+            "--out-dir",
+            "/o",
+        ])
+        .expect("flags parse");
+        let Command::TranslitSpeed(args) = cli.command else {
+            panic!("translit-speed");
+        };
+        assert_eq!(args.model, "libpostal-default");
+        assert_eq!(args.samples, PathBuf::from("testdata/translit/samples.tsv"));
+        assert_eq!(args.timing.timing(), Timing::default());
+        let zero = [
+            "addrs-eval",
+            "translit-speed",
+            "--eval-dir",
+            "/e",
+            "--out-dir",
+            "/o",
+            "--rounds",
+            "0",
+        ];
+        assert!(Cli::try_parse_from(zero).is_err());
     }
 
     #[test]
