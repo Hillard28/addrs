@@ -17,6 +17,47 @@ Affects: plan sections, specs, crates or issues it touches.
 
 <!-- Entries go below this line. -->
 
+## 2026-12-20 — CI checks the train and cuda features of addrs-neural
+
+Context: CI ran clippy and nextest with default features only, so the
+`train` and `cuda` features of `addrs-neural` were never compiled on pull
+requests, and a dependency bump that broke them passed CI (#15). That is
+why Dependabot ignored `llvm-sys` entirely ("Burn on CUDA for the neural
+track: go").
+
+Decision:
+
+- **`train` on every platform.** The `clippy / …` jobs also run
+  `cargo clippy -p addrs-neural --all-targets --features train`, and the
+  `test / …` jobs `cargo nextest run -p addrs-neural --features train`, on
+  Linux, macOS and Windows. The steps sit inside the existing jobs, so the
+  required check names on `main` do not change.
+- **`cuda` compiled on Linux only,** in a new job `cuda / linux`: clippy
+  and nextest for `addrs-neural --features cuda`. Compiling needs no GPU and
+  no CUDA toolkit: cudarc loads CUDA at run time, and without `nvcc` it
+  assumes the newest CUDA version it knows. The tests run on the CPU
+  backend; building them also checks that the bundled LLVM links. The LLVM
+  archive (≈44 MB, unpacked to ≈320 MB) is cached in `~/.cache/tracel`,
+  keyed by the `tracel-llvm-bundler` version in `Cargo.lock`. Not on macOS
+  (no CUDA) or Windows (not a training platform).
+- **The `llvm-sys` ignore is narrowed to 231.0.6, not removed.** This
+  departs from #15 on purpose: pliron-llvm 0.19.0 still fails with 231.0.6,
+  so without the ignore every weekly cargo PR would carry that bump and fail
+  `cuda / linux` until Burn is upgraded. Later `llvm-sys` releases come
+  through and the job judges them. The ignore goes once `Cargo.lock` no
+  longer has pliron-llvm 0.19.0.
+- `cuda / linux` becomes a required check on `main` once it has passed
+  reliably (set by hand in the repository ruleset).
+
+Reason: `train` is pure Rust and cheap to build everywhere. Compiling `cuda`
+costs one Burn/cubecl build and a small download, and is the only way CI
+can catch a bump that breaks GPU training. Running the CUDA backend itself
+would need a GPU runner; the self-hosted machine runs no pull-request jobs
+(plan, "Repository and CI").
+
+Affects: `.github/workflows/ci.yml`, `.github/dependabot.yml`,
+[plan.md](plan.md#repository-and-ci) "Repository and CI"; #15.
+
 ## 2026-12-20 — libpostal and Senzing baselines; v1.0 targets
 
 Context: the plan's "v1.0 targets" were proposed before anything was

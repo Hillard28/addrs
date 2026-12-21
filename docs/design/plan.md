@@ -130,7 +130,7 @@ flowchart TB
 
 1. The repository is public from the start. License files (`LICENSE-MIT`, `LICENSE-APACHE`, `NOTICE`) go in the first commit; no secrets are ever committed.
 2. Hard-case test records that may not be published never enter git: they live in a private Hugging Face dataset or on local drives, with only IDs and hashes in the repository.
-3. GitHub-hosted runners (free for public repositories) run formatting, lints, tests and `cargo deny` on Linux, macOS and Windows; the DuckDB extension builds with DuckDB’s extension CI tools.
+3. GitHub-hosted runners (free for public repositories) run formatting, lints, tests and `cargo deny` on Linux, macOS and Windows, including `addrs-neural`’s `train` feature; its `cuda` feature is compiled and tested on the CPU on Linux; the DuckDB extension builds with DuckDB’s extension CI tools.
 4. The development machine is a self-hosted runner for the nightly full evaluation and headline benchmarks. It runs only scheduled and manually triggered jobs, never jobs from pull requests, so fork pull requests cannot run code on it.
 
 ## Data pipeline

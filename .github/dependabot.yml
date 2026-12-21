@@ -40,9 +40,13 @@ updates:
     ignore:
       # llvm-sys 231.0.6 hides LLVM_InitializeAll* behind a feature that
       # cubecl-llvm turns on, which breaks pliron-llvm 0.19.0 and with it the
-      # `cuda` feature of addrs-neural. CI does not build that feature, so a
-      # bump would pass CI and still break it. Lift with the next Burn upgrade.
+      # `cuda` feature of addrs-neural. Only that release is ignored: the
+      # `cuda / linux` CI job judges any later one. Without the ignore, every
+      # weekly cargo PR would carry the bump and fail that job. Remove this
+      # entry once the lockfile no longer has pliron-llvm 0.19.0 (a Burn
+      # upgrade that moves it to a pliron-llvm that builds with 231.0.6).
       - dependency-name: llvm-sys
+        versions: ["231.0.6"]
       # A DuckDB minor upgrade moves the Rust crate, the extension-ci-tools
       # branch and the test runner together, by hand (decision log). The crate
       # puts the DuckDB version into its own minor (1.20001.0 is DuckDB
