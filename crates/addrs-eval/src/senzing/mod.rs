@@ -179,7 +179,10 @@ fn is_tie_filled(record: &Record) -> bool {
 }
 
 fn sha256_hex(bytes: &[u8]) -> String {
-    format!("{:x}", Sha256::digest(bytes))
+    Sha256::digest(bytes)
+        .iter()
+        .map(|b| format!("{b:02x}"))
+        .collect()
 }
 
 fn check_pin(pinned: &PinnedFile, bytes: &[u8]) -> anyhow::Result<()> {
