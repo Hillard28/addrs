@@ -8,7 +8,7 @@ Agreed design, last updated 2026-12-20. Changes to these decisions are recorded 
 
 | Item | Decision |
 | --- | --- |
-| Goals | Higher accuracy than libpostal’s default model and Senzing’s model on frozen test sets; a model under 25% of libpostal’s 1.8 GB that loads in under 1 second; a thread-safe API with confidence scores; a reproducible, license-tracked data pipeline; a DuckDB 2.x extension |
+| Goals | Full-parse accuracy at least 1 point higher than libpostal’s default model on frozen test sets, with Senzing’s model as a reported stretch goal; at least libpostal’s speed; a model bundle under 25% of libpostal’s data folder (under 495 MB) that loads in under 1 second and peaks under 660 MB of memory (see “v1.0 targets”); a thread-safe API with confidence scores; a reproducible, license-tracked data pipeline; a DuckDB 2.x extension |
 | v1.0 scope | parse, expand and language detection; Rust crate, `addrs` command-line tool, DuckDB extension; `full` and `permissive` models |
 | v1.1 scope | Deduplication (near-duplicate hashing, duplicate checks), Python bindings, postal-code checks |
 | Non-goals | Compatibility with libpostal’s C interface or behavior; shipping the neural model in v1 (it is an experiment until it earns a place); regional models (only if the size target is missed) |
@@ -107,6 +107,7 @@ flowchart TB
 | `configs/` | Source licenses (`sources.toml`), reviewed upstream address sources (`upstream-sources.toml`), build profiles, variation rates, country balancing settings |
 | `testdata/` | Small fixtures only; large data never goes into git |
 | `docs/spec/` | Specs: data layout and manifest, model bundle format, dictionary schema |
+| `docs/baselines/` | Committed baseline reports (Markdown and pretty-printed JSON, numbers and record IDs only) with a README naming the commands, commits, build, data folders and machine |
 | `xtask/` | Developer chores as Rust programs |
 
 ### Conventions
@@ -307,13 +308,14 @@ Every set uses one format, specified in [test-sets.md](../spec/test-sets.md). Re
 
 ### v1.0 targets
 
-Proposed now; confirmed after the first baseline measurements.
+Confirmed after the first baselines; numbers, floors and reasons in the [decision log](decision-log.md) (“libpostal and Senzing baselines; v1.0 targets”), reports in [docs/baselines/](../baselines/2026-12-20-libpostal/). Each is measured against libpostal’s default model, with the same scoring and harness, on the reference desktop.
 
-1. Higher full-parse accuracy than libpostal’s default model on the geographic hold-out and on Senzing’s set.
-2. No country more than 1 point worse than libpostal, among countries with at least 200 test addresses.
-3. At least libpostal’s single-thread speed, with close to linear scaling across threads.
-4. Model under 25% of libpostal’s 1.8 GB.
-5. Model loads in under 1 second.
+1. Full-parse accuracy at least 1 point higher than libpostal’s default model on the geographic hold-out and on Senzing’s set (Senzing’s set: at least 86.57%). libpostal is measured on the geographic hold-out once it exists (Phase 2), with the same scoring. Senzing’s model (92.58%) is a reported stretch goal, not a v1.0 blocker.
+2. No country more than 1 point worse than libpostal’s default model in full-parse accuracy, among countries with at least 200 test addresses (11 countries on Senzing’s set).
+3. At least libpostal’s single-thread speed (29,917 records per second on Senzing’s set in the baseline run; compared within one run), and on 16 threads, one per physical core, at least 12× our own single-thread speed (the two CCDs have different caches, so scaling may be uneven).
+4. Whole model bundle under 25% of libpostal’s default-model data folder (1.98 GB): under 495 MB.
+5. Model loads in under 1 second, warm (libpostal: 1.41 s); a cold number comes from #41.
+6. Peak memory under 660 MB, a third of libpostal’s 1.98 GB, measured the same way (`VmHWM` of one process parsing Senzing’s set). Memory shared across processes is reported, not targeted.
 
 ### Quality gates
 
@@ -371,5 +373,5 @@ Most risks are checked in Phase 0, before real work depends on them.
 Open questions:
 
 1. ~~The exact manifest format of the Python pipeline~~: settled in Phase 0; see [data-layout.md](../spec/data-layout.md) and [manifest.md](../spec/manifest.md).
-2. v1.0 targets: confirmed after the first baseline numbers.
+2. ~~v1.0 targets~~: confirmed after the first baselines; see “v1.0 targets” and the [decision log](decision-log.md).
 3. Whether `addrs` is free on crates.io, PyPI, GitHub and Hugging Face, and when to claim it.

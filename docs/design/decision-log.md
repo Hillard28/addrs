@@ -17,6 +17,127 @@ Affects: plan sections, specs, crates or issues it touches.
 
 <!-- Entries go below this line. -->
 
+## 2026-12-20 — libpostal and Senzing baselines; v1.0 targets
+
+Context: the plan's "v1.0 targets" were proposed before anything was
+measured, to be confirmed after the first baselines (#36). `addrs-eval run`
+(#35) and `addrs-eval translit-speed` (#18) now measure libpostal's
+default model and Senzing's model on the reference desktop.
+
+Decision:
+
+- **Baseline reports** are committed under `docs/baselines/<date>-<what>/`:
+  the Markdown and pretty-printed JSON reports, plus a README naming the
+  commands, the addrs and libpostal commits, the build, the data folder each
+  model loaded from, and the machine. The reports hold numbers and record
+  IDs only, never address text. The first is
+  [docs/baselines/2026-12-20-libpostal/](../baselines/2026-12-20-libpostal/).
+- **Baseline numbers.** Senzing test set version 1: 12,755 records scored,
+  113 excluded (101 `label_not_found`, 12 `labels_overlap`), 66 flagged
+  `tie_filled`. libpostal 1.1.4 (master `25099c50`), release build, one
+  thread, AMD Ryzen 9 7950X3D. No output part was left unplaced and no
+  parse failed, for either model.
+
+  | | libpostal default (v1.0.0) | Senzing (parser v1.2.0) |
+  | --- | ---: | ---: |
+  | Full parse | 85.57% (10,914 / 12,755) | 92.58% (11,809 / 12,755) |
+  | Full parse, without `tie_filled` | 85.79% (10,886 / 12,689) | 92.80% (11,776 / 12,689) |
+  | Precision / recall / F1, all labels | 94.92% / 93.46% / 94.18% | 97.74% / 97.21% / 97.48% |
+  | Token accuracy | 95.00% | 97.88% |
+  | Records per second, one thread | 29,917 | 29,075 |
+  | Median / p99 per record | 31.8 / 71.2 µs | 32.6 / 75.8 µs |
+  | Load, warm | 1.41 s | 2.00 s |
+  | Peak memory (`VmHWM`) | 1.98 GB | 3.10 GB |
+  | Data folder / parser folder on disk | 1.98 GB / 1.87 GB | 3.09 GB / 2.98 GB |
+
+  These are the committed reports' numbers. An earlier run the same day
+  gave the same accuracy, size and memory; speed differed by up to 3%
+  (28,949 and 29,276 records per second) and warm load by up to 0.25 s
+  (1.36 s and 1.75 s), which is why speed is compared within one run.
+  Transliteration: see "Transliteration speed against libpostal"; its
+  report sits in the same folder, and its ratios fall inside the ranges
+  recorded there.
+- **v1.0 targets.** Each is measured against libpostal's default model,
+  with the same scoring and harness, on the reference desktop, in the same
+  run as libpostal where the measure is speed:
+
+  1. **Accuracy.** Full-parse accuracy at least 1 point higher than
+     libpostal's default model: on the Senzing set, at least 86.57%
+     (whole set; the figure without `tie_filled` is reported too). Also on
+     the geographic hold-out: libpostal's numbers there are measured once
+     the set exists (Phase 2), with the same scoring. Senzing's 92.58% is a
+     stretch goal, reported in every comparison but not a v1.0 blocker.
+  2. **Countries.** Among countries with at least 200 test records, none
+     more than 1 point below libpostal's default model in full-parse
+     accuracy. On the Senzing set that is 11 countries, with these floors:
+
+     | Country | Records | libpostal default | Floor |
+     | --- | ---: | ---: | ---: |
+     | US | 2,232 | 90.46% | 89.46% |
+     | DE | 2,014 | 89.57% | 88.57% |
+     | NL | 1,150 | 99.74% | 98.74% |
+     | PL | 627 | 97.61% | 96.61% |
+     | RU | 521 | 92.13% | 91.13% |
+     | CA | 432 | 83.80% | 82.80% |
+     | IT | 336 | 96.73% | 95.73% |
+     | DK | 303 | 98.35% | 97.35% |
+     | NO | 287 | 96.86% | 95.86% |
+     | GB | 252 | 78.17% | 77.17% |
+     | AT | 227 | 94.71% | 93.71% |
+
+  3. **Speed.** At least libpostal's single-thread speed on the Senzing set
+     (29,917 records per second here, measured in the same run), and at least
+     12× our own single-thread speed on 16 threads, one per physical core
+     (not 32 hardware threads).
+  4. **Size.** The whole model bundle on disk, everything `addrs` loads for
+     parsing, expansion and language detection, under 25% of libpostal's
+     whole default-model data folder (1,979,250,174 bytes): under 495 MB.
+  5. **Load.** Ready to parse in under 1 second, warm, measured as for
+     libpostal (1.41 s). A cold number comes from #41.
+  6. **Memory.** Peak memory under 660 MB, one third of libpostal's
+     1.98 GB, measured the same way: `VmHWM` of one process parsing the
+     Senzing set. Memory shared across processes (a mapped model) may be
+     reported, but is not targeted.
+
+- **Notes on the set,** for anyone reading per-label numbers:
+  - `level` (293 spans): 276 are a bare number after the road with no word
+    marking a floor ("…road 2, …"), so no model can tell them from a unit
+    or house number. Both libpostal models find 4–5% of them. This costs
+    every model the same records, about 2.3% of the set, so it does not
+    change the targets, but no model can reach much above 97.7% full-parse
+    accuracy on this set.
+  - `house` (81 spans): building and venue names, as libpostal means the
+    label. Precision is low (22% / 33%) because libpostal labels `house`
+    too often. Too few spans to shape a target.
+
+Reason:
+
+- One point is about three standard errors of full-parse accuracy on
+  12,755 records (0.31 points at 85.6%), so a model that meets it is
+  better, not just lucky.
+- Senzing's model is a stretch goal, not a requirement, because Senzing's
+  test set includes hard cases from Senzing's own support and customer
+  feedback, which its model was improved on.
+- The geographic hold-out is the main accuracy measure, so libpostal is
+  scored on it too, the same way, rather than compared with its published
+  99.45%.
+- Scaling is counted over the 16 physical cores, so the target does not
+  depend on what the second hardware thread on each core adds. The
+  7950X3D's two CCDs have different caches (only one has the 3D V-Cache),
+  so scaling may be uneven across the 16 cores; 12× is 75% efficiency.
+- Size compares the whole bundle with the whole data folder because both
+  hold everything needed for parsing, expansion and language detection.
+  The plan's 1.8 GB came from libpostal's README; the measured folder
+  replaces it.
+- Memory is measured exactly as libpostal's was, so the two numbers
+  compare directly. Memory shared across processes depends on how a host
+  runs them, so it is reported, not targeted.
+
+Affects: [plan.md](plan.md) ("Summary" → Goals; "Workspace layout and
+conventions" → "Other folders"; "Evaluation, benchmarks and quality gates"
+→ "v1.0 targets"; "Open questions and risks"); `docs/baselines/`; #36,
+#41, #42.
+
 ## 2026-12-20 — Transliteration speed against libpostal
 
 Context: #4 kept ICU4X's transliterator for Cyrillic, Greek, kana and
