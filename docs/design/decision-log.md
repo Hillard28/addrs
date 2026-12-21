@@ -23,7 +23,7 @@ Context: #34 specifies one format for every frozen test set and converts
 Senzing's test set into it. The plan says "character ranges" for test sets
 and training data without fixing the unit. Senzing's file gives each label's
 text, lowercased, with no offsets, so the converter has to find each value in
-the string. Of its 12,868 records, 12,683 place unambiguously; 107 have a
+the string. Of its 12,868 records, 12,689 place unambiguously; 101 have a
 label whose text is not in the string, 12 have labels that cannot all be
 placed without overlapping, and 66 have one value under two labels (for
 example "Madrid Madrid" as city and state).
@@ -48,7 +48,7 @@ Decision:
 
 Reason: code points work unchanged in DuckDB, Python and Arrow and cannot
 split a character; UTF-8 bytes would suit only Rust. Grapheme boundaries keep
-a range from splitting a base character from its marks. Fixing the 119 records
+a range from splitting a base character from its marks. Fixing the 113 records
 by hand would mean a corrections file built from test rows that may not be
 committed. Leaving the 66 ties out would lose records that label order
 settles correctly in every case checked. The pure-Rust Parquet crates are

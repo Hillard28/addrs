@@ -93,7 +93,7 @@ New codes are added to this table; readers ignore codes they do not know.
 Evaluation-only sets (Senzing's) use `<root> = $ADDRS_EVAL_DIR`. The root
 for the hold-outs, the hard cases and the ported libpostal cases is fixed
 when the first of them is built. A folder holding a large set gets the
-plan's btrfs setting for Parquet folders; Senzing's set (about 1 MB) needs
+plan's btrfs setting for Parquet folders; Senzing's set (under 1 MB) needs
 none.
 
 A version folder is written atomically: into a temporary folder beside it,
@@ -131,25 +131,25 @@ license = "Apache-2.0 (repository license); addresses derived from OpenStreetMap
 
 [output]
 file = "records.zstd.parquet"
-size = 1048576
+size = 436145
 sha256 = "…"
 
 [counts]
 read = 12868
-written = 12749
+written = 12755
 tie_filled = 66
 countries = 88
 
 [counts.excluded]
-label_not_found = 107
+label_not_found = 101
 labels_overlap = 12
 
 [[excluded]]
-record_id = "4230"
+record_id = "…"
 reason = "labels_overlap"
 ```
 
-(Numbers illustrative; `excluded` shortened to one entry.)
+(Output hash elided; `excluded` shortened to one entry.)
 
 | Field | Meaning |
 | --- | --- |
@@ -215,11 +215,14 @@ above or a `record_id` repeats.
 Labels are taken in libpostal's label order (the order in
 [span rule 4](#span-rules)).
 
-1. **Candidates.** A candidate for a label is any range of `raw` whose text,
-   lowercased with Unicode's full lowercase mapping, equals the label's value
-   code point for code point. Lowercasing never moves a range's ends: a
-   range must cover whole code points of `raw`. A candidate that breaks
-   [span rules](#span-rules) 2 or 3 is dropped.
+1. **Candidates.** A candidate for a label is any range of `raw` whose text
+   equals the label's value code point for code point once both are
+   lowercased: Unicode's full lowercase mapping, one code point at a time
+   (no context-dependent rules), with final sigma `ς` counted as `σ`.
+   Senzing lowercased most values but not all, and `raw` keeps its case.
+   Lowercasing never moves a range's ends: a range must cover whole code
+   points of `raw`. A candidate that breaks [span rules](#span-rules) 2 or 3
+   is dropped.
 2. **Word boundaries.** A candidate is aligned if the code point before it
    (if any) and the code point after it (if any) are neither alphabetic nor
    numeric (Unicode `Alphabetic`, or general category `Nd`, `Nl` or `No`).
@@ -237,7 +240,8 @@ Labels are taken in libpostal's label order (the order in
    order has the earlier span. If exactly one remains, the record is written
    with that placement and flagged `tie_filled`.
 7. **Ambiguous.** If none or more than one remains, the record is excluded:
-   `ambiguous`. So is a record whose search passes 100,000 placements.
+   `ambiguous`. So is a record whose search tries more than 100,000
+   candidate choices, so that no input can make the search run on.
 
 When a record is written, its spans are sorted by `start`.
 
@@ -255,5 +259,5 @@ When a record is written, its spans are sorted by `start`.
 One line on standard output:
 
 ```
-senzing-test 1: 12868 read, 12749 written, 119 excluded (107 label_not_found, 12 labels_overlap), 66 tie_filled, 88 countries
+senzing-test 1: 12868 read, 12755 written, 113 excluded (101 label_not_found, 12 labels_overlap), 66 tie_filled, 88 countries
 ```
