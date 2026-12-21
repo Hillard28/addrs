@@ -144,6 +144,47 @@ impl FromStr for Script {
     }
 }
 
+/// The transliterator behind [`Transliterator`] and its version, for
+/// reports. `icu_experimental` is pinned exactly in the workspace manifest.
+pub const ICU4X: &str = "icu_experimental 0.7.0 (ICU4X 2.4 data, CLDR rules)";
+
+/// Cyrillic languages with their own BGN/PCGN transform in ICU4X's data.
+const CYRILLIC_BGN: &[&str] = &["ru", "uk", "bg", "sr", "mk", "be", "kk", "ky", "mn"];
+
+/// The ICU4X transform kept for text in `script` and language `lang`, as a
+/// BCP 47 transform ID, or `None` where ICU4X is not used: Han, Hangul,
+/// Arabic, Hebrew, Thai, Lao, Khmer and Myanmar (decision log: "ICU4X
+/// transliteration and segmentation: partial go"). Only the primary subtag
+/// of `lang` is read.
+///
+/// | Script | Transform |
+/// | --- | --- |
+/// | Cyrillic | `{lang}-Latn-t-{lang}-m0-bgn` for ru, uk, bg, sr, mk, be, kk, ky and mn; `und-Latn-t-und-cyrl` otherwise |
+/// | Greek | `und-Latn-t-und-grek-m0-ungegn` |
+/// | Kana | `ja-Latn-t-ja-hrkt-m0-bgn` |
+/// | Devanagari | `und-Latn-t-und-deva` |
+pub fn kept_transform(script: Script, lang: &str) -> Option<String> {
+    let primary = lang.split(['-', '_']).next().unwrap_or(lang);
+    let primary = primary.to_ascii_lowercase();
+    match script {
+        Script::Cyrillic if CYRILLIC_BGN.contains(&primary.as_str()) => {
+            Some(format!("{primary}-Latn-t-{primary}-m0-bgn"))
+        }
+        Script::Cyrillic => Some("und-Latn-t-und-cyrl".to_owned()),
+        Script::Greek => Some("und-Latn-t-und-grek-m0-ungegn".to_owned()),
+        Script::Kana => Some("ja-Latn-t-ja-hrkt-m0-bgn".to_owned()),
+        Script::Devanagari => Some("und-Latn-t-und-deva".to_owned()),
+        Script::Arabic
+        | Script::Hebrew
+        | Script::Han
+        | Script::Hangul
+        | Script::Thai
+        | Script::Lao
+        | Script::Khmer
+        | Script::Myanmar => None,
+    }
+}
+
 /// A transliterator to Latin built from ICU4X's compiled-in CLDR rules.
 ///
 /// Building one takes microseconds, but it is neither `Send` nor `Sync`
@@ -200,6 +241,38 @@ mod tests {
         let t = Transliterator::new("ru-Latn-t-ru-m0-bgn").unwrap();
         assert_eq!(t.id(), "ru-Latn-t-ru-m0-bgn");
         assert_eq!(t.transliterate("Москва"), "Moskva");
+    }
+
+    #[test]
+    fn every_kept_transform_builds() {
+        for lang in CYRILLIC_BGN.iter().chain(&["tt", "ru-RU", "SR_Cyrl"]) {
+            let id = kept_transform(Script::Cyrillic, lang).unwrap();
+            Transliterator::new(&id).unwrap_or_else(|e| panic!("{lang}: {e}"));
+        }
+        assert_eq!(
+            kept_transform(Script::Cyrillic, "ru-RU").as_deref(),
+            Some("ru-Latn-t-ru-m0-bgn")
+        );
+        assert_eq!(
+            kept_transform(Script::Cyrillic, "tt").as_deref(),
+            Some("und-Latn-t-und-cyrl")
+        );
+        for script in [Script::Greek, Script::Kana, Script::Devanagari] {
+            let id = kept_transform(script, "und").unwrap();
+            Transliterator::new(&id).unwrap_or_else(|e| panic!("{script}: {e}"));
+        }
+        for script in [
+            Script::Arabic,
+            Script::Hebrew,
+            Script::Han,
+            Script::Hangul,
+            Script::Thai,
+            Script::Lao,
+            Script::Khmer,
+            Script::Myanmar,
+        ] {
+            assert_eq!(kept_transform(script, "und"), None, "{script}");
+        }
     }
 
     #[test]

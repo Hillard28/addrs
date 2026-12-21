@@ -15,6 +15,7 @@ icu_locale_core.workspace = true
 thiserror.workspace = true
 
 [dev-dependencies]
+criterion.workspace = true
 # `datagen` makes ICU4X's data structs serializable, so the check program can
 # measure how many bytes each transliterator and segmenter model needs.
 icu_experimental = { workspace = true, features = ["compiled_data", "datagen"] }
@@ -24,3 +25,7 @@ icu_segmenter = { workspace = true, features = ["compiled_data", "auto", "datage
 insta.workspace = true
 postcard = { workspace = true, features = ["alloc"] }
 proptest.workspace = true
+
+[[bench]]
+name = "transliterate"
+harness = false

@@ -10,6 +10,7 @@ repository = "https://github.com/Hillard28/addrs"
 
 [workspace.dependencies]
 addrs-core = { path = "crates/addrs-core", version = "0.0.0" }
+addrs-translit = { path = "crates/addrs-translit", version = "0.0.0" }
 anyhow = "1.0.105"
 # Arrow and Parquet: the record format of test sets and training data
 # (docs/spec/test-sets.md). Default features off; each crate turns on only
@@ -19,6 +20,10 @@ arrow = { version = "60.2.0", default-features = false }
 # exactly: Burn is before 1.0 and its API changes between minor releases.
 burn = { version = "=0.22.1", default-features = false }
 clap = { version = "4.6.10", features = ["derive", "env"] }
+# Micro-benchmarks. Plots (plotters) and rayon are left out. Its
+# `cargo_bench_support` feature is not needed: 0.8.2 declares it but no code
+# reads it, and `cargo bench` runs the benchmarks without it.
+criterion = { version = "0.8.2", default-features = false }
 csv = "1.4.0"
 dotenvy = "0.15.7"
 # DuckDB 2.0.1 (crate version 1.MAJOR_MINOR_PATCH). Pinned exactly so the
