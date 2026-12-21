@@ -357,12 +357,14 @@ Phase 3 needs both Phase 1 and Phase 2. With one session at a time, Phase 1 and 
 
 ## Open questions and risks
 
-Most risks are checked in Phase 0, before real work depends on them.
+Phase 0 has checked the riskiest assumptions; each row it could check states what the check found, and the others are still open.
 
 | Risk | Impact | Mitigation |
 | --- | --- | --- |
 | ~~A Rust v1 extension may not load in DuckDB 2.0~~ | The extension plan changes | Checked in Phase 0: it loads in DuckDB 2.0.1 (see the [decision log](decision-log.md#2026-12-20--duckdb-extension-on-the-v1-c-api-go)); the fallback would have been the v2 API once it has Rust support |
-| Young dependencies change: DuckDB C API v2, ICU4X transliteration (experimental), Burn (before 1.0) | Rework after upgrades | Pinned versions behind thin wrappers of our own |
+| Young dependency: ICU4X transliteration (experimental) | Rework after upgrades | Checked in Phase 0: no longer on the runtime path. Expansion uses our own tables; ICU4X, pinned to one version, is their test reference and may be used in data generation. See the decision log: [ICU4X check](decision-log.md#2026-12-20--icu4x-transliteration-and-segmentation-partial-go), [speed](decision-log.md#2026-12-20--transliteration-speed-against-libpostal) |
+| Young dependency: Burn (before 1.0) | Rework after upgrades | Go in Phase 0: trains on CUDA, and the weights load on a CPU backend for inference (see the [decision log](decision-log.md#2026-12-20--burn-on-cuda-for-the-neural-track-go)). Pinned to one version behind a thin wrapper of our own |
+| Young dependency: DuckDB C API v2 | Rework when the extension moves to v2 | v2 is still unstable; we build on v1, which passed the Phase 0 load check (see the [decision log](decision-log.md#2026-12-20--duckdb-extension-on-the-v1-c-api-go)). Our own thin layer contains a later move to v2 |
 | The geographic split makes accuracy look lower than libpostal’s 99.45% | Misleading comparisons | Report random and geographic splits; run libpostal on the same frozen sets |
 | Synthetic training data differs from real messy input | Weak results on real data | Hard-case test set, typo variations, a corrections file fed by user reports after release |
 | Model size target missed | Slow downloads, high memory | Tune hash size, pruning and quantization against measurements; regional models as fallback |
