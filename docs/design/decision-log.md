@@ -838,23 +838,50 @@ Affects: `addrs-neural`, `deny.toml`, `.github/dependabot.yml`,
 
 Context: CI actions are pinned to commit SHAs and dependencies are locked in
 `Cargo.lock`. Without automation the pins go stale and miss security fixes
-(#8).
+(#8). The DuckDB extension (#2) added two more pins: the
+`crates/addrs-duckdb/extension-ci-tools` submodule and the uv-managed test
+tools in `crates/addrs-duckdb/uv.lock` (#13).
 
 Decision: Dependabot version updates (`.github/dependabot.yml`) for
-`github-actions` and `cargo`, weekly on Monday. Every bump in an ecosystem is
-grouped into one PR, majors included, so a week brings at most two PRs. Each
-waits 7 days after a release before proposing it. Commit titles are
-`ci: …` (actions) and `chore(deps): …` (cargo). Nothing is merged
-automatically; the PRs run the normal CI, including `cargo deny check`.
+`github-actions`, `cargo`, `gitsubmodule` (directory `/`) and `uv`
+(directory `/crates/addrs-duckdb`), weekly on Monday. Every bump in an
+ecosystem is grouped into one PR, majors included, so a week brings at most
+four PRs. Each waits 7 days after a release before proposing it. Commit
+titles are `ci: …` (actions) and `chore(deps): …` (the other three). Nothing
+is merged automatically; the PRs run the normal CI, including
+`cargo deny check`.
+
+- **Submodule.** Dependabot moves the submodule to the latest commit on the
+  branch set in `.gitmodules` (`v2.0-cyanoptera`), not the default branch,
+  and never changes the branch itself.
+- **DuckDB minor releases are left to us.** Dependabot proposes DuckDB patch
+  releases within the current minor, but no new minor or major, for the Rust
+  `duckdb` crate (ignored from `1.20100.0`, since the crate puts the DuckDB
+  version into its own minor: `1.20001.0` is DuckDB 2.0.1) and the Python
+  `duckdb` the SQLLogicTests run against (semver minor and major ignored).
+  The test runner `duckdb-sqllogictest` is ignored entirely: it stays on the
+  commit extension-ci-tools installs.
+- **Each new DuckDB minor gets an issue, opened by hand**, to move the Rust
+  crate, the extension-ci-tools branch and the test runner together, check
+  that the v1 C API extension still loads, raise the cargo ignore range, and
+  update plan.md's DuckDB rows if needed.
 
 Reason: Separate PRs per dependency mean many rebases and merges each week.
 Splitting majors into their own group was rejected: for 0.x crates a breaking
 release counts as a "minor" update, so it would not isolate breakage. If a
 large crate keeps blocking the batch, give it its own group. The cooldown
-leaves time for a bad or compromised release to be found and pulled.
+leaves time for a bad or compromised release to be found and pulled. A DuckDB
+minor upgrade must move the Rust crate, the extension-ci-tools branch and the
+test runner together, which a bot can't do; patch updates within a minor
+still come through. The upgrade can't be left to wait either: DuckDB's
+community extensions repository builds only for the latest stable release,
+which is why each minor gets its own issue.
 
-Affects: `.github/dependabot.yml`, CI. Follow-up #13 adds the
-`gitsubmodule` and `uv` ecosystems for the DuckDB extension.
+Until #9 builds the extension and runs its SQLLogicTests in CI, submodule and
+uv bumps pass CI without being exercised; check them with
+`make configure debug test` in `crates/addrs-duckdb` before merging.
+
+Affects: `.github/dependabot.yml`, CI, `crates/addrs-duckdb`; #9.
 
 ## 2026-12-20 — DuckDB extension on the v1 C API: go
 
