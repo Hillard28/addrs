@@ -17,6 +17,78 @@ Affects: plan sections, specs, crates or issues it touches.
 
 <!-- Entries go below this line. -->
 
+## 2026-12-22 — Upstream address sources: text and URL matched together, licenses before deduplication, share-alike limits
+
+Context: #29 asked for the format of `configs/upstream-sources.toml` and for
+how ingest resolves licenses through it. All 3,151 `.meta` files of the
+`addresses` layer in the 2026-12-14 collection were read (3,121 sources,
+835.1M records), and `sources[]` was counted over Overture addresses
+2026-11-18.0 (475.2M records, 449 upstream datasets):
+
+- 794 files (476.3M records) have a license text or URL. 2,074 files
+  (247.9M) have `"license": false`, and 283 (110.8M) have a block with
+  neither, so 43% of records can be covered only by source entries.
+- Text or URL alone is ambiguous: `CC BY 4.0` stands beside 11 URLs, and
+  `https://data.gov.tw/license` beside two different licenses.
+- For 96 sources (12.3M Overture records), Overture gives a license of its
+  own while OpenAddresses gives no text or URL.
+- Overture has five address providers besides `open_addresses`. Four of
+  them (13.7M records) deliver registers that OpenAddresses has under
+  another name.
+
+Decision (full text in
+[the manifest spec](../spec/manifest.md#upstream-address-sources-configsupstream-sourcestoml)):
+
+- **License entries match text and URL together,** exactly, an absent field
+  counting as absent. A block with neither never matches. An entry is only
+  for terms that are exactly the license named; terms with added conditions
+  need a source entry and a `LicenseRef-…` identifier (G-NAF adds a
+  restriction on mail use to CC BY 4.0).
+- **Flagged blocks** (`share-alike` or `presumed` true) and share-alike
+  licenses always need a source entry.
+- **Source entries may name several sources or files** with the same terms
+  and attribution, by exact name. A file's entry wins over its source's. The
+  same name in two entries is an error.
+- **Licenses are resolved before deduplication.** The Overture copy is kept
+  when no OpenAddresses file of the source is covered. A share-alike block
+  or a refusal applies on both paths.
+- **Matching.** `provider = "open_addresses"` with `dataset` equal to the
+  OpenAddresses source name is the same source. Every other provider needs
+  a source entry, which says whether OpenAddresses has the source too.
+- **Profiles.** A share-alike license is refused in `permissive`; in `full`
+  only ODbL-1.0 is accepted, and CC BY-SA stays out until decided
+  separately. `-NC` and `-ND` licenses are refused everywhere.
+- **Attribution.** Each license entry says whether its license requires
+  nothing, the name or prescribed wording. The name is OpenAddresses'
+  `attribution name`, kept with its URLs and marked as recorded by
+  OpenAddresses. Prescribed wording needs a source entry.
+- **Refusals are recorded,** in either kind of entry, with the terms' URL
+  and date. New rejection reason: `license_refused`.
+- **New releases.** The file names the releases it was reviewed against.
+  Ingest refuses any other, and `datagen` prints what changed between the
+  two.
+
+Corrections to earlier entries: Iceland's Staðfangaskrá *is* in the
+OpenAddresses collection, as `is/countrywide` (140,100 records), so all 102
+sources behind Overture's `LicenseRef-Proprietary` records arrive by both
+paths. And the OpenAddresses copy is preferred only when it is covered.
+
+Reason: matching on text alone would license sources whose URL points to
+other terms, such as Spain's IGN conditions. Deduplicating first would drop
+a usable Overture copy in favour of an OpenAddresses copy that is then
+rejected, losing the source. `full` data is published under ODbL, which
+CC BY-SA data can't simply join. OpenAddresses' names are not the sources'
+own wording, but without them every CC BY source would need its own entry;
+marking who recorded them keeps the record honest. A check on the release
+catches changed license metadata without a version on every entry.
+
+Affects: [manifest.md](../spec/manifest.md) ("Upstream address sources"),
+[records.md](../spec/records.md) (reasons, attribution keys),
+[plan.md](plan.md) (Training sources and Share-alike sources rows); refines
+"Duplicate upstream address sources: the OpenAddresses copy by default" and
+"One reviewed list of upstream address sources"; #30, #70, #72, #79, #88,
+#99.
+
 ## 2026-12-22 — Tokenizer rules: join only what is never two parts
 
 Context: #60 builds the tokenizer. The plan's Tokenizer row named four things
@@ -793,7 +865,8 @@ sources keeps each source's records from one consistent snapshot; matching
 individual records across the two paths would be costly and error-prone.
 
 Affects: [manifest.md](../spec/manifest.md) ("Upstream address sources");
-#29.
+#29. Refined and corrected by "Upstream address sources: text and URL matched
+together, licenses before deduplication, share-alike limits".
 
 ## 2026-12-20 — One reviewed list of upstream address sources
 
@@ -846,7 +919,9 @@ sources"),
 folders), `configs/sources.toml` (`license_from` of `overture/addresses` and
 `openaddresses/global`); #28, #29. Replaces the
 `configs/openaddresses-allowlist.toml` of the entry "Source licenses in a
-committed registry; one adopted manifest per dataset version".
+committed registry; one adopted manifest per dataset version". Refined and corrected
+by "Upstream address sources: text and URL matched together, licenses before
+deduplication, share-alike limits".
 
 ## 2026-12-20 — Path rules exclude backslashes and control characters
 
