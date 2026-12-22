@@ -431,6 +431,9 @@ A `"wording"` license entry still records that the license was reviewed and
 what it is; the review list then shows its sources as needing a source
 entry.
 
+Where the publisher gives separate wording for adapted material, the source
+entry uses that one.
+
 For a file covered by a license entry, the attribution is the block's
 `attribution name`, unchanged. OpenAddresses contributors wrote these names;
 they are **not copied from the source's own documentation**. This is the one
@@ -463,8 +466,14 @@ profile's license allowlist (#72) must allow its license as well.
 A share-alike license other than ODbL-1.0 is refused in `full` because
 `full` data is published under ODbL-1.0. Such a source can have no license
 here until that is decided separately, and neither can a `LicenseRef-…`
-license with `share_alike = true`: it is left without an entry, or refused. A refusal is reversed by replacing the entry. In a license
-expression with several identifiers, each one counts.
+license with `share_alike = true`: it is left without an entry, or refused.
+A refusal is reversed by replacing the entry. In a license expression with
+several identifiers, each one counts.
+
+A source whose terms add a condition that ODbL-1.0 may not allow, such as
+G-NAF's restriction on mail, is kept out of `full` until the legal review
+before release. `datagen` can't check this; the reviewer leaves `full` out
+of `profiles`.
 
 ### New releases
 

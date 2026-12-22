@@ -57,7 +57,10 @@ Decision (full text in
   a source entry, which says whether OpenAddresses has the source too.
 - **Profiles.** A share-alike license is refused in `permissive`; in `full`
   only ODbL-1.0 is accepted, and CC BY-SA stays out until decided
-  separately. `-NC` and `-ND` licenses are refused everywhere.
+  separately. `-NC` and `-ND` licenses are refused everywhere. A source
+  whose terms add a condition that ODbL-1.0 may not allow, such as G-NAF's
+  restriction on mail, is kept out of `full` until the legal review before
+  release.
 - **Attribution.** Each license entry says whether its license requires
   nothing, the name or prescribed wording. The name is OpenAddresses'
   `attribution name`, kept with its URLs and marked as recorded by
