@@ -1,0 +1,15 @@
+# A third file.
+[meta]
+language = "fr"
+category = "stopwords"
+sources = ["libpostal"]
+license = "MIT"
+upstream_commit = "0123456789abcdef0123456789abcdef01234567"
+upstream_files = [
+  "resources/dictionaries/fr/stopwords.txt",
+  "resources/dictionaries/fr/ambiguous_expansions.txt",
+  "resources/dictionaries/fr/ambiguous_expansions.txt",
+]
+
+[[entry]]
+canonical = "sample"

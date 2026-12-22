@@ -1,0 +1,13 @@
+---
+source: crates/addrs-dict/tests/load.rs
+expression: invalid
+---
+5 problems in the dictionaries
+de/street_types.toml:7: A1: entry "street": "st" also stands for "saint" in street_types, which `ambiguous_with` does not name
+de/street_types.toml:11: A1: entry "saint": "st" also stands for "street" in street_types, which `ambiguous_with` does not name
+en/near.toml:9: L4: entry "near": unknown field `variant`
+en/number.toml:8: L3: not valid TOML: invalid basic string, expected `"`
+en/streets.toml: L2: unknown category "streets"; the file is not read
+note: ambiguity (A1 to A4) not checked for en, because en/near.toml can't be read in full. Fixing it may bring up more problems.
+note: ambiguity (A1 to A4) not checked for en, because en/number.toml can't be read in full. Fixing it may bring up more problems.
+note: ambiguity (A1 to A4) not checked for en, because en/streets.toml can't be read in full. Fixing it may bring up more problems.

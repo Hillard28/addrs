@@ -1,0 +1,8 @@
+[meta]
+language = "en"
+category = "number"
+sources = ["osm"]
+license = "ODbL-1.0"
+
+[[entry]]
+canonical = "sample number"

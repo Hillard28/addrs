@@ -1,0 +1,10 @@
+[meta]
+language = "fr"
+category = "place_names"
+sources = ["addrs"]
+license = "MIT OR Apache-2.0"
+
+# é as e and U+0301, and å as a and U+030A.
+[[entry]]
+canonical = "cafe\u0301"
+variants = ["a\u030Angstrom"]

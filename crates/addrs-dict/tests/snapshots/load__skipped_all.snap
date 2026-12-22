@@ -1,0 +1,7 @@
+---
+source: crates/addrs-dict/tests/load.rs
+expression: invalid
+---
+1 problem in the dictionaries
+all/chains.toml:7: L3: not valid TOML: unclosed array table, expected `]`
+note: ambiguity (A1 to A4) not checked for all, de, en, because all/chains.toml can't be read in full. Fixing it may bring up more problems.

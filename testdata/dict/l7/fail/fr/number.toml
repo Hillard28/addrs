@@ -1,0 +1,13 @@
+# The file of another category.
+[meta]
+language = "fr"
+category = "number"
+sources = ["libpostal"]
+license = "MIT"
+upstream_commit = "0123456789abcdef0123456789abcdef01234567"
+upstream_files = [
+  "resources/dictionaries/fr/house_numbers.txt",
+]
+
+[[entry]]
+canonical = "sample"

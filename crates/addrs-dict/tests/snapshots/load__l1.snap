@@ -1,0 +1,9 @@
+---
+source: crates/addrs-dict/tests/load.rs
+expression: invalid
+---
+3 problems in the dictionaries
+en/notes.txt: L1: only <category>.toml files may be here
+en/old: L1: only <category>.toml files may be here
+street_types.toml: L1: only README.md and libpostal-conversion.toml may be here
+note: ambiguity (A1 to A4) not checked for en, because en/old can't be read in full. Fixing it may bring up more problems.

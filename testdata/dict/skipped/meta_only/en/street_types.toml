@@ -1,0 +1,13 @@
+[meta]
+language = "en"
+category = "street_types"
+sources = ["addrs"]
+license = "MIT"
+
+[[entry]]
+canonical = "street"
+variants = ["st"]
+
+[[entry]]
+canonical = "saint"
+variants = ["st"]

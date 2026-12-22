@@ -1,0 +1,10 @@
+---
+source: crates/addrs-dict/tests/load.rs
+expression: invalid
+---
+5 problems in the dictionaries
+en/near.toml:1: L8: the file has no `[[entry]]`
+en/number.toml:7: L8: `upstream_files` is empty; leave it out instead
+en/street_types.toml:9: L8: entry "avenue": `variants` is empty; leave it out instead
+en/street_types.toml:10: L8: entry "avenue": `also_literal` is empty; leave it out instead
+en/street_types.toml:11: L8: entry "avenue": `ambiguous_with` is empty; leave it out instead

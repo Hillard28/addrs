@@ -1,0 +1,10 @@
+[meta]
+language = "fa"
+category = "place_names"
+sources = ["addrs"]
+license = "MIT OR Apache-2.0"
+
+# U+200C ZERO WIDTH NON-JOINER and U+200D ZERO WIDTH JOINER are part of spellings.
+[[entry]]
+canonical = "نمایش\u200Cگاه"
+variants = ["نمایش\u200Dگاه"]

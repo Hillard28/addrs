@@ -1,0 +1,9 @@
+[meta]
+language = "en"
+category = "street_types"
+sources = ["libpostal"]
+license = "MIT"
+
+[[entry]]
+canonical = "avenue"
+variants = ["ave"]

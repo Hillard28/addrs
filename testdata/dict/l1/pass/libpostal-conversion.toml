@@ -1,0 +1,2 @@
+# The conversion summary is allowed at the top level. It is not a dictionary.
+libpostal_commit = "0000000000000000000000000000000000000000"

@@ -1,0 +1,24 @@
+---
+source: crates/addrs-dict/tests/load.rs
+expression: invalid
+---
+16 problems in the dictionaries
+de/street_types.toml:1: L4: `license` is missing
+de/street_types.toml:4: L4: `sources` must be an array of strings, not string
+de/street_types.toml:5: L4: unknown field `author`
+de/street_types.toml:10: L4: unknown field `extra`
+en/street_types.toml:9: L4: entry "avenue": unknown field `varients`
+en/street_types.toml:11: L4: entry number 2: `canonical` is missing
+en/street_types.toml:15: L4: entry number 3: `canonical` must be a string, not integer
+en/street_types.toml:19: L4: entry "road": `variants` must be an array of strings, not string
+en/street_types.toml:24: L4: entry "lane": `variants[]` must be a string, not integer
+en/street_types.toml:25: L4: entry "lane": `ambiguous_with[]` must be a table, not string
+en/street_types.toml:30: L4: entry "drive": `ambiguous_with.canonical` is missing
+en/street_types.toml:31: L4: entry "drive": `ambiguous_with.category` is missing
+en/street_types.toml:32: L4: entry "drive": unknown field `ambiguous_with.note`
+en/street_types.toml:33: L4: entry "drive": `ambiguous_with.language` is "en", but only "all" is allowed
+fr/street_types.toml:1: L4: `[meta]` is missing
+it/street_types.toml:7: L4: `entry` must be an array of tables (`[[entry]]`), not table
+note: ambiguity (A1 to A4) not checked for de, because de/street_types.toml can't be read in full. Fixing it may bring up more problems.
+note: ambiguity (A1 to A4) not checked for en, because en/street_types.toml can't be read in full. Fixing it may bring up more problems.
+note: ambiguity (A1 to A4) not checked for it, because it/street_types.toml can't be read in full. Fixing it may bring up more problems.

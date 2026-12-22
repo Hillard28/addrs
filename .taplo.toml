@@ -1,0 +1,20 @@
+# Layout of the dictionaries: rule F1 of docs/spec/dictionaries.md. taplo is
+# pinned to 0.10.0 in .github/workflows/ci.yml, because another version may
+# format differently.
+#
+# The other TOML files of the repository are not formatted by taplo. The badly
+# formatted fixture, testdata/dict/f1/fail/, is left out so that `taplo fmt`
+# does not fix it.
+include = ["dictionaries/**/*.toml", "testdata/dict/f1/pass/**/*.toml"]
+
+# taplo's defaults, except for allowed_blank_lines (2). The ones that decide
+# the layout of an entry are written out.
+[formatting]
+allowed_blank_lines = 1
+array_auto_collapse = true
+array_auto_expand = true
+array_trailing_comma = true
+column_width = 80
+indent_string = "  "
+reorder_arrays = false
+reorder_keys = false

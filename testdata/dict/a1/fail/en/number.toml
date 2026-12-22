@@ -1,0 +1,10 @@
+[meta]
+language = "en"
+category = "number"
+sources = ["addrs"]
+license = "MIT OR Apache-2.0"
+
+# These share the match forms "no" and "nr", not the stored text.
+[[entry]]
+canonical = "number"
+variants = ["№", "nr"]

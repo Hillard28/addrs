@@ -1,0 +1,11 @@
+---
+source: crates/addrs-dict/tests/load.rs
+expression: invalid
+---
+6 problems in the dictionaries
+en/directionals.toml:5: L6: `license` is "MIT", but for these `sources` it must be "MIT OR Apache-2.0"
+en/near.toml:4: L6: `sources` ["addrs", "libpostal"] is not one of the allowed lists
+en/nulls.toml:4: L6: `sources` [] is not one of the allowed lists
+en/number.toml:4: L6: `sources` ["osm"] is not one of the allowed lists
+en/street_types.toml:5: L6: `license` is "MIT OR Apache-2.0", but for these `sources` it must be "MIT"
+en/toponyms.toml:4: L6: `sources` ["addrs", "addrs"] is not one of the allowed lists

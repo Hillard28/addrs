@@ -1,0 +1,7 @@
+---
+source: crates/addrs-dict/tests/load.rs
+expression: invalid
+---
+2 problems in the dictionaries
+en/street_types.toml:2: L5: `language` is "de", but the file's path says "en"
+en/street_types.toml:3: L5: `category` is "directionals", but the file's path says "street_types"

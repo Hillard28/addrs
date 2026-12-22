@@ -1,0 +1,7 @@
+---
+source: crates/addrs-dict/tests/load.rs
+expression: invalid
+---
+2 problems in the dictionaries
+fr/place_names.toml:9: T5: entry "cafe\u{301}": `canonical` "cafe\u{301}" is not in NFC, which is "caf\u{e9}"
+fr/place_names.toml:10: T5: entry "cafe\u{301}": `variants` "a\u{30a}ngstrom" is not in NFC, which is "\u{e5}ngstrom"

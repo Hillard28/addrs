@@ -1,0 +1,34 @@
+[meta]
+language = "en"
+category = "street_types"
+sources = ["addrs"]
+license = "MIT OR Apache-2.0"
+
+[[entry]]
+canonical = "avenue"
+varients = ["ave"]
+
+[[entry]]
+variants = ["st"]
+
+[[entry]]
+canonical = 5
+
+[[entry]]
+canonical = "road"
+variants = "rd"
+also_literal = ["rd"]
+
+[[entry]]
+canonical = "lane"
+variants = ["ln", 7]
+ambiguous_with = ["lanai"]
+
+[[entry]]
+canonical = "drive"
+ambiguous_with = [
+  { category = "personal_titles" },
+  { canonical = "doctor" },
+  { category = "personal_titles", canonical = "doctor", note = "dr" },
+  { category = "personal_titles", canonical = "doctor", language = "en" },
+]

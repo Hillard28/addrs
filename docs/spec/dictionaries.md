@@ -193,6 +193,11 @@ Adding a category is a change to this spec.
 build fails on any failure. Each error names the file, the entry (by its
 canonical form) and the rule's ID.
 
+A file that cannot be read in full (a wrong name or place, invalid TOML, an
+unknown or missing entry field) would make correct references to its entries
+look wrong. While a directory or `all/` has such a file, A1 to A4 are not
+checked for that directory, and the output says so and names the file.
+
 ### Layout and fields
 
 - **L1.** Every file under `dictionaries/` is `README.md` or
@@ -204,15 +209,18 @@ canonical form) and the rule's ID.
 - **L4.** The only top-level keys are `meta` and `entry`. `[meta]` and
   `[[entry]]` hold only the fields in their tables, `ambiguous_with` tables
   hold only `category`, `canonical` and `language`, and every value has
-  the type given. Unknown fields fail; missing required ones fail.
+  the type given. Unknown fields fail; missing required ones fail. So does
+  an `ambiguous_with` table whose `language` is anything but `"all"`.
 - **L5.** `meta.language` equals `<dir>`, and `meta.category` equals
   `<category>`.
 - **L6.** `meta.sources` and `meta.license` are one row of the
   [allowed combinations](#dictionary-sources).
 - **L7.** `upstream_commit` and `upstream_files` are present exactly when
   `sources` includes `libpostal`. `upstream_commit` is 40 lowercase
-  hexadecimal characters. Each `upstream_files` value starts with
-  `resources/dictionaries/` and ends with `.txt`.
+  hexadecimal characters. The first `upstream_files` value is
+  `resources/dictionaries/<dir>/<category>.txt`, for the file's own `<dir>`
+  and `<category>`. The only other value allowed is
+  `resources/dictionaries/<dir>/ambiguous_expansions.txt`, second.
 - **L8.** The file has at least one `[[entry]]`. No optional array is
   empty.
 
@@ -281,7 +289,7 @@ The rules:
   `all/`, the language entry names the `all/` entry, with
   `language = "all"`. That one link covers both directions: the `all/`
   entry is not required to name it back, and cannot (`all/` entries never
-  use `language`).
+  use `language`; one that does fails this rule).
 - **A3.** Every `ambiguous_with` reference resolves. It names an entry in
   the given directory and category whose canonical form is identical as
   stored, and that entry collides with the referring entry. A reference to
@@ -292,7 +300,9 @@ The rules:
 ### Formatting
 
 - **F1.** `taplo fmt --check` passes on the file with the repository's
-  taplo configuration. How CI installs taplo is decided in #63.
+  taplo configuration, `.taplo.toml`. taplo is pinned to 0.10.0, since
+  another version may format differently; the `fmt` job in CI installs it
+  and runs the check.
 
 ## Compiled outputs
 

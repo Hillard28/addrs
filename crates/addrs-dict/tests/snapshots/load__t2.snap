@@ -1,0 +1,13 @@
+---
+source: crates/addrs-dict/tests/load.rs
+expression: invalid
+---
+8 problems in the dictionaries
+en/post_office.toml:10: T2: entry "post office": `variants` " leading" starts or ends with whitespace
+en/post_office.toml:11: T2: entry "post office": `variants` "trailing " starts or ends with whitespace
+en/post_office.toml:12: T2: entry "post office": `variants` " " starts or ends with whitespace
+en/post_office.toml:13: T2: entry "post office": `variants` "two  spaces" has whitespace other than one space between words
+en/post_office.toml:14: T2: entry "post office": `variants` "a\ttab" has whitespace other than one space between words
+en/post_office.toml:15: T2: entry "post office": `variants` "no-break\u{a0}space" has whitespace other than one space between words
+en/post_office.toml:16: T2: entry "post office": `variants` "ideographic\u{3000}space" has whitespace other than one space between words
+en/post_office.toml:17: T2: entry "post office": `variants` "line\nbreak" has whitespace other than one space between words

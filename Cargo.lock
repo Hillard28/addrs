@@ -57,6 +57,13 @@ dependencies = [
 [[package]]
 name = "addrs-dict"
 version = "0.0.0"
+dependencies = [
+ "addrs-core",
+ "icu_normalizer",
+ "insta",
+ "thiserror 2.0.21",
+ "toml",
+]
 
 [[package]]
 name = "addrs-duckdb"

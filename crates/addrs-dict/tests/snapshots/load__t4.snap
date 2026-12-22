@@ -1,0 +1,7 @@
+---
+source: crates/addrs-dict/tests/load.rs
+expression: invalid
+---
+2 problems in the dictionaries
+en/near.toml:9: T4: entry "near": `variants` "ne\u{200b}ar" has a zero width space (U+200B or U+FEFF)
+en/near.toml:9: T4: entry "near": `variants` "near\u{feff}" has a zero width space (U+200B or U+FEFF)

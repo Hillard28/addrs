@@ -1,0 +1,9 @@
+[meta]
+language = "fr"
+category = "ambiguous_expansions"
+sources = ["addrs"]
+license = "MIT OR Apache-2.0"
+
+[[entry]]
+canonical = "avenue"
+variants = ["ave"]

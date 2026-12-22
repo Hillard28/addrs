@@ -1,0 +1,6 @@
+---
+source: crates/addrs-dict/tests/load.rs
+expression: invalid
+---
+1 problem in the dictionaries
+de/street_types.toml:14: E2: entry "strasse": has the same canonical form as entry "straße" on line 7 (both match "strasse")

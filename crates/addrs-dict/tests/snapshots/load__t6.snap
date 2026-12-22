@@ -1,0 +1,10 @@
+---
+source: crates/addrs-dict/tests/load.rs
+expression: invalid
+---
+5 problems in the dictionaries
+en/personal_titles.toml:9: T6: entry "doctor": `variants` "Dr" is not lowercase, which is "dr"
+en/personal_titles.toml:10: T6: entry "doctor": `also_literal` "Dr" is not lowercase, which is "dr"
+en/street_types.toml:8: T6: entry "Avenue": `canonical` "Avenue" is not lowercase, which is "avenue"
+en/street_types.toml:9: T6: entry "Avenue": `variants` "AVE" is not lowercase, which is "ave"
+tr/street_types.toml:9: T6: entry "cadde": `variants` "CADDESİ" is not lowercase, which is "caddesi\u{307}"

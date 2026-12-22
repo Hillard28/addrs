@@ -1,0 +1,11 @@
+[meta]
+language = "de"
+category = "street_types"
+sources = "addrs"
+author = "someone"
+
+[[entry]]
+canonical = "allee"
+
+[extra]
+note = "not allowed"

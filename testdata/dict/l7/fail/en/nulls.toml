@@ -1,0 +1,10 @@
+[meta]
+language = "en"
+category = "nulls"
+sources = ["libpostal"]
+license = "MIT"
+upstream_commit = "25099c50"
+upstream_files = ["resources/dictionaries/en/nulls.txt"]
+
+[[entry]]
+canonical = "null"

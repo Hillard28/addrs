@@ -1,0 +1,9 @@
+[meta]
+language = "all"
+category = "people"
+sources = ["addrs"]
+license = "MIT OR Apache-2.0"
+
+[[entry]]
+canonical = "john example"
+ambiguous_with = [{ category = "chains", canonical = "ing", language = "all" }]
