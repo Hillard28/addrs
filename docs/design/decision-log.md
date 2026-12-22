@@ -17,6 +17,41 @@ Affects: plan sections, specs, crates or issues it touches.
 
 <!-- Entries go below this line. -->
 
+## 2026-12-22 — macOS CI in its own workflow, off pull requests
+
+Context: GitHub's macOS runners are short of capacity, and jobs are
+cancelled after 15 minutes without getting one. That happened to
+`test / macos` on #111 and in the runs on `main` for #107 and #108, both the
+first time and when they were re-run a day later, while every other job
+passed. Runs on `main` share one concurrency group and don't cancel each
+other, so each wait also held up the runs behind it.
+
+Decision:
+
+- **`clippy / macos` and `test / macos` move to
+  `.github/workflows/macos.yml`,** with the same steps and names. It runs on
+  every push to `main`, weekly (Thursdays, 05:17 UTC) and by hand, not on
+  pull requests.
+- **Its own concurrency group with `cancel-in-progress: true`,** so a newer
+  run replaces a stuck one and CI on `main` never waits for macOS.
+- **The two jobs are no longer required checks** on `main`. Linux and
+  Windows stay in `ci.yml` under the same names and stay required.
+
+This can be reversed once capacity recovers: put the `macos` entries back in
+the `clippy` and `test` matrices in `ci.yml`, delete `macos.yml`, and add
+`clippy / macos` and `test / macos` to the required checks again.
+
+Reason: a required job that never starts blocks every merge without saying
+anything about the change. The cost is that a break on macOS alone,
+including one from a dependency update, shows up only after the merge.
+Leaving the jobs on pull requests as optional checks would still turn runs
+red when they are cancelled, and would still hold up `main`. Dropping macOS
+altogether would leave a supported platform untested.
+
+Affects: `.github/workflows/ci.yml`, `.github/workflows/macos.yml`,
+[plan.md](plan.md#repository-and-ci) "Repository and CI"; the platforms in
+"CI checks the train and cuda features of addrs-neural".
+
 ## 2026-12-21 — Shared record format: parts as a list, line-based OpenAddresses IDs, every dataset a record draws on checked by profile builds
 
 Context: #59 asked for the one Parquet format every address source is
