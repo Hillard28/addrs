@@ -1,0 +1,440 @@
+use std::collections::BTreeSet;
+use std::fmt::Write as _;
+
+use proptest::prelude::*;
+
+use super::*;
+use crate::tokenize;
+
+/// Escapes what cannot be seen, but not quotes.
+fn visible(text: &str) -> String {
+    let mut out = String::new();
+    for c in text.chars() {
+        if matches!(c, '\'' | '"') {
+            out.push(c);
+        } else {
+            out.extend(c.escape_debug());
+        }
+    }
+    out
+}
+
+/// The normalized text cut where the stored range changes.
+fn mapped(normalized: &Normalized) -> Vec<(&str, StoredRange)> {
+    let mut out: Vec<(Range<usize>, StoredRange)> = Vec::new();
+    for (at, c) in normalized.text().char_indices() {
+        let range = at..at + c.len_utf8();
+        let stored = normalized.stored_range(range.clone()).expect("is mapped");
+        match out.last_mut() {
+            Some((last, from)) if *from == stored => last.end = range.end,
+            _ => out.push((range, stored)),
+        }
+    }
+    let text = |range: Range<usize>| &normalized.text()[range];
+    out.into_iter()
+        .map(|(range, stored)| (text(range), stored))
+        .collect()
+}
+
+/// One entry per input: the string, its normalized form, and each part that
+/// changed with its stored range in code points.
+fn render(inputs: &[&str]) -> String {
+    let mut out = String::new();
+    for input in inputs {
+        let normalized = normalize(input);
+        writeln!(
+            out,
+            "{}\n    {}",
+            visible(input),
+            visible(normalized.text())
+        )
+        .expect("writes");
+        for (text, stored) in mapped(&normalized) {
+            let from = &input[stored.bytes];
+            if from != text {
+                let (from, text) = (visible(from), visible(text));
+                writeln!(out, "      {:?} [{from}] -> [{text}]", stored.chars).expect("writes");
+            }
+        }
+    }
+    out
+}
+
+/// One entry per input: the string, then its normalized tokens.
+fn render_tokens(inputs: &[&str]) -> String {
+    let mut out = String::new();
+    for input in inputs {
+        write!(out, "{}\n   ", visible(input)).expect("writes");
+        for token in normalize_tokens(input, &tokenize(input)).iter() {
+            write!(out, " [{}]", visible(token)).expect("writes");
+        }
+        out.push('\n');
+    }
+    out
+}
+
+/// The match form as the dictionary schema defines it, on the whole string.
+fn match_form(text: &str) -> String {
+    let nfkc = ComposingNormalizerBorrowed::new_nfkc();
+    let folded = CaseMapper::new()
+        .fold_string(&nfkc.normalize(text))
+        .into_owned();
+    let mut folded = folded.replace('ı', "i");
+    while folded.contains("i\u{307}") {
+        folded = folded.replace("i\u{307}", "i");
+    }
+    let mut out = String::new();
+    for c in nfkc.normalize(&folded).chars() {
+        if !c.is_whitespace() {
+            out.push(c);
+        } else if !out.ends_with(' ') {
+            out.push(' ');
+        }
+    }
+    out
+}
+
+#[test]
+fn compatibility_forms() {
+    insta::assert_snapshot!(render(&[
+        "１２３ Ｍａｉｎ",
+        "ﬁeld oﬃce",
+        "①②",
+        "⑳",
+        "Ⓐ",
+        "№5",
+        "2ª",
+        "5²",
+        "㈱山田",
+        "ｱﾊﾟｰﾄ",
+        "か\u{3099}き",
+        "゛",
+        "12½",
+        "⒈",
+        "10℀",
+        "ﷺ",
+    ]));
+}
+
+#[test]
+fn case_folding() {
+    insta::assert_snapshot!(render(&[
+        "Main St",
+        "Straße",
+        "STRASSE",
+        "STRAẞE",
+        "ΟΔΟΣ",
+        "οδός",
+        "ᾳ",
+        "ŉ",
+        "E\u{301}glise",
+        "УЛ. ЛЕНИНА",
+    ]));
+}
+
+/// `İ`, `I`, `i` and `ı` are one letter. `SOKAGI` still differs from `sokağı`
+/// by its `ğ`.
+#[test]
+fn dotted_and_dotless_i() {
+    insta::assert_snapshot!(render(&[
+        "İSTANBUL",
+        "ISTANBUL",
+        "istanbul",
+        "SOKAĞI",
+        "SOKAGI",
+        "sokağı",
+        "i\u{307}",
+        "ı\u{307}\u{307}",
+        "ı\u{301}",
+        "\u{1D6A4}",
+        // The dot is not directly after the i.
+        "į\u{307}",
+    ]));
+    for spellings in [
+        ["İSTANBUL", "ISTANBUL", "istanbul"],
+        ["CADDESİ", "CADDESI", "caddesi"],
+        ["SOKAĞI", "sokağı", "SOKAĞİ"],
+    ] {
+        let forms = spellings.map(|spelling| normalize(spelling).text().to_owned());
+        assert!(forms.iter().all(|form| *form == forms[0]), "{forms:?}");
+    }
+}
+
+/// Kept as they are, so these words don't match the plain ones.
+#[test]
+fn invisible_characters() {
+    insta::assert_snapshot!(render(&[
+        "Haupt\u{AD}straße",
+        "\u{200F}רחוב",
+        "Main\u{200B}St",
+        "\u{FEFF}Main",
+        "葛\u{E0100}城市",
+    ]));
+}
+
+#[test]
+fn whitespace() {
+    insta::assert_snapshot!(render(&[
+        "a  b",
+        "a \t b",
+        "a\tb",
+        "a\r\nb",
+        "東京\u{3000}\u{3000}港区",
+        "é \u{A0}é",
+        "  a  ",
+        "é  ´",
+        "\n\u{301}",
+        "\u{2028}",
+    ]));
+}
+
+/// Clusters that are normalized together with the one before them.
+#[test]
+fn hangul_letters() {
+    insta::assert_snapshot!(render(&[
+        "ㄱㅏ",
+        "\u{FFA1}\u{FFC2}\u{FFA4}동",
+        "\u{1112}\u{1161}\u{11AB}",
+        "가ㄳ",
+        "㉠ㅏ",
+        "ㄱㄴ",
+    ]));
+}
+
+#[test]
+fn fractions_by_token() {
+    insta::assert_snapshot!(render_tokens(&[
+        "12½ Main St",
+        "12 ½ Main St",
+        "12 1/2 Main St",
+        "12 1／2 Main St",
+        "12 1⁄2 Main St",
+        "#½",
+        "⅟5",
+        // Not a number, so its fraction slash stays.
+        "1⁄2B",
+    ]));
+}
+
+#[test]
+fn tokens() {
+    insta::assert_snapshot!(render_tokens(&[
+        "Große  Straße 12Ａ",
+        "Ｎ．Ｗ． 5th",
+        "№5",
+        "サンプル㌔5",
+        // One syllable when normalized as one string, two tokens here.
+        "㉠ㅏ",
+    ]));
+}
+
+#[test]
+fn stored_ranges() {
+    let normalized = normalize("aﬁß");
+    assert_eq!(normalized.text(), "afiss");
+    let chars = |range| normalized.stored_range(range).map(|stored| stored.chars);
+    assert_eq!(chars(0..5), Some(0..3));
+    // Part of a character's normalized form maps to all of it.
+    assert_eq!(chars(2..3), Some(1..2));
+    assert_eq!(chars(2..4), Some(1..3));
+    // Empty, out of bounds, reversed.
+    assert_eq!(chars(1..1), None);
+    assert_eq!(chars(4..6), None);
+    #[expect(clippy::reversed_empty_ranges)]
+    let reversed = 3..1;
+    assert_eq!(chars(reversed), None);
+    // Inside a character.
+    assert_eq!(normalize("é").stored_range(0..1), None);
+    assert_eq!(normalize("").stored_range(0..0), None);
+
+    let normalized = normalize("AB  c");
+    assert_eq!(normalized.text(), "ab c");
+    let bytes = |range| normalized.stored_range(range).map(|stored| stored.bytes);
+    assert_eq!(bytes(1..2), Some(1..2));
+    assert_eq!(bytes(2..3), Some(2..4));
+    assert_eq!(bytes(3..4), Some(4..5));
+}
+
+#[test]
+fn token_ranges() {
+    let text = "É 12½";
+    let tokens = tokenize(text);
+    let normalized = normalize_tokens(text, &tokens);
+    assert_eq!(normalized.get(3), Some("1/2"));
+    assert_eq!(normalized.get(4), None);
+    let range = normalized.range(3).expect("is a token");
+    let stored = normalized.normalized().stored_range(range);
+    assert_eq!(stored.map(|stored| stored.chars), Some(4..5));
+    // Tokens of another string give empty strings or other text, no panic.
+    let other = normalize_tokens("é", &tokens);
+    assert_eq!(other.iter().collect::<Vec<_>>(), ["é", "", "", ""]);
+}
+
+/// Text made of what the code treats specially, so that random strings
+/// reach it often.
+fn tricky() -> impl Strategy<Value = String> {
+    const PARTS: &[&str] = &[
+        "a",
+        "A",
+        "St",
+        "I",
+        "İ",
+        "ı",
+        "i",
+        "į",
+        "\u{307}",
+        "ß",
+        "ẞ",
+        "Σ",
+        "ς",
+        "ᾳ",
+        "ŉ",
+        "é",
+        "e",
+        "5",
+        "５",
+        "½",
+        "⁄",
+        "①",
+        "№",
+        "ﬁ",
+        "ﷺ",
+        "\u{FC5E}",
+        "㈱",
+        "ｶ",
+        "ﾞ",
+        "か",
+        "゛",
+        "ㄱ",
+        "ㅏ",
+        "ㄳ",
+        "가",
+        "각",
+        "㉠",
+        "\u{FFA1}",
+        "\u{FFC2}",
+        "\u{FFA3}",
+        "\u{1112}",
+        "\u{1161}",
+        "\u{11AB}",
+        "\u{301}",
+        "\u{323}",
+        "\u{345}",
+        "\u{3099}",
+        "\u{1ADE}",
+        "\u{1D165}",
+        "\u{9C7}",
+        "\u{9BE}",
+        "´",
+        " ",
+        "  ",
+        "\t",
+        "\r",
+        "\n",
+        "\r\n",
+        "\u{A0}",
+        "\u{3000}",
+        "\u{2028}",
+        "\u{AD}",
+        "\u{200D}",
+        "\u{200F}",
+        "\u{600}",
+        "👩",
+        "🇺",
+        "\u{0}",
+        ".",
+        "/",
+        "#",
+        "-",
+    ];
+    proptest::collection::vec(proptest::sample::select(PARTS), 0..12).prop_map(|p| p.concat())
+}
+
+fn any_text() -> impl Strategy<Value = String> {
+    prop_oneof![
+        3 => tricky(),
+        1 => proptest::collection::vec(any::<char>(), 0..24).prop_map(String::from_iter),
+        1 => any::<String>(),
+        1 => "[ -~\t\r\n]{0,24}",
+    ]
+}
+
+/// Each normalized character maps to a stored range on grapheme cluster
+/// boundaries, in order; together they cover the stored string.
+fn check_map(text: &str, normalized: &Normalized) -> Result<(), TestCaseError> {
+    let boundaries: BTreeSet<usize> = GraphemeClusterSegmenter::new().segment_str(text).collect();
+    let mut last = StoredRange {
+        chars: 0..0,
+        bytes: 0..0,
+    };
+    for (_, stored) in mapped(normalized) {
+        prop_assert_eq!(stored.chars.start, last.chars.end);
+        prop_assert_eq!(stored.bytes.start, last.bytes.end);
+        prop_assert!(boundaries.contains(&stored.bytes.start));
+        prop_assert!(boundaries.contains(&stored.bytes.end));
+        let part = text.get(stored.bytes.clone()).expect("is in the text");
+        prop_assert_eq!(part.chars().count(), stored.chars.len());
+        prop_assert!(!part.is_empty());
+        last = stored;
+    }
+    prop_assert_eq!(last.bytes.end, text.len());
+    Ok(())
+}
+
+proptest! {
+    #![proptest_config(ProptestConfig::with_cases(4096))]
+
+    #[test]
+    fn equals_the_match_form_of_the_whole_string(text in any_text()) {
+        let normalized = normalize(&text);
+        prop_assert_eq!(normalized.text(), match_form(&text));
+    }
+
+    #[test]
+    fn is_idempotent(text in any_text()) {
+        let once = normalize(&text);
+        let twice = normalize(once.text());
+        prop_assert_eq!(twice.text(), once.text());
+    }
+
+    #[test]
+    fn map_is_in_order_on_grapheme_boundaries(text in any_text()) {
+        check_map(&text, &normalize(&text))?;
+        check_map(&text, normalize_tokens(&text, &tokenize(&text)).normalized())?;
+    }
+
+    /// The fast path gives what the general one does, map included.
+    #[test]
+    fn ascii_fast_path_changes_nothing(text in "[ -~\t\r\n\u{0}\u{B}\u{1F}]{0,24}") {
+        let mut slow = Normalized::default();
+        Appender::new(&mut slow, 0, 0, FRACTION_SLASH).append_clusters(&text);
+        let fast = normalize(&text);
+        prop_assert_eq!(fast.text(), slow.text());
+        prop_assert_eq!(mapped(&fast), mapped(&slow));
+    }
+
+    /// What `normalize_tokens` guarantees: each token is normalized on its
+    /// own, and only the fraction slash of numbers differs.
+    #[test]
+    fn tokens_are_normalized_on_their_own(text in any_text()) {
+        let tokens = tokenize(&text);
+        let normalized = normalize_tokens(&text, &tokens);
+        prop_assert_eq!(normalized.iter().count(), tokens.len());
+        for (index, token) in tokens.iter().enumerate() {
+            let alone = normalize(token.text(&text).expect("is in the text"));
+            let expected = if token.kind == TokenKind::Number {
+                alone.text().replace(FRACTION_SLASH, "/")
+            } else {
+                alone.text().to_owned()
+            };
+            prop_assert!(!expected.is_empty());
+            prop_assert_eq!(normalized.get(index), Some(expected.as_str()));
+            let stored = normalized
+                .range(index)
+                .and_then(|range| normalized.normalized().stored_range(range))
+                .expect("is mapped");
+            prop_assert_eq!(&stored.chars, &token.chars);
+            prop_assert_eq!(&stored.bytes, &token.bytes);
+        }
+    }
+}

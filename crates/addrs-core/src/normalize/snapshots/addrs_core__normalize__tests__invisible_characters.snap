@@ -1,0 +1,19 @@
+---
+source: crates/addrs-core/src/normalize/tests.rs
+expression: "render(&[\"Haupt\\u{AD}straße\", \"\\u{200F}רחוב\", \"Main\\u{200B}St\",\n\"\\u{FEFF}Main\", \"葛\\u{E0100}城市\",])"
+---
+Haupt\u{ad}straße
+    haupt\u{ad}strasse
+      0..1 [H] -> [h]
+      10..11 [ß] -> [ss]
+\u{200f}רחוב
+    \u{200f}רחוב
+Main\u{200b}St
+    main\u{200b}st
+      0..1 [M] -> [m]
+      5..6 [S] -> [s]
+\u{feff}Main
+    \u{feff}main
+      1..2 [M] -> [m]
+葛\u{e0100}城市
+    葛\u{e0100}城市

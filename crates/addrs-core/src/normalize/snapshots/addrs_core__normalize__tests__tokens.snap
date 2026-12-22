@@ -1,0 +1,14 @@
+---
+source: crates/addrs-core/src/normalize/tests.rs
+expression: "render_tokens(&[\"Große  Straße 12Ａ\", \"Ｎ．Ｗ． 5th\", \"№5\",\n\"サンプル㌔5\", \"㉠ㅏ\",])"
+---
+Große  Straße 12Ａ
+    [grosse] [ ] [strasse] [ ] [12a]
+Ｎ．Ｗ． 5th
+    [n.w.] [ ] [5th]
+№5
+    [no] [5]
+サンプル㌔5
+    [サ] [ン] [プ] [ル] [キロ] [5]
+㉠ㅏ
+    [ᄀ] [ᅡ]

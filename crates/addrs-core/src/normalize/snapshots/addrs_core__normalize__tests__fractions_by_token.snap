@@ -1,0 +1,20 @@
+---
+source: crates/addrs-core/src/normalize/tests.rs
+expression: "render_tokens(&[\"12½ Main St\", \"12 ½ Main St\", \"12 1/2 Main St\",\n\"12 1／2 Main St\", \"12 1⁄2 Main St\", \"#½\", \"⅟5\", \"1⁄2B\",])"
+---
+12½ Main St
+    [12] [1/2] [ ] [main] [ ] [st]
+12 ½ Main St
+    [12] [ ] [1/2] [ ] [main] [ ] [st]
+12 1/2 Main St
+    [12] [ ] [1/2] [ ] [main] [ ] [st]
+12 1／2 Main St
+    [12] [ ] [1/2] [ ] [main] [ ] [st]
+12 1⁄2 Main St
+    [12] [ ] [1/2] [ ] [main] [ ] [st]
+#½
+    [#1/2]
+⅟5
+    [1/] [5]
+1⁄2B
+    [1⁄2b]

@@ -17,6 +17,86 @@ Affects: plan sections, specs, crates or issues it touches.
 
 <!-- Entries go below this line. -->
 
+## 2026-12-22 — The match form treats İ, I, i and ı as one letter
+
+Context: case folding does not depend on the language. It turns `İ` into `i`
+and a combining dot, and `I` into `i`, not `ı`. With it alone, 26 of the 86
+phrases in libpostal's `tr` files and 29 of the 70 in `az` stop matching when
+written in Turkish capitals, among them `mahallesi`, `caddesi`, `sokağı` and
+`bulvarı`. That breaks dictionary lookups, so it had to be settled before
+the lookup files (#67).
+
+Decision:
+
+- **Rule.** The match form writes `İ`, `I`, `i` and `ı` all as `i`, for every
+  language. After case folding and before the last NFKC, every U+0307
+  directly after `i` or `ı` is dropped, and `ı` becomes `i`.
+- **One match form.** The [dictionary spec](../spec/dictionaries.md#terms)
+  and `addrs_core::normalize` change together.
+- **Stored text keeps its spelling** (`sokağı`, `caddesi`). The match form is
+  for comparing, not for output: `sokaği` is not a real spelling.
+- **Scoring is unchanged.** `fold` in `addrs-eval` is frozen. The test that
+  compares the two lists this as their one intended difference.
+
+`SOKAGI` still does not match `sokağı`, because of the `ğ`. The accent-free
+forms (#71) cover that.
+
+Reason: over the 86 `tr` and 70 `az` phrases in capitals, this rule misses
+none, whether they are typed with `İ` or with a plain `I`. Turkish case rules
+(`I` to `ı`) were rejected: they miss 21 and 27 when typed with a plain `I`,
+and they need the language to be known first. The rule merges little: across
+all of libpostal's languages only four pairs of spellings become one, all in
+`tr` and each the same word (`arasinda`/`arasında`, `bati`/`batı`,
+`bulvari`/`bulvarı`, `hanim`/`hanım`).
+
+The dictionary spec's survey of libpostal at 25099c50 was computed again with
+the new match form. Its counts of ambiguous phrases (580), entries marked
+(1,077), phrases involving `all/` (11), merged lines (26) and matched
+`ambiguous_expansions` (539 of 555) are the same. Spellings that share a
+match form with another phrase of their entry go from 134 to 138. The survey
+also corrects one figure: libpostal's `ambiguous_expansions` files mark 133 of
+the ambiguous phrases in their own language, under either match form, not 93.
+
+Affects: [dictionary spec](../spec/dictionaries.md) (Terms),
+[plan.md](plan.md#normalization-expansion-and-language-detection) (Unicode
+normalization row), `addrs-core`, `addrs-eval` (test only); #63, #67, #71,
+#73, #75.
+
+## 2026-12-22 — Normalization by token; fractions with a plain slash
+
+Context: #61 builds the plan's matching normalization. NFKC turns `½` into
+`1⁄2` with U+2044 FRACTION SLASH. On a whole string that makes `12½` into
+`121⁄2`, which reads as 121/2, and a typed `1/2` still does not match it.
+
+Decision:
+
+- **`addrs_core::normalize`** gives exactly the match form of the
+  [dictionary spec](../spec/dictionaries.md#terms), for any string.
+- **`addrs_core::normalize_tokens`** is what address text goes through. It
+  gives what `normalize` gives for each token on its own, with one
+  difference: in number tokens, U+2044 becomes `/`. So `12½`, `12 ½`,
+  `12 1/2` and `12 1／2` all have the tokens `12` and `1/2`. The result is
+  not the match form of the whole string: `12½` differs, and nothing is
+  composed or collapsed across two tokens.
+- **The map back** gives whole grapheme clusters of the stored string.
+  Clusters that only normalize correctly together share one range: Hangul
+  letters that compose (`ㄱㅏ` is `가`), marks that start a cluster of their
+  own, and whitespace runs.
+
+Known limit: soft hyphens, right-to-left marks and other invisible format
+characters are kept, so a word with one inside does not match its dictionary
+entry. Left to #73.
+
+Reason: Changing U+2044 in `normalize` too was rejected because it would
+depart from the match form in the spec. No phrase in libpostal's dictionaries
+has a character that normalizes to U+2044, so lookups are not affected; a
+phrase added later with `½` in it would not match. Normalizing the whole
+string and cutting it at token boundaries was rejected because text can
+compose across one: the tokens `㉠` and `ㅏ` would become a single `가`.
+
+Affects: [plan.md](plan.md#normalization-expansion-and-language-detection)
+(Unicode normalization row), `addrs-core`, `fuzz/`; #67, #71, #73, #75.
+
 ## 2026-12-22 — Upstream address sources: text and URL matched together, licenses before deduplication, share-alike limits
 
 Context: #29 asked for the format of `configs/upstream-sources.toml` and for
@@ -335,7 +415,7 @@ turns Greek final ς into σ and ß into ss, and NFKC turns № into "no", which
 editors cannot read. Duplicates compared by match form would have dropped
 134 real spellings that datagen's variations use. Ambiguity within one file
 only would miss the cases that matter, such as `st` as a street type and as
-"saint". libpostal's own file marks 93 of the 580 ambiguous phrases the
+"saint". libpostal's own files mark 133 of the 580 ambiguous phrases the
 language-wide check finds. Keeping libpostal's `ambiguous_expansions` as a
 category was rejected: it marks a phrase, not a canonical form.
 
