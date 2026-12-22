@@ -477,7 +477,7 @@ the word `mig`.
   match forms are ambiguous, 1,077 entries get `ambiguous_with`, and 11
   phrases involve an `all/` entry (for example `ing` in the `de`, `es`,
   `it` and `sk` personal titles against the chain `ing`). By comparison,
-  libpostal's own `ambiguous_expansions` marks only 93 of these.
+  libpostal's own `ambiguous_expansions` marks only 133 of these.
 - **Name lists dropped.** `all/given_names.txt` (12,715 lines) and
   `all/surnames.txt` (49,375 lines) are not converted (reason
   `share_alike_source`). libpostal's README says they were taken from

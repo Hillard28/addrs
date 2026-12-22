@@ -53,7 +53,9 @@ The dictionary spec's survey of libpostal at 25099c50 was computed again with
 the new match form. Its counts of ambiguous phrases (580), entries marked
 (1,077), phrases involving `all/` (11), merged lines (26) and matched
 `ambiguous_expansions` (539 of 555) are the same. Spellings that share a
-match form with another phrase of their entry go from 134 to 138.
+match form with another phrase of their entry go from 134 to 138. The survey
+also corrects one figure: libpostal's `ambiguous_expansions` files mark 133 of
+the ambiguous phrases in their own language, under either match form, not 93.
 
 Affects: [dictionary spec](../spec/dictionaries.md) (Terms),
 [plan.md](plan.md#normalization-expansion-and-language-detection) (Unicode
@@ -413,7 +415,7 @@ turns Greek final ς into σ and ß into ss, and NFKC turns № into "no", which
 editors cannot read. Duplicates compared by match form would have dropped
 134 real spellings that datagen's variations use. Ambiguity within one file
 only would miss the cases that matter, such as `st` as a street type and as
-"saint". libpostal's own file marks 93 of the 580 ambiguous phrases the
+"saint". libpostal's own files mark 133 of the 580 ambiguous phrases the
 language-wide check finds. Keeping libpostal's `ambiguous_expansions` as a
 category was rejected: it marks a phrase, not a canonical form.
 
