@@ -1,0 +1,7 @@
+---
+source: crates/addrs-dict/tests/load.rs
+expression: invalid
+---
+2 problems in the dictionaries
+all/people.toml:9: A2: entry "john example": `ambiguous_with.language` is not used in files of all/
+de/personal_titles.toml:7: A2: entry "ingenieur": "ing" also stands for "ing" in all/chains, which `ambiguous_with` does not name

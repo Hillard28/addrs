@@ -17,6 +17,42 @@ Affects: plan sections, specs, crates or issues it touches.
 
 <!-- Entries go below this line. -->
 
+## 2026-12-22 — taplo 0.10.0 in the `fmt` job; ambiguity checks wait for readable files
+
+Context: the dictionary spec left two things to #63: how CI installs taplo
+for rule F1, and what the checks do when a broken file hides entries that
+other files name.
+Decision:
+
+- **Installing taplo.** The `fmt` job of `ci.yml` installs taplo with
+  `taiki-e/install-action`, which the test jobs already use, as
+  `taplo@0.10.0`. The action, pinned by commit, holds the SHA-256 of that
+  release's binary. taplo is a tool, not a dependency of any crate.
+- **What it formats.** `.taplo.toml` covers `dictionaries/` only (and the
+  F1 fixture), with taplo's default layout, except that it allows one blank
+  line in a row instead of two. The repository's other TOML files stay as
+  they are.
+- **Checking the check.** taplo passes when it finds no files, so the job
+  also copies a badly formatted fixture into `dictionaries/` and requires
+  taplo to fail.
+- **Ambiguity.** While a directory, or `all/`, has a file that cannot be
+  read in full, A1 to A4 are not checked for that directory. The output
+  names the file and the directories.
+- **Rule IDs.** An `ambiguous_with.language` other than `"all"` breaks L4;
+  `language` in a file of `all/` breaks A2.
+
+Reason: `fmt` is already a required check on `main`, so a step there needs
+no change to the branch rules, unlike a job of its own. Building taplo from
+source (`cargo install`) would slow every run down. An unpinned version could
+change the layout, and with it the files' hashes, without a change here.
+Comparing entries while some are missing would report correct references as
+wrong; skipping silently would make the errors that appear after a fix look
+like a regression.
+
+Affects: [docs/spec/dictionaries.md](../spec/dictionaries.md#checks) (L4, A2,
+F1 and the introduction to Checks); `addrs-dict`; `.taplo.toml`; `ci.yml`;
+#63, #65.
+
 ## 2026-12-22 — The match form treats İ, I, i and ı as one letter
 
 Context: case folding does not depend on the language. It turns `İ` into `i`

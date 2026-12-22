@@ -1,0 +1,10 @@
+---
+source: crates/addrs-dict/tests/load.rs
+expression: invalid
+---
+5 problems in the dictionaries
+en/street_types.toml:10: A3: entry "street": names "saint" in an unknown category "titles"
+en/street_types.toml:11: A3: entry "street": names "st" in personal_titles, which does not exist
+en/street_types.toml:12: A3: entry "street": names "saint" in personal_titles, but the two share no ambiguous phrase
+en/street_types.toml:13: A3: entry "street": names "saint" in all/personal_titles, which does not exist
+en/street_types.toml:14: A3: entry "street": names "street" in place_names, but the two share no ambiguous phrase

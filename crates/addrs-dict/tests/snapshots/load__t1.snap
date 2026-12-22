@@ -1,0 +1,8 @@
+---
+source: crates/addrs-dict/tests/load.rs
+expression: invalid
+---
+2 problems in the dictionaries
+en/street_types.toml:9: T1: entry "avenue": `variants` has an empty string
+en/street_types.toml:12: T1: entry number 2: `canonical` has an empty string
+note: ambiguity (A1 to A4) not checked for en, because en/street_types.toml can't be read in full. Fixing it may bring up more problems.

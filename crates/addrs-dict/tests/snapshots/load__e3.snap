@@ -1,0 +1,7 @@
+---
+source: crates/addrs-dict/tests/load.rs
+expression: invalid
+---
+2 problems in the dictionaries
+de/street_types.toml:10: E3: entry "straße": `also_literal` has "str" more than once
+de/street_types.toml:10: E3: entry "straße": `also_literal` has "strasse" which is not a phrase of the entry

@@ -1,0 +1,9 @@
+[meta]
+language = "fr"
+category = "place_names"
+sources = ["addrs"]
+license = "MIT OR Apache-2.0"
+
+# é as U+00E9.
+[[entry]]
+canonical = "caf\u00E9"

@@ -1,0 +1,7 @@
+---
+source: crates/addrs-dict/tests/load.rs
+expression: invalid
+---
+2 problems in the dictionaries
+en/street_types.toml:11: A4: entry "street": names itself
+en/street_types.toml:13: A4: entry "street": names "saint" in personal_titles more than once

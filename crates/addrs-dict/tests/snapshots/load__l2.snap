@@ -1,0 +1,12 @@
+---
+source: crates/addrs-dict/tests/load.rs
+expression: invalid
+---
+5 problems in the dictionaries
+EN: L2: the folder name must be "all" or two or three lowercase ASCII letters; its files are not read
+de-at: L2: the folder name must be "all" or two or three lowercase ASCII letters; its files are not read
+engl: L2: the folder name must be "all" or two or three lowercase ASCII letters; its files are not read
+fr/ambiguous_expansions.toml: L2: unknown category "ambiguous_expansions"; the file is not read
+fr/streets.toml: L2: unknown category "streets"; the file is not read
+note: ambiguity (A1 to A4) not checked for fr, because fr/ambiguous_expansions.toml can't be read in full. Fixing it may bring up more problems.
+note: ambiguity (A1 to A4) not checked for fr, because fr/streets.toml can't be read in full. Fixing it may bring up more problems.

@@ -1,0 +1,8 @@
+[meta]
+language = "en"
+category = "directionals"
+sources = ["addrs"]
+license = "MIT OR Apache-2.0"
+
+[[entry]]
+canonical = "sample directionals"

@@ -1,0 +1,8 @@
+---
+source: crates/addrs-dict/tests/load.rs
+expression: invalid
+---
+3 problems in the dictionaries
+en/post_office.toml:9: T3: entry "post office": `variants` "bell\u{7}" has a control character
+en/post_office.toml:9: T3: entry "post office": `variants` "c1\u{9f}control" has a control character
+en/post_office.toml:9: T3: entry "post office": `variants` "delete\u{7f}" has a control character

@@ -1,0 +1,10 @@
+[meta]
+language = "en"
+category = "near"
+sources = ["libpostal", "addrs"]
+license = "MIT"
+upstream_commit = "0123456789abcdef0123456789abcdef01234567"
+upstream_files = ["resources/dictionaries/en/near.txt"]
+
+[[entry]]
+canonical = "sample near"

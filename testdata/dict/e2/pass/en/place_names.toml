@@ -1,0 +1,9 @@
+[meta]
+language = "en"
+category = "place_names"
+sources = ["addrs"]
+license = "MIT OR Apache-2.0"
+
+# The same canonical form in another category is allowed.
+[[entry]]
+canonical = "avenue"

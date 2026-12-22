@@ -1,0 +1,14 @@
+[meta]
+language = "en"
+category = "street_types"
+sources = ["addrs"]
+license = "MIT OR Apache-2.0"
+
+[[entry]]
+canonical = "avenue"
+
+[[entry]]
+canonical = "street"
+variants = ["st"]
+also_literal = ["st"]
+ambiguous_with = [{ category = "personal_titles", canonical = "saint" }]

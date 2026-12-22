@@ -7,3 +7,8 @@ configs/eval-data.toml text eol=lf
 # addrs-eval fixtures: test_data.csv is checked against the size and SHA-256
 # in eval-data.toml, and snapshots record both.
 testdata/eval/** -text
+# Dictionaries have LF line endings (docs/spec/dictionaries.md), and their
+# hashes must be the same on every platform.
+dictionaries/** text eol=lf
+# Dictionary fixtures: some hold a byte order mark or invalid UTF-8 on purpose.
+testdata/dict/** -text

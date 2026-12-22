@@ -1,0 +1,10 @@
+[meta]
+language = "en"
+category = "place_names"
+sources = ["addrs"]
+license = "MIT OR Apache-2.0"
+
+# The same canonical form as in street_types, so not ambiguous.
+[[entry]]
+canonical = "strait"
+variants = ["str"]

@@ -1,0 +1,7 @@
+[meta]
+language = "en"
+category = "near"
+sources = ["addrs"]
+license = "MIT OR Apache-2.0"
+
+

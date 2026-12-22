@@ -1,0 +1,13 @@
+[meta]
+language = "en"
+category = "number"
+sources = ["libpostal"]
+license = "MIT"
+upstream_commit = "0123456789ABCDEF0123456789ABCDEF01234567"
+upstream_files = [
+  "en/number.txt",
+  "resources/dictionaries/en/number.toml",
+]
+
+[[entry]]
+canonical = "number"

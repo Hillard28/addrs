@@ -1,0 +1,9 @@
+[meta]
+language = "en"
+category = "post_office"
+sources = ["addrs"]
+license = "MIT OR Apache-2.0"
+
+[[entry]]
+canonical = "post office"
+variants = ["bell\u0007", "delete\u007F", "c1\u009Fcontrol"]

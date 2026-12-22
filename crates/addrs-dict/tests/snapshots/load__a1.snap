@@ -1,0 +1,9 @@
+---
+source: crates/addrs-dict/tests/load.rs
+expression: invalid
+---
+4 problems in the dictionaries
+en/no_number.toml:7: A1: entry "none": "no", "nr" also stands for "number" in number, which `ambiguous_with` does not name
+en/number.toml:8: A1: entry "number": "no", "nr" also stands for "none" in no_number, which `ambiguous_with` does not name
+en/street_types.toml:7: A1: entry "street": "st" also stands for "saint" in personal_titles, which `ambiguous_with` does not name
+en/street_types.toml:7: A1: entry "street": "str" also stands for "strasse" in street_types, which `ambiguous_with` does not name

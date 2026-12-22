@@ -1,0 +1,14 @@
+[meta]
+language = "en"
+category = "street_types"
+sources = ["addrs"]
+license = "MIT OR Apache-2.0"
+
+[[entry]]
+canonical = "street"
+variants = ["st", "str"]
+
+[[entry]]
+canonical = "strasse"
+variants = ["str"]
+ambiguous_with = [{ category = "street_types", canonical = "street" }]

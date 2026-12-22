@@ -1,0 +1,7 @@
+---
+source: crates/addrs-dict/tests/load.rs
+expression: invalid
+---
+2 problems in the dictionaries
+de/street_types.toml:9: E1: entry "straße": the phrase "str" is given twice
+de/street_types.toml:9: E1: entry "straße": the phrase "straße" is given twice
