@@ -1,6 +1,6 @@
 # addrs: implementation plan
 
-Agreed design, last updated 2026-12-21. Changes to these decisions are recorded here.
+Agreed design, last updated 2026-12-22. Changes to these decisions are recorded here.
 
 ## Summary
 
@@ -83,7 +83,7 @@ flowchart TB
 | --- | --- | --- |
 | `addrs` | Public API: load a model, then `parse`, `expand`, `language`; re-exports | Yes |
 | `addrs-core` | Labels and label-set version, tokenizer, Unicode normalization | Yes |
-| `addrs-translit` | ICU4X wrapper plus table-based fallbacks | Yes |
+| `addrs-translit` | Our own transliteration tables and script routing; ICU4X is the test reference and may be used in data generation | Yes |
 | `addrs-dict` | TOML dictionary schema and checks, FST compile, Parquet export, runtime lookups | Yes |
 | `addrs-model` | Bundle format, manifest, version checks, memory-mapped loading; downloading behind a `download` feature | Yes |
 | `addrs-crf` | CRF parsing, confidence, hashed features, AVX2/AVX-512 paths; trainers behind a `train` feature | Yes (inference) |
