@@ -106,6 +106,7 @@ flowchart TB
 | `templates/` | Pinned, vendored copy of OpenCage’s templates, with their license |
 | `configs/` | Source licenses (`sources.toml`), reviewed upstream address sources (`upstream-sources.toml`), build profiles, variation rates, country balancing settings |
 | `testdata/` | Small fixtures only; large data never goes into git |
+| `fuzz/` | Fuzz targets, with their own `Cargo.lock` |
 | `docs/spec/` | Specs: data layout and manifest, model bundle format, dictionary schema |
 | `docs/baselines/` | Committed baseline reports (Markdown and pretty-printed JSON, numbers and record IDs only) with a README naming the commands, commits, build, data folders and machine |
 | `xtask/` | Developer chores as Rust programs |
@@ -116,7 +117,7 @@ flowchart TB
 | --- | --- |
 | Language and lints | Rust 2024 edition; `rustfmt`; `clippy` with warnings as errors |
 | Tests | `cargo nextest`; `insta` snapshots; `proptest` property tests |
-| Fuzzing | `cargo-fuzz` on the tokenizer and parser: no panic on any input |
+| Fuzzing | `cargo-fuzz` on the tokenizer and parser: no panic on any input. Targets live in `fuzz/`, a workspace of its own; runs are local, not in CI |
 | Dependencies | `cargo deny` checks licenses and security advisories |
 | `unsafe` | Only in the DuckDB interface, memory-mapping and SIMD modules, and `addrs-eval`'s libpostal `ffi` module (behind its `libpostal` feature; see the [decision log](decision-log.md)); forbidden at compile time everywhere else |
 | Command-line flags | A flag naming an output folder is `--out-dir`; one naming a single output file is `-o` / `--output` (see the [decision log](decision-log.md)) |
@@ -219,7 +220,7 @@ Text handling follows Unicode standards, uses ICU4X where it is mature enough, a
 
 | Item | Decision |
 | --- | --- |
-| Tokenizer | Unicode word boundaries (UAX #29, as libpostal uses) plus address rules that keep `4B`, `1/2`, `N.W.`, `#5` together. Chinese and Japanese split per character; Thai, Lao, Khmer and Burmese split with ICU4X’s dictionary segmenter (not its default LSTM models). |
+| Tokenizer | Unicode word boundaries (UAX #29, as libpostal uses) plus address rules. A token gets one label, so the rules join only what is never two parts: `4B`, `N.W.`, `#5`, and `1/2` right after a number (`12 1/2`, but `5/12 Smith St` stays apart). They split what UAX #29 joins across parts: periods between words (`St.Louis`), commas between digits (`12,75001`) and digits next to Hangul (`101동`). See the [decision log](decision-log.md#2026-12-22--tokenizer-rules-join-only-what-is-never-two-parts). Chinese and Japanese split per character; Thai, Lao, Khmer and Burmese split with ICU4X’s dictionary segmenter (not its default LSTM models). |
 | Unicode normalization | NFKC plus case folding before matching (also turns full-width digits, ligatures and circled numbers into plain forms). Accent-free and plain-ASCII forms are extra expansion variants, as in libpostal. Arabic and Hebrew get in-script expansion variants instead of transliteration: Arabic without short-vowel marks, with alef variants folded, ى → ي and ة → ه; Hebrew without vowel points. |
 | Transliteration | Never runs during parsing: the parser works on the original script plus normalized forms. Used only for expansion variants and data generation. Our own tables, behind our own interface, for every script transliterated in v1: Han (pinyin from CLDR readings, Chinese addresses only), Hangul (Revised Romanization), Cyrillic (BGN/PCGN), Greek (UNGEGN), kana (BGN/PCGN) and Devanagari. Each table must be at least as fast per character as libpostal’s matching transliterator. ICU4X’s transliterator (still experimental, pinned to one version) is the reference the Cyrillic, Greek, kana and Devanagari tables are tested against, and data generation may use it; it missed the speed target for all four (3–12× slower than libpostal). Not transliterated in v1: Japanese kanji, Arabic and Hebrew, Thai, Lao, Khmer and Burmese. See the [decision log](decision-log.md). |
 | Dictionaries | One TOML file per category per language (`dictionaries/<lang>/<category>.toml`, language-independent lists in `dictionaries/all/`), with a `[meta]` block (language, category, sources, license) and `[[entry]]` items (`canonical`, optional `variants`, `also_literal` and `ambiguous_with`). Text is stored in NFC and lowercase; lookups compare NFKC plus case folding. libpostal’s pipe-separated files are converted once by a script, with a test that every entry made it across. See the [dictionary spec](../spec/dictionaries.md). |

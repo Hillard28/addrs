@@ -48,6 +48,10 @@ exceptions = [
     # CDLA-Permissive-2.0 (Mozilla's root certificate list): build-time only,
     # used by tracel-llvm-bundler to download LLVM for the CUDA backend.
     { allow = ["CDLA-Permissive-2.0"], crate = "webpki-roots" },
+    # NCSA (permissive), for the LLVM libFuzzer sources it carries. Only in
+    # fuzz/, which has its own lockfile and is never shipped, so the check of
+    # the main workspace warns that this exception was not encountered.
+    { allow = ["NCSA"], crate = "libfuzzer-sys" },
 ]
 
 [licenses.private]

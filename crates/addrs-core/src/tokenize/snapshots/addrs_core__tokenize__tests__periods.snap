@@ -1,0 +1,44 @@
+---
+source: crates/addrs-core/src/tokenize/tests.rs
+expression: "render(&[\"N.W.\", \"N.W. 5th Ave\", \"123 N.W 5th Ave\", \"P.O. Box 12\",\n\"P.O.Box 12\", \"U.S.A\", \"N. Main St.\", \"St.Louis\", \"St. Louis\", \"Main St.N.W.\",\n\"J.Smith\", \"J.R.Smith\", \"Ph.D.\", \"No.5\", \"Km 3.5\", \"Bldg.A\", \"12.B\",\n\"C.P.75001\", \"n.º 5\", \"Main St...\",])"
+---
+N.W.
+    [N.W.]word
+N.W. 5th Ave
+    [N.W.]word [5th]alnum [Ave]word
+123 N.W 5th Ave
+    [123]num [N.W]word [5th]alnum [Ave]word
+P.O. Box 12
+    [P.O.]word [Box]word [12]num
+P.O.Box 12
+    [P.O.]word [Box]word [12]num
+U.S.A
+    [U.S.A]word
+N. Main St.
+    [N]word [.]punct [Main]word [St]word [.]punct
+St.Louis
+    [St]word [.]punct [Louis]word
+St. Louis
+    [St]word [.]punct [Louis]word
+Main St.N.W.
+    [Main]word [St]word [.]punct [N.W.]word
+J.Smith
+    [J]word [.]punct [Smith]word
+J.R.Smith
+    [J.R.]word [Smith]word
+Ph.D.
+    [Ph]word [.]punct [D]word [.]punct
+No.5
+    [No]word [.]punct [5]num
+Km 3.5
+    [Km]word [3.5]num
+Bldg.A
+    [Bldg]word [.]punct [A]word
+12.B
+    [12]num [.]punct [B]word
+C.P.75001
+    [C.P.]word [75001]num
+n.º 5
+    [n.º]word [5]num
+Main St...
+    [Main]word [St]word [.]punct [.]punct [.]punct

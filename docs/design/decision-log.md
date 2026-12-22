@@ -17,6 +17,64 @@ Affects: plan sections, specs, crates or issues it touches.
 
 <!-- Entries go below this line. -->
 
+## 2026-12-22 — Tokenizer rules: join only what is never two parts
+
+Context: #60 builds the tokenizer. The plan's Tokenizer row named four things
+the address rules keep together (`4B`, `1/2`, `N.W.`, `#5`) but not where
+each rule stops. Plain UAX #29 also joins text that belongs to different
+parts: `12,75001 Paris` starts with one token holding a house number and a
+postcode.
+
+Decision: a token gets one label. Two tokens of one part can still get the
+same label, but one token covering two parts can never be labelled right. So
+the rules join only what is never two parts, and split when unsure:
+
+- **Fractions.** `1/2` is one token only when it is a proper single-digit
+  fraction right after a number, with whitespace or one hyphen between
+  (`12 1/2`, `12-1/2`). This narrows the plan, which kept every `1/2`
+  together. `12½` is `12` and `½`, both numbers.
+- **Initials.** At least two single letters with periods between them are one
+  token with their last period (`N.W.`, `P.O.`). Any other period outside a
+  number is its own token, so `St.Louis` and `St. Louis` give the same word
+  and punctuation tokens.
+- **Number sign.** `#` joins the letter or digit after it (`#5`, `#4B`),
+  unless a digit comes right before it (`5#301`).
+- **Splits beyond UAX #29.** Periods between words; commas and similar marks
+  between digits; digits next to Hangul (`101동202호` is four tokens).
+- **Han and kana** use the scoring rules' definition (`Script_Extensions`),
+  so `ー` and `々` are tokens in both. A test in `addrs-eval` compares the
+  two on every character. They differ in one way: a character with a
+  combining mark is one token here, because ranges sit on grapheme cluster
+  boundaries, while scoring counts the half-width `ﾊﾟ` as two.
+- **Kinds.** Word, number, alphanumeric, ideograph, punctuation, symbol,
+  whitespace, other. A joined token's kind follows its letters and digits:
+  `#5` and `1/2` are numbers, `#4B` is alphanumeric, `N.W.` is a word.
+
+The full rules are in the documentation of `addrs_core::tokenize`.
+
+Known limit: `Unit 3 1/2 Smith St` reads `1/2` as a fraction, although it can
+be unit 3, then unit 1, number 2.
+
+Fuzz targets live in `fuzz/`, a workspace of its own with its own lockfile,
+so normal builds never compile libFuzzer. `libfuzzer-sys` is licensed
+`(MIT OR Apache-2.0) AND NCSA`; `deny.toml` allows NCSA for that crate only.
+It is never shipped.
+
+Reason: Australia and New Zealand write unit 5, number 12 as `5/12`, so
+joining every fraction would lose the unit for good. In a 1% sample of
+Overture 2026-11-18.0 addresses, 1,578 of the 1,583 US house numbers with a
+slash were a number then a fraction, and none was a bare fraction; in
+Slovakia, Estonia and Croatia `1/2` is two house numbers. Requiring a number
+before it keeps nearly every fraction in that sample whole and leaves a bare
+`1/2` apart.
+Leaving `St.Louis` or `д.5` joined would hide words from the dictionaries.
+
+Affects: [plan.md](plan.md) ("Normalization, expansion and language
+detection" → Tokenizer; "Workspace layout and conventions" → Other folders,
+Conventions → Fuzzing), `addrs-core`, `fuzz/`, `deny.toml`, `.gitignore`,
+`.github/workflows/ci.yml`, `.github/dependabot.yml` (a second cargo entry
+for `/fuzz`, so up to five update PRs a week); #22, #61, #73, #80.
+
 ## 2026-12-22 — macOS CI in its own workflow, off pull requests
 
 Context: GitHub's macOS runners are short of capacity, and jobs are

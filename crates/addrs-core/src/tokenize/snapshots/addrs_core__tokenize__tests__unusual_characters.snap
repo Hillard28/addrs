@@ -1,0 +1,20 @@
+---
+source: crates/addrs-core/src/tokenize/tests.rs
+expression: "render(&[\"👨\\u{200D}👩\\u{200D}👧 🇺🇸\", \" \\u{301}x\", \"\\u{600}5\",\n\"\\u{600}東\", \"\\u{200B}\", \"\\u{0}\", \"#\\u{FE0F}\\u{20E3}5\",\n\"क्षत्रिय मार्ग\",])"
+---
+👨\u{200d}👩\u{200d}👧 🇺🇸
+    [👨\u{200d}👩\u{200d}👧]sym [🇺🇸]sym
+ \u{301}x
+    [ \u{301}]other [x]word
+\u{600}5
+    [\u{600}5]num
+\u{600}東
+    [\u{600}東]ideo
+\u{200b}
+    [\u{200b}]other
+\0
+    [\0]other
+#\u{fe0f}\u{20e3}5
+    [#\u{fe0f}\u{20e3}]punct [5]num
+क\u{94d}षत\u{94d}रिय मार\u{94d}ग
+    [क\u{94d}षत\u{94d}रिय]word [मार\u{94d}ग]word

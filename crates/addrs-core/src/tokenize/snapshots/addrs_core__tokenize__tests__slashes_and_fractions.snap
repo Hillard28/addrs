@@ -1,0 +1,48 @@
+---
+source: crates/addrs-core/src/tokenize/tests.rs
+expression: "render(&[\"12 1/2 Main St\", \"12-1/2 Main St\", \"12  3/4 Main St\",\n\"12½ Main St\", \"12 ½ Main St\", \"12 1⁄2 Main St\", \"1/2\", \"1/2 Smith St\",\n\"5/12 Smith St\", \"12 5/12 Smith St\", \"12 2/1 Main St\", \"12 0/2 Main St\",\n\"12 1/2B Main St\", \"12 1/2/3\", \"12, 1/2 Main St\", \"12\\n1/2 Main St\",\n\"12 - 1/2 Main St\", \"12B 1/2 Main St\", \"Main 1/2\", \"c/o Smith\", \"12/4B\",\n\"Unit 3 1/2 Smith St\",])"
+---
+12 1/2 Main St
+    [12]num [1/2]num [Main]word [St]word
+12-1/2 Main St
+    [12]num [-]punct [1/2]num [Main]word [St]word
+12  3/4 Main St
+    [12]num [3/4]num [Main]word [St]word
+12½ Main St
+    [12]num [½]num [Main]word [St]word
+12 ½ Main St
+    [12]num [½]num [Main]word [St]word
+12 1⁄2 Main St
+    [12]num [1⁄2]num [Main]word [St]word
+1/2
+    [1]num [/]punct [2]num
+1/2 Smith St
+    [1]num [/]punct [2]num [Smith]word [St]word
+5/12 Smith St
+    [5]num [/]punct [12]num [Smith]word [St]word
+12 5/12 Smith St
+    [12]num [5]num [/]punct [12]num [Smith]word [St]word
+12 2/1 Main St
+    [12]num [2]num [/]punct [1]num [Main]word [St]word
+12 0/2 Main St
+    [12]num [0]num [/]punct [2]num [Main]word [St]word
+12 1/2B Main St
+    [12]num [1]num [/]punct [2B]alnum [Main]word [St]word
+12 1/2/3
+    [12]num [1]num [/]punct [2]num [/]punct [3]num
+12, 1/2 Main St
+    [12]num [,]punct [1]num [/]punct [2]num [Main]word [St]word
+12\n1/2 Main St
+    [12]num [1]num [/]punct [2]num [Main]word [St]word
+12 - 1/2 Main St
+    [12]num [-]punct [1]num [/]punct [2]num [Main]word [St]word
+12B 1/2 Main St
+    [12B]alnum [1]num [/]punct [2]num [Main]word [St]word
+Main 1/2
+    [Main]word [1]num [/]punct [2]num
+c/o Smith
+    [c]word [/]punct [o]word [Smith]word
+12/4B
+    [12]num [/]punct [4B]alnum
+Unit 3 1/2 Smith St
+    [Unit]word [3]num [1/2]num [Smith]word [St]word

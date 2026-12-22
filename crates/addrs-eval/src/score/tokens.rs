@@ -89,6 +89,18 @@ mod tests {
     }
 
     #[test]
+    fn han_and_kana_are_defined_as_in_the_tokenizer() {
+        for c in char::MIN..=char::MAX {
+            assert_eq!(
+                is_han_or_kana(c),
+                addrs_core::tokenize::is_han_or_kana(c),
+                "U+{:04X}",
+                u32::from(c)
+            );
+        }
+    }
+
+    #[test]
     fn thai_uses_the_dictionary_segmenter() {
         let thai = words("ถนนสุขุมวิท");
         assert!(thai.len() >= 2, "{thai:?}");

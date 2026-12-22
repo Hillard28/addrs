@@ -58,6 +58,22 @@ updates:
       prefix: chore
       include: scope
 
+  # The fuzz targets: a workspace of its own, so the entry above does not
+  # cover its lockfile.
+  - package-ecosystem: cargo
+    directory: /fuzz
+    schedule:
+      interval: weekly
+      day: monday
+    cooldown:
+      default-days: 7
+    groups:
+      cargo-fuzz:
+        patterns: ["*"]
+    commit-message:
+      prefix: chore
+      include: scope
+
   # crates/addrs-duckdb/extension-ci-tools. It follows the branch set in
   # .gitmodules (v2.0-cyanoptera): Dependabot moves the pinned commit to the
   # tip of that branch and never changes the branch itself.

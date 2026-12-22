@@ -1,0 +1,24 @@
+---
+source: crates/addrs-core/src/tokenize/tests.rs
+expression: "render(&[\"東京都港区芝公園4-2-8\", \"佐々木ビル5階\",\n\"アパート\", \"ｱﾊﾟｰﾄ\", \"か\\u{3099}き\",\n\"北京市朝阳区建国路88号\", \"三丁目〇番地\",\n\"5丁目、〒105-0011\", \"葛\\u{E0100}城市\", \"㈱山田・ビル\",])"
+---
+東京都港区芝公園4-2-8
+    [東]ideo [京]ideo [都]ideo [港]ideo [区]ideo [芝]ideo [公]ideo [園]ideo [4]num [-]punct [2]num [-]punct [8]num
+佐々木ビル5階
+    [佐]ideo [々]ideo [木]ideo [ビ]ideo [ル]ideo [5]num [階]ideo
+アパート
+    [ア]ideo [パ]ideo [ー]ideo [ト]ideo
+ｱﾊﾟｰﾄ
+    [ｱ]ideo [ﾊﾟ]ideo [ｰ]ideo [ﾄ]ideo
+か\u{3099}き
+    [か\u{3099}]ideo [き]ideo
+北京市朝阳区建国路88号
+    [北]ideo [京]ideo [市]ideo [朝]ideo [阳]ideo [区]ideo [建]ideo [国]ideo [路]ideo [88]num [号]ideo
+三丁目〇番地
+    [三]ideo [丁]ideo [目]ideo [〇]ideo [番]ideo [地]ideo
+5丁目、〒105-0011
+    [5]num [丁]ideo [目]ideo [、]punct [〒]sym [105]num [-]punct [0011]num
+葛\u{e0100}城市
+    [葛\u{e0100}]ideo [城]ideo [市]ideo
+㈱山田・ビル
+    [㈱]sym [山]ideo [田]ideo [・]punct [ビ]ideo [ル]ideo
