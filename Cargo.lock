@@ -23,6 +23,8 @@ version = "0.0.0"
 name = "addrs-core"
 version = "0.0.0"
 dependencies = [
+ "icu_casemap",
+ "icu_normalizer",
  "icu_properties",
  "icu_segmenter",
  "insta",

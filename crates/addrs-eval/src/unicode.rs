@@ -61,3 +61,24 @@ pub fn fold(text: &str) -> String {
     let folded = CaseMapper::new().fold_string(&first);
     nfkc.normalize(&folded).into_owned()
 }
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    /// They differ only in whitespace, which `addrs_core::normalize` turns
+    /// into a space.
+    #[test]
+    fn fold_agrees_with_normalization_in_addrs_core() {
+        for c in char::MIN..=char::MAX {
+            let mut buffer = [0; 4];
+            let text: &str = c.encode_utf8(&mut buffer);
+            assert_eq!(
+                fold(text).replace(char::is_whitespace, " "),
+                addrs_core::normalize(text).text(),
+                "U+{:04X}",
+                u32::from(c)
+            );
+        }
+    }
+}

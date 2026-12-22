@@ -17,6 +17,49 @@ Affects: plan sections, specs, crates or issues it touches.
 
 <!-- Entries go below this line. -->
 
+## 2026-12-22 — Normalization by token; fractions with a plain slash
+
+Context: #61 builds the plan's matching normalization. NFKC turns `½` into
+`1⁄2` with U+2044 FRACTION SLASH. On a whole string that makes `12½` into
+`121⁄2`, which reads as 121/2, and a typed `1/2` still does not match it.
+
+Decision:
+
+- **`addrs_core::normalize`** gives exactly the match form of the
+  [dictionary spec](../spec/dictionaries.md#terms), for any string.
+- **`addrs_core::normalize_tokens`** is what address text goes through. It
+  gives what `normalize` gives for each token on its own, with one
+  difference: in number tokens, U+2044 becomes `/`. So `12½`, `12 ½`,
+  `12 1/2` and `12 1／2` all have the tokens `12` and `1/2`. The result is
+  not the match form of the whole string: `12½` differs, and nothing is
+  composed or collapsed across two tokens.
+- **The map back** gives whole grapheme clusters of the stored string.
+  Clusters that only normalize correctly together share one range: Hangul
+  letters that compose (`ㄱㅏ` is `가`), marks that start a cluster of their
+  own, and whitespace runs.
+
+Known limits:
+
+- **Turkish and Azerbaijani capitals.** Folding does not depend on the
+  language: `İ` becomes `i` and a combining dot, and `I` becomes `i`, not
+  `ı`. Written in capitals, 26 of the 86 phrases in libpostal's `tr` files
+  no longer match (`mahallesi`, `caddesi`, `sokağı`, `bulvarı`), and 29 of
+  the 70 in `az`. A fix changes the match form or the lookup keys, so it is
+  decided before #67 is built.
+- **Invisible characters.** Soft hyphens, right-to-left marks and other
+  format characters are kept, so a word with one inside does not match its
+  dictionary entry. Left to #73.
+
+Reason: Changing U+2044 in `normalize` too was rejected because it would
+depart from the match form in the spec. No phrase in libpostal's dictionaries
+has a character that normalizes to U+2044, so lookups are not affected; a
+phrase added later with `½` in it would not match. Normalizing the whole
+string and cutting it at token boundaries was rejected because text can
+compose across one: the tokens `㉠` and `ㅏ` would become a single `가`.
+
+Affects: [plan.md](plan.md#normalization-expansion-and-language-detection)
+(Unicode normalization row), `addrs-core`, `fuzz/`; #67, #71, #73, #75.
+
 ## 2026-12-22 — Upstream address sources: text and URL matched together, licenses before deduplication, share-alike limits
 
 Context: #29 asked for the format of `configs/upstream-sources.toml` and for

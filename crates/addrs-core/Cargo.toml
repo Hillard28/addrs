@@ -10,6 +10,8 @@ repository.workspace = true
 workspace = true
 
 [dependencies]
+icu_casemap = { workspace = true, features = ["compiled_data"] }
+icu_normalizer = { workspace = true, features = ["compiled_data"] }
 icu_properties = { workspace = true, features = ["compiled_data"] }
 icu_segmenter = { workspace = true, features = ["compiled_data"] }
 thiserror.workspace = true
