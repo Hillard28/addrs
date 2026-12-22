@@ -1,0 +1,16 @@
+---
+source: crates/addrs-core/src/tokenize/tests.rs
+expression: "render(&[\"ถนนสุขุมวิท 21\",\n\"ถนนสุขุมวิท21\", \"ນ້ຳ 5\", \"ផ្លូវ 5\",\n\"လမ်း ၅\", \"#ถนน\",])"
+---
+ถนนส\u{e38}ข\u{e38}มว\u{e34}ท 21
+    [ถนนส\u{e38}ข\u{e38}มว\u{e34}ท]word [21]num
+ถนนส\u{e38}ข\u{e38}มว\u{e34}ท21
+    [ถนนส\u{e38}ข\u{e38}มว\u{e34}ท]word [21]num
+ນ\u{ec9}ຳ 5
+    [ນ\u{ec9}ຳ]word [5]num
+ផ\u{17d2}ល\u{17bc}វ 5
+    [ផ\u{17d2}ល\u{17bc}វ]word [5]num
+လမ\u{103a}း ၅
+    [လမ\u{103a}း]word [၅]num
+#ถนน
+    [#]punct [ถนน]word

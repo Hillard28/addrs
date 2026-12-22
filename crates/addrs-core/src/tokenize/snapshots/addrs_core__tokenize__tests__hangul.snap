@@ -1,0 +1,20 @@
+---
+source: crates/addrs-core/src/tokenize/tests.rs
+expression: "render(&[\"서울특별시 강남구 테헤란로 123\", \"테헤란로8길\",\n\"101동202호\", \"101동 202호\", \"A동 5층\", \"읍.면.동\",\n\"\\u{1112}\\u{1161}\\u{11AB}12\", \"#101호\",])"
+---
+서울특별시 강남구 테헤란로 123
+    [서울특별시]word [강남구]word [테헤란로]word [123]num
+테헤란로8길
+    [테헤란로]word [8]num [길]word
+101동202호
+    [101]num [동]word [202]num [호]word
+101동 202호
+    [101]num [동]word [202]num [호]word
+A동 5층
+    [A동]word [5]num [층]word
+읍.면.동
+    [읍]word [.]punct [면]word [.]punct [동]word
+한12
+    [한]word [12]num
+#101호
+    [#101]num [호]word

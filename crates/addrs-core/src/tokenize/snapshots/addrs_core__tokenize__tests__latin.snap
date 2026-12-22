@@ -1,0 +1,26 @@
+---
+source: crates/addrs-core/src/tokenize/tests.rs
+expression: "render(&[\"O'Brien St\", \"O’Brien St\", \"12 rue de l'Église, 75001 Paris\",\n\"12 rue de l’Église\", \"Rue de l'E\\u{301}glise\", \"Saint-Jean-de-Luz\",\n\"S:t Eriksgatan 5\", \"Hauptstr.12a, 10115 Berlin\",\n\"Smith & Sons (rear), 4 Oak St.\", \"a_b\", \"12\\u{AD}34\",])"
+---
+O'Brien St
+    [O'Brien]word [St]word
+O’Brien St
+    [O’Brien]word [St]word
+12 rue de l'Église, 75001 Paris
+    [12]num [rue]word [de]word [l'Église]word [,]punct [75001]num [Paris]word
+12 rue de l’Église
+    [12]num [rue]word [de]word [l’Église]word
+Rue de l'E\u{301}glise
+    [Rue]word [de]word [l'E\u{301}glise]word
+Saint-Jean-de-Luz
+    [Saint]word [-]punct [Jean]word [-]punct [de]word [-]punct [Luz]word
+S:t Eriksgatan 5
+    [S:t]word [Eriksgatan]word [5]num
+Hauptstr.12a, 10115 Berlin
+    [Hauptstr]word [.]punct [12a]alnum [,]punct [10115]num [Berlin]word
+Smith & Sons (rear), 4 Oak St.
+    [Smith]word [&]punct [Sons]word [(]punct [rear]word [)]punct [,]punct [4]num [Oak]word [St]word [.]punct
+a_b
+    [a_b]word
+12\u{ad}34
+    [12\u{ad}34]num

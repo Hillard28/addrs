@@ -1,0 +1,32 @@
+---
+source: crates/addrs-core/src/tokenize/tests.rs
+expression: "render(&[\"4B\", \"5th Ave\", \"12-14\", \"12-14B\", \"B-1050 Brussels\", \"10115-1234\",\n\"12,75001 Paris\", \"1,234\", \"12;14\", \"5'10\", \"10:30\", \"Ⅳ\", \"①\", \"10²\",])"
+---
+4B
+    [4B]alnum
+5th Ave
+    [5th]alnum [Ave]word
+12-14
+    [12]num [-]punct [14]num
+12-14B
+    [12]num [-]punct [14B]alnum
+B-1050 Brussels
+    [B]word [-]punct [1050]num [Brussels]word
+10115-1234
+    [10115]num [-]punct [1234]num
+12,75001 Paris
+    [12]num [,]punct [75001]num [Paris]word
+1,234
+    [1]num [,]punct [234]num
+12;14
+    [12]num [;]punct [14]num
+5'10
+    [5]num [']punct [10]num
+10:30
+    [10]num [:]punct [30]num
+Ⅳ
+    [Ⅳ]num
+①
+    [①]num
+10²
+    [10]num [²]num

@@ -1,0 +1,24 @@
+---
+source: crates/addrs-core/src/tokenize/tests.rs
+expression: "render(&[\"ул. Ленина, д. 5, кв. 12\",\n\"ул.Ленина,д.5,кв.12\", \"г.Москва\", \"С.-Петербург\",\n\"5к2\", \"5а\", \"д.5к.2\", \"10-я линия\", \"а/я 12\", \"а.я. 12\",])"
+---
+ул. Ленина, д. 5, кв. 12
+    [ул]word [.]punct [Ленина]word [,]punct [д]word [.]punct [5]num [,]punct [кв]word [.]punct [12]num
+ул.Ленина,д.5,кв.12
+    [ул]word [.]punct [Ленина]word [,]punct [д]word [.]punct [5]num [,]punct [кв]word [.]punct [12]num
+г.Москва
+    [г]word [.]punct [Москва]word
+С.-Петербург
+    [С]word [.]punct [-]punct [Петербург]word
+5к2
+    [5к2]alnum
+5а
+    [5а]alnum
+д.5к.2
+    [д]word [.]punct [5к]alnum [.]punct [2]num
+10-я линия
+    [10]num [-]punct [я]word [линия]word
+а/я 12
+    [а]word [/]punct [я]word [12]num
+а.я. 12
+    [а.я.]word [12]num

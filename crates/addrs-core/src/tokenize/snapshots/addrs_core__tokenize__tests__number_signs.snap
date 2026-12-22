@@ -1,0 +1,32 @@
+---
+source: crates/addrs-core/src/tokenize/tests.rs
+expression: "render(&[\"#5\", \"#4B\", \"#B\", \"# 5\", \"Apt#5\", \"Apt #5\", \"4B#5\", \"5#301\",\n\"5#楼\", \"#A.B. 5\", \"#5,7\", \"##5\", \"№5\", \"Nº5\",])"
+---
+#5
+    [#5]num
+#4B
+    [#4B]alnum
+#B
+    [#B]word
+# 5
+    [#]punct [5]num
+Apt#5
+    [Apt]word [#5]num
+Apt #5
+    [Apt]word [#5]num
+4B#5
+    [4B]alnum [#5]num
+5#301
+    [5]num [#]punct [301]num
+5#楼
+    [5]num [#]punct [楼]ideo
+#A.B. 5
+    [#A.B.]word [5]num
+#5,7
+    [#5]num [,]punct [7]num
+##5
+    [#]punct [#5]num
+№5
+    [№]sym [5]num
+Nº5
+    [Nº5]alnum

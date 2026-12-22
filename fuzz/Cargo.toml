@@ -1,0 +1,31 @@
+[package]
+name = "addrs-fuzz"
+description = "Fuzz targets for addrs"
+version = "0.0.0"
+edition = "2024"
+license = "MIT OR Apache-2.0"
+repository = "https://github.com/Hillard28/addrs"
+publish = false
+
+[package.metadata]
+cargo-fuzz = true
+
+# A workspace of its own, so builds and tests of the main workspace never
+# compile libFuzzer, which needs a nightly toolchain and a C++ compiler.
+[workspace]
+
+[dependencies]
+addrs-core = { path = "../crates/addrs-core" }
+# The same version as the main workspace.
+icu_segmenter = { version = "=2.4.0", default-features = false, features = ["compiled_data"] }
+libfuzzer-sys = "0.4.13"
+
+[lints.rust]
+warnings = "deny"
+
+[[bin]]
+name = "tokenize"
+path = "fuzz_targets/tokenize.rs"
+test = false
+doc = false
+bench = false

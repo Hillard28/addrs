@@ -1,0 +1,38 @@
+# Fuzz targets
+
+`cargo-fuzz` targets for the code that must never panic on any input. Fuzz
+runs are local; CI only checks this crate's dependencies with `cargo deny`.
+
+| Target | Checks |
+| --- | --- |
+| `tokenize` | `addrs_core::tokenize`: no panic; tokens are in order, cover the whole string and sit on grapheme cluster boundaries |
+
+## Setup
+
+libFuzzer needs a nightly toolchain and a C++ compiler:
+
+```sh
+rustup toolchain install nightly
+cargo install cargo-fuzz
+```
+
+## Running
+
+From the repository root:
+
+```sh
+cargo +nightly fuzz run tokenize -- -max_total_time=600
+```
+
+A run that finds a failing input stops and writes it to
+`fuzz/artifacts/tokenize/`, with the command that replays it. Add that input
+to the crate's tests along with the fix.
+
+This crate is a workspace of its own with its own `Cargo.lock`, so commands
+in the repository root don't cover it:
+
+```sh
+cargo fmt --manifest-path fuzz/Cargo.toml
+cargo +nightly clippy --manifest-path fuzz/Cargo.toml -- -D warnings
+cargo deny --manifest-path fuzz/Cargo.toml --config deny.toml check
+```
