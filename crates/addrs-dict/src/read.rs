@@ -259,10 +259,9 @@ impl Reader<'_> {
 
         let sources = match table.get("sources") {
             // With an item missing, the list would look wrong for L6 too.
-            Some(value) => self.strings("sources", value).filter(|texts| {
-                let items = value.get_ref().as_array();
-                items.is_some_and(|items| items.len() == texts.len())
-            }),
+            Some(value) => self
+                .strings("sources", value)
+                .filter(|texts| is_whole(value, texts)),
             None => {
                 self.missing("sources", &span);
                 None
@@ -271,7 +270,10 @@ impl Reader<'_> {
         let license = self.required(table, "license", &span);
         let commit = self.optional(table, "upstream_commit");
         let files = match table.get("upstream_files") {
-            Some(value) => self.optional_strings("upstream_files", value),
+            // With an item missing, the others would be in the wrong place.
+            Some(value) => self
+                .optional_strings("upstream_files", value)
+                .filter(|texts| is_whole(value, texts)),
             None => None,
         };
         let mut meta = Meta::default();
@@ -318,11 +320,24 @@ impl Reader<'_> {
             );
             self.report(commit.span, Rule::L7, message);
         }
-        for file in files.iter().flatten() {
-            if !(file.value.starts_with("resources/dictionaries/") && file.value.ends_with(".txt"))
-            {
+        for (index, file) in files.iter().flatten().enumerate() {
+            let name = match index {
+                0 => self.category.as_str(),
+                1 => "ambiguous_expansions",
+                _ => {
+                    let message = format!(
+                        "`upstream_files` has {:?}, but at most two files are allowed",
+                        file.value
+                    );
+                    self.report(file.span.clone(), Rule::L7, message);
+                    continue;
+                }
+            };
+            let expected = format!("resources/dictionaries/{}/{name}.txt", self.directory);
+            if file.value != expected {
                 let message = format!(
-                    "`upstream_files` has {:?}, which is not resources/dictionaries/….txt",
+                    "`upstream_files` value {} is {:?}, but must be {expected:?}",
+                    index + 1,
                     file.value
                 );
                 self.report(file.span.clone(), Rule::L7, message);
@@ -641,6 +656,12 @@ fn allowed_sources(sources: &[Text<'_>]) -> Option<(&'static [Source], &'static 
         .iter()
         .find(|(row, _)| row.iter().map(|source| source.as_str()).eq(names()))
         .copied()
+}
+
+/// Whether every item of an array is in `texts`, the strings read from it.
+fn is_whole(array: &Value<'_>, texts: &[Text<'_>]) -> bool {
+    let items = array.get_ref().as_array();
+    items.is_some_and(|items| items.len() == texts.len())
 }
 
 fn is_commit(text: &str) -> bool {

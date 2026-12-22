@@ -217,8 +217,10 @@ checked for that directory, and the output says so and names the file.
   [allowed combinations](#dictionary-sources).
 - **L7.** `upstream_commit` and `upstream_files` are present exactly when
   `sources` includes `libpostal`. `upstream_commit` is 40 lowercase
-  hexadecimal characters. Each `upstream_files` value starts with
-  `resources/dictionaries/` and ends with `.txt`.
+  hexadecimal characters. The first `upstream_files` value is
+  `resources/dictionaries/<dir>/<category>.txt`, for the file's own `<dir>`
+  and `<category>`. The only other value allowed is
+  `resources/dictionaries/<dir>/ambiguous_expansions.txt`, second.
 - **L8.** The file has at least one `[[entry]]`. No optional array is
   empty.
 

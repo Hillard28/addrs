@@ -1,0 +1,14 @@
+# The files of another language.
+[meta]
+language = "fr"
+category = "nulls"
+sources = ["libpostal"]
+license = "MIT"
+upstream_commit = "0123456789abcdef0123456789abcdef01234567"
+upstream_files = [
+  "resources/dictionaries/en/nulls.txt",
+  "resources/dictionaries/en/ambiguous_expansions.txt",
+]
+
+[[entry]]
+canonical = "sample"

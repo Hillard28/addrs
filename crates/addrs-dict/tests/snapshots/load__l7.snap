@@ -2,12 +2,18 @@
 source: crates/addrs-dict/tests/load.rs
 expression: invalid
 ---
-8 problems in the dictionaries
+14 problems in the dictionaries
 en/near.toml:6: L7: `upstream_commit` is given, but `sources` does not have "libpostal"
 en/near.toml:7: L7: `upstream_files` is given, but `sources` does not have "libpostal"
 en/nulls.toml:6: L7: `upstream_commit` "25099c50" is not 40 lowercase hexadecimal characters
 en/number.toml:6: L7: `upstream_commit` "0123456789ABCDEF0123456789ABCDEF01234567" is not 40 lowercase hexadecimal characters
-en/number.toml:8: L7: `upstream_files` has "en/number.txt", which is not resources/dictionaries/….txt
-en/number.toml:9: L7: `upstream_files` has "resources/dictionaries/en/number.toml", which is not resources/dictionaries/….txt
+en/number.toml:8: L7: `upstream_files` value 1 is "en/number.txt", but must be "resources/dictionaries/en/number.txt"
+en/number.toml:9: L7: `upstream_files` value 2 is "resources/dictionaries/en/number.toml", but must be "resources/dictionaries/en/ambiguous_expansions.txt"
 en/street_types.toml:1: L7: `upstream_commit` is missing, but `sources` has "libpostal"
 en/street_types.toml:1: L7: `upstream_files` is missing, but `sources` has "libpostal"
+fr/near.toml:9: L7: `upstream_files` value 1 is "resources/dictionaries/fr/ambiguous_expansions.txt", but must be "resources/dictionaries/fr/near.txt"
+fr/near.toml:10: L7: `upstream_files` value 2 is "resources/dictionaries/fr/near.txt", but must be "resources/dictionaries/fr/ambiguous_expansions.txt"
+fr/nulls.toml:9: L7: `upstream_files` value 1 is "resources/dictionaries/en/nulls.txt", but must be "resources/dictionaries/fr/nulls.txt"
+fr/nulls.toml:10: L7: `upstream_files` value 2 is "resources/dictionaries/en/ambiguous_expansions.txt", but must be "resources/dictionaries/fr/ambiguous_expansions.txt"
+fr/number.toml:9: L7: `upstream_files` value 1 is "resources/dictionaries/fr/house_numbers.txt", but must be "resources/dictionaries/fr/number.txt"
+fr/stopwords.toml:11: L7: `upstream_files` has "resources/dictionaries/fr/ambiguous_expansions.txt", but at most two files are allowed

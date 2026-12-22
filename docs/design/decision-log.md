@@ -40,6 +40,10 @@ Decision:
   names the file and the directories.
 - **Rule IDs.** An `ambiguous_with.language` other than `"all"` breaks L4;
   `language` in a file of `all/` breaks A2.
+- **Upstream files.** L7 requires the exact paths: the file's own libpostal
+  category file, then only that language's `ambiguous_expansions.txt`. The
+  conversion (#65) generates these lists, so a wrong path would be wrong
+  provenance.
 
 Reason: `fmt` is already a required check on `main`, so a step there needs
 no change to the branch rules, unlike a job of its own. Building taplo from
@@ -49,8 +53,8 @@ Comparing entries while some are missing would report correct references as
 wrong; skipping silently would make the errors that appear after a fix look
 like a regression.
 
-Affects: [docs/spec/dictionaries.md](../spec/dictionaries.md#checks) (L4, A2,
-F1 and the introduction to Checks); `addrs-dict`; `.taplo.toml`; `ci.yml`;
+Affects: [docs/spec/dictionaries.md](../spec/dictionaries.md#checks) (L4, L7,
+A2, F1 and the introduction to Checks); `addrs-dict`; `.taplo.toml`; `ci.yml`;
 #63, #65.
 
 ## 2026-12-22 — The match form treats İ, I, i and ı as one letter
