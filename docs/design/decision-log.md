@@ -17,6 +17,49 @@ Affects: plan sections, specs, crates or issues it touches.
 
 <!-- Entries go below this line. -->
 
+## 2026-12-22 — The match form treats İ, I, i and ı as one letter
+
+Context: case folding does not depend on the language. It turns `İ` into `i`
+and a combining dot, and `I` into `i`, not `ı`. With it alone, 26 of the 86
+phrases in libpostal's `tr` files and 29 of the 70 in `az` stop matching when
+written in Turkish capitals, among them `mahallesi`, `caddesi`, `sokağı` and
+`bulvarı`. That breaks dictionary lookups, so it had to be settled before
+the lookup files (#67).
+
+Decision:
+
+- **Rule.** The match form writes `İ`, `I`, `i` and `ı` all as `i`, for every
+  language. After case folding and before the last NFKC, every U+0307
+  directly after `i` or `ı` is dropped, and `ı` becomes `i`.
+- **One match form.** The [dictionary spec](../spec/dictionaries.md#terms)
+  and `addrs_core::normalize` change together.
+- **Stored text keeps its spelling** (`sokağı`, `caddesi`). The match form is
+  for comparing, not for output: `sokaği` is not a real spelling.
+- **Scoring is unchanged.** `fold` in `addrs-eval` is frozen. The test that
+  compares the two lists this as their one intended difference.
+
+`SOKAGI` still does not match `sokağı`, because of the `ğ`. The accent-free
+forms (#71) cover that.
+
+Reason: over the 86 `tr` and 70 `az` phrases in capitals, this rule misses
+none, whether they are typed with `İ` or with a plain `I`. Turkish case rules
+(`I` to `ı`) were rejected: they miss 21 and 27 when typed with a plain `I`,
+and they need the language to be known first. The rule merges little: across
+all of libpostal's languages only four pairs of spellings become one, all in
+`tr` and each the same word (`arasinda`/`arasında`, `bati`/`batı`,
+`bulvari`/`bulvarı`, `hanim`/`hanım`).
+
+The dictionary spec's survey of libpostal at 25099c50 was computed again with
+the new match form. Its counts of ambiguous phrases (580), entries marked
+(1,077), phrases involving `all/` (11), merged lines (26) and matched
+`ambiguous_expansions` (539 of 555) are the same. Spellings that share a
+match form with another phrase of their entry go from 134 to 138.
+
+Affects: [dictionary spec](../spec/dictionaries.md) (Terms),
+[plan.md](plan.md#normalization-expansion-and-language-detection) (Unicode
+normalization row), `addrs-core`, `addrs-eval` (test only); #63, #67, #71,
+#73, #75.
+
 ## 2026-12-22 — Normalization by token; fractions with a plain slash
 
 Context: #61 builds the plan's matching normalization. NFKC turns `½` into
@@ -38,17 +81,9 @@ Decision:
   letters that compose (`ㄱㅏ` is `가`), marks that start a cluster of their
   own, and whitespace runs.
 
-Known limits:
-
-- **Turkish and Azerbaijani capitals.** Folding does not depend on the
-  language: `İ` becomes `i` and a combining dot, and `I` becomes `i`, not
-  `ı`. Written in capitals, 26 of the 86 phrases in libpostal's `tr` files
-  no longer match (`mahallesi`, `caddesi`, `sokağı`, `bulvarı`), and 29 of
-  the 70 in `az`. A fix changes the match form or the lookup keys, so it is
-  decided before #67 is built.
-- **Invisible characters.** Soft hyphens, right-to-left marks and other
-  format characters are kept, so a word with one inside does not match its
-  dictionary entry. Left to #73.
+Known limit: soft hyphens, right-to-left marks and other invisible format
+characters are kept, so a word with one inside does not match its dictionary
+entry. Left to #73.
 
 Reason: Changing U+2044 in `normalize` too was rejected because it would
 depart from the match form in the spec. No phrase in libpostal's dictionaries

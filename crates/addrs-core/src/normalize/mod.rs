@@ -1,9 +1,15 @@
 //! Unicode normalization for matching, with a map back to the stored string.
 //!
 //! [`normalize`] gives the match form of the dictionary schema
-//! (`docs/spec/dictionaries.md`, "Terms"): NFKC, full case folding, NFKC
-//! again, then every run of whitespace replaced by one space. `Straße` and
-//! `STRASSE` both become `strasse`, `１２` becomes `12`, `№` becomes `no`.
+//! (`docs/spec/dictionaries.md`, "Terms"): NFKC, full case folding, `İ`, `I`,
+//! `i` and `ı` all written as `i`, NFKC again, then every run of whitespace
+//! replaced by one space. `Straße` and `STRASSE` both become `strasse`, `１２`
+//! becomes `12`, `№` becomes `no`.
+//!
+//! The four letters are one in every language, because Turkish and
+//! Azerbaijani capitals are typed both as `CADDESİ` and as `CADDESI`. So the
+//! result is for comparing, not for showing: `sokağı` becomes `sokaği`,
+//! which is not a word.
 //!
 //! [`normalize_tokens`] does the same for each token on its own. Text that
 //! has been tokenized should go through it: normalized as one string, `12½`
@@ -18,14 +24,11 @@
 //! that compose into one syllable (`ㄱㅏ`), combining marks that start a
 //! cluster of their own, and whitespace that is replaced by one space.
 //!
-//! # Known limits
+//! # Known limit
 //!
-//! - Folding does not depend on the language. The Turkish `İ` becomes `i`
-//!   and a combining dot, and `I` becomes `i`, not `ı`, so `CADDESİ` does not
-//!   match `caddesi`, nor `BULVARI` `bulvarı`.
-//! - Invisible format characters, such as the soft hyphen and the
-//!   right-to-left mark, are kept, so a word with one inside does not match
-//!   the word without it.
+//! Invisible format characters, such as the soft hyphen and the
+//! right-to-left mark, are kept, so a word with one inside does not match the
+//! word without it.
 
 #[cfg(test)]
 mod tests;
@@ -42,6 +45,8 @@ use icu_segmenter::GraphemeClusterSegmenter;
 use crate::tokenize::{Token, TokenKind};
 
 const FRACTION_SLASH: char = '\u{2044}';
+const DOTLESS_I: char = 'ı';
+const DOT_ABOVE: char = '\u{307}';
 
 /// A range of the stored string, in code points and in bytes. Both are
 /// 0-based, end-exclusive and on grapheme cluster boundaries.
@@ -210,17 +215,38 @@ pub fn normalize_tokens(text: &str, tokens: &[Token]) -> NormalizedTokens {
     out
 }
 
-/// NFKC, then full case folding, then NFKC again.
+/// NFKC, then full case folding, then one letter for the dotted and dotless
+/// i, then NFKC again.
 fn fold(text: &str) -> String {
     let nfkc = ComposingNormalizerBorrowed::new_nfkc();
     let folded = CaseMapper::new()
         .fold_string(&nfkc.normalize(text))
         .into_owned();
+    let folded = if folded.contains([DOTLESS_I, DOT_ABOVE]) {
+        merge_i(&folded)
+    } else {
+        folded
+    };
     if nfkc.is_normalized(&folded) {
         folded
     } else {
         nfkc.normalize(&folded).into_owned()
     }
+}
+
+/// Drops every dot above directly after `i` or `ı`, and turns `ı` into `i`.
+/// Case folding has already turned `İ` into `i` and a dot above.
+fn merge_i(folded: &str) -> String {
+    let mut out = String::with_capacity(folded.len());
+    let mut after_i = false;
+    for c in folded.chars() {
+        if after_i && c == DOT_ABOVE {
+            continue;
+        }
+        after_i = matches!(c, 'i' | DOTLESS_I);
+        out.push(if c == DOTLESS_I { 'i' } else { c });
+    }
+    out
 }
 
 /// Appends the normalized form of one stretch of stored text to a

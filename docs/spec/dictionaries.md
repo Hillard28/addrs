@@ -27,11 +27,16 @@ code and never listed in a dictionary.
 - **Stored text:** a string exactly as it is written in the TOML file.
 - **Match form:** what lookups compare. The stored text with NFKC applied,
   then full case folding (Unicode `CaseFolding.txt`, statuses C and F),
-  then NFKC again, then every run of `White_Space` characters replaced by
-  one U+0020 SPACE. This is the plan's matching normalization (NFKC plus
-  case folding, built in `addrs-core`), so a dictionary phrase and the
-  address text it should match get the same match form. Example: `Straße`,
-  `straße` and `strasse` all have the match form `strasse`; `№` has `no`.
+  then every U+0307 COMBINING DOT ABOVE directly after `i` or `ı` dropped
+  and `ı` turned into `i`, then NFKC again, then every run of
+  `White_Space` characters replaced by one U+0020 SPACE. This is the plan's
+  matching normalization, built in `addrs-core`, so a dictionary phrase and
+  the address text it should match get the same match form. Example:
+  `Straße`, `straße` and `strasse` all have the match form `strasse`; `№`
+  has `no`. `İ`, `I`, `i` and `ı` count as one letter in every language, so
+  `SOKAĞI` and `sokağı` both have `sokaği`. The match form is for comparing
+  only: it is not always a real spelling, so it is never used as a way to
+  write the phrase.
 - **Phrase:** an entry's canonical form or one of its variants. A phrase
   may be several words (`p.o. box`); lookups match it against tokens.
 - **Directory:** one folder under `dictionaries/`, either a language or
@@ -234,8 +239,8 @@ These apply to every phrase (`canonical`, every variant), every
 - **T5.** The string is in NFC: it equals its own NFC normalization.
 - **T6.** The string is lowercase: it equals its own Unicode default
   lowercase mapping (Rust's `str::to_lowercase`). This keeps written
-  distinctions that case folding would erase: `ß`, Greek final `ς`, `№`,
-  `ª` all stay as written.
+  distinctions that the match form erases: `ß`, Greek final `ς`, Turkish
+  `ı`, `№` and `ª` all stay as written.
 
 ### Entries
 

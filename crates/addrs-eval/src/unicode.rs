@@ -66,19 +66,27 @@ pub fn fold(text: &str) -> String {
 mod tests {
     use super::*;
 
-    /// They differ only in whitespace, which `addrs_core::normalize` turns
-    /// into a space.
+    /// They differ in one way by design: `addrs_core::normalize` writes `İ`,
+    /// `I`, `i` and `ı` all as `i`, and scoring does not. (It also turns
+    /// whitespace into a space, which this test leaves out.)
     #[test]
     fn fold_agrees_with_normalization_in_addrs_core() {
-        for c in char::MIN..=char::MAX {
-            let mut buffer = [0; 4];
-            let text: &str = c.encode_utf8(&mut buffer);
-            assert_eq!(
-                fold(text).replace(char::is_whitespace, " "),
-                addrs_core::normalize(text).text(),
-                "U+{:04X}",
-                u32::from(c)
-            );
-        }
+        let differing: Vec<(char, String, String)> = (char::MIN..=char::MAX)
+            .filter_map(|c| {
+                let mut buffer = [0; 4];
+                let text: &str = c.encode_utf8(&mut buffer);
+                let scoring = fold(text).replace(char::is_whitespace, " ");
+                let normalized = addrs_core::normalize(text);
+                (scoring != normalized.text()).then(|| (c, scoring, normalized.text().to_owned()))
+            })
+            .collect();
+        let expected = [
+            ('İ', "i\u{307}", "i"),
+            ('ı', "ı", "i"),
+            // MATHEMATICAL ITALIC SMALL DOTLESS I, which NFKC turns into ı.
+            ('\u{1D6A4}', "ı", "i"),
+        ]
+        .map(|(c, scoring, normalized)| (c, scoring.to_owned(), normalized.to_owned()));
+        assert_eq!(differing, expected);
     }
 }

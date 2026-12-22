@@ -79,6 +79,10 @@ fn match_form(text: &str) -> String {
     let folded = CaseMapper::new()
         .fold_string(&nfkc.normalize(text))
         .into_owned();
+    let mut folded = folded.replace('ı', "i");
+    while folded.contains("i\u{307}") {
+        folded = folded.replace("i\u{307}", "i");
+    }
     let mut out = String::new();
     for c in nfkc.normalize(&folded).chars() {
         if !c.is_whitespace() {
@@ -122,14 +126,38 @@ fn case_folding() {
         "ΟΔΟΣ",
         "οδός",
         "ᾳ",
-        "İSTANBUL",
-        "istanbul",
-        "IĞDIR",
-        "Iğdır",
         "ŉ",
         "E\u{301}glise",
         "УЛ. ЛЕНИНА",
     ]));
+}
+
+/// `İ`, `I`, `i` and `ı` are one letter. `SOKAGI` still differs from `sokağı`
+/// by its `ğ`.
+#[test]
+fn dotted_and_dotless_i() {
+    insta::assert_snapshot!(render(&[
+        "İSTANBUL",
+        "ISTANBUL",
+        "istanbul",
+        "SOKAĞI",
+        "SOKAGI",
+        "sokağı",
+        "i\u{307}",
+        "ı\u{307}\u{307}",
+        "ı\u{301}",
+        "\u{1D6A4}",
+        // The dot is not directly after the i.
+        "į\u{307}",
+    ]));
+    for spellings in [
+        ["İSTANBUL", "ISTANBUL", "istanbul"],
+        ["CADDESİ", "CADDESI", "caddesi"],
+        ["SOKAĞI", "sokağı", "SOKAĞİ"],
+    ] {
+        let forms = spellings.map(|spelling| normalize(spelling).text().to_owned());
+        assert!(forms.iter().all(|form| *form == forms[0]), "{forms:?}");
+    }
 }
 
 /// Kept as they are, so these words don't match the plain ones.
@@ -252,6 +280,9 @@ fn tricky() -> impl Strategy<Value = String> {
         "I",
         "İ",
         "ı",
+        "i",
+        "į",
+        "\u{307}",
         "ß",
         "ẞ",
         "Σ",

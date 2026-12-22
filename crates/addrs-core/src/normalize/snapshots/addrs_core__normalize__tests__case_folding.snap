@@ -1,6 +1,6 @@
 ---
 source: crates/addrs-core/src/normalize/tests.rs
-expression: "render(&[\"Main St\", \"Straße\", \"STRASSE\", \"STRAẞE\", \"ΟΔΟΣ\", \"οδός\",\n\"ᾳ\", \"İSTANBUL\", \"istanbul\", \"IĞDIR\", \"Iğdır\", \"ŉ\", \"E\\u{301}glise\",\n\"УЛ. ЛЕНИНА\",])"
+expression: "render(&[\"Main St\", \"Straße\", \"STRASSE\", \"STRAẞE\", \"ΟΔΟΣ\", \"οδός\",\n\"ᾳ\", \"ŉ\", \"E\\u{301}glise\", \"УЛ. ЛЕНИНА\",])"
 ---
 Main St
     main st
@@ -39,28 +39,6 @@ STRAẞE
 ᾳ
     αι
       0..1 [ᾳ] -> [αι]
-İSTANBUL
-    i\u{307}stanbul
-      0..1 [İ] -> [i\u{307}]
-      1..2 [S] -> [s]
-      2..3 [T] -> [t]
-      3..4 [A] -> [a]
-      4..5 [N] -> [n]
-      5..6 [B] -> [b]
-      6..7 [U] -> [u]
-      7..8 [L] -> [l]
-istanbul
-    istanbul
-IĞDIR
-    iğdir
-      0..1 [I] -> [i]
-      1..2 [Ğ] -> [ğ]
-      2..3 [D] -> [d]
-      3..4 [I] -> [i]
-      4..5 [R] -> [r]
-Iğdır
-    iğdır
-      0..1 [I] -> [i]
 ŉ
     ʼn
       0..1 [ŉ] -> [ʼn]
