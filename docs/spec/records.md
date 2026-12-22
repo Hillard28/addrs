@@ -19,8 +19,9 @@ flowchart LR
 Not covered here: Overture divisions (#83) and Overture places (#86) add
 their own tables to this spec when they are built. Row order, rows per
 file, row-group size and the stage manifest are in the stage-output spec
-(#62). How an upstream source is matched across OpenAddresses and Overture,
-and the entries of `configs/upstream-sources.toml`, are in #29.
+(#62). How ingest resolves a per-record license, and how an upstream source is
+matched across OpenAddresses and Overture, are in
+[manifest.md](manifest.md#upstream-address-sources-configsupstream-sourcestoml).
 
 ## Terms
 
@@ -106,13 +107,15 @@ null.
   `za/wc/george-addresses-city.geojson`, 39,894 features have 22,596
   distinct `id` values, 344 of them empty, and 39,891 distinct `hash`
   values), so the record ID is the line, and both properties are kept as
-  columns. One `source_name` can have more than one address file (22 do in
+  columns. One `source_name` can have more than one address file (25 do in
   the 2026-12-14 collection); the path in the record ID tells them apart.
-- An Overture record's license is the `license` of the same `sources[]`
-  entry, resolved through `configs/upstream-sources.toml` when it is
-  `LicenseRef-Proprietary`. In the 2026-11-18.0 release, Overture's
-  `dataset` for an OpenAddresses-delivered source is the OpenAddresses
-  `source_name` (`provider = "open_addresses"`).
+- An Overture address record's license comes from its source's entry in
+  `configs/upstream-sources.toml`; without one, it is the `license` of the
+  same `sources[]` entry, within the
+  [rules for sources that arrive by both paths](manifest.md#sources-that-arrive-by-both-paths).
+  In the 2026-11-18.0 release, Overture's `dataset` for an
+  OpenAddresses-delivered source is the OpenAddresses `source_name`
+  (`provider = "open_addresses"`).
 - Each ingest issue adds its source's field-to-label mapping to this spec
   when it is built (#79, #88, #89).
 
@@ -194,8 +197,11 @@ lists only those sources (#30):
 - each dataset drawn on → its `sources.toml` entry;
 - each `file` of a used row → any `sources.toml` notice listing that file;
 - each `upstream_source` of a used row, with its dataset's pipeline → that
-  upstream source's attribution (where those texts live is decided in #29
-  and #30).
+  upstream source's attribution: its source entry's text, or the name
+  OpenAddresses recorded for the row's file
+  ([manifest.md](manifest.md#attribution)). How these reach
+  `ATTRIBUTION.md`, and the texts of sources kept from Overture under their
+  own license, are in #30.
 
 ## GeoNames tables
 
@@ -371,7 +377,8 @@ duplicate_source = 400
 ```
 
 (The second source shows a source dropped as a duplicate; in practice the
-OpenAddresses copy is kept unless a source entry says `prefer = "overture"`.)
+OpenAddresses copy is kept if it is covered, unless a source entry says
+`prefer = "overture"`.)
 
 | Field | Meaning |
 | --- | --- |
@@ -399,10 +406,11 @@ reports what licensing rejected").
 | Code | Licensing | Meaning |
 | --- | --- | --- |
 | `license_missing` | yes | A per-record dataset's record carries no license (an Overture `sources[].license` that is null or empty) |
-| `license_not_covered` | yes | The record's license text or upstream source is covered by no entry in `configs/upstream-sources.toml`; this includes share-alike sources not yet reviewed |
+| `license_not_covered` | yes | The record's upstream source is covered by no entry in `configs/upstream-sources.toml`, and it has no license of its own that may be used; this includes share-alike sources not yet reviewed, on both paths |
+| `license_refused` | yes | An entry in `configs/upstream-sources.toml` refuses the record's license text and URL, its file or its upstream source; this applies on both paths |
 | `upstream_source_missing` | yes | A per-record dataset's record names no upstream source (an Overture record with no whole-record `sources[]` entry) |
 | `upstream_source_ambiguous` | yes | An Overture record with more than one whole-record `sources[]` entry |
-| `duplicate_source` | yes | The record's upstream source arrives by both paths and this path's copy is not the one kept |
+| `duplicate_source` | yes | The record's upstream source arrives by both paths and this path's copy is not the one kept ([rules](manifest.md#sources-that-arrive-by-both-paths)) |
 | `field_missing` | no | A field the table requires is absent: the record ID, a GeoNames postcode or country |
 | `no_parts` | no | No address part is left once empty fields are dropped |
 | `invalid_country` | no | The source gives a country that isn't two ASCII letters |
