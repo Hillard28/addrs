@@ -1,0 +1,37 @@
+---
+source: crates/addrs-core/src/normalize/forms/tests.rs
+expression: "render(&[\"Champs-Élysées\", \"Champs-E\\u{301}lyse\\u{301}es\",\n\"Straße Łódź Ærøskøbing\", \"Đường Trần Hưng Đạo\",\n\"sokağı İSTİKLAL\", \"Οδός Αθηνάς ΐ ᾧ\", \"o\\u{AD}\\u{308}\",],\nNormalized::accent_free)"
+---
+Champs-Élysées
+    Champs-Elysees
+      7..8 [É] -> [E]
+      11..12 [é] -> [e]
+Champs-E\u{301}lyse\u{301}es
+    Champs-Elysees
+      7..9 [E\u{301}] -> [E]
+      12..14 [e\u{301}] -> [e]
+Straße Łódź Ærøskøbing
+    Straße Łodz Ærøskøbing
+      8..9 [ó] -> [o]
+      10..11 [ź] -> [z]
+Đường Trần Hưng Đạo
+    Đuong Tran Hung Đao
+      1..2 [ư] -> [u]
+      2..3 [ờ] -> [o]
+      8..9 [ầ] -> [a]
+      12..13 [ư] -> [u]
+      17..18 [ạ] -> [a]
+sokağı İSTİKLAL
+    sokagı ISTIKLAL
+      4..5 [ğ] -> [g]
+      7..8 [İ] -> [I]
+      10..11 [İ] -> [I]
+Οδός Αθηνάς ΐ ᾧ
+    Οδος Αθηνας ι ω
+      2..3 [ό] -> [ο]
+      9..10 [ά] -> [α]
+      12..13 [ΐ] -> [ι]
+      14..15 [ᾧ] -> [ω]
+o\u{ad}\u{308}
+    o
+      0..3 [o\u{ad}\u{308}] -> [o]

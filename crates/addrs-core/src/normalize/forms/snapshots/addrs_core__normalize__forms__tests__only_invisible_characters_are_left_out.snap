@@ -1,0 +1,19 @@
+---
+source: crates/addrs-core/src/normalize/forms/tests.rs
+expression: "render(&[\"Haupt\\u{AD}straße  5\", \"\\u{FEFF}\\u{200F}רחוב\",\n\"e\\u{AD}\\u{301}\", \"خیابان\\u{200C}ها\", \"क्\\u{200D}ष\",\n\"a \\r\\n\\tB\", \"Ａ½ｶﾞ\", \"\\u{AD}\",], Normalized::clone)"
+---
+Haupt\u{ad}straße  5
+    Hauptstraße  5
+\u{feff}\u{200f}רחוב
+    רחוב
+e\u{ad}\u{301}
+    e\u{301}
+خیابان\u{200c}ها
+    خیابان\u{200c}ها
+क\u{94d}\u{200d}ष
+    क\u{94d}\u{200d}ष
+a \r\n\tB
+    a \r\n\tB
+Ａ½ｶﾞ
+    Ａ½ｶﾞ
+\u{ad}

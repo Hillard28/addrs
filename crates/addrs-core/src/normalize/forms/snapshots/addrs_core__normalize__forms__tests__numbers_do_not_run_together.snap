@@ -1,0 +1,10 @@
+---
+source: crates/addrs-core/src/normalize/forms/tests.rs
+expression: "render(&[\"12½\", \"½5\"], Normalized::ascii)"
+---
+12½
+    12 1/2
+      2..3 [½] -> [ 1/2]
+½5
+    1/2 5
+      0..1 [½] -> [1/2 ]

@@ -17,6 +17,77 @@ Affects: plan sections, specs, crates or issues it touches.
 
 <!-- Entries go below this line. -->
 
+## 2026-12-23 — Accent-free and plain-ASCII forms
+
+Context: #71 builds the two extra forms of the plan's Unicode normalization
+row. Its text asked for combining marks to be removed and also for other
+scripts to stay unchanged, and wanted ICU4X's Latin-ASCII transform as the
+reference, with every deliberate difference listed here.
+
+Decision:
+
+- **Where.** `addrs_core::Normalized` has `accent_free`, `ascii` and
+  `ascii_in(language)`. All keep the map back to the stored string and give
+  NFC, so composed and decomposed text have the same forms. They start from
+  `Normalized::visible`: the text without
+  [invisible characters](../spec/dictionaries.md#terms), otherwise unchanged.
+  The match form is not for output, so it is not where they start.
+- **Accents.** Latin and Greek letters lose every combining mark. Cyrillic `ё`
+  becomes `е`, and Cyrillic vowels lose the acute and the grave that mark
+  stress (also `ѐ` and `ѝ`). `й`, `ї`, `ў`, `ѓ` and `ќ` stay, and every other
+  script keeps its marks. libpostal strips the marks of every script.
+- **Plain ASCII** is for Latin text and common punctuation. Accents go first.
+  Then a table applies, and for characters it does not have, the compatibility
+  decomposition if that is ASCII. What is left stays as it is: other scripts,
+  and 524 Latin letters of phonetic notation and old manuscripts (Script=Latin,
+  General_Category L or Nl), which a snapshot lists.
+- **Language forms.** German, Estonian and Swiss German write `ä ö ü` as
+  `ae oe ue`; Danish, Norwegian (`nb`, `nn`, `no`) and Swedish write `ø å` as
+  `oe aa`. All other letters are as in the plain form. libpostal has the same
+  rules, but the first only for `de` and `et`, and the second for `da`, `nb`
+  and `sv`: `gsw`, `nn` and `no` are our addition. Luxembourgish has no rule.
+  `ascii_in` gives `None` for a text where the language form is the plain form.
+- **The table's source** is CLDR's Latin-ASCII rules, through ICU4X. It is
+  under the Unicode License V3, named in the file and in `NOTICE`.
+
+Differences from ICU4X's transform:
+
+| Characters | ICU4X | Ours |
+| --- | --- | --- |
+| `ə ǝ`, `ɔ ɵ`, `ɣ`, `ʊ`, `ʒ` and their capitals | unchanged | `e`, `o`, `g`, `u`, `z` |
+| Superscript, subscript, circled, squared and mathematical letters and digits (`ª`, `²`, `①`), and other characters whose compatibility decomposition is ASCII (`™`, `㎡`) | unchanged | that ASCII |
+| `·` between two l (Catalan) | unchanged | left out: `Paral·lel` gives `Parallel` |
+| `„ « »` and `‚ ‹ ›` | `,,` `<<` `>>` and `,` `<` `>` | `"` and `'` |
+| Fractions (`½`) | always a space before | a space only next to a digit |
+| Invisible characters | soft hyphen `-`, others unchanged | left out |
+| `、 。 〇`, brackets and quotation marks of Chinese and Japanese | ASCII | unchanged |
+| `ℌ` | `x` | `H` |
+
+- **Numbers do not run together.** `12½`, `12²` and `3①` give `12 1/2`, `12 2`
+  and `3 1`. The rule sees only the text a form is called on. Expansion (#75)
+  calls it token by token, where `½` gives `1/2`, and adds the space between
+  two number tokens that touch.
+
+Known limits: `°`, `´` and `·` elsewhere have no ASCII form, so `N° 5` and
+`O´Connell` keep them.
+
+Reason: removing marks from every script breaks words (`が` would become `か`,
+and Hindi, Thai and Hebrew lose vowels). Greek is often typed without accents:
+of the 34 phrases with accents in our `el` dictionary, 29 are also listed
+without them. `й` and `ї` are letters that people do type, so a variant without
+them would only use up the limit on variants. `ə` is `e` because our `az`
+dictionary writes `küçə` as `kuce` too. A `0` for `〇` would turn `二〇三号`
+into `二0三号`, which nobody writes. `<<` around a name and a hyphen inside a word
+that had a soft one are not spellings anyone looks for either.
+
+The table's apostrophes and hyphens must stay the same as those the match form
+turns into `'` and `-`, once #127 adds them there. Dictionary phrases typed
+without their accents are #131.
+
+Affects: [plan.md](plan.md#normalization-expansion-and-language-detection)
+(Unicode normalization row); `addrs-core`, `addrs-translit` (reference test),
+`fuzz/`, `NOTICE`; #75, #90, #127, #129, #131.
+
 ## 2026-12-23 — Normalization drops invisible characters; phrase lookups read periods loosely
 
 Context: #73 finds dictionary phrases in address text. Soft hyphens, direction

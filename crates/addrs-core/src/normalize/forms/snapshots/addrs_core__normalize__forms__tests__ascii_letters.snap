@@ -1,0 +1,66 @@
+---
+source: crates/addrs-core/src/normalize/forms/tests.rs
+expression: "render(&[\"Straße STRAẞE\", \"Łódź\", \"Ærøskøbing\",\n\"Þórsgata Laugavegur Suðurgata\", \"Đường\", \"İSTİKLAL ıstıklal\",\n\"küçə Əliyev\", \"Ɔkɔ Ŋ ĸ\", \"Œuvre\", \"2ª Nº ﬁ Ｍａｉｎ\",\n\"Ⅷ ǆ ŉ\", \"ʔ\\u{301}\",], Normalized::ascii)"
+---
+Straße STRAẞE
+    Strasse STRASSE
+      4..5 [ß] -> [ss]
+      11..12 [ẞ] -> [SS]
+Łódź
+    Lodz
+      0..1 [Ł] -> [L]
+      1..2 [ó] -> [o]
+      3..4 [ź] -> [z]
+Ærøskøbing
+    AEroskobing
+      0..1 [Æ] -> [AE]
+      2..3 [ø] -> [o]
+      5..6 [ø] -> [o]
+Þórsgata Laugavegur Suðurgata
+    THorsgata Laugavegur Sudurgata
+      0..1 [Þ] -> [TH]
+      1..2 [ó] -> [o]
+      22..23 [ð] -> [d]
+Đường
+    Duong
+      0..1 [Đ] -> [D]
+      1..2 [ư] -> [u]
+      2..3 [ờ] -> [o]
+İSTİKLAL ıstıklal
+    ISTIKLAL istiklal
+      0..1 [İ] -> [I]
+      3..4 [İ] -> [I]
+      9..10 [ı] -> [i]
+      12..13 [ı] -> [i]
+küçə Əliyev
+    kuce Eliyev
+      1..2 [ü] -> [u]
+      2..3 [ç] -> [c]
+      3..4 [ə] -> [e]
+      5..6 [Ə] -> [E]
+Ɔkɔ Ŋ ĸ
+    Oko N q
+      0..1 [Ɔ] -> [O]
+      2..3 [ɔ] -> [o]
+      4..5 [Ŋ] -> [N]
+      6..7 [ĸ] -> [q]
+Œuvre
+    OEuvre
+      0..1 [Œ] -> [OE]
+2ª Nº ﬁ Ｍａｉｎ
+    2a No fi Main
+      1..2 [ª] -> [a]
+      4..5 [º] -> [o]
+      6..7 [ﬁ] -> [fi]
+      8..9 [Ｍ] -> [M]
+      9..10 [ａ] -> [a]
+      10..11 [ｉ] -> [i]
+      11..12 [ｎ] -> [n]
+Ⅷ ǆ ŉ
+    VIII dz 'n
+      0..1 [Ⅷ] -> [VIII]
+      2..3 [ǆ] -> [dz]
+      4..5 [ŉ] -> ['n]
+ʔ\u{301}
+    ʔ
+      0..2 [ʔ\u{301}] -> [ʔ]

@@ -1,0 +1,24 @@
+---
+source: crates/addrs-core/src/normalize/forms/tests.rs
+expression: out
+---
+de  König: Koenig | Konig
+de  KÖNIG Übel ä: KOENIG UEbel ae | KONIG Ubel a
+de  Straße: None | Strasse
+de  Ærø: None | AEro
+et  Pärnu mnt: Paernu mnt | Parnu mnt
+et  Õismäe: Oismaee | Oismae
+gsw Züri: Zueri | Zuri
+da  Århus Ærø: AArhus AEroe | Arhus AEro
+da  Nørrebrogade: Noerrebrogade | Norrebrogade
+da  Malmö: None | Malmo
+nb  Ålesund: AAlesund | Alesund
+nb  ǿ: oe | o
+nn  Å: AA | A
+no  Tromsø: Tromsoe | Tromso
+sv  Malmö: None | Malmo
+sv  Västerås: Vasteraas | Vasteras
+lb  Lëtzebuerg Dräi: None | Letzebuerg Drai
+fi  Hämeenkatu: None | Hameenkatu
+DE  König: None | Konig
+    König: None | Konig

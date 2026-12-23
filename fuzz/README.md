@@ -5,6 +5,7 @@ runs are local; CI only checks this crate's dependencies with `cargo deny`.
 
 | Target | Checks |
 | --- | --- |
+| `forms` | `Normalized::visible`, `accent_free`, `ascii` and `ascii_in`: no panic; a form of a form changes nothing; composed and decomposed text give the same; the result is in NFC; the map covers the whole string in order, on grapheme cluster boundaries, except for invisible characters |
 | `normalize` | `addrs_core::normalize` and `normalize_tokens`: no panic; normalizing twice changes nothing; the map covers the whole string in order, on grapheme cluster boundaries |
 | `tokenize` | `addrs_core::tokenize`: no panic; tokens are in order, cover the whole string and sit on grapheme cluster boundaries |
 
