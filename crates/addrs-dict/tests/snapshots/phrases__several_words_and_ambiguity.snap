@@ -1,0 +1,22 @@
+---
+source: crates/addrs-dict/tests/phrases.rs
+expression: "render(\"en\",\n&[\"12 Main St\", \"PO  Box 5, St Paul\", \"general post office\",\n\"Martin Luther King Ave\", \"nothing here\", \"\",])"
+---
+12 Main St
+    [St] tokens 4..5, characters 8..10 ambiguous
+        personal_titles: saint
+        street_types: street, also literal
+PO  Box 5, St Paul
+    [PO  Box] tokens 0..3, characters 0..7
+        post_office: post office box
+    [St Paul] tokens 7..10, characters 11..18
+        toponyms: saint paul
+general post office
+    [general post office] tokens 0..5, characters 0..19
+        post_office: general post office, canonical
+Martin Luther King Ave
+    [Martin Luther King] tokens 0..5, characters 0..18
+        people: martin luther king junior
+    [Ave] tokens 6..7, characters 19..22
+        street_types: avenue
+nothing here

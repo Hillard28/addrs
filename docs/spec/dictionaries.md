@@ -26,7 +26,15 @@ code and never listed in a dictionary.
 ## Terms
 
 - **Stored text:** a string exactly as it is written in the TOML file.
-- **Match form:** what lookups compare. The stored text with NFKC applied,
+- **Invisible characters:** U+00AD SOFT HYPHEN, U+061C ARABIC LETTER MARK,
+  U+200B ZERO WIDTH SPACE, U+200E and U+200F (direction marks), U+202A to
+  U+202E (embeddings and overrides), U+2060 WORD JOINER, U+2066 to U+2069
+  (isolates) and U+FEFF ZERO WIDTH NO-BREAK SPACE (the byte order mark).
+  None is part of a spelling. ZERO WIDTH NON-JOINER (U+200C) and ZERO WIDTH
+  JOINER (U+200D) are not in this list: Persian and several Indic scripts are
+  spelled with them.
+- **Match form:** what lookups compare. The stored text with every
+  [invisible character](#terms) dropped, then NFKC applied,
   then full case folding (Unicode `CaseFolding.txt`, statuses C and F),
   then every U+0307 COMBINING DOT ABOVE directly after `i` or `ı` dropped
   and `ı` turned into `i`, then NFKC again, then every run of
@@ -251,14 +259,13 @@ These apply to every phrase (`canonical`, every variant), every
   No other `White_Space` character appears (tabs, no-break spaces and
   ideographic spaces fail).
 - **T3.** No control character (general category `Cc`). Format characters
-  (`Cf`) are allowed, except the two in T4: ZERO WIDTH NON-JOINER (U+200C)
+  (`Cf`) are allowed, except those in T4: ZERO WIDTH NON-JOINER (U+200C)
   and ZERO WIDTH JOINER (U+200D) are part of correct spelling in Persian
   and several Indic scripts. (libpostal's `fa` and `hi` files hold none
   today.)
-- **T4.** No ZERO WIDTH SPACE (U+200B) and no ZERO WIDTH NO-BREAK SPACE
-  (U+FEFF, the byte order mark) anywhere. Both are `Cf`, but neither is
-  part of any spelling: they arrive by copy and paste and make a phrase
-  that can never match. This rule keeps the two strays the conversion
+- **T4.** No [invisible character](#terms) anywhere. They are all `Cf`, but
+  none is part of any spelling: they arrive by copy and paste, and the match
+  form drops them. This rule keeps the two U+200B the conversion
   removed from coming back. ZWNJ and ZWJ stay allowed.
 - **T5.** The string is in NFC: it equals its own NFC normalization.
 - **T6.** The string is lowercase: it equals its own Unicode default
@@ -362,7 +369,7 @@ keys = 4321
 inputs_sha256 = "…64 lowercase hexadecimal characters…"
 built_by = "addrs-dict 0.1.0"
 body_version = 1
-match_form_version = 1
+match_form_version = 2
 
 [[source]]
 name = "libpostal"
@@ -444,6 +451,48 @@ directory's `.toml` files in order of their relative path:
 
 The length prefixes make the sequence unambiguous. The hash changes
 whenever a file is added, removed, renamed or edited.
+
+### Phrase lookups
+
+How phrases are found in address text (`addrs_dict::find_phrases`). The text
+is tokenized, and each token is normalized on its own
+(`addrs_core::normalize_tokens`).
+
+- **What is searched.** The lookup file of one language and `all.fst`,
+  together, as one dictionary. For several languages, each is searched by
+  itself.
+- **Which phrase is found.** The longest one that starts at a token, from
+  left to right. The search goes on after it, so phrases do not overlap.
+- **Where a phrase starts and ends.** Where tokens do. `straße` is not found
+  in `Hauptstraße`; phrases inside a token are a separate lookup (#125).
+- **Whitespace** in the text matches one space.
+- **Numbers.** Two number tokens with nothing between them are not one
+  number: `12½` is `12` and `1/2`, and does not match `121/2`.
+- **Leaving out a period.** A period in the text may be left out if it comes
+  right after a word, as a token of its own (`St.`) or as the last character
+  of initials (`P.O.`). A word here is a token with a letter in it. So `St.`
+  matches both `st` and `st.`. The other periods of initials always count.
+- **Leaving out a space.** After a period in the text, a space in the phrase
+  may be missing in the text: `P.O.Box` matches `p.o. box`, and `z.B.`
+  matches `z. b.`.
+- **A period right after the last word** belongs to what was found, whether
+  or not the phrase has one. Replacing `St.` or `P.O.` leaves no period
+  behind.
+
+A result has the range of tokens, the range of the stored string, and the
+readings of every key the text matches. An entry with several of these keys is
+one reading, with the flags of all. The result is ambiguous when its readings
+have more than one canonical form, by match form. That includes two entries
+that differ only in the period (`p.o` and `p.o.`), which the
+[ambiguity checks](#ambiguity) do not compare.
+
+**Limits.** At most 8 ways to read the periods are followed at a time, in each
+lookup file, and the one closest to the text is always among them. The
+converted dictionaries need 3. A period or space that is in the text but not
+in the phrase matches only as above, and one that is in the phrase but not in
+the text never does, except for a space after a period: `P.O Box` does not
+match `p.o. box`, and `N.W.` does not match `nw`. Such spellings need a
+variant.
 
 ### Parquet export: `dictionaries.zstd.parquet`
 

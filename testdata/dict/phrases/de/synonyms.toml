@@ -1,0 +1,13 @@
+[meta]
+language = "de"
+category = "synonyms"
+sources = ["addrs"]
+license = "MIT OR Apache-2.0"
+
+[[entry]]
+canonical = "zum beispiel"
+variants = ["z. b."]
+
+[[entry]]
+canonical = "straßenbahn"
+variants = ["str.b"]

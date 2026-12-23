@@ -8,8 +8,8 @@ use addrs_dict::{Category, Dictionaries, Invalid, LoadError, Reference, Rule, So
 /// Checked by taplo in CI, not by `load`.
 const TAPLO_RULE: &str = "f1";
 /// Fixtures that belong to no rule: what is not checked, and what
-/// `compile.rs` compiles.
-const OTHERS: [&str; 2] = ["skipped", "build"];
+/// `compile.rs` and `phrases.rs` compile.
+const OTHERS: [&str; 3] = ["skipped", "build", "phrases"];
 
 fn workspace() -> PathBuf {
     Path::new(env!("CARGO_MANIFEST_DIR")).join("../..")

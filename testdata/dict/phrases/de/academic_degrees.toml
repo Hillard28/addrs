@@ -1,0 +1,10 @@
+[meta]
+language = "de"
+category = "academic_degrees"
+sources = ["addrs"]
+license = "MIT OR Apache-2.0"
+
+[[entry]]
+canonical = "ingenieur"
+variants = ["ing"]
+ambiguous_with = [{ category = "people", canonical = "ing", language = "all" }]

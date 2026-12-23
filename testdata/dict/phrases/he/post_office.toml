@@ -1,0 +1,9 @@
+[meta]
+language = "he"
+category = "post_office"
+sources = ["addrs"]
+license = "MIT OR Apache-2.0"
+
+[[entry]]
+canonical = "תא דואר"
+variants = ["ת.ד."]

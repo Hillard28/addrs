@@ -1,0 +1,11 @@
+[meta]
+language = "ja"
+category = "house_numbers"
+sources = ["addrs"]
+license = "MIT OR Apache-2.0"
+
+[[entry]]
+canonical = "番地"
+
+[[entry]]
+canonical = "番"

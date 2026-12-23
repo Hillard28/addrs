@@ -17,6 +17,56 @@ Affects: plan sections, specs, crates or issues it touches.
 
 <!-- Entries go below this line. -->
 
+## 2026-12-23 — Normalization drops invisible characters; phrase lookups read periods loosely
+
+Context: #73 finds dictionary phrases in address text. Soft hyphens, direction
+marks and zero width spaces inside a word kept it from matching, which
+[normalization by token](#2026-12-22--normalization-by-token-fractions-with-a-plain-slash)
+left open. Periods did too: `P.O.` is one token and `St.` is two, and address
+text often has no space after a period. The issue also asked for each entry's
+variants, which the lookup files do not hold.
+
+Decision (full text in [the dictionary spec](../spec/dictionaries.md), Terms,
+T4 and Phrase lookups):
+
+- **`addrs_core::normalize` drops invisible characters**: U+00AD, U+061C,
+  U+200B, U+200E, U+200F, U+202A to U+202E, U+2060, U+2066 to U+2069 and
+  U+FEFF. ZWNJ and ZWJ stay, since words are spelled with them. The match form
+  changes, so `MATCH_FORM_VERSION` is 2. A token of nothing else normalizes to
+  nothing, and the map back skips what was dropped. T4 rejects all of them in
+  dictionaries.
+- **Scoring is unchanged.** `fold` in `addrs-eval` is frozen. The test that
+  compares the two lists this as their second intended difference.
+- **Longest phrase first, from left to right, without overlaps**, in a
+  language's file and `all.fst` together.
+- **Periods.** One right after a word may be left out, whether it is its own
+  token or the last of initials, and what was found includes it. After a
+  period, a space of the phrase may be missing in the text. At most 8 ways to
+  read them are followed at a time.
+- **Results have the canonical form, not the variants.** Expansion produces
+  the canonical form, as libpostal does.
+- **Phrases inside a token** (`straße` in `Hauptstraße`, `l'`, `#5`) are a
+  lookup of their own: #125.
+
+Known limit: a period that only the phrase has does not match (`P.O Box` and
+`p.o. box`), and the periods inside initials always count (`N.W.` and `nw`).
+
+Reason: skipping the characters only in lookups was rejected, because
+expansion, the parser's features and the duplicate check in #95 need the same.
+Of the converted dictionaries' 303 phrases that are initials without a last
+period (`p.o`), 90 have no form with it, and would never match `P.O.`. When a
+language has a phrase both with and without its last period, the two can mean
+different things (23 of 266 pairs, such as `c.p.` and `c.p` in Spanish), so a
+result has the readings of both. The converted dictionaries need at most 3 ways
+at a time, and a test finds every one of their phrases. Storing variants was
+rejected: nothing needs them at run time, and they would add at least 62 KB to
+513 KB of lookup files and need a new `body_version`.
+
+Affects: [docs/spec/dictionaries.md](../spec/dictionaries.md) (Terms, T3, T4,
+Phrase lookups), [plan.md](plan.md#normalization-expansion-and-language-detection)
+(Unicode normalization row); `addrs-core`, `addrs-dict`, `addrs-eval` (test
+only); #22, #75, #87, #95, #125.
+
 ## 2026-12-22 — libpostal dictionary lines from the OSM wiki and its chain lists are not converted
 
 Context: libpostal's dictionaries are MIT, but its git history (#65) names

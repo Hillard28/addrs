@@ -40,7 +40,16 @@ required-features = ["build"]
 name = "compile"
 required-features = ["build"]
 
+[[test]]
+name = "phrases"
+required-features = ["build"]
+
 [[bench]]
 name = "open"
+harness = false
+required-features = ["build"]
+
+[[bench]]
+name = "phrases"
 harness = false
 required-features = ["build"]

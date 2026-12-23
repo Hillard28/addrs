@@ -1,0 +1,15 @@
+---
+source: crates/addrs-dict/tests/phrases.rs
+expression: "render(\"en\",\n&[\"\\u{FEFF}P.O. \\u{200E} Box\\u{200E}\", \"Main St\\u{200B}\\u{200B}.\",\n\"Main \\u{200B}S\\u{AD}t\",])"
+---
+\u{feff}P.O. \u{200e} Box\u{200e}
+    [P.O. \u{200e} Box\u{200e}] tokens 1..6, characters 1..12
+        post_office: post office box
+Main St\u{200b}\u{200b}.
+    [St\u{200b}\u{200b}.] tokens 2..6, characters 5..10 ambiguous
+        personal_titles: saint
+        street_types: street, also literal
+Main \u{200b}S\u{ad}t
+    [S\u{ad}t] tokens 3..4, characters 6..9 ambiguous
+        personal_titles: saint
+        street_types: street, also literal
