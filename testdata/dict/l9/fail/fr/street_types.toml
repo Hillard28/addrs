@@ -1,0 +1,10 @@
+[meta]
+language = "fr"
+category = "street_types"
+sources = ["libpostal", "addrs"]
+license = "MIT"
+upstream_commit = "89abcdef0123456789abcdef0123456789abcdef"
+upstream_files = ["resources/dictionaries/fr/street_types.txt"]
+
+[[entry]]
+canonical = "rue"

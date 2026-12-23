@@ -1,0 +1,53 @@
+---
+source: crates/addrs-dict/tests/compile.rs
+expression: out
+---
+# all.fst
+ing
+    ing in chains, canonical
+# de.fst
+ing
+    ingenieur in personal_titles
+ingenieur
+    ingenieur in personal_titles, canonical
+pl
+    platz in street_types
+platz
+    platz in street_types, canonical
+str
+    straße in street_types
+strasse
+    straße in street_types, canonical
+# en.fst
+av
+    avenue in street_types
+ave
+    avenue in place_names
+    avenue in street_types
+avenue
+    avenue in place_names, canonical
+    avenue in street_types, canonical
+no
+    number in number, also literal
+number
+    number in number, canonical
+p.o. box
+    post office box in post_office
+po box
+    post office box in post_office
+post office box
+    post office box in post_office, canonical
+saint
+    saint in personal_titles, canonical
+st
+    saint in personal_titles
+    street in street_types, also literal
+str
+    street in street_types
+street
+    street in street_types, canonical
+# tr.fst
+sok
+    sokağı in street_types
+sokaği
+    sokağı in street_types, canonical

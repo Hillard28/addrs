@@ -131,7 +131,7 @@ macro_rules! rules {
     };
 }
 
-rules! { L1 L2 L3 L4 L5 L6 L7 L8 T1 T2 T3 T4 T5 T6 E1 E2 E3 A1 A2 A3 A4 }
+rules! { L1 L2 L3 L4 L5 L6 L7 L8 L9 T1 T2 T3 T4 T5 T6 E1 E2 E3 A1 A2 A3 A4 }
 
 impl fmt::Display for Rule {
     fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {

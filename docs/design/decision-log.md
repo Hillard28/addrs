@@ -17,6 +17,90 @@ Affects: plan sections, specs, crates or issues it touches.
 
 <!-- Entries go below this line. -->
 
+## 2026-12-22 — ICU4X upgrades are deliberate, together with a model release
+
+Context: the match form depends on the Unicode data in ICU4X, and lookup files
+work only with the match form version they were built with (see the entry
+below). The workspace asked for ICU4X `2.4.0`, which also allows every later
+2.x release, and Dependabot proposed those each week.
+
+Decision:
+
+- **`icu_normalizer`, `icu_casemap` and `icu_properties` are limited to
+  `~2.4.0`** in the workspace, so 2.4 patches only. Each of them limits its own
+  data crate the same way.
+- **Dependabot leaves ICU4X minors and majors to us,** for every `icu_*` crate,
+  in the main workspace and in `fuzz/`. Patches still come through, and the
+  hash test in `addrs-core` fails if one changes the match form.
+- **An ICU4X upgrade goes together with a model release.** If it changes the
+  match form, `MATCH_FORM_VERSION` is raised and every published model has to
+  be built again before the new version of addrs can use it.
+
+Reason: a program that uses addrs as a library resolves its own versions.
+With `2.4.0` it could get a later ICU4X with other Unicode data while
+`MATCH_FORM_VERSION` stays the same. A lookup file would then open normally and
+some lookups would find nothing, and the hash test never runs there. In our
+own workspace the test would catch the change, but a weekly update is the wrong
+place to decide that all published models become unusable.
+
+Affects: `Cargo.toml`, `.github/dependabot.yml`; `addrs-core`;
+[Weekly grouped dependency updates](#2026-12-20--weekly-grouped-dependency-updates).
+
+## 2026-12-22 — Lookup files name their match form version; one libpostal commit; the dictionary build behind a feature
+
+Context: building the lookup files (#67) showed three gaps in the dictionary
+spec. A file says nothing about the normalization its keys were made with. Its
+header holds one libpostal commit, but no check made the files of a directory
+agree on one. And `addrs-dict`, which users get, would have brought Arrow and
+Parquet along.
+
+Decision (full text in [the dictionary spec](../spec/dictionaries.md)):
+
+- **`match_form_version`** is a required header field. The number is
+  `MATCH_FORM_VERSION` in `addrs-core`, beside `normalize`, starting at 1. It
+  is raised whenever the match form of any text changes, also through an
+  ICU4X or Unicode upgrade. A reader refuses a file with another version, and
+  the error names both.
+- **A test guards the number.** It hashes the match form of every code point,
+  each one's canonical decomposition, combining class and whitespace property,
+  and a few texts for the rules no single character shows. The hashes are
+  listed by version, and the hash of an existing version never changes.
+- **L9: one libpostal commit** for every file under `dictionaries/` and for
+  `libpostal-conversion.toml`. Newer entries from libpostal mean converting
+  the whole set again at one commit, not file by file.
+- **The `build` feature of `addrs-dict`** holds the TOML loader, the checks,
+  the compiler and the Parquet export. `xtask` turns it on. Without it, the
+  crate only reads lookup files. The `clippy` and `test` jobs also run on
+  `addrs-dict` alone, because the workspace runs always have the feature on.
+- **`fst` 0.4.7** (Unlicense or MIT, no dependencies of its own), without its
+  optional feature.
+- **Checks when a file is opened.** The full checks compare the FST with its
+  checksum, then check every position in the tables and that each key's value
+  in the FST is the key's position. The walk over the keys stops at the first
+  one more than the header has. A caller whose bytes already matched a trusted
+  SHA-256 can skip all of this. Every lookup checks the positions it uses in
+  both cases.
+- **Known limit.** A crafted file with a correct checksum can still make the
+  `fst` crate panic. A bundle's SHA-256 helps only if its manifest is trusted,
+  and a panic must never reach DuckDB, so the extension catches panics when it
+  loads a model (#11).
+
+Reason: without the version, an older file would open normally and some
+lookups would silently find nothing. Hashing single characters alone would
+miss some Unicode upgrades: a new letter composed of older ones is its own
+match form before and after, and only its parts written in sequence change.
+The decompositions show that. A build error instead of L9 was rejected,
+because the mistake would then show long after the edit that made it. The full
+checks visit every key. That is cheap for dictionaries, but gazetteers may use
+the same reader, and a model has 1 second to load. On bytes that already
+matched their SHA-256 the checks would find nothing.
+
+Affects: [docs/spec/dictionaries.md](../spec/dictionaries.md) (Terms, L9,
+Compiled outputs, Converting libpostal's dictionaries),
+[plan.md](plan.md#normalization-expansion-and-language-detection) (Dictionary
+outputs row; `addrs-dict` in the crate table); `addrs-core`, `addrs-dict`,
+`xtask`; `ci.yml`, `macos.yml`; #11, #65, #67, #73.
+
 ## 2026-12-22 — Stage outputs: revisions for code, digests for data, clean runs for the gate
 
 Context: #62 asked how a `datagen` stage knows its inputs are unchanged,
@@ -1419,6 +1503,8 @@ is merged automatically; the PRs run the normal CI, including
   `duckdb` the SQLLogicTests run against (semver minor and major ignored).
   The test runner `duckdb-sqllogictest` is ignored entirely: it stays on the
   commit extension-ci-tools installs.
+- **ICU4X minor releases are left to us too** (added 2026-12-22, see
+  [ICU4X upgrades are deliberate](#2026-12-22--icu4x-upgrades-are-deliberate-together-with-a-model-release)).
 - **Each new DuckDB minor gets an issue, opened by hand**, to move the Rust
   crate, the extension-ci-tools branch and the test runner together, check
   that the v1 C API extension still loads, raise the cargo ignore range, and

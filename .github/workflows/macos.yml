@@ -43,6 +43,9 @@ jobs:
       # Training in addrs-neural (autodiff and Adam, CPU only). Off by default,
       # so the workspace run above does not compile it.
       - run: cargo clippy -p addrs-neural --all-targets --features train --locked -- -D warnings
+      # The workspace run turns on the `build` feature of addrs-dict, through
+      # xtask. Users get the crate without it.
+      - run: cargo clippy -p addrs-dict --all-targets --locked -- -D warnings
 
   test:
     name: test / macos
@@ -58,5 +61,7 @@ jobs:
           tool: cargo-nextest
       - run: cargo nextest run --workspace --locked
       - run: cargo nextest run -p addrs-neural --features train --locked
+      # Without the `build` feature, as users get it: see the clippy job.
+      - run: cargo nextest run -p addrs-dict --locked
       # nextest does not run doctests.
       - run: cargo test --workspace --doc --locked

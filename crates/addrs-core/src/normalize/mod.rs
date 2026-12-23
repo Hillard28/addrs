@@ -44,6 +44,15 @@ use icu_segmenter::GraphemeClusterSegmenter;
 
 use crate::tokenize::{Token, TokenKind};
 
+/// The version of the match form, which lookup files are built with.
+///
+/// Raise it whenever [`normalize`] gives another result for any text, even
+/// one character: through a change here, or through new Unicode data in an
+/// ICU4X upgrade. A lookup file with another version is refused; without
+/// that, some of its phrases would silently never be found. The test
+/// `match_form_changes_need_a_new_version` fails until this is done.
+pub const MATCH_FORM_VERSION: u32 = 1;
+
 const FRACTION_SLASH: char = '\u{2044}';
 const DOTLESS_I: char = 'ı';
 const DOT_ABOVE: char = '\u{307}';

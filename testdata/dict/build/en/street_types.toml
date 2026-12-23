@@ -1,0 +1,20 @@
+[meta]
+language = "en"
+category = "street_types"
+sources = ["libpostal"]
+license = "MIT"
+upstream_commit = "0123456789abcdef0123456789abcdef01234567"
+upstream_files = [
+  "resources/dictionaries/en/street_types.txt",
+  "resources/dictionaries/en/ambiguous_expansions.txt",
+]
+
+[[entry]]
+canonical = "avenue"
+variants = ["av", "ave"]
+
+[[entry]]
+canonical = "street"
+variants = ["st", "str"]
+also_literal = ["st"]
+ambiguous_with = [{ category = "personal_titles", canonical = "saint" }]

@@ -22,7 +22,7 @@ const BYTE_ORDER_MARK: char = '\u{feff}';
 const ZERO_WIDTH_SPACE: char = '\u{200b}';
 
 /// The allowed `sources`, each with its `license`.
-const LICENSES: &[(&[Source], &str)] = &[
+pub(crate) const LICENSES: &[(&[Source], &str)] = &[
     (&[Source::Libpostal], "MIT"),
     (&[Source::Addrs], "MIT OR Apache-2.0"),
     (&[Source::Libpostal, Source::Addrs], "MIT"),
@@ -34,6 +34,8 @@ pub(crate) struct Draft {
     pub file: DictionaryFile,
     /// One for each of `file.entries`.
     details: Vec<DraftEntry>,
+    /// The file's libpostal commit and its line, if it has a valid one.
+    pub commit: Option<(usize, String)>,
     /// Whether every entry was read. Problems that leave the entries as they
     /// are, such as a wrong license, don't count.
     pub complete: bool,
@@ -70,29 +72,36 @@ pub(crate) fn read(found: Found, bytes: &[u8], problems: &mut Vec<Problem>) -> D
             .collect(),
         place: Place::File,
         parent: "",
+        commit: None,
         complete: true,
         problems,
     };
     let mut meta = Meta::default();
     let mut entries = Vec::new();
     let mut details = Vec::new();
+    let mut stored = String::new();
     match std::str::from_utf8(bytes) {
-        Ok(text) => (meta, entries, details) = reader.file(text),
+        Ok(text) => {
+            (meta, entries, details) = reader.file(text);
+            text.clone_into(&mut stored);
+        }
         Err(err) => {
             let at = err.valid_up_to();
             reader.incomplete(at..at, Rule::L3, "not valid UTF-8".to_owned());
         }
     }
-    let complete = reader.complete;
+    let (commit, complete) = (reader.commit, reader.complete);
     Draft {
         file: DictionaryFile {
             path: found.path,
             directory: found.directory,
             category: found.category,
             meta,
+            text: stored,
             entries,
         },
         details,
+        commit,
         complete,
     }
 }
@@ -113,6 +122,7 @@ struct Reader<'a> {
     place: Place,
     /// What messages put before a field's name.
     parent: &'static str,
+    commit: Option<(usize, String)>,
     complete: bool,
     problems: &'a mut Vec<Problem>,
 }
@@ -313,12 +323,16 @@ impl Reader<'_> {
             let at = table.get(field).map_or(span.clone(), Spanned::span);
             self.report(at, Rule::L7, message);
         }
-        if let Some(commit) = commit.clone().filter(|commit| !is_commit(commit.value)) {
-            let message = format!(
-                "`upstream_commit` {:?} is not 40 lowercase hexadecimal characters",
-                commit.value
-            );
-            self.report(commit.span, Rule::L7, message);
+        if let Some(commit) = &commit {
+            if !is_commit(commit.value) {
+                let message = format!(
+                    "`upstream_commit` {:?} is not 40 lowercase hexadecimal characters",
+                    commit.value
+                );
+                self.report(commit.span.clone(), Rule::L7, message);
+            } else if from_libpostal {
+                self.commit = Some((self.line(commit.span.start), commit.value.to_owned()));
+            }
         }
         for (index, file) in files.iter().flatten().enumerate() {
             let name = match index {
@@ -664,11 +678,11 @@ fn is_whole(array: &Value<'_>, texts: &[Text<'_>]) -> bool {
     items.is_some_and(|items| items.len() == texts.len())
 }
 
-fn is_commit(text: &str) -> bool {
+pub(crate) fn is_commit(text: &str) -> bool {
     text.len() == 40 && text.bytes().all(|b| matches!(b, b'0'..=b'9' | b'a'..=b'f'))
 }
 
-fn match_form(phrase: &str) -> String {
+pub(crate) fn match_form(phrase: &str) -> String {
     normalize(phrase).text().to_owned()
 }
 

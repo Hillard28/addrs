@@ -1,0 +1,6 @@
+---
+source: crates/addrs-dict/tests/load.rs
+expression: invalid
+---
+1 problem in the dictionaries
+en/street_types.toml:6: L9: `upstream_commit` is "89abcdef0123456789abcdef0123456789abcdef", but de/street_types.toml has "0123456789abcdef0123456789abcdef01234567"; every file must come from the same libpostal commit

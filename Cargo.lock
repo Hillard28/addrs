@@ -59,8 +59,14 @@ name = "addrs-dict"
 version = "0.0.0"
 dependencies = [
  "addrs-core",
+ "arrow",
+ "criterion",
+ "fst",
  "icu_normalizer",
  "insta",
+ "parquet",
+ "proptest",
+ "sha2 0.11.3",
  "thiserror 2.0.21",
  "toml",
 ]
@@ -3455,6 +3461,12 @@ checksum = "afa489199eaffb1211795df1c6236ce1ad0d41a6fa45250add73e3b02420f06e"
 dependencies = [
  "percent-encoding",
 ]
+
+[[package]]
+name = "fst"
+version = "0.4.7"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "7ab85b9b05e3978cc9a9cf8fea7f01b494e1a09ed3037e16ba39edc7a29eb61a"
 
 [[package]]
 name = "funty"
@@ -8432,6 +8444,7 @@ checksum = "e450f9b2ed1dff33c94c12589a87338689467b9c4f5d8a5710bd09a847d2c8a7"
 name = "xtask"
 version = "0.0.0"
 dependencies = [
+ "addrs-dict",
  "anyhow",
  "clap",
  "dotenvy",

@@ -19,6 +19,8 @@ pub struct DictionaryFile {
     pub directory: String,
     pub category: Category,
     pub meta: Meta,
+    /// The whole file as it was read. The input hash covers it.
+    pub text: String,
     /// In file order.
     pub entries: Vec<Entry>,
 }
@@ -55,7 +57,7 @@ impl Source {
 /// The libpostal files a dictionary file was converted from.
 #[derive(Debug, Clone, PartialEq, Eq)]
 pub struct Upstream {
-    /// The full commit hash.
+    /// The full commit hash. The same in every file (L9).
     pub commit: String,
     /// Paths from the root of the libpostal repository.
     pub files: Vec<String>,

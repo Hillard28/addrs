@@ -438,3 +438,70 @@ proptest! {
         }
     }
 }
+
+/// 64-bit FNV-1a: short, and the same on every platform and Rust version.
+struct Fnv(u64);
+
+impl Fnv {
+    fn new() -> Self {
+        Self(0xcbf2_9ce4_8422_2325)
+    }
+
+    /// Adds a text and its end, so that ("ab", "c") and ("a", "bc") differ.
+    fn add(&mut self, text: &str) {
+        for byte in text.bytes().chain([0xFF]) {
+            self.0 = (self.0 ^ u64::from(byte)).wrapping_mul(0x0000_0100_0000_01b3);
+        }
+    }
+}
+
+/// A hash of the match form of every code point, and of what decides how
+/// characters combine.
+///
+/// A new letter that is composed of older ones is its own match form before
+/// and after the Unicode version that adds it; what changes is the match form
+/// of its parts written one after the other. The decompositions and combining
+/// classes show that. The texts at the end are for the rules of this module
+/// that no single character shows.
+fn match_form_hash() -> u64 {
+    let nfd = icu_normalizer::DecomposingNormalizerBorrowed::new_nfd();
+    let ccc = CanonicalCombiningClassMapBorrowed::new();
+    let mut hash = Fnv::new();
+    let mut buffer = [0; 4];
+    for c in '\0'..=char::MAX {
+        let text = c.encode_utf8(&mut buffer);
+        hash.add(normalize(text).text());
+        hash.add(&nfd.normalize(text));
+        hash.add(&ccc.get_u8(c).to_string());
+        hash.add(if c.is_whitespace() { "space" } else { "" });
+    }
+    for text in [
+        "I\u{307}",
+        "ı\u{307}\u{307}",
+        "i\u{323}\u{307}",
+        "e\u{301}\u{323}",
+        "ㄱㅏㄴ",
+        "a \t\u{A0}b",
+        " a ",
+        "12½",
+        "ΟΔΟΣ",
+    ] {
+        hash.add(normalize(text).text());
+    }
+    hash.0
+}
+
+/// If this fails, the match form of some text has changed. Lookup files built
+/// before the change would miss phrases, so raise [`MATCH_FORM_VERSION`] and
+/// add its hash to the list. Never change the hash of an existing version.
+#[test]
+fn match_form_changes_need_a_new_version() {
+    const HASHES: &[(u32, u64)] = &[(1, 0xa8c1_5a28_2c87_2d1d)];
+    let (version, expected) = *HASHES.last().expect("has version 1");
+    assert_eq!(version, MATCH_FORM_VERSION, "add the new version's hash");
+    let hash = match_form_hash();
+    assert_eq!(
+        hash, expected,
+        "the match form has changed ({hash:#018x}): raise MATCH_FORM_VERSION"
+    );
+}

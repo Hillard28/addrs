@@ -12,7 +12,7 @@ flowchart LR
   lp["libpostal resources/dictionaries<br/>commit 25099c50, MIT"] --> conv["cargo xtask convert-libpostal-dicts<br/>run once"]
   conv --> toml["dictionaries/&lt;lang&gt;/&lt;category&gt;.toml<br/>committed, checked"]
   conv --> sum["dictionaries/libpostal-conversion.toml<br/>coverage summary"]
-  toml --> build["dictionary build in addrs-dict<br/>(#67)"]
+  toml --> build["dictionary build in addrs-dict<br/>cargo xtask build-dicts"]
   build --> fst["&lt;lang&gt;.fst<br/>runtime lookups, license header"]
   build --> pq["dictionaries.zstd.parquet<br/>DuckDB queries, datagen"]
 ```
@@ -37,6 +37,12 @@ code and never listed in a dictionary.
   `SOKAĞI` and `sokağı` both have `sokaği`. The match form is for comparing
   only: it is not always a real spelling, so it is never used as a way to
   write the phrase.
+- **Match form version:** a whole number for the rules and Unicode data the
+  match form is made with, kept in `addrs-core` beside `normalize`
+  (`MATCH_FORM_VERSION`). It is raised whenever the match form of any text
+  changes, whether through our own rules or through an ICU4X or Unicode
+  upgrade. A test hashes the match forms of every Unicode code point and
+  fails if they change without a new version.
 - **Phrase:** an entry's canonical form or one of its variants. A phrase
   may be several words (`p.o. box`); lookups match it against tokens.
 - **Directory:** one folder under `dictionaries/`, either a language or
@@ -102,7 +108,7 @@ with the repository's taplo configuration.
 | `category` | string | yes | The file name without `.toml` |
 | `sources` | array of strings | yes | The [dictionary sources](#dictionary-sources) the file's entries come from, in that table's order, without repeats |
 | `license` | string | yes | SPDX license expression for the whole file. Must be the one the sources table gives for this list of sources |
-| `upstream_commit` | string | when `sources` has `libpostal` | The full 40-character lowercase hexadecimal libpostal commit the entries were converted from |
+| `upstream_commit` | string | when `sources` has `libpostal` | The full 40-character lowercase hexadecimal libpostal commit the entries were converted from. The same in every file ([L9](#layout-and-fields)) |
 | `upstream_files` | array of strings | when `sources` has `libpostal` | The libpostal files the entries were converted from, as paths from the root of the libpostal repository. The category file first, then `ambiguous_expansions.txt` if it supplied any `also_literal` value. A list, because both files feed the entries, and provenance names every file used |
 
 `upstream_commit` and `upstream_files` are forbidden when `sources` does
@@ -223,6 +229,12 @@ checked for that directory, and the output says so and names the file.
   `resources/dictionaries/<dir>/ambiguous_expansions.txt`, second.
 - **L8.** The file has at least one `[[entry]]`. No optional array is
   empty.
+- **L9.** `upstream_commit` is the same in every file under `dictionaries/`
+  that has one, and equals `libpostal_commit` in
+  `libpostal-conversion.toml` when that file is there. A summary without a
+  valid `libpostal_commit` fails this rule too. So taking newer entries from
+  libpostal means converting the whole set again at one commit, not file by
+  file.
 
 ### Text
 
@@ -306,9 +318,11 @@ The rules:
 
 ## Compiled outputs
 
-`addrs-dict` builds two outputs from `dictionaries/`. Both are generated,
-never edited by hand, and never committed. The build writes them to the
-folder given by `--out-dir`. Two builds of the same files with the same
+`addrs-dict` builds two outputs from `dictionaries/`, behind its `build`
+feature. Both are generated, never edited by hand, and never committed.
+`cargo xtask build-dicts --out-dir <dir>` writes them. It replaces the
+folder as a whole, so a language that is gone leaves no file behind, and it
+refuses a folder that holds anything but an earlier build. Two builds of the same files with the same
 `addrs-dict` version give byte-identical outputs: no timestamps, absolute
 paths, host names or unordered maps go into either.
 
@@ -344,6 +358,7 @@ keys = 4321
 inputs_sha256 = "…64 lowercase hexadecimal characters…"
 built_by = "addrs-dict 0.1.0"
 body_version = 1
+match_form_version = 1
 
 [[source]]
 name = "libpostal"
@@ -361,11 +376,34 @@ upstream_commit = "25099c506612b34b23b1bfe286ca6321fcf06f35"
 | `inputs_sha256` | The [input hash](#input-hash) of the directory's files |
 | `built_by` | `addrs-dict` and its version |
 | `body_version` | Version of the body layout. A reader refuses a version it does not know |
+| `match_form_version` | The [match form version](#terms) the keys were made with. A reader refuses any version but its own, and the error names both. Otherwise the file would open normally and some lookups would find nothing, with no sign that anything is wrong |
 | `[[source]]` | One per source in the union of the input files' sources, in the sources table's order: `name`, `license`, and `upstream_commit` for `libpostal` |
 
 A reader refuses a file that has the wrong magic, an unknown container or
-body version, a header length that runs past the end of the file, a header
-that is not valid TOML, or a header missing any field above.
+body version, another match form version, a header length that runs past the
+end of the file, a header that is not valid TOML, or a header missing any
+field above. It checks the versions in the header before the other fields,
+since another version may have other fields.
+
+How much of the body it checks is the caller's choice:
+
+- **Full checks** refuse a damaged body. They compare the FST with the
+  checksum inside it, then check every position stored in the body, the
+  values in the FST included. This visits every key, and stops at the first
+  one more than `keys`.
+- **A trusted file** skips all of that, so opening takes the same time at any
+  size. It is for bytes already checked against a SHA-256 from a trusted
+  manifest, on which the full checks would find nothing.
+
+Every lookup checks the positions it uses either way, so none reads outside
+the tables.
+
+**Known limit.** The checksum finds damage, not intent. A file made to
+deceive can have a correct checksum over an FST that makes the `fst` crate
+panic, or that keeps the full checks from finishing. A bundle's SHA-256 helps only if its manifest is
+trusted. So a program in which a panic must not get through, the DuckDB
+extension above all, has to catch panics where it opens files and looks
+things up.
 
 The body is internal to `addrs-dict`, which both writes and reads it;
 `body_version` is raised whenever its layout changes. What it holds is
@@ -424,6 +462,10 @@ abbreviation variations read it.
 | `license` | `Utf8` | no | The file's `meta.license` |
 | `file` | `Utf8` | no | The file's path from `dictionaries/`, for example `en/street_types.toml` |
 
+The writer's settings are those that
+[manifest.md](manifest.md#byte-identical-outputs) fixes for `datagen`'s
+stages, except that `created_by` is `addrs-dict`.
+
 Rows are sorted by `file`, then by the entry's position in the file, then
 by the phrase's position (canonical form first, then variants in order).
 An entry is identified by `language`, `category` and `canonical` (E2).
@@ -434,7 +476,8 @@ An entry is identified by `language`, `category` and `canonical` (E2).
 `resources/dictionaries` from a libpostal checkout at commit
 `25099c506612b34b23b1bfe286ca6321fcf06f35` and writes `dictionaries/`. It
 runs once. After that, the TOML files are edited by hand and the converter
-is kept only so its coverage test can run. Its output must pass every
+is kept only so its coverage test can run. Moving to a newer libpostal
+commit would mean converting the whole set again ([L9](#layout-and-fields)). Its output must pass every
 [check](#checks).
 
 ### Reading
