@@ -17,6 +17,70 @@ Affects: plan sections, specs, crates or issues it touches.
 
 <!-- Entries go below this line. -->
 
+## 2026-12-23 — Transliteration tables: TOML compiled into the crate; one routing interface
+
+Context: #68 builds what the six table issues (#19, #20, #45, #46, #47, #48)
+fill in: one table format with its engine, and one place that picks what
+transliterates a script. The needs were checked against ICU4X's compiled CLDR
+rules for the transforms #45 to #48 replace: keys of up to three characters,
+conditions on the character before and after, the edges of a word, and looking
+past combining marks. None of them needs regular expressions or a second pass.
+
+Decision:
+
+- **Tables** are TOML files in `crates/addrs-translit/tables/`, each with its
+  source and license. The README there is the format. `build.rs` compiles them
+  into the crate, so a mistake in a table is a build error and nothing
+  generated is committed.
+- **Compiled form:** an FST from each key to its rules, as in the dictionary
+  lookup files, with the source and license kept next to it. No container with
+  versions and checksums: the bytes are always built with the code that reads
+  them.
+- **Matching:** the longest key with a rule whose conditions hold. Conditions
+  look at the source text around the key, while ICU4X's look at text before
+  the key that is already Latin. A case that can't be written our way is a
+  listed difference in the issue of its script.
+- **Halfwidth kana** are keys of their own. NFC and NFD leave them alone, and
+  NFKC on the whole text would change `12½`.
+- **`transliterate(text, language, country)` works on whole texts**, never
+  token by token: the tokenizer splits kana and Han into single characters, so
+  `きょうと` would become `ki ょ u to`, and `长安` could not be matched as a
+  word.
+- **All or nothing.** The result is `None` if the text has nothing to
+  transliterate (`Main St 5`), and also if any of it is in a script without a
+  route, whether we know the script (`新宿区ギンザビル`, where kana has a
+  route and kanji does not) or not (`ул. Руставели, თბილისი`). Latin text
+  passes through.
+- **Han gets pinyin** for language `zh`, or for country CN or TW unless the
+  language is `ja`, `ko` or `yue`. So `en` with CN gets it. Never for Hong Kong
+  or Macau, whether as the country or as the region of the tag (`zh-HK`), and
+  never in a text that also has kana. `zh-Hant` without a region gets it.
+- **Cyrillic**, in this order: the language's own table (be, bg, kk, ky, mk,
+  mn, ru, sr, uk); for another language written in Cyrillic, the generic one;
+  with no language, or one not written in Cyrillic, that of the country: RU
+  `ru`, UA `uk`, BG `bg`, RS `sr`, MK `mk`, MN `mn`. All other countries get the
+  generic one. "Written in Cyrillic" means that CLDR's likely subtags give
+  `Cyrl` for the language, or that the tag says so (`uz-Cyrl`).
+- **The region of the tag** stands in for a country that is not given.
+- **ICU4X until the tables are there.** Cyrillic, Greek, kana and Devanagari
+  use the same ICU4X transforms as before, Han and Hangul nothing. ICU4X's
+  transliterator is neither `Send` nor `Sync`, so only its transform ID is
+  kept, and it is built for every call, in about 1 µs. `translit-speed` now
+  times what the routing picks, and says for each sample what that was. For
+  ICU4X its times include building the transform, which those in "Transliteration
+  speed against libpostal" do not.
+
+Reason: a half-transliterated address is a spelling nobody uses, so it would
+only use up the limit on variants. Place names in Hong Kong and Macau have
+Cantonese spellings (Central, Tsim Sha Tsui), which pinyin does not give.
+Belarus, Kazakhstan and Kyrgyzstan write two languages in Cyrillic, so the
+country does not say which it is. One interface lets each table replace ICU4X
+by changing one line, without its callers noticing.
+
+Affects: [plan.md](plan.md#normalization-expansion-and-language-detection)
+(Transliteration row); `addrs-translit`, `addrs-eval` (`translit-speed`, report
+format 2), `fuzz/`, CI; #19, #20, #23, #45, #46, #47, #48, #75, #90.
+
 ## 2026-12-23 — Accent-free and plain-ASCII forms
 
 Context: #71 builds the two extra forms of the plan's Unicode normalization
