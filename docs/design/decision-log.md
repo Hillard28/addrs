@@ -35,7 +35,10 @@ Decision (full text in
   tracing and never decides a skip.
 - **Adopted datasets count by raw file hashes and license ID,** not by the
   hash of the adopted manifest. Config files, templates and other files are
-  hashed whole.
+  hashed whole, except `configs/upstream-sources.toml`: the two ingests that
+  read it hash its parsed values without the fields that only describe an
+  entry (names, terms, attribution, reasons). The spec lists the fields left
+  out, so a new field counts by default.
 - **Later stages depend on a digest of the upstream output,** not on the
   hash of its `stage.toml`, which #62 suggested. A stage that runs again and
   writes the same files doesn't make later stages run.
@@ -51,7 +54,10 @@ Decision (full text in
   The earlier output stays until the new one is complete.
 - **The gate compares `run.toml`,** byte for byte, from two clean runs of
   one commit with no uncommitted changes. Published builds also come from
-  clean runs. A run restarted after a failure is not clean.
+  clean runs. A clean run uses no output of an earlier run.
+- **A `--force` run can be resumed and stay clean,** from the same commit
+  with no uncommitted changes. It keeps only stages it completed itself,
+  listed in `runs/progress.toml`, and hashes their outputs again first.
 - `rejections.toml` loses its `tool` field; `stage.toml` has it.
 
 Reason: using the commit, or a hash of the source files, would repeat hours
@@ -66,6 +72,9 @@ the output digest. Batches are fixed because page boundaries depend on them:
 in a test with parquet 60.2.0, 300,000 rows written 777 or 1,000 at a time
 gave different files from the same rows written 8,192 at a time. A second
 run that skips every stage would match the first without testing anything.
+Resuming keeps the plan's "runs restartable by stage" for the runs that
+take longest. The record of progress is a file of its own because
+`stage.toml` and `run.toml` must be the same in both runs of the gate.
 
 Affects: [manifest.md](../spec/manifest.md) (two new sections),
 [data-layout.md](../spec/data-layout.md) (third check),

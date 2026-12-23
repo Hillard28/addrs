@@ -746,7 +746,16 @@ path = "templates"
 sha256 = "…"
 ```
 
-(Both are illustrations: later stages' names, folders and parameters are
+The OpenAddresses and Overture address ingests also have:
+
+```toml
+[[input.values]]
+root = "repository"
+path = "configs/upstream-sources.toml"
+sha256 = "…"
+```
+
+(All are illustrations: later stages' names, folders and parameters are
 set when they are built.)
 
 | Field | Meaning |
@@ -765,6 +774,7 @@ set when they are built.)
 | `input.stage` | One per upstream output folder read, sorted by `folder`, with the `outputs_sha256` in its `stage.toml` |
 | `input.file` | One per other file read, sorted by `root` then `path`: its [hash](#hashing-rule), and its path relative to `root` |
 | `input.folder` | The same for a folder read as a whole, with the [digest](#digest-of-several-files) of every file in it |
+| `input.values` | The same for `configs/upstream-sources.toml`, with the [hash of its values](#hash-of-upstream-sourcestoml) in place of the file's |
 | `root` | `repository`, `work` (`ADDRS_WORK_DIR`) or `eval` (`ADDRS_EVAL_DIR`) |
 | `output` | One per file in the folder except `stage.toml`, sorted by `path`: path relative to the folder, size, [hash](#hashing-rule), and `rows` for Parquet files |
 
@@ -793,6 +803,39 @@ Paths are relative to the folder, or, for an adopted dataset, exactly the
 [path rules](data-layout.md#paths-inside-a-version-folder), so no path
 needs `sha256sum`'s escaping.
 
+### Hash of `upstream-sources.toml`
+
+Correcting an attribution or a retrieval date in
+[`configs/upstream-sources.toml`](#upstream-address-sources-configsupstream-sourcestoml)
+must not repeat the OpenAddresses and Overture ingests. They therefore
+record a hash of the file's parsed values, without the fields that only
+describe an entry:
+
+| Left out, in `license` and `source` entries |
+| --- |
+| `name` |
+| `license_name` |
+| `terms`, `terms_retrieved` |
+| `attribution`, `attribution_from`, `attribution_retrieved` |
+| `prefer_reason` |
+| The text of `refused`. Its value is replaced by `true`, so whether an entry is refused still counts |
+
+- **Every other field counts,** `requires` and `reviewed` included. The
+  hash is made by taking these fields out of the parsed file, not by
+  picking the ones that count, so a field added to the format later counts
+  unless it is added to this table.
+- **A field that reaches the output counts again.** If an ingest writes one
+  of these fields to its output, or uses it to decide what to write, the
+  field is taken off this table.
+- **The hash** is SHA-256 over the remaining values as JSON in UTF-8: no
+  whitespace between tokens, the keys of each object sorted by bytes,
+  arrays in file order, dates as `YYYY-MM-DD` strings, and only the
+  characters escaped that JSON requires. Comments, layout and key order
+  therefore don't count; the order of entries does.
+
+This applies to the two ingests only. Whatever writes the attribution texts
+(#30) reads those fields, so it hashes the file whole.
+
 ### When a stage is skipped
 
 A stage is skipped when all of these hold, and otherwise runs:
@@ -804,8 +847,9 @@ A stage is skipped when all of these hold, and otherwise runs:
 
 `tool`, `commit` and `dirty` are for tracing and are never compared. When a
 stage runs, its report names what differed. Outputs are not hashed again to
-decide a skip; `--force` runs a stage whatever the check says, and on
-`datagen run` it runs every stage.
+decide a skip, except when a [clean run is resumed](#resuming-a-clean-run).
+`--force` runs a stage whatever the check says, and on `datagen run` it runs
+every stage.
 
 What the inputs cover:
 
@@ -822,7 +866,8 @@ What the inputs cover:
   skipped.
 - **Everything else a stage reads is hashed whole:** its config files, the
   templates, the dictionaries' export, evaluation data read by the leakage
-  check. A changed comment counts as a change.
+  check. A changed comment counts as a change. The one exception is
+  [`upstream-sources.toml`](#hash-of-upstream-sourcestoml).
 - **Upstream stages** count by `outputs_sha256`. A stage that runs again and
   writes the same files does not make later stages run.
 - **Code** counts through the [revision](#stage-revisions).
@@ -981,10 +1026,10 @@ outputs_sha256 = "…"
 | `profile` | The build profile |
 | `label_set` | Version of the label set the data uses |
 | `tool`, `commit`, `dirty` | As in [`stage.toml`](#stage-outputs-stagetoml), for this run. For tracing only |
-| `clean` | True only if this run [skipped none](#clean-runs) of the stages listed |
+| `clean` | True only if this run itself completed every stage listed ([clean runs](#clean-runs)) |
 | `templates_commit` | The OpenCage commit the vendored templates come from |
 | `dataset` | One per adopted dataset the build used, sorted by `id`, with the [hash](#hashing-rule) of its adopted-source manifest. That file gives the source, its version, its license and attribution, and every raw file's hash |
-| `file`, `folder` | Every `input.file` and `input.folder` of the stages listed, each once, plus `configs/sources.toml`; sorted by `root` then `path` |
+| `file`, `folder` | Every `input.file` and `input.folder` of the stages listed, each once, plus `configs/sources.toml` and every `input.values` file, all with the [hash](#hashing-rule) of the whole file; sorted by `root` then `path` |
 | `stage` | One per output folder the build used, directly or through a later stage, in the order they were built (every stage after its inputs; otherwise by `folder`): `stage`, `folder`, `revision`, `seeds` and `parameters` where the stage has them, and `outputs_sha256` |
 
 A stage's own `commit` stays in its `stage.toml`: a skipped stage may come
@@ -1002,10 +1047,12 @@ from an earlier commit, and its revision says that this makes no difference.
 
 ### Clean runs
 
-A run is clean if it ran every stage it lists and skipped none. That is the
-case with `--force`, and in a work folder that holds only adopted-source
-manifests. A run that is restarted after a failure and skips the stages
-already done is not clean.
+A run is clean if it completed every stage it lists itself, and used no
+output of any earlier run. That is the case with `--force`, and in a work
+folder that holds only adopted-source manifests. A `--force` run stays clean
+when it is [resumed](#resuming-a-clean-run) after a failure. Starting
+`datagen run` again in any other way, so that it skips stages already done,
+is not clean.
 
 - **A published build comes from a clean run:** `clean` is true and `dirty`
   is false.
@@ -1013,7 +1060,64 @@ already done is not clean.
   `dirty` false in both, and passes when their `run.toml` files are
   byte-identical for every profile. Since `outputs_sha256` covers every file
   of every stage, that compares all of the pipeline's output. A second run
-  that skipped its stages would match without showing anything, so it
-  doesn't count. The second run uses an empty work folder, into which the
-  same datasets are adopted first, so the first run's files stay available
-  if the two differ.
+  that skipped the first one's stages would match without showing anything,
+  so it doesn't count. The second run uses an empty work folder, into which
+  the same datasets are adopted first, so the first run's files stay
+  available if the two differ. Both runs use `--force`, so that each can be
+  resumed. Each may resume its own stages, never the other's.
+
+### Resuming a clean run
+
+A `datagen run --force` keeps a record of its own progress in
+`$ADDRS_WORK_DIR/runs/progress.toml`, so that a failure late in a long run
+doesn't cost the stages already done:
+
+```toml
+format = 1
+commit = "cfc87b061b361cabfd01dfb54fb297a876d01812"
+profiles = ["full", "permissive"]
+
+[seeds]
+generate = 1
+
+[[stage]]
+folder = "ingest/geonames/postal_codes/2026-12-16"
+stage_sha256 = "…"
+```
+
+| Field | Meaning |
+| --- | --- |
+| `format` | This format's version, `1`. Readers refuse any other |
+| `commit` | The [commit](#commit) the run started from |
+| `profiles`, `seeds`, `parameters` | What the run was started with; `seeds` and `parameters` are left out when empty |
+| `stage` | One per stage this run has completed, in order: its output folder and the [hash](#hashing-rule) of the `stage.toml` in it |
+
+- **Written by the run it describes.** `--force` deletes any earlier
+  `progress.toml` and writes a new one before its first stage, if `dirty`
+  is false; a run from a tree with uncommitted changes can't be resumed.
+  Each stage is added, atomically, once its output folder is in place.
+- **Deleted when it stops being true.** It is deleted once every `run.toml`
+  is written. Any other command that writes an output folder in the same
+  work folder deletes it first, since what it lists would no longer all
+  come from one run.
+
+`datagen run --resume` continues that run, with the profiles, seeds and
+parameters in the file. It stops with an error if there is no
+`progress.toml`, if the current commit isn't the one in it, or if `dirty`
+is true. It then goes through the stages in order, and skips one only if
+all of these hold:
+
+1. `progress.toml` lists its folder, and the `stage.toml` there has the
+   recorded hash.
+2. The [skip check](#when-a-stage-is-skipped) passes.
+3. **Every output, hashed again in full, matches its `stage.toml`** in size
+   and SHA-256.
+4. Every stage it reads from was skipped too.
+
+Every other stage runs, whatever output is there. The fourth rule means
+that when a stage's files turn out to be damaged, the stages that read them
+run again as well, even if the repaired output has the same digest: they may
+have read the damaged files. A resumed run can fail and be resumed again.
+
+`run.toml` doesn't say that a run was resumed, since the gate compares it
+byte for byte; the run's printed report does, and names the stages it kept.
