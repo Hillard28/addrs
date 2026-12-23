@@ -15,7 +15,8 @@ addrs-translit links ICU4X (https://github.com/unicode-org/icu4x) together with
 its compiled data, which is derived from the Unicode Common Locale Data
 Repository (CLDR): transliteration rules, and word segmentation dictionaries
 and models. The Han romanization table planned for addrs-translit takes its
-readings from the same CLDR rules.
+readings from the same CLDR rules. Its list of languages written in Cyrillic
+(crates/addrs-translit/src/route.rs) comes from CLDR's likely subtags.
 
 addrs-core contains a table of ASCII spellings
 (crates/addrs-core/src/normalize/forms/ascii_table.rs). Most of its values are

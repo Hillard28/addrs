@@ -1,6 +1,6 @@
 [package]
 name = "addrs-translit"
-description = "Transliteration for addrs: ICU4X wrapper with table-based fallbacks"
+description = "Transliteration for addrs: tables of our own, script routing, and ICU4X as the reference"
 version.workspace = true
 edition.workspace = true
 license.workspace = true
@@ -9,10 +9,26 @@ repository.workspace = true
 [lints]
 workspace = true
 
+[features]
+default = []
+# Compiling a table at run time, which `build.rs` otherwise does: for the
+# `engine` benchmark and the fuzz target.
+build = ["dep:toml"]
+
 [dependencies]
+fst.workspace = true
 icu_experimental = { workspace = true, features = ["compiled_data"] }
 icu_locale_core.workspace = true
+icu_normalizer = { workspace = true, features = ["compiled_data"] }
+icu_properties = { workspace = true, features = ["compiled_data"] }
 thiserror.workspace = true
+toml = { workspace = true, optional = true }
+
+# For `build.rs`, which compiles `tables/`.
+[build-dependencies]
+fst.workspace = true
+icu_normalizer = { workspace = true, features = ["compiled_data"] }
+toml.workspace = true
 
 [dev-dependencies]
 addrs-core.workspace = true
@@ -20,13 +36,18 @@ criterion.workspace = true
 # `datagen` makes ICU4X's data structs serializable, so the check program can
 # measure how many bytes each transliterator and segmenter model needs.
 icu_experimental = { workspace = true, features = ["compiled_data", "datagen"] }
-icu_normalizer = { workspace = true, features = ["compiled_data"] }
 icu_provider = { workspace = true, features = ["baked"] }
 icu_segmenter = { workspace = true, features = ["compiled_data", "auto", "datagen"] }
 insta.workspace = true
 postcard = { workspace = true, features = ["alloc"] }
 proptest.workspace = true
+toml.workspace = true
 
 [[bench]]
 name = "transliterate"
 harness = false
+
+[[bench]]
+name = "engine"
+harness = false
+required-features = ["build"]

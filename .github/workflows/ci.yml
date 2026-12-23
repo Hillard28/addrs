@@ -84,6 +84,10 @@ jobs:
       # The workspace run turns on the `build` feature of addrs-dict, through
       # xtask. Users get the crate without it.
       - run: cargo clippy -p addrs-dict --all-targets --locked -- -D warnings
+      # The `build` feature of addrs-translit, which the workspace run leaves
+      # off: without it, as users get the crate, and with it.
+      - run: cargo clippy -p addrs-translit --all-targets --locked -- -D warnings
+      - run: cargo clippy -p addrs-translit --all-targets --features build --locked -- -D warnings
 
   test:
     name: test / ${{ matrix.name }}
@@ -110,6 +114,9 @@ jobs:
       - run: cargo nextest run -p addrs-neural --features train --locked
       # Without the `build` feature, as users get it: see the clippy job.
       - run: cargo nextest run -p addrs-dict --locked
+      # Without and with the `build` feature: see the clippy job.
+      - run: cargo nextest run -p addrs-translit --locked
+      - run: cargo nextest run -p addrs-translit --features build --locked
       # nextest does not run doctests.
       - run: cargo test --workspace --doc --locked
 

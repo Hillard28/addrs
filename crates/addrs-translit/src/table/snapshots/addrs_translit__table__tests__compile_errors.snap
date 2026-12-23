@@ -1,0 +1,67 @@
+---
+source: crates/addrs-translit/src/table/tests.rs
+expression: out
+---
+## not TOML
+TOML parse error at line 1, column 9
+  |
+1 | source =
+  |         ^
+string values must be quoted, expected literal string
+
+
+## empty
+source is missing, empty or not a text
+license is missing, empty or not a text
+form is missing, empty or not a text
+the table has no letters
+
+## no license
+license is missing, empty or not a text
+
+## bad form
+form is "nfkc", not "nfc" or "nfd"
+
+## unknown field
+the table has an unknown field "letter"
+
+## the same key twice
+TOML parse error at line 6, column 1
+  |
+6 | a = "c"
+  | ^
+duplicate key
+
+
+## keys of a wrong length or form
+key "" does not have 1 to 16 characters
+key "aaaaaaaaaaaaaaaaa" does not have 1 to 16 characters
+key "e\u{301}" is not in NFC
+
+## not a text
+key "a": what it becomes is not a text
+the table has no letters
+
+## classes
+a class can't be named "end"
+class "form": 'Å' is not in NFC
+class "none" is empty or not a text
+class "twice" has a character twice
+class "end" is not used
+class "form" is not used
+class "none" is not used
+class "twice" is not used
+
+## unknown class, wrong edge
+rules entry 1: before names an unknown class "vowel"
+rules entry 1: before names an unknown class "end"
+
+## a rule that never applies
+key "a" has a rule that never applies: an earlier one has the same conditions
+
+## rules without conditions or letters
+rules entry 1 has neither before nor after: put its letters in [letters]
+rules entry 2 has an unknown field "to"
+rules entry 2: before is empty
+rules entry 2: skip_marks is not true or false
+rules entry 2 has no letters

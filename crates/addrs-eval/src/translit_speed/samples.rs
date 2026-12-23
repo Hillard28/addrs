@@ -4,7 +4,7 @@
 
 use std::path::Path;
 
-use addrs_translit::{Script, kept_transform};
+use addrs_translit::{Script, Transform, route};
 use anyhow::{Context as _, bail, ensure};
 
 /// Columns a sample file must have, in this order; more may follow.
@@ -19,12 +19,13 @@ pub struct Sample {
     pub text: String,
 }
 
-/// A sample whose script stays on ICU4X, with the transform each side runs.
-#[derive(Debug, Clone, PartialEq, Eq)]
+/// A sample whose script both sides transliterate, with the transform each
+/// side runs.
+#[derive(Debug, Clone)]
 pub struct Timed {
     pub sample: Sample,
-    /// ICU4X's BCP 47 transform ID ([`kept_transform`]).
-    pub icu4x: String,
+    /// What addrs-translit picks ([`route`]).
+    pub addrs: Transform,
     /// libpostal's matching transliterator ([`libpostal_transform`]).
     pub libpostal: &'static str,
 }
@@ -84,23 +85,23 @@ fn parse_samples(text: &str) -> anyhow::Result<Vec<Sample>> {
 }
 
 /// The samples both sides time, in file order: those whose script has a
-/// kept ICU4X transform and a libpostal match. The rest are left out.
+/// route in addrs-translit and a libpostal match. The rest are left out.
 pub fn timed(samples: &[Sample]) -> Vec<Timed> {
     samples
         .iter()
         .filter_map(|sample| {
-            let icu4x = kept_transform(sample.script, &sample.lang)?;
+            let addrs = route(sample.script, Some(&sample.lang), None)?;
             let libpostal = libpostal_transform(sample.script, &sample.lang, &sample.text)?;
             Some(Timed {
                 sample: sample.clone(),
-                icu4x,
+                addrs,
                 libpostal,
             })
         })
         .collect()
 }
 
-/// libpostal's transliterator matching the ICU4X transform kept for a
+/// libpostal's transliterator matching the transform [`route`] picks for a
 /// script and language (libpostal's src/transliteration_scripts_data.c at
 /// the recorded commit):
 ///
@@ -156,7 +157,7 @@ mod tests {
         let timed = timed(&samples);
         let picked: Vec<(&str, &str, &str)> = timed
             .iter()
-            .map(|t| (t.sample.id.as_str(), t.icu4x.as_str(), t.libpostal))
+            .map(|t| (t.sample.id.as_str(), t.addrs.name(), t.libpostal))
             .collect();
         assert_eq!(
             picked,
@@ -180,10 +181,10 @@ mod tests {
     }
 
     #[test]
-    fn every_kept_script_has_a_libpostal_match() {
+    fn every_script_with_a_route_has_a_libpostal_match() {
         for script in Script::ALL {
             assert_eq!(
-                kept_transform(script, "und").is_some(),
+                route(script, None, None).is_some(),
                 libpostal_transform(script, "und", "テスト").is_some(),
                 "{script}"
             );

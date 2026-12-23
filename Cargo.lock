@@ -145,15 +145,18 @@ version = "0.0.0"
 dependencies = [
  "addrs-core",
  "criterion",
+ "fst",
  "icu_experimental",
  "icu_locale_core",
  "icu_normalizer",
+ "icu_properties",
  "icu_provider",
  "icu_segmenter",
  "insta",
  "postcard",
  "proptest",
  "thiserror 2.0.21",
+ "toml",
 ]
 
 [[package]]

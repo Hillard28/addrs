@@ -16,8 +16,11 @@ cargo-fuzz = true
 
 [dependencies]
 addrs-core = { path = "../crates/addrs-core" }
+# `build` compiles the test table.
+addrs-translit = { path = "../crates/addrs-translit", features = ["build"] }
 # The same versions as the main workspace.
 icu_normalizer = { version = "~2.4.0", features = ["compiled_data"] }
+icu_properties = { version = "~2.4.0", features = ["compiled_data"] }
 icu_segmenter = { version = "=2.4.0", default-features = false, features = ["compiled_data"] }
 libfuzzer-sys = "0.4.13"
 
@@ -41,6 +44,13 @@ bench = false
 [[bin]]
 name = "forms"
 path = "fuzz_targets/forms.rs"
+test = false
+doc = false
+bench = false
+
+[[bin]]
+name = "transliterate"
+path = "fuzz_targets/transliterate.rs"
 test = false
 doc = false
 bench = false

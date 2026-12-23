@@ -1,0 +1,90 @@
+# A small table for tests of the engine. It mixes scripts and leaves most
+# letters out: not a romanization of anything. Each part shows one thing.
+source = "hand-written"
+license = "MIT OR Apache-2.0"
+form = "nfc"
+
+[classes]
+vowels = "аеиоуя"
+lower = "абвгдеийнорстуцчшщюя"
+a_row = "アカガサザタダャｱｶｻﾀ"
+b_row = "バビブベボﾊﾋﾌﾍﾎ"
+
+# The start of a word, or after a vowel.
+[[rules]]
+before = ["start", "vowels"]
+letters = { "е" = "ye", "Е" = "Ye" }
+
+# Capitals: title case before a small letter, otherwise all capitals.
+[[rules]]
+after = "lower"
+letters = { "Ш" = "Sh", "Ц" = "Ts" }
+
+# Both sides.
+[[rules]]
+before = "vowels"
+after = "end"
+letters = { "й" = "" }
+
+# Not before a vowel, which also holds at the end of the text.
+[[rules]]
+after = "!vowels"
+letters = { "г" = "gh" }
+
+# A long key that only applies at the end: elsewhere the shorter ones do.
+[[rules]]
+after = "end"
+letters = { "ого" = "ovo" }
+
+[[rules]]
+after = "b_row"
+letters = { "ン" = "m", "ﾝ" = "m" }
+
+[[rules]]
+before = "a_row"
+letters = { "ー" = "\u0304", "ｰ" = "\u0304" }
+
+[letters]
+"а" = "a"
+"в" = "v"
+"г" = "g"
+"д" = "d"
+"е" = "e"
+"Е" = "E"
+"и" = "i"
+"й" = "y"
+"н" = "n"
+"о" = "o"
+"р" = "r"
+"с" = "s"
+"т" = "t"
+"тс" = "t·s"
+"у" = "u"
+"Ш" = "SH"
+"ш" = "sh"
+"Ц" = "TS"
+"ц" = "ts"
+"ь" = ""
+"я" = "ya"
+"カ" = "ka"
+"ガ" = "ga"
+"キ" = "ki"
+"ギ" = "gi"
+"キョ" = "kyo"
+"キョウ" = "kyō"
+"ザ" = "za"
+"タ" = "ta"
+"ビ" = "bi"
+"ル" = "ru"
+"ン" = "n"
+"ー" = ""
+# Halfwidth: a voiced letter is two characters.
+"ｷ" = "ki"
+"ｷﾞ" = "gi"
+"ｻ" = "sa"
+"ｻﾞ" = "za"
+"ﾀ" = "ta"
+"ﾋﾞ" = "bi"
+"ﾙ" = "ru"
+"ﾝ" = "n"
+"ｰ" = ""
