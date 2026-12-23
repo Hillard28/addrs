@@ -237,6 +237,46 @@ fn whole_texts() {
     assert_eq!(ja("ギンザ 12½").as_deref(), Some("ginza 12½"));
 }
 
+/// A letter that no rule covers would leave the text half transliterated.
+#[test]
+fn a_letter_left_over_means_no_form() {
+    for (text, language) in [
+        ("ビルディング", "ja"),
+        ("シティ", "ja"),
+        ("этаж 2", "uk"),
+        ("улица Ленина 5", "be"),
+    ] {
+        assert_eq!(transliterate(text, Some(language), None), None, "{text}");
+    }
+    // Our own tables too: this one has no `ж`.
+    let table = Transform(Runs::Table(test_table()));
+    let run = |text: &str| transliterate_with(text, |_| Some(table));
+    assert_eq!(run("сад").as_deref(), Some("sad"));
+    assert_eq!(run("сад ж"), None);
+    // Marks, digits and punctuation of any script do not count, nor do
+    // letters that belong to no script, like the prime for `ь`.
+    assert_eq!(
+        run("сад\u{483} ५ ・、").as_deref(),
+        Some("sad\u{483} ५ ・、")
+    );
+    let ru = transliterate("Казань", Some("ru"), None);
+    assert_eq!(ru.as_deref(), Some("Kazanʹ"));
+}
+
+/// Written apart from the code it checks.
+fn letters_outside_latin(text: &str) -> String {
+    use icu_properties::CodePointMapData;
+    use icu_properties::props::{GeneralCategory, GeneralCategoryGroup, Script};
+    let is_foreign = |c: &char| {
+        GeneralCategoryGroup::Letter.contains(CodePointMapData::<GeneralCategory>::new().get(*c))
+            && !matches!(
+                CodePointMapData::<Script>::new().get(*c),
+                Script::Latin | Script::Common | Script::Inherited
+            )
+    };
+    text.chars().filter(is_foreign).collect()
+}
+
 /// Han next to kana is never Chinese, even if Han has a route.
 #[test]
 fn han_with_kana_has_no_form() {
@@ -351,6 +391,7 @@ proptest! {
         if let Some(form) = &expected {
             prop_assert!(nfc.is_normalized(form));
             prop_assert!(!form.trim().is_empty());
+            prop_assert_eq!(letters_outside_latin(form), "");
             prop_assert_ne!(form.as_str(), &*nfc.normalize(&text));
         }
         let nfd = icu_normalizer::DecomposingNormalizerBorrowed::new_nfd();

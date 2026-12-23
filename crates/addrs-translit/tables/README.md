@@ -53,7 +53,10 @@ not only the part in the table's script.
 From left to right, the longest key wins. If a key has several rules, the
 first whose conditions hold applies, in the order of the file, and `[letters]`
 comes last. If none holds, the next shorter key is tried. A character that no
-key covers stays as it is. The result is put in NFC, so a key can become a
+key covers stays as it is. If that is a letter, the whole text has no
+transliterated form: `transliterate` gives `None` rather than a text that is
+only half in Latin. So a table must cover every letter of its script that
+addresses use. The result is put in NFC, so a key can become a
 combining mark that goes on the letter before it: `"ー" = "\u0304"`.
 
 ## Halfwidth kana

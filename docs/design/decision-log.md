@@ -49,8 +49,12 @@ Decision:
 - **All or nothing.** The result is `None` if the text has nothing to
   transliterate (`Main St 5`), and also if any of it is in a script without a
   route, whether we know the script (`新宿区ギンザビル`, where kana has a
-  route and kanji does not) or not (`ул. Руставели, თბილისი`). Latin text
-  passes through.
+  route and kanji does not) or not (`ул. Руставели, თბილისი`). It is also
+  `None` if the result still has a letter of a script other than Latin, because
+  no rule covers it: ICU4X makes `birudeィngu` of `ビルディング`, and `эtazh 2`
+  of `этаж 2` in Ukrainian. This is checked after all scripts are done, so it
+  holds for our own tables too. Marks, digits and punctuation do not count.
+  Latin text passes through.
 - **Han gets pinyin** for language `zh`, or for country CN or TW unless the
   language is `ja`, `ko` or `yue`. So `en` with CN gets it. Never for Hong Kong
   or Macau, whether as the country or as the region of the tag (`zh-HK`), and

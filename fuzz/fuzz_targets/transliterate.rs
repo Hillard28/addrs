@@ -1,6 +1,7 @@
 //! Transliteration of any string, through the routing and through the table
-//! engine: no panic, a form is in NFC, not blank and not the text itself,
-//! composed and decomposed text give the same, and Latin text has no form.
+//! engine: no panic, a form is in NFC, not blank, not the text itself and has
+//! no letter outside Latin, composed and decomposed text give the same, and
+//! Latin text has no form.
 
 #![no_main]
 
@@ -8,6 +9,8 @@ use std::sync::LazyLock;
 
 use addrs_translit::{Table, transliterate};
 use icu_normalizer::{ComposingNormalizerBorrowed, DecomposingNormalizerBorrowed};
+use icu_properties::CodePointMapData;
+use icu_properties::props::{GeneralCategory, GeneralCategoryGroup, Script};
 use libfuzzer_sys::fuzz_target;
 
 static TABLES: LazyLock<[Table; 2]> = LazyLock::new(|| {
@@ -53,6 +56,7 @@ fuzz_target!(|input: (u8, &str)| {
         assert!(nfc.is_normalized(form));
         assert!(!form.trim().is_empty());
         assert_ne!(*form, composed);
+        assert!(!form.chars().any(is_letter_outside_latin));
     }
     if text.is_ascii() {
         assert_eq!(form, None);
@@ -67,3 +71,10 @@ fuzz_target!(|input: (u8, &str)| {
         assert_eq!(table.transliterate(&decomposed), form);
     }
 });
+
+fn is_letter_outside_latin(c: char) -> bool {
+    let category = CodePointMapData::<GeneralCategory>::new().get(c);
+    let script = CodePointMapData::<Script>::new().get(c);
+    GeneralCategoryGroup::Letter.contains(category)
+        && !matches!(script, Script::Latin | Script::Common | Script::Inherited)
+}

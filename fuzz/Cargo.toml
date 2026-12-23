@@ -20,6 +20,7 @@ addrs-core = { path = "../crates/addrs-core" }
 addrs-translit = { path = "../crates/addrs-translit", features = ["build"] }
 # The same versions as the main workspace.
 icu_normalizer = { version = "~2.4.0", features = ["compiled_data"] }
+icu_properties = { version = "~2.4.0", features = ["compiled_data"] }
 icu_segmenter = { version = "=2.4.0", default-features = false, features = ["compiled_data"] }
 libfuzzer-sys = "0.4.13"
 

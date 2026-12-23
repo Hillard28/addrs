@@ -4,7 +4,7 @@ use std::fmt;
 
 use icu_normalizer::ComposingNormalizerBorrowed;
 
-use crate::runs::{RunScript, RunText, runs, to_nfc, whole};
+use crate::runs::{RunScript, RunText, has_letter_outside_latin, runs, to_nfc, whole};
 use crate::{Script, Table, Transliterator, tables};
 
 /// Languages whose usual script is Cyrillic: those for which CLDR's likely
@@ -97,8 +97,10 @@ impl Transform {
     }
 
     /// Transliterates a text that is all in the transform's script, apart
-    /// from digits, spaces and punctuation. The result is in NFC. For text
-    /// that may hold several scripts, use [`transliterate`].
+    /// from digits, spaces and punctuation. A letter without a rule stays as
+    /// it is. The result is in NFC. For text that may hold several scripts,
+    /// and for no result instead of a half-finished one, use
+    /// [`transliterate`].
     pub fn transliterate(&self, text: &str) -> String {
         whole(text, |run, out| self.apply(run, out))
     }
@@ -130,6 +132,9 @@ impl fmt::Debug for Transform {
 /// - any of it is in a script without a [`route`], also one that [`Script`]
 ///   does not have. Nobody writes an address that is transliterated only in
 ///   part, so `新宿区ギンザビル` gives nothing, although kana has a route.
+/// - a letter of another script is left over, because no rule covers it: ICU4X
+///   makes `birudeィngu` of `ビルディング`. Marks, digits and punctuation that
+///   are left over do not matter.
 ///
 /// Han in a text that also has kana is Japanese, whatever `language` and
 /// `country` say, and has no route.
@@ -179,7 +184,10 @@ fn transliterate_with(text: &str, route: impl Fn(Script) -> Option<Transform>) -
         }
     }
     let out = to_nfc(out);
-    (!out.trim().is_empty() && out != *text).then_some(out)
+    if out.trim().is_empty() || out == *text || has_letter_outside_latin(&out) {
+        return None;
+    }
+    Some(out)
 }
 
 /// What transliterates `script`, or `None` if nothing does.

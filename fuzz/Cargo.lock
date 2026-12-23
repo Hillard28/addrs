@@ -20,6 +20,7 @@ dependencies = [
  "addrs-core",
  "addrs-translit",
  "icu_normalizer",
+ "icu_properties",
  "icu_segmenter",
  "libfuzzer-sys",
 ]
