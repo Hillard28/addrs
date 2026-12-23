@@ -857,7 +857,9 @@ writes for the same inputs.
 ### Byte-identical outputs
 
 The same inputs, seeds, parameters and commit give byte-identical files, on
-any number of threads. Every stage follows these rules:
+any number of threads. This is promised for one operating system and CPU
+architecture; the two runs of the gate use the same machine. Every stage
+follows these rules:
 
 1. **One Parquet writer.** Every stage writes Parquet through one shared
    Rust writer. DuckDB never writes a stage's output; its results pass
