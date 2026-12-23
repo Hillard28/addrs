@@ -1,0 +1,17 @@
+[meta]
+language = "en"
+category = "place_names"
+sources = ["addrs"]
+license = "MIT OR Apache-2.0"
+
+[[entry]]
+canonical = "post"
+
+[[entry]]
+canonical = "east end"
+
+[[entry]]
+canonical = "market"
+
+[[entry]]
+canonical = "farmers market"

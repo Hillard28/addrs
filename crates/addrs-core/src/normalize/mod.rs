@@ -1,10 +1,10 @@
 //! Unicode normalization for matching, with a map back to the stored string.
 //!
 //! [`normalize`] gives the match form of the dictionary schema
-//! (`docs/spec/dictionaries.md`, "Terms"): NFKC, full case folding, `İ`, `I`,
-//! `i` and `ı` all written as `i`, NFKC again, then every run of whitespace
-//! replaced by one space. `Straße` and `STRASSE` both become `strasse`, `１２`
-//! becomes `12`, `№` becomes `no`.
+//! (`docs/spec/dictionaries.md`, "Terms"): [invisible characters](is_ignored)
+//! dropped, NFKC, full case folding, `İ`, `I`, `i` and `ı` all written as `i`,
+//! NFKC again, then every run of whitespace replaced by one space. `Straße`
+//! and `STRASSE` both become `strasse`, `１２` becomes `12`, `№` becomes `no`.
 //!
 //! The four letters are one in every language, because Turkish and
 //! Azerbaijani capitals are typed both as `CADDESİ` and as `CADDESI`. So the
@@ -24,15 +24,14 @@
 //! that compose into one syllable (`ㄱㅏ`), combining marks that start a
 //! cluster of their own, and whitespace that is replaced by one space.
 //!
-//! # Known limit
-//!
-//! Invisible format characters, such as the soft hyphen and the
-//! right-to-left mark, are kept, so a word with one inside does not match the
-//! word without it.
+//! A dropped character is in no such range, unless it is between two parts
+//! that are normalized together. The range of a longer piece of text covers
+//! the ones inside it: `strasse` maps to all of `stra\u{AD}ße`.
 
 #[cfg(test)]
 mod tests;
 
+use std::borrow::Cow;
 use std::ops::Range;
 
 use icu_casemap::CaseMapper;
@@ -51,11 +50,33 @@ use crate::tokenize::{Token, TokenKind};
 /// ICU4X upgrade. A lookup file with another version is refused; without
 /// that, some of its phrases would silently never be found. The test
 /// `match_form_changes_need_a_new_version` fails until this is done.
-pub const MATCH_FORM_VERSION: u32 = 1;
+pub const MATCH_FORM_VERSION: u32 = 2;
 
 const FRACTION_SLASH: char = '\u{2044}';
 const DOTLESS_I: char = 'ı';
 const DOT_ABOVE: char = '\u{307}';
+
+/// Whether [`normalize`] drops `c`: soft hyphens, direction marks, zero width
+/// spaces, word joiners and byte order marks. None can be seen, and none is
+/// part of a spelling: they come from line breaking, right-to-left layout, and
+/// copy and paste.
+///
+/// ZERO WIDTH NON-JOINER (U+200C) and ZERO WIDTH JOINER (U+200D) are kept.
+/// Persian and several Indic scripts are spelled with them.
+pub fn is_ignored(c: char) -> bool {
+    matches!(
+        c,
+        '\u{AD}'
+            | '\u{61C}'
+            | '\u{200B}'
+            | '\u{200E}'
+            | '\u{200F}'
+            | '\u{202A}'..='\u{202E}'
+            | '\u{2060}'
+            | '\u{2066}'..='\u{2069}'
+            | '\u{FEFF}'
+    )
+}
 
 /// A range of the stored string, in code points and in bytes. Both are
 /// 0-based, end-exclusive and on grapheme cluster boundaries.
@@ -71,7 +92,8 @@ pub struct StoredRange {
 #[derive(Debug, Clone, Default, PartialEq, Eq)]
 pub struct Normalized {
     text: String,
-    /// In order, covering all of `text` without gaps.
+    /// In order, covering all of `text` without gaps. Their stored ranges
+    /// leave out only dropped characters.
     pieces: Vec<Piece>,
 }
 
@@ -190,8 +212,9 @@ pub fn normalize(text: &str) -> Normalized {
 /// The result of a token depends only on its own text and kind: it is what
 /// [`normalize`] gives for that text, except that in a
 /// [number](TokenKind::Number) the fraction slash U+2044 becomes `/`. So `½`,
-/// `1⁄2`, `1/2` and `１／２` are all `1/2`. No token is empty, and no text is
-/// composed or whitespace collapsed across two tokens.
+/// `1⁄2`, `1/2` and `１／２` are all `1/2`. No text is composed or whitespace
+/// collapsed across two tokens. A token of nothing but
+/// [dropped characters](is_ignored) is empty.
 ///
 /// `tokens` must come from `text`. A token whose range is not in `text`
 /// gives an empty string.
@@ -224,12 +247,18 @@ pub fn normalize_tokens(text: &str, tokens: &[Token]) -> NormalizedTokens {
     out
 }
 
-/// NFKC, then full case folding, then one letter for the dotted and dotless
-/// i, then NFKC again.
+/// Drops invisible characters, then NFKC, then full case folding, then one
+/// letter for the dotted and dotless i, then NFKC again.
 fn fold(text: &str) -> String {
     let nfkc = ComposingNormalizerBorrowed::new_nfkc();
+    // First, so that what is on either side of one composes.
+    let visible = if text.contains(is_ignored) {
+        Cow::Owned(text.replace(is_ignored, ""))
+    } else {
+        Cow::Borrowed(text)
+    };
     let folded = CaseMapper::new()
-        .fold_string(&nfkc.normalize(text))
+        .fold_string(&nfkc.normalize(&visible))
         .into_owned();
     let folded = if folded.contains([DOTLESS_I, DOT_ABOVE]) {
         merge_i(&folded)
@@ -273,6 +302,11 @@ struct Appender<'a> {
 
 /// Grapheme clusters that are normalized together.
 struct Group<'a> {
+    /// The dropped characters between the group before and this one.
+    dropped: &'a str,
+    /// Where the group is in the text, in bytes.
+    start: usize,
+    end: usize,
     text: &'a str,
     /// The normalized form of the first cluster, which is the group's while
     /// it is a single one.
@@ -333,13 +367,18 @@ impl<'a> Appender<'a> {
     fn append_clusters(mut self, text: &str) {
         let ccc = CanonicalCombiningClassMapBorrowed::new();
         let composition = CanonicalCompositionBorrowed::new();
-        let (mut group_start, mut start) = (0, 0);
+        let mut start = 0;
         let mut group: Option<Group<'_>> = None;
         for end in GraphemeClusterSegmenter::new().segment_str(text) {
             let Some(cluster) = text.get(start..end).filter(|c| !c.is_empty()) else {
                 continue;
             };
             let folded = fold(cluster);
+            if folded.is_empty() {
+                // Dropped. What follows can still belong to the group before.
+                start = end;
+                continue;
+            }
             let (first, last) = (folded.chars().next(), folded.chars().next_back());
             // A cluster is normalized together with the one before it if it
             // starts with a mark, or with a character that composes with
@@ -350,7 +389,8 @@ impl<'a> Appender<'a> {
             let is_mark = first.is_some_and(|c| ccc.get_u8(c) != 0);
             match &mut group {
                 Some(group) if is_mark || composed.is_some() => {
-                    group.text = text.get(group_start..end).unwrap_or(group.text);
+                    group.text = text.get(group.start..end).unwrap_or(group.text);
+                    group.end = end;
                     group.is_single = false;
                     group.last = if folded.chars().nth(1).is_none() && composed.is_some() {
                         composed
@@ -359,7 +399,11 @@ impl<'a> Appender<'a> {
                     };
                 }
                 _ => {
+                    let group_end = group.as_ref().map_or(0, |group| group.end);
                     let next = Group {
+                        dropped: text.get(group_end..start).unwrap_or(""),
+                        start,
+                        end,
                         text: cluster,
                         folded,
                         is_single: true,
@@ -368,7 +412,6 @@ impl<'a> Appender<'a> {
                     if let Some(done) = group.replace(next) {
                         self.push_group(done);
                     }
-                    group_start = start;
                 }
             }
             start = end;
@@ -379,6 +422,8 @@ impl<'a> Appender<'a> {
     }
 
     fn push_group(&mut self, group: Group<'_>) {
+        self.char += group.dropped.chars().count();
+        self.byte += group.dropped.len();
         let folded = if group.is_single {
             group.folded
         } else {

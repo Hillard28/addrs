@@ -1,0 +1,20 @@
+---
+source: crates/addrs-dict/tests/phrases.rs
+expression: "render(\"en\",\n&[\"North East End\", \"East End\", \"Farmers Market\", \"General Post St\",\n\"Farmers Marketplace\",])"
+---
+North East End
+    [North East] tokens 0..3, characters 0..10
+        directionals: northeast
+East End
+    [East End] tokens 0..3, characters 0..8
+        place_names: east end, canonical
+Farmers Market
+    [Farmers Market] tokens 0..3, characters 0..14
+        place_names: farmers market, canonical
+General Post St
+    [Post] tokens 2..3, characters 8..12
+        place_names: post, canonical
+    [St] tokens 4..5, characters 13..15 ambiguous
+        personal_titles: saint
+        street_types: street, also literal
+Farmers Marketplace

@@ -1,0 +1,31 @@
+[meta]
+language = "en"
+category = "street_types"
+sources = ["addrs"]
+license = "MIT OR Apache-2.0"
+
+[[entry]]
+canonical = "street"
+variants = ["st", "str"]
+also_literal = ["st"]
+ambiguous_with = [{ category = "personal_titles", canonical = "saint" }]
+
+[[entry]]
+canonical = "avenue"
+variants = ["ave"]
+
+[[entry]]
+canonical = "highway"
+variants = ["hwy"]
+
+[[entry]]
+canonical = "us highway"
+variants = ["us hwy"]
+
+[[entry]]
+canonical = "county road"
+variants = ["c.r."]
+
+[[entry]]
+canonical = "creek"
+variants = ["cr"]

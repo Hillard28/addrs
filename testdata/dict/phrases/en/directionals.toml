@@ -1,0 +1,21 @@
+[meta]
+language = "en"
+category = "directionals"
+sources = ["addrs"]
+license = "MIT OR Apache-2.0"
+
+[[entry]]
+canonical = "north"
+variants = ["n"]
+
+[[entry]]
+canonical = "west"
+variants = ["w"]
+
+[[entry]]
+canonical = "northeast"
+variants = ["ne", "north east"]
+
+[[entry]]
+canonical = "northwest"
+variants = ["nw", "n w"]

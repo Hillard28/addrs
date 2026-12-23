@@ -66,9 +66,14 @@ pub fn fold(text: &str) -> String {
 mod tests {
     use super::*;
 
-    /// They differ in one way by design: `addrs_core::normalize` writes `İ`,
-    /// `I`, `i` and `ı` all as `i`, and scoring does not. (It also turns
-    /// whitespace into a space, which this test leaves out.)
+    /// They differ in two ways by design, since the scoring rules are frozen:
+    ///
+    /// 1. `addrs_core::normalize` writes `İ`, `I`, `i` and `ı` all as `i`.
+    /// 2. It drops invisible characters, such as the soft hyphen
+    ///    (`addrs_core::normalize::is_ignored`).
+    ///
+    /// Scoring does neither. (`normalize` also turns whitespace into a space,
+    /// which this test leaves out.)
     #[test]
     fn fold_agrees_with_normalization_in_addrs_core() {
         let differing: Vec<(char, String, String)> = (char::MIN..=char::MAX)
@@ -80,13 +85,18 @@ mod tests {
                 (scoring != normalized.text()).then(|| (c, scoring, normalized.text().to_owned()))
             })
             .collect();
-        let expected = [
+        let letters_i = [
             ('İ', "i\u{307}", "i"),
             ('ı', "ı", "i"),
             // MATHEMATICAL ITALIC SMALL DOTLESS I, which NFKC turns into ı.
             ('\u{1D6A4}', "ı", "i"),
         ]
         .map(|(c, scoring, normalized)| (c, scoring.to_owned(), normalized.to_owned()));
+        let invisible = "\u{AD}\u{61C}\u{200B}\u{200E}\u{200F}\u{202A}\u{202B}\u{202C}\u{202D}\
+                         \u{202E}\u{2060}\u{2066}\u{2067}\u{2068}\u{2069}\u{FEFF}";
+        let dropped = invisible.chars().map(|c| (c, c.to_string(), String::new()));
+        let mut expected: Vec<_> = letters_i.into_iter().chain(dropped).collect();
+        expected.sort();
         assert_eq!(differing, expected);
     }
 }

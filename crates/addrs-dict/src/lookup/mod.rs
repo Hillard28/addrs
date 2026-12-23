@@ -14,6 +14,7 @@
 //! | `T` | The canonical forms, UTF-8 |
 //! | to end | The FST. A key's value is its position among the keys |
 
+mod phrases;
 #[cfg(test)]
 mod tests;
 #[cfg(feature = "build")]
@@ -27,6 +28,7 @@ use fst::Streamer as _;
 use toml::{Table, Value};
 
 use crate::category::Category;
+pub use phrases::{Phrase, Phrases, find_phrases};
 
 /// The first bytes of every lookup file.
 pub const MAGIC: &[u8; 8] = b"ADDRSDIC";
@@ -213,11 +215,17 @@ impl<D: AsRef<[u8]>> Lookup<D> {
     ///
     /// `match_form` is the text [`normalize`](addrs_core::normalize()) gives.
     pub fn get(&self, match_form: &str) -> impl Iterator<Item = Reading<'_>> {
-        let key = self
-            .map
-            .get(match_form)
-            .and_then(|v| usize::try_from(v).ok());
-        let range = key.and_then(|key| self.readings_of(key));
+        let value = self.map.get(match_form);
+        value
+            .into_iter()
+            .flat_map(|value| self.readings_with_value(value))
+    }
+
+    /// The readings of the key with this value.
+    fn readings_with_value(&self, value: u64) -> impl Iterator<Item = Reading<'_>> {
+        let range = usize::try_from(value)
+            .ok()
+            .and_then(|key| self.readings_of(key));
         range
             .unwrap_or_default()
             .filter_map(|index| self.reading(index))

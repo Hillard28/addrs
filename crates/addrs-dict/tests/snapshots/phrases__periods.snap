@@ -1,0 +1,69 @@
+---
+source: crates/addrs-dict/tests/phrases.rs
+expression: "render(\"en\",\n&[\"P.O. Box 5\", \"P.O.Box 5\", \"P. O. Box 5\", \"PO Box 5\", \"P.O Box 5\", \"St.\",\n\"St. Main\", \"St.Louis\", \"St.Paul\", \"N. W.\", \"N.W. Main\", \"N W\", \"N.W\",\n\"P.O.B. 5\", \"U.S. Hwy. 1\", \"U.S.Hwy 1\", \"C.R. 5\", \"CR 5\", \"Main St..\",\n\"Main St .\",])"
+---
+P.O. Box 5
+    [P.O. Box] tokens 0..3, characters 0..8
+        post_office: post office box
+P.O.Box 5
+    [P.O.Box] tokens 0..2, characters 0..7
+        post_office: post office box
+P. O. Box 5
+    [P. O. Box] tokens 0..7, characters 0..9
+        post_office: post office box
+PO Box 5
+    [PO Box] tokens 0..3, characters 0..6
+        post_office: post office box
+P.O Box 5
+    [P.O Box] tokens 0..3, characters 0..7
+        post_office: post office box
+St.
+    [St.] tokens 0..2, characters 0..3 ambiguous
+        personal_titles: saint
+        street_types: street, also literal
+St. Main
+    [St.] tokens 0..2, characters 0..3 ambiguous
+        personal_titles: saint
+        street_types: street, also literal
+St.Louis
+    [St.] tokens 0..2, characters 0..3 ambiguous
+        personal_titles: saint
+        street_types: street, also literal
+St.Paul
+    [St.Paul] tokens 0..3, characters 0..7
+        toponyms: saint paul
+N. W.
+    [N. W.] tokens 0..5, characters 0..5
+        directionals: northwest
+N.W. Main
+    [N.W.] tokens 0..1, characters 0..4
+        directionals: northwest
+N W
+    [N W] tokens 0..3, characters 0..3
+        directionals: northwest
+N.W
+    [N.W] tokens 0..1, characters 0..3
+        directionals: northwest
+P.O.B. 5
+    [P.O.B.] tokens 0..1, characters 0..6
+        post_office: post office box
+U.S. Hwy. 1
+    [U.S. Hwy.] tokens 0..4, characters 0..9
+        street_types: us highway
+U.S.Hwy 1
+    [U.S.Hwy] tokens 0..2, characters 0..7
+        street_types: us highway
+C.R. 5
+    [C.R.] tokens 0..1, characters 0..4
+        street_types: county road
+CR 5
+    [CR] tokens 0..1, characters 0..2
+        street_types: creek
+Main St..
+    [St.] tokens 2..4, characters 5..8 ambiguous
+        personal_titles: saint
+        street_types: street, also literal
+Main St .
+    [St] tokens 2..3, characters 5..7 ambiguous
+        personal_titles: saint
+        street_types: street, also literal

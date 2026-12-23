@@ -1,19 +1,38 @@
 ---
 source: crates/addrs-core/src/normalize/tests.rs
-expression: "render(&[\"Haupt\\u{AD}straße\", \"\\u{200F}רחוב\", \"Main\\u{200B}St\",\n\"\\u{FEFF}Main\", \"葛\\u{E0100}城市\",])"
+expression: "render(&[\"Haupt\\u{AD}straße\", \"\\u{200F}רחוב\",\n\"רחוב\\u{200F} \\u{200E}הרצל\", \"Main\\u{200B}St\", \"\\u{FEFF}Main\",\n\"\\u{202B}שד\\u{202C}\\u{2066}5\\u{2069}\", \"\\u{61C}\\u{2060}\", \"e\\u{AD}\\u{301}\",\n\"ㄱ\\u{200B}ㅏ\", \"é \\u{200F} é\", \"خیابان\\u{200C}ها\",\n\"क्\\u{200D}ष\", \"葛\\u{E0100}城市\",])"
 ---
 Haupt\u{ad}straße
-    haupt\u{ad}strasse
+    hauptstrasse
       0..1 [H] -> [h]
       10..11 [ß] -> [ss]
 \u{200f}רחוב
-    \u{200f}רחוב
+    רחוב
+רחוב\u{200f} \u{200e}הרצל
+    רחוב הרצל
 Main\u{200b}St
-    main\u{200b}st
+    mainst
       0..1 [M] -> [m]
       5..6 [S] -> [s]
 \u{feff}Main
-    \u{feff}main
+    main
       1..2 [M] -> [m]
+\u{202b}שד\u{202c}\u{2066}5\u{2069}
+    שד5
+\u{61c}\u{2060}
+    
+e\u{ad}\u{301}
+    é
+      0..3 [e\u{ad}\u{301}] -> [é]
+ㄱ\u{200b}ㅏ
+    가
+      0..3 [ㄱ\u{200b}ㅏ] -> [가]
+é \u{200f} é
+    é é
+      1..4 [ \u{200f} ] -> [ ]
+خیابان\u{200c}ها
+    خیابان\u{200c}ها
+क\u{94d}\u{200d}ष
+    क\u{94d}\u{200d}ष
 葛\u{e0100}城市
     葛\u{e0100}城市

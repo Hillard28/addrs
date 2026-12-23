@@ -8,6 +8,7 @@ use std::collections::{BTreeSet, HashMap, HashSet};
 use std::ops::Range;
 
 use addrs_core::normalize;
+use addrs_core::normalize::is_ignored;
 use icu_normalizer::ComposingNormalizerBorrowed;
 use toml::Spanned;
 use toml::de::{DeTable, DeValue};
@@ -19,7 +20,6 @@ use crate::layout::Found;
 use crate::problem::{EntryName, Problem, Rule};
 
 const BYTE_ORDER_MARK: char = '\u{feff}';
-const ZERO_WIDTH_SPACE: char = '\u{200b}';
 
 /// The allowed `sources`, each with its `license`.
 pub(crate) const LICENSES: &[(&[Source], &str)] = &[
@@ -530,8 +530,11 @@ impl Reader<'_> {
         if value.contains(|c: char| c.is_control() && !c.is_whitespace()) {
             report(Rule::T3, format!("{value:?} has a control character"));
         }
-        if value.contains([ZERO_WIDTH_SPACE, BYTE_ORDER_MARK]) {
-            let message = format!("{value:?} has a zero width space (U+200B or U+FEFF)");
+        if let Some(c) = value.chars().find(|&c| is_ignored(c)) {
+            let message = format!(
+                "{value:?} has an invisible character (U+{:04X})",
+                u32::from(c)
+            );
             report(Rule::T4, message);
         }
         let nfc = ComposingNormalizerBorrowed::new_nfc().normalize(value);

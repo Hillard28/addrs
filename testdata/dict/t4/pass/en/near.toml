@@ -4,7 +4,7 @@ category = "near"
 sources = ["addrs"]
 license = "MIT OR Apache-2.0"
 
-# U+200C and U+200D are allowed; U+200B and U+FEFF are not.
+# U+200C and U+200D are allowed; other invisible characters are not.
 [[entry]]
 canonical = "near"
 variants = ["ne\u200Car", "ne\u200Dar"]
