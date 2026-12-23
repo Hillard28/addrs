@@ -117,6 +117,19 @@ pub(super) fn ascii(c: char) -> Option<&'static str> {
         'ʊ' => "u",
         'ʒ' => "z",
 
+        // Our own: the other half of case pairs of which CLDR has only one.
+        // Kabiye writes ɩ; the rest are capitals.
+        'ɩ' => "i",
+        'Ɡ' => "G",
+        'Ƕ' => "HV",
+        'Ɪ' => "I",
+        'Ʝ' => "J",
+        'Ɬ' => "L",
+        'Ƞ' => "N",
+        'Ʀ' | '\u{A7E2}' => "R",
+        'Ʂ' => "S",
+        'Ᶎ' => "Z",
+
         // Quotation marks, apostrophes and hyphens. Our own: „ « » are " and
         // ‚ ‹ › are ', where CLDR has ,, << >> , < and >. The apostrophes and
         // hyphens must agree with the match form of `normalize`.

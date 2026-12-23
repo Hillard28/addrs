@@ -39,8 +39,13 @@ Decision:
 - **Plain ASCII** is for Latin text and common punctuation. Accents go first.
   Then a table applies, and for characters it does not have, the compatibility
   decomposition if that is ASCII. What is left stays as it is: other scripts,
-  and 524 Latin letters of phonetic notation and old manuscripts (Script=Latin,
-  General_Category L or Nl), which a snapshot lists.
+  and 512 Latin letters (Script=Latin, General_Category L or Nl) without a
+  usual ASCII spelling that we know of, which a snapshot lists. Most are from
+  phonetic notation and old manuscripts, but some are in use today, such as
+  the click letters `ǀ ǁ ǂ ǃ` in Namibian names.
+- **Both cases alike.** Either both letters of a case pair have an ASCII form
+  or neither has, and the two are the same after lowercasing. A test checks
+  every pair, so expansion can lowercase before or after `ascii`.
 - **Language forms.** German, Estonian and Swiss German write `ä ö ü` as
   `ae oe ue`; Danish, Norwegian (`nb`, `nn`, `no`) and Swedish write `ø å` as
   `oe aa`. All other letters are as in the plain form. libpostal has the same
@@ -55,6 +60,8 @@ Differences from ICU4X's transform:
 | Characters | ICU4X | Ours |
 | --- | --- | --- |
 | `ə ǝ`, `ɔ ɵ`, `ɣ`, `ʊ`, `ʒ` and their capitals | unchanged | `e`, `o`, `g`, `u`, `z` |
+| `ɩ`, whose capital `Ɩ` ICU4X does have | unchanged | `i` |
+| `Ʀ Ƕ Ƞ Ɡ Ɬ Ɪ Ʝ Ʂ Ᶎ` and U+A7E2, capitals of letters ICU4X does have | unchanged | `R`, `HV`, `N`, `G`, `L`, `I`, `J`, `S`, `Z`, `R` |
 | Superscript, subscript, circled, squared and mathematical letters and digits (`ª`, `²`, `①`), and other characters whose compatibility decomposition is ASCII (`™`, `㎡`) | unchanged | that ASCII |
 | `·` between two l (Catalan) | unchanged | left out: `Paral·lel` gives `Parallel` |
 | `„ « »` and `‚ ‹ ›` | `,,` `<<` `>>` and `,` `<` `>` | `"` and `'` |

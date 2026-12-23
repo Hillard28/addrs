@@ -107,9 +107,12 @@ impl Normalized {
     /// Latin letters lose their combining marks. Then what a table of our
     /// own or the compatibility decomposition writes in ASCII is replaced.
     /// Everything else stays: other scripts with their marks and
-    /// punctuation (`、`, `〇`), and Latin letters that only phonetic
-    /// notation or old manuscripts use. The case does not change. The result
-    /// is in NFC, as in [`accent_free`](Self::accent_free).
+    /// punctuation (`、`, `〇`), and Latin letters without a usual ASCII
+    /// spelling that we know of. Most of those are from phonetic notation and
+    /// old manuscripts, but some are in use, like the click letter `ǂ` in
+    /// Namibian names. The case does not change, and a letter is spelled
+    /// alike in both cases, so text can be lowercased before or after. The
+    /// result is in NFC, as in [`accent_free`](Self::accent_free).
     ///
     /// A dot between two l is left out: Catalan `Paral·lel` gives
     /// `Parallel`.

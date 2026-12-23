@@ -1,5 +1,6 @@
 use std::fmt::Write as _;
 
+use icu_casemap::CaseMapper;
 use icu_properties::props::NamedEnumeratedProperty as _;
 use proptest::prelude::*;
 
@@ -282,6 +283,31 @@ fn forms_of_normalized_text() {
     let tokens = normalize_tokens(text, &tokenize(text));
     check_map(text, &tokens.normalized().ascii()).expect("is a map");
     assert_eq!(tokens.normalized().ascii().text(), "fiss' e");
+}
+
+/// Either both cases of a letter have an ASCII form or neither has, and it is
+/// the same one. So text can be lowercased before or after.
+#[test]
+fn case_pairs_have_the_same_ascii_form() {
+    let case = CaseMapper::new();
+    let form = |c: char| ascii(c.encode_utf8(&mut [0; 4]));
+    let mut pairs = 0;
+    for c in '\0'..=char::MAX {
+        for other in [case.simple_lowercase(c), case.simple_uppercase(c)] {
+            if other == c {
+                continue;
+            }
+            let (form, other_form) = (form(c), form(other));
+            assert_eq!(form.is_ascii(), other_form.is_ascii(), "{c} {other}");
+            if form.is_ascii() {
+                pairs += 1;
+                let (form, other_form) = (form.to_lowercase(), other_form.to_lowercase());
+                assert_eq!(form, other_form, "{c} {other}");
+            }
+        }
+    }
+    // Not an empty check: there are 919, each pair counted from both sides.
+    assert!(pairs > 900, "{pairs}");
 }
 
 /// The Latin letters that have no plain form.
