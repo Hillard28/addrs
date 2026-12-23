@@ -36,14 +36,23 @@ fst = { version = "0.4.7", default-features = false }
 # ICU4X. `icu_experimental` holds the transliterator, which ICU4X still marks
 # unstable: pinned exactly, used only behind addrs-translit's own interface.
 # The other ICU4X crates follow the release it was built against (2.4).
+#
+# icu_casemap, icu_normalizer and icu_properties are held to 2.4 with `~`,
+# because they decide the match form that lookup files are keyed by. "2.4.0"
+# would let a program that uses addrs as a library resolve to a later ICU4X
+# with other Unicode data, while MATCH_FORM_VERSION in addrs-core stays the
+# same: lookups would silently miss phrases, and the test that guards the
+# version only runs here. Each of the three holds its own data crate the same
+# way. Upgrade them on purpose, together with a model release (decision log,
+# "ICU4X upgrades are deliberate").
 icu_experimental = { version = "=0.7.0", default-features = false }
 # Case folding and General_Category / Script_Extensions lookups for
 # addrs-eval's scoring rules; the same ICU4X release as the crates below.
-icu_casemap = { version = "2.4.0", default-features = false }
+icu_casemap = { version = "~2.4.0", default-features = false }
 icu_locale_core = "2.4.0"
-icu_normalizer = "2.4.0"
+icu_normalizer = "~2.4.0"
 icu_provider = "2.4.0"
-icu_properties = { version = "2.4.0", default-features = false }
+icu_properties = { version = "~2.4.0", default-features = false }
 icu_segmenter = { version = "=2.4.0", default-features = false }
 insta = "1.49.0"
 parquet = { version = "60.2.0", default-features = false }

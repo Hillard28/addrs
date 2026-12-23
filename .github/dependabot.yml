@@ -54,6 +54,14 @@ updates:
       # range below lets 2.0.x through. Raise it with each DuckDB minor.
       - dependency-name: duckdb
         versions: [">=1.20100.0"]
+      # New Unicode data can change the match form, and a new match form version
+      # makes every published model unusable until it is built again. So ICU4X
+      # moves to a new minor by hand, together with a model release (decision
+      # log). Patches still come through, and a test in addrs-core judges them.
+      - dependency-name: "icu_*"
+        update-types:
+          - version-update:semver-major
+          - version-update:semver-minor
     commit-message:
       prefix: chore
       include: scope
@@ -70,6 +78,12 @@ updates:
     groups:
       cargo-fuzz:
         patterns: ["*"]
+    ignore:
+      # As in the main workspace, which addrs-core comes from.
+      - dependency-name: "icu_*"
+        update-types:
+          - version-update:semver-major
+          - version-update:semver-minor
     commit-message:
       prefix: chore
       include: scope
