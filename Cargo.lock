@@ -143,6 +143,7 @@ dependencies = [
 name = "addrs-translit"
 version = "0.0.0"
 dependencies = [
+ "addrs-core",
  "criterion",
  "icu_experimental",
  "icu_locale_core",

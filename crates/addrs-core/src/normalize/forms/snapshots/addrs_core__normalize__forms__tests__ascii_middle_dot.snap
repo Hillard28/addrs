@@ -1,0 +1,10 @@
+---
+source: crates/addrs-core/src/normalize/forms/tests.rs
+expression: "render(&[\"Paral·lel\", \"Paraŀlel\"], Normalized::ascii)"
+---
+Paral·lel
+    Parallel
+      4..6 [l·] -> [l]
+Paraŀlel
+    Parallel
+      4..5 [ŀ] -> [l]

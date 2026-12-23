@@ -7,7 +7,7 @@ use super::*;
 use crate::tokenize;
 
 /// Escapes what cannot be seen, but not quotes.
-fn visible(text: &str) -> String {
+pub(super) fn visible(text: &str) -> String {
     let mut out = String::new();
     for c in text.chars() {
         if matches!(c, '\'' | '"') {
@@ -20,7 +20,7 @@ fn visible(text: &str) -> String {
 }
 
 /// The normalized text cut where the stored range changes.
-fn mapped(normalized: &Normalized) -> Vec<(&str, StoredRange)> {
+pub(super) fn mapped(normalized: &Normalized) -> Vec<(&str, StoredRange)> {
     let mut out: Vec<(Range<usize>, StoredRange)> = Vec::new();
     for (at, c) in normalized.text().char_indices() {
         let range = at..at + c.len_utf8();
@@ -389,7 +389,7 @@ fn tricky() -> impl Strategy<Value = String> {
     proptest::collection::vec(proptest::sample::select(PARTS), 0..12).prop_map(|p| p.concat())
 }
 
-fn any_text() -> impl Strategy<Value = String> {
+pub(super) fn any_text() -> impl Strategy<Value = String> {
     prop_oneof![
         3 => tricky(),
         1 => proptest::collection::vec(any::<char>(), 0..24).prop_map(String::from_iter),
@@ -401,7 +401,7 @@ fn any_text() -> impl Strategy<Value = String> {
 /// Each normalized character maps to a stored range on grapheme cluster
 /// boundaries, in order; together they cover the stored string, except for
 /// dropped characters.
-fn check_map(text: &str, normalized: &Normalized) -> Result<(), TestCaseError> {
+pub(super) fn check_map(text: &str, normalized: &Normalized) -> Result<(), TestCaseError> {
     let boundaries: BTreeSet<usize> = GraphemeClusterSegmenter::new().segment_str(text).collect();
     let mut last = StoredRange {
         chars: 0..0,

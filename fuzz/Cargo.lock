@@ -18,6 +18,7 @@ name = "addrs-fuzz"
 version = "0.0.0"
 dependencies = [
  "addrs-core",
+ "icu_normalizer",
  "icu_segmenter",
  "libfuzzer-sys",
 ]

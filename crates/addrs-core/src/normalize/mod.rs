@@ -27,7 +27,15 @@
 //! A dropped character is in no such range, unless it is between two parts
 //! that are normalized together. The range of a longer piece of text covers
 //! the ones inside it: `strasse` maps to all of `stra\u{AD}ße`.
+//!
+//! # Forms for expansion
+//!
+//! [`Normalized::accent_free`], [`Normalized::ascii`] and
+//! [`Normalized::ascii_in`] write a text without accents or in plain ASCII.
+//! They keep the map. Unlike the match form they are for showing, so they
+//! start from the text itself, through [`Normalized::visible`].
 
+mod forms;
 #[cfg(test)]
 mod tests;
 
