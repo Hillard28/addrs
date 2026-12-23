@@ -49,6 +49,16 @@ const CYRILLIC_COUNTRIES: &[(&str, &str)] = &[
     ("UA", "uk"),
 ];
 
+/// The marks that transforms write between letters: `ʹ` and `ʺ` for the soft
+/// and the hard sign, `’` for the Bulgarian soft sign and in `shin’ichi`, and
+/// `·` where two letters could be read as one (`Sovet·skaya`, not a ц).
+const MARKS: [char; 4] = ['ʹ', 'ʺ', '’', '·'];
+
+/// What stands in for each of [`MARKS`] that the text itself has, while the
+/// others are removed: characters of the same general category that no
+/// transform writes.
+const STAND_INS: [char; 4] = ['ˀ', 'ˁ', '”', '‧'];
+
 /// Turns text in one script into Latin. It can be shared between threads and
 /// is cheap to copy.
 #[derive(Clone, Copy)]
@@ -155,6 +165,85 @@ impl fmt::Debug for Transform {
 /// ```
 pub fn transliterate(text: &str, language: Option<&str>, country: Option<&str>) -> Option<String> {
     transliterate_with(text, |script| route(script, language, country))
+}
+
+/// A text in Latin letters, in both spellings that people use.
+#[derive(Debug, Clone, PartialEq, Eq)]
+pub struct Latin {
+    /// What [`transliterate`] gives: `Bolʹshaya`, `Sovet·skaya`.
+    pub text: String,
+    /// The same without the marks that transliteration added between letters:
+    /// `Bolshaya`, `Sovetskaya`. `None` if it added none.
+    pub without_marks: Option<String>,
+}
+
+/// Transliterates `text` as [`transliterate`] does, and also gives the result
+/// without the marks that transliteration added: `ʹ` and `ʺ` for the soft and
+/// the hard sign, `’` and `·`. Hardly anyone types those. Marks that the text
+/// itself has stay, and so do accents.
+///
+/// ```
+/// use addrs_translit::transliterate_both;
+///
+/// let latin = transliterate_both("Большая, O’Connell", Some("ru"), None).unwrap();
+/// assert_eq!(latin.text, "Bolʹshaya, O’Connell");
+/// assert_eq!(latin.without_marks.as_deref(), Some("Bolshaya, O’Connell"));
+/// ```
+pub fn transliterate_both(
+    text: &str,
+    language: Option<&str>,
+    country: Option<&str>,
+) -> Option<Latin> {
+    transliterate_both_with(text, |script| route(script, language, country))
+}
+
+fn transliterate_both_with(
+    text: &str,
+    route: impl Fn(Script) -> Option<Transform>,
+) -> Option<Latin> {
+    let latin = transliterate_with(text, &route)?;
+    Some(Latin {
+        without_marks: without_added_marks(text, &latin, route),
+        text: latin,
+    })
+}
+
+/// `latin`, the transliterated `text`, without the marks that are not in
+/// `text`. `None` if there are none, or if they can't be told apart.
+fn without_added_marks(
+    text: &str,
+    latin: &str,
+    route: impl Fn(Script) -> Option<Transform>,
+) -> Option<String> {
+    if !latin.contains(MARKS) {
+        return None;
+    }
+    // NFC first: it makes a `ʹ` of U+0374, and a `·` of U+0387.
+    let text = ComposingNormalizerBorrowed::new_nfc().normalize(text);
+    let unmarked = if !text.contains(MARKS) {
+        latin.replace(MARKS, "")
+    } else {
+        if text.contains(STAND_INS) {
+            return None;
+        }
+        let replaced = transliterate_with(&swap(&text, MARKS, STAND_INS), route)?;
+        // A rule may treat a stand-in in another way than the mark.
+        if swap(&replaced, STAND_INS, MARKS) != latin {
+            return None;
+        }
+        swap(&replaced.replace(MARKS, ""), STAND_INS, MARKS)
+    };
+    let unmarked = to_nfc(unmarked);
+    (unmarked != latin && !unmarked.trim().is_empty()).then_some(unmarked)
+}
+
+/// Replaces each of `from` with the one at the same place in `to`.
+fn swap(text: &str, from: [char; 4], to: [char; 4]) -> String {
+    let swap = |c| match from.iter().position(|&other| other == c) {
+        Some(at) => to[at],
+        None => c,
+    };
+    text.chars().map(swap).collect()
 }
 
 fn transliterate_with(text: &str, route: impl Fn(Script) -> Option<Transform>) -> Option<String> {

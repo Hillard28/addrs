@@ -237,6 +237,57 @@ fn whole_texts() {
     assert_eq!(ja("ギンザ 12½").as_deref(), Some("ginza 12½"));
 }
 
+#[test]
+fn without_the_marks_that_were_added() {
+    let both = |text: &str, language| {
+        let latin = transliterate_both(text, Some(language), None).expect("has a form");
+        assert_eq!(
+            Some(&latin.text),
+            transliterate(text, Some(language), None).as_ref()
+        );
+        (latin.text, latin.without_marks)
+    };
+    for (text, language, marked, unmarked) in [
+        ("пл. Большая", "ru", "pl. Bolʹshaya", Some("pl. Bolshaya")),
+        ("подъезд 2", "ru", "podʺyezd 2", Some("podyezd 2")),
+        ("Советская", "ru", "Sovet·skaya", Some("Sovetskaya")),
+        ("Братська", "uk", "Brat·sʹka", Some("Bratska")),
+        ("Синьо", "bg", "Sin’o", Some("Sino")),
+        ("しんいち", "ja", "shin’ichi", Some("shinichi")),
+        // Accents are not such marks.
+        ("きょうと", "ja", "kyōto", None),
+        ("Москва", "ru", "Moskva", None),
+        // What the text itself has stays.
+        ("O'Connell, Москва", "ru", "O'Connell, Moskva", None),
+        ("O’Connell, Москва", "ru", "O’Connell, Moskva", None),
+        (
+            "O’Connell, Paral·lel 5ʹ 3ʺ, Большая",
+            "ru",
+            "O’Connell, Paral·lel 5ʹ 3ʺ, Bolʹshaya",
+            Some("O’Connell, Paral·lel 5ʹ 3ʺ, Bolshaya"),
+        ),
+        // U+0374 and U+0387 are these marks in NFC.
+        (
+            "5\u{374}\u{387} Казань",
+            "ru",
+            "5ʹ· Kazanʹ",
+            Some("5ʹ· Kazan"),
+        ),
+        // A stand-in in the text: the marks can't be told apart.
+        ("O’Connell ”, Казань", "ru", "O’Connell ”, Kazanʹ", None),
+        ("”, Казань", "ru", "”, Kazanʹ", Some("”, Kazan")),
+        // Nothing would be left.
+        ("ь", "ru", "ʹ", None),
+    ] {
+        assert_eq!(
+            both(text, language),
+            (marked.to_owned(), unmarked.map(str::to_owned)),
+            "{text}"
+        );
+    }
+    assert_eq!(transliterate_both("Main’s St", Some("ru"), None), None);
+}
+
 /// A letter that no rule covers would leave the text half transliterated.
 #[test]
 fn a_letter_left_over_means_no_form() {
