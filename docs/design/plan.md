@@ -25,7 +25,7 @@ The code ships as `MIT OR Apache-2.0`. Every training record carries its source 
 | Model packaging | Weights ship under the project license with an attribution file. Gazetteers and dictionaries ship as separate files, each under its source’s license; any gazetteer built from OSM ships under ODbL. |
 | What gets published | The pipeline code and a manifest of source versions, URLs and SHA-256 hashes, so anyone can rebuild. The OSM-derived training set is published under ODbL only if hosting it is practical. |
 | Attribution | The pipeline generates `ATTRIBUTION.md` from the source tags. The Rust API and the DuckDB extension expose it (`addrs_attribution()`). |
-| Before release | A lawyer or the OSMF Licensing Working Group confirms the model packaging, and that libpostal’s dictionaries may be used although most of them started from word counts over OSM names. |
+| Before release | A lawyer or the OSMF Licensing Working Group confirms the model packaging, and that libpostal’s dictionaries may be used although most of them started from word counts over OSM names and some lines name other sources (listed in the [dictionary spec](../spec/dictionaries.md#lines-left-out)). |
 
 Rules the code must enforce:
 

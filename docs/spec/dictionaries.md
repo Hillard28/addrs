@@ -526,6 +526,21 @@ What it holds at commit 25099c50, by the libpostal commit that added the text:
   words are ordinary vocabulary, not a copy of a list. The license review
   before release has to confirm this (see the
   [plan](../design/plan.md#licensing-and-data-provenance)).
+- **Also for the license review.** libpostal's history names other sources, or
+  hints at them. These lines are converted, and the review looks at each:
+  - `pl/street_types`: 8 lines from the Polish TERYT street register
+    (libpostal PR #334, 2ee412c9).
+  - `en/street_types`: 34 lines from New York State's address standard (PR #14,
+    21cf7245).
+  - `hi`, 6 files: 39 lines picked from a "Hindi ngrams list" (PR #617,
+    18b29866), probably libpostal's own word counts over OSM names.
+  - `en/street_types`: lines from a contributor's own database, not named (PR
+    #324, fd2b864b and c0b77010).
+  - `en`, 5 files: lines from a contributor's own scripts for Australian
+    addresses (PR #28, 5f3747e1).
+  - `el`: the lines from before 8d33b62d. That commit adds "more fleshed out"
+    lists after a "recent" update of the wiki page, so the earlier ones may
+    have drawn on the same page. The history does not say.
 
 The format:
 

@@ -44,6 +44,11 @@ Decision (full text in
   places (#121).
 - **The word-count dictionaries are kept.** The license review before release
   has to confirm this.
+- **Lines from other named sources are kept too**, and listed in the spec for
+  the same review: Polish street types from the TERYT register, English ones
+  from New York State's address standard, Hindi words from an n-gram list, and
+  English lines from two contributors' own data. So are the earlier Greek
+  lists, which may have drawn on the same wiki page.
 - **`configs/libpostal-exclusions.toml`** lists what is left out, and the
   converter reads it. It gives line numbers with a SHA-256 of the lines, not
   the text.
@@ -52,8 +57,8 @@ Decision (full text in
   and 20,599 phrases.
 
 Reason: a share-alike license cannot be replaced by libpostal's MIT license,
-the same argument as for the name lists. Russian, Ukrainian and Greek lose
-most of their place names; #122 writes our own. The dictionaries go into every
+the same argument as for the name lists. Russian, Ukrainian, Greek, Japanese
+and German lose entries; #122 writes our own. The dictionaries go into every
 profile, and `permissive` holds no OSM data, so a list made from OSM names
 cannot be in them. Word counts are different: they only showed which ordinary
 words to translate and sort by hand. Quoting the lines in the list was
