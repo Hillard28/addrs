@@ -1,0 +1,106 @@
+---
+source: crates/addrs-dict/tests/phrases.rs
+expression: out
+---
+# es
+Calle Mayor s/n
+    [Calle] tokens 0..1, characters 0..5
+        street_types: calle, canonical
+    [s/n] tokens 4..7, characters 12..15
+        no_number: sin número
+Calle Mayor S / N, 3
+    [Calle] tokens 0..1, characters 0..5
+        street_types: calle, canonical
+    [S / N] tokens 4..9, characters 12..17
+        no_number: sin número
+s/ n
+    [s/ n] tokens 0..4, characters 0..4
+        no_number: sin número
+s /n
+    [s /n] tokens 0..4, characters 0..4
+        no_number: sin número
+s/n.
+    [s/n.] tokens 0..4, characters 0..4
+        no_number: sin número
+C/ Ocho
+    [C/] tokens 0..2, characters 0..2
+        street_types: calle
+C / Ocho
+    [C /] tokens 0..3, characters 0..3
+        street_types: calle
+C/Ocho
+    [C/] tokens 0..2, characters 0..2
+        street_types: calle
+c/o Pérez
+C/D
+C/J. Costa
+    [C/] tokens 0..2, characters 0..2
+        street_types: calle
+C/J.M. Costa
+    [C/] tokens 0..2, characters 0..2
+        street_types: calle
+C/A Coruña
+C/ A Coruña
+    [C/] tokens 0..2, characters 0..2
+        street_types: calle
+c/s/n
+C\u{200b}/\u{200b}D
+
+# it
+c/o Rossi
+    [c/o] tokens 0..3, characters 0..3
+        post_office: presso
+c / o
+    [c / o] tokens 0..5, characters 0..5
+        post_office: presso
+C/D
+
+# en
+N/A
+    [N/A] tokens 0..3, characters 0..3
+        nulls: not applicable
+1/F
+    [/F] tokens 1..3, characters 1..3
+        level_types_numbered: floor
+1 / F
+    [/ F] tokens 2..5, characters 2..5
+        level_types_numbered: floor
+12/F Main St
+    [/F] tokens 1..3, characters 2..4
+        level_types_numbered: floor
+    [St] tokens 6..7, characters 10..12 ambiguous
+        personal_titles: saint
+        street_types: street, also literal
+N/W
+12 1/2
+a/f
+
+# de
+5/W
+    [/W] tokens 1..3, characters 1..3
+        unit_types_numbered: wohnung
+5//W
+    [//W] tokens 1..4, characters 1..4
+        unit_types_numbered: wohnung
+5 / / W
+    [/ / W] tokens 2..7, characters 2..7
+        unit_types_numbered: wohnung
+
+# ms
+L/Raya
+    [L/Raya] tokens 0..3, characters 0..6
+        street_types: lebuhraya
+L / Raya
+    [L / Raya] tokens 0..5, characters 0..8
+        street_types: lebuhraya
+
+# hu
+1/2 em
+    [1/2 em] tokens 0..5, characters 0..6
+        level_types_mezzanine: félemelet
+1 / 2 em
+    [1 / 2 em] tokens 0..7, characters 0..8
+        level_types_mezzanine: félemelet
+12 1/2 em
+    [1/2 em] tokens 2..5, characters 3..9
+        level_types_mezzanine: félemelet

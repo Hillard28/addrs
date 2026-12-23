@@ -1,0 +1,9 @@
+[meta]
+language = "hu"
+category = "level_types_mezzanine"
+sources = ["addrs"]
+license = "MIT OR Apache-2.0"
+
+[[entry]]
+canonical = "félemelet"
+variants = ["1/2 em"]

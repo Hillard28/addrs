@@ -77,6 +77,7 @@ fn render_tokens(inputs: &[&str]) -> String {
 fn match_form(text: &str) -> String {
     let nfkc = ComposingNormalizerBorrowed::new_nfkc();
     let visible: String = text.chars().filter(|&c| !is_ignored(c)).collect();
+    let visible = visible.replace(['\u{B4}', '\u{1FFD}'], "'");
     let folded = CaseMapper::new()
         .fold_string(&nfkc.normalize(&visible))
         .into_owned();
@@ -86,6 +87,11 @@ fn match_form(text: &str) -> String {
     }
     let mut out = String::new();
     for c in nfkc.normalize(&folded).chars() {
+        let c = match c {
+            '`' | 'ʹ' | 'ʻ' | 'ʼ' | 'ʽ' | 'ˈ' | '׳' | '‘' | '’' | '‛' | '′' => '\'',
+            '־' | '‐' => '-',
+            c => c,
+        };
         if !c.is_whitespace() {
             out.push(c);
         } else if !out.ends_with(' ') {
@@ -211,9 +217,63 @@ fn whitespace() {
         "é \u{A0}é",
         "  a  ",
         "é  ´",
+        "é  ¨",
         "\n\u{301}",
         "\u{2028}",
     ]));
+}
+
+/// The last lines are what stays: dashes, quotation marks and letters.
+#[test]
+fn apostrophes_and_hyphens() {
+    insta::assert_snapshot!(render(&[
+        "O`Connell O´Connell O\u{1FFD}Connell",
+        "Int‘l Int’l Int‛l Int′l Int＇l",
+        "skrynʹka Oʻahu Intʼl ʽ ˈ",
+        "L`É",
+        "רח׳ בן־יהודה",
+        "Nord‐Est Nord\u{2011}Est Nord－Est",
+        // What NFKC gives is replaced too.
+        "5″ ŉ \u{1FEF}",
+        "´\u{301}",
+        "12–14 a—b −5",
+        "‚x‘ ‹x› ꞌ ʾ ʿ",
+    ]));
+}
+
+/// U+0345 is a mark that case folding turns into a letter. The marks after it
+/// are still sorted with those before it.
+#[test]
+fn marks_after_one_that_folds_to_a_letter() {
+    let text = "\u{FC5E}\u{AD}\u{345}\u{1ADE}\u{FF9E}";
+    let normalized = normalize(text);
+    assert_eq!(normalized.text(), " \u{3099}\u{64C}\u{651}\u{1ADE}\u{3B9}");
+    assert_eq!(normalized.text(), match_form(text));
+    assert_eq!(normalize(normalized.text()).text(), normalized.text());
+    let stored = normalized.stored_range(0..normalized.text().len());
+    assert_eq!(stored.map(|stored| stored.chars), Some(0..5));
+}
+
+/// Of every code point: composed or not, the match form is the same, and
+/// normalizing it again changes nothing.
+#[test]
+fn every_code_point_is_stable() {
+    let nfc = ComposingNormalizerBorrowed::new_nfc();
+    for c in char::MIN..=char::MAX {
+        let mut buffer = [0; 4];
+        let text: &str = c.encode_utf8(&mut buffer);
+        let normalized = normalize(text);
+        assert_eq!(
+            normalize(&nfc.normalize(text)).text(),
+            normalized.text(),
+            "{c:?}"
+        );
+        assert_eq!(
+            normalize(normalized.text()).text(),
+            normalized.text(),
+            "{c:?}"
+        );
+    }
 }
 
 /// Clusters that are normalized together with the one before them.
@@ -363,6 +423,15 @@ fn tricky() -> impl Strategy<Value = String> {
         "\u{9C7}",
         "\u{9BE}",
         "´",
+        "\u{1FFD}",
+        "`",
+        "’",
+        "ʼ",
+        "″",
+        "׳",
+        "‐",
+        "־",
+        "–",
         " ",
         "  ",
         "\t",
@@ -535,6 +604,9 @@ fn match_form_hash() -> u64 {
         "12½",
         "ΟΔΟΣ",
         "e\u{AD}\u{301}",
+        "a\u{AD}\u{345}\u{301}\u{3099}",
+        "\u{FC5E}\u{AD}\u{345}\u{1ADE}\u{FF9E}",
+        "O´C`’‐",
     ] {
         hash.add(normalize(text).text());
     }
@@ -546,7 +618,11 @@ fn match_form_hash() -> u64 {
 /// add its hash to the list. Never change the hash of an existing version.
 #[test]
 fn match_form_changes_need_a_new_version() {
-    const HASHES: &[(u32, u64)] = &[(1, 0xa8c1_5a28_2c87_2d1d), (2, 0x0942_b053_41de_393d)];
+    const HASHES: &[(u32, u64)] = &[
+        (1, 0xa8c1_5a28_2c87_2d1d),
+        (2, 0x0942_b053_41de_393d),
+        (3, 0xcf71_d22d_090b_65bb),
+    ];
     let (version, expected) = *HASHES.last().expect("has version 1");
     assert_eq!(version, MATCH_FORM_VERSION, "add the new version's hash");
     let hash = match_form_hash();

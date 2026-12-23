@@ -10,10 +10,10 @@ use fst::raw::CompiledAddr;
 
 use super::{Lookup, Reading};
 
-/// How many ways to read the periods of one stretch of text are followed at
-/// the same time. Each period can double them, so there has to be a limit, but
-/// only ways that some phrase starts with count. The converted libpostal
-/// dictionaries need far fewer.
+/// How many ways to read the periods and slashes of one stretch of text are
+/// followed at the same time. Each one can double them, so there has to be a
+/// limit, but only ways that some phrase starts with count. The converted
+/// libpostal dictionaries need far fewer.
 const MAX_PATHS: usize = 8;
 
 /// Finds the phrases of `lookups` in a text, from left to right.
@@ -39,6 +39,16 @@ const MAX_PATHS: usize = 8;
 ///   `P.O.Box` is found as `p.o. box`.
 /// - A period right after the last word is part of what was found, so that
 ///   replacing the phrase leaves none behind.
+///
+/// # Slashes
+///
+/// - A space next to a slash does not count, whether the text or the phrase
+///   has it: `s/n`, `s / n` and `s/ n` are all found as `s / n`. It is never
+///   the end of what was found: in `C/ Ocho`, that is `C/`.
+/// - Single letters with only a slash between them are found all together or
+///   not at all: `c/o` is not `c/` and an `o`. If a period follows the last
+///   letter, it is an initial, and the rule does not apply: `C/J. Costa` has
+///   the phrase `C/`.
 ///
 /// Phrases that can be read in many of these ways at once are followed in at
 /// most eight. The way that is closest to the text is always one of them.
@@ -74,6 +84,7 @@ pub fn find_phrases<'a, D: AsRef<[u8]>, const N: usize>(
         lookups,
         text: Text { tokens, normalized },
         next: 0,
+        row: LetterRow::default(),
     }
 }
 
@@ -83,6 +94,8 @@ pub struct Phrases<'a, D, const N: usize> {
     text: Text<'a>,
     /// The token to go on from.
     next: usize,
+    /// The row of letters looked at last.
+    row: LetterRow,
 }
 
 impl<'a, D: AsRef<[u8]>, const N: usize> Iterator for Phrases<'a, D, N> {
@@ -92,9 +105,14 @@ impl<'a, D: AsRef<[u8]>, const N: usize> Iterator for Phrases<'a, D, N> {
         while self.next < self.text.tokens.len() {
             let start = self.next;
             self.next += 1;
+            if self.text.is_empty(start) || self.row.is_split_at(self.text, start) {
+                // A phrase starts at a visible token, and not between letters
+                // that belong together.
+                continue;
+            }
             let found = self
                 .lookups
-                .map(|lookup| longest(lookup, self.text, start).unwrap_or_default());
+                .map(|lookup| longest(lookup, self.text, start, &mut self.row).unwrap_or_default());
             let end = found.iter().map(|found| found.end).max().unwrap_or(0);
             // The files are one dictionary, so a phrase in one of them that
             // keeps the periods rules out those without them in all.
@@ -203,6 +221,51 @@ impl<'a> Text<'a> {
         Some((kind, self.normalized.get(index)?))
     }
 
+    /// Whether the token at `index` has nothing but dropped characters.
+    fn is_empty(&self, index: usize) -> bool {
+        self.normalized.get(index) == Some("")
+    }
+
+    /// The first token from `index` on that is not empty.
+    fn visible_from(&self, index: usize) -> Option<usize> {
+        (index..self.tokens.len()).find(|&at| !self.is_empty(at))
+    }
+
+    /// The last token before `index` that is not empty.
+    fn visible_before(&self, index: usize) -> Option<usize> {
+        (0..index).rev().find(|&at| !self.is_empty(at))
+    }
+
+    fn is_slash(&self, index: usize) -> bool {
+        self.normalized.get(index) == Some("/")
+    }
+
+    /// Whether the token at `index` is one letter. A Hangul syllable is not,
+    /// as in the tokenizer's initials.
+    fn is_letter(&self, index: usize) -> bool {
+        let Some((TokenKind::Word, text)) = self.get(index) else {
+            return false;
+        };
+        let mut chars = text.chars();
+        chars.next().is_some_and(|c| !matches!(c, '가'..='힣')) && chars.next().is_none()
+    }
+
+    /// Whether one of the two tokens is a single letter and the other a slash.
+    fn is_letter_and_slash(&self, first: usize, second: usize) -> bool {
+        (self.is_letter(first) && self.is_slash(second))
+            || (self.is_slash(first) && self.is_letter(second))
+    }
+
+    /// Whether whitespace at `index` has a slash after it.
+    fn is_before_slash(&self, index: usize) -> bool {
+        (index..self.tokens.len())
+            .find(|&at| {
+                !self.is_empty(at)
+                    && self.tokens.get(at).map(|token| token.kind) != Some(TokenKind::Whitespace)
+            })
+            .is_some_and(|at| self.is_slash(at))
+    }
+
     fn stored(&self, tokens: Range<usize>) -> Option<StoredRange> {
         let covered = self.tokens.get(tokens)?;
         let (first, last) = (covered.first()?, covered.last()?);
@@ -210,6 +273,64 @@ impl<'a> Text<'a> {
             chars: first.chars.start..last.chars.end,
             bytes: first.bytes.start..last.bytes.end,
         })
+    }
+}
+
+/// Single letters and slashes that take turns, with nothing visible between
+/// them: `s/n`, `d/b/a`.
+#[derive(Default)]
+struct LetterRow {
+    /// All of them, with a slash before the first letter or after the last.
+    tokens: Range<usize>,
+    /// From the first letter to the last, if they belong together. Empty if
+    /// there is only one, or if a period makes the last one an initial.
+    together: Range<usize>,
+}
+
+impl LetterRow {
+    /// Whether the tokens before `index` and from `index` on are letters and
+    /// slashes that belong together, so that no phrase starts or ends there.
+    ///
+    /// Reads another row if `index` is not inside this one. Keeping the last
+    /// one means that a long row is not read again at each of its tokens.
+    fn is_split_at(&mut self, text: Text<'_>, index: usize) -> bool {
+        let is_inside = |range: &Range<usize>| range.start < index && index < range.end;
+        if !is_inside(&self.tokens) {
+            let (before, after) = (text.visible_before(index), text.visible_from(index));
+            match (before, after) {
+                (Some(before), Some(after)) if text.is_letter_and_slash(before, after) => {
+                    *self = Self::around(text, before);
+                }
+                _ => return false,
+            }
+        }
+        is_inside(&self.together)
+    }
+
+    /// The row that the token at `index` is in.
+    fn around(text: Text<'_>, index: usize) -> Self {
+        let (mut first, mut last) = (index, index);
+        while let Some(before) = text.visible_before(first)
+            && text.is_letter_and_slash(before, first)
+        {
+            first = before;
+        }
+        while let Some(after) = text.visible_from(last + 1)
+            && text.is_letter_and_slash(last, after)
+        {
+            last = after;
+        }
+        let tokens = first..last + 1;
+        if text.is_slash(first) {
+            first = text.visible_from(first + 1).unwrap_or(first);
+        }
+        if text.is_slash(last) {
+            last = text.visible_before(last).unwrap_or(last);
+        }
+        let next = text.visible_from(last + 1);
+        let is_initial = next.is_some_and(|at| text.normalized.get(at) == Some("."));
+        let together = if is_initial { 0..0 } else { first..last + 1 };
+        Self { tokens, together }
     }
 }
 
@@ -246,6 +367,7 @@ enum Before {
     Number,
     /// Any text that ends with a period.
     Period,
+    Slash,
     Whitespace,
     Other,
 }
@@ -254,6 +376,7 @@ impl Before {
     fn of(kind: TokenKind, text: &str) -> Self {
         match kind {
             _ if text.ends_with('.') => Before::Period,
+            _ if text == "/" => Before::Slash,
             TokenKind::Word | TokenKind::Alphanumeric => Before::Word,
             TokenKind::Number => Before::Number,
             TokenKind::Whitespace => Before::Whitespace,
@@ -263,7 +386,12 @@ impl Before {
 }
 
 /// The longest phrase of `lookup` that starts at the token at `start`.
-fn longest<D: AsRef<[u8]>>(lookup: &Lookup<D>, text: Text<'_>, start: usize) -> Option<Found> {
+fn longest<D: AsRef<[u8]>>(
+    lookup: &Lookup<D>,
+    text: Text<'_>,
+    start: usize,
+    row: &mut LetterRow,
+) -> Option<Found> {
     let mut paths = Paths::from_root(lookup);
     let mut before = Before::Start;
     let mut found = None;
@@ -272,10 +400,6 @@ fn longest<D: AsRef<[u8]>>(lookup: &Lookup<D>, text: Text<'_>, start: usize) -> 
             break;
         };
         if token.is_empty() {
-            if before == Before::Start {
-                // The phrase starts at its first visible token.
-                break;
-            }
             continue;
         }
         match (before, kind) {
@@ -283,10 +407,17 @@ fn longest<D: AsRef<[u8]>>(lookup: &Lookup<D>, text: Text<'_>, start: usize) -> 
             (Before::Number, TokenKind::Number) => break,
             // Only a dropped character is between the two.
             (Before::Whitespace, TokenKind::Whitespace) => continue,
-            (Before::Period, kind) if kind != TokenKind::Whitespace => paths.allow_space(lookup),
+            (Before::Start | Before::Whitespace, _) | (_, TokenKind::Whitespace) => {}
+            (Before::Period | Before::Slash, _) => paths.allow_space(lookup),
+            _ if token == "/" => paths.allow_space(lookup),
             _ => {}
         }
-        if token == "." && before == Before::Word {
+        if kind == TokenKind::Whitespace
+            && before != Before::Start
+            && (before == Before::Slash || text.is_before_slash(at))
+        {
+            paths.step_or_stay(lookup, b' ');
+        } else if token == "." && before == Before::Word {
             paths.step_or_stay(lookup, b'.');
         } else if kind == TokenKind::Word && token.contains('.') {
             paths.walk_initials(lookup, token);
@@ -295,6 +426,11 @@ fn longest<D: AsRef<[u8]>>(lookup: &Lookup<D>, text: Text<'_>, start: usize) -> 
         }
         if paths.is_empty() {
             break;
+        }
+        before = Before::of(kind, token);
+        // A space that was left out next to a slash is not part of a phrase.
+        if before == Before::Whitespace || row.is_split_at(text, at + 1) {
+            continue;
         }
         for is_joined in [false, true] {
             if let Some(keys) = paths.keys(lookup, is_joined) {
@@ -306,7 +442,6 @@ fn longest<D: AsRef<[u8]>>(lookup: &Lookup<D>, text: Text<'_>, start: usize) -> 
                 break;
             }
         }
-        before = Before::of(kind, token);
     }
     found
 }

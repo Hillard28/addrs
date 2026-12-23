@@ -33,19 +33,39 @@ code and never listed in a dictionary.
   None is part of a spelling. ZERO WIDTH NON-JOINER (U+200C) and ZERO WIDTH
   JOINER (U+200D) are not in this list: Persian and several Indic scripts are
   spelled with them.
-- **Match form:** what lookups compare. The stored text with every
-  [invisible character](#terms) dropped, then NFKC applied,
-  then full case folding (Unicode `CaseFolding.txt`, statuses C and F),
-  then every U+0307 COMBINING DOT ABOVE directly after `i` or `ı` dropped
-  and `ı` turned into `i`, then NFKC again, then every run of
-  `White_Space` characters replaced by one U+0020 SPACE. This is the plan's
-  matching normalization, built in `addrs-core`, so a dictionary phrase and
-  the address text it should match get the same match form. Example:
-  `Straße`, `straße` and `strasse` all have the match form `strasse`; `№`
-  has `no`. `İ`, `I`, `i` and `ı` count as one letter in every language, so
-  `SOKAĞI` and `sokağı` both have `sokaği`. The match form is for comparing
-  only: it is not always a real spelling, so it is never used as a way to
-  write the phrase.
+- **Match form:** what lookups compare. It is made from the stored text in
+  these steps, in this order:
+  1. Every [invisible character](#terms) is dropped.
+  2. U+00B4 ACUTE ACCENT and U+1FFD GREEK OXIA, its canonical equivalent,
+     become `'`. This has to come before NFKC, which would make a space and
+     a combining accent of them.
+  3. NFKC.
+  4. Full case folding (Unicode `CaseFolding.txt`, statuses C and F).
+  5. Every U+0307 COMBINING DOT ABOVE directly after `i` or `ı` is dropped,
+     and `ı` becomes `i`.
+  6. NFKC again.
+  7. Every [apostrophe](#terms) becomes `'`, and every [hyphen](#terms)
+     becomes `-`. This has to come after NFKC, which gives some of
+     them: `ŉ` gives `ʼn`, `″` gives `′′`, U+2011 gives U+2010 and U+1FEF
+     gives a backtick.
+  8. Every run of `White_Space` characters becomes one U+0020 SPACE.
+
+  This is the plan's matching normalization, built in `addrs-core`, so a
+  dictionary phrase and the address text it should match get the same match
+  form. Example: `Straße`, `straße` and `strasse` all have the match form
+  `strasse`; `№` has `no`; `Int’l` has `int'l`. `İ`, `I`, `i` and `ı` count as
+  one letter in every language, so `SOKAĞI` and `sokağı` both have `sokaği`.
+  The match form is for comparing only: it is not always a real spelling, so
+  it is never used as a way to write the phrase.
+- **Apostrophes:** the characters that are typed for `'` or look like it:
+  the backtick, U+02B9 `ʹ`, U+02BB `ʻ`, U+02BC `ʼ`, U+02BD `ʽ`, U+02C8 `ˈ`,
+  U+05F3 (the Hebrew geresh), U+2018 `‘`, U+2019 `’`, U+201B `‛` and
+  U+2032 `′`, besides the two in step 2 of the match form. Not among them:
+  the quotation marks `‚`, `‹` and `›`, and `ꞌ`, `ʾ` and `ʿ`, which are
+  letters.
+- **Hyphens:** U+2010 HYPHEN and U+05BE (the Hebrew maqaf). NFKC makes U+2010
+  of U+2011 NON-BREAKING HYPHEN. Dashes (`–`, `—`) and the minus sign are not
+  hyphens, neither here nor in the tokenizer.
 - **Match form version:** a whole number for the rules and Unicode data the
   match form is made with, kept in `addrs-core` beside `normalize`
   (`MATCH_FORM_VERSION`). It is raised whenever the match form of any text
@@ -369,7 +389,7 @@ keys = 4321
 inputs_sha256 = "…64 lowercase hexadecimal characters…"
 built_by = "addrs-dict 0.1.0"
 body_version = 1
-match_form_version = 2
+match_form_version = 3
 
 [[source]]
 name = "libpostal"
@@ -483,6 +503,19 @@ is tokenized, and each token is normalized on its own
 - **Leaving out a space.** After a period in the text, a space in the phrase
   may be missing in the text: `P.O.Box` matches `p.o. box`, and `z.B.`
   matches `z. b.`.
+- **Spaces next to a slash** do not count, whether the text or the phrase has
+  them: `s/n`, `s / n` and `s/ n` match `s / n`, and `L / Raya` matches
+  `l/raya`. What was found never ends with such a space: in `C/ Ocho`, the
+  phrase `c /` is `C/`. A slash here is a token of its own, not the one in the
+  fraction of `12 1/2`.
+- **Single letters joined by slashes** (`s/n`, `c/o`, `d/b/a`), with nothing
+  but one slash between each two, are found all together or not at all, like
+  initials: no phrase starts or ends between them. So Spanish `c/o` is not
+  `c/` (calle) and an `o`. This does not apply when a period follows the last
+  letter, which is an initial then: `C/J. Costa` matches `c /`. `s/n.` is still
+  found whole, as the longest phrase. A letter here is a token whose match form
+  is one character, and not a Hangul syllable. A digit is not a letter: `1/F`
+  matches `/ f`.
 - **A period right after the last word** belongs to what was found, whether
   or not the phrase has one. Replacing `St.` or `P.O.` leaves no period
   behind.
@@ -494,13 +527,17 @@ have more than one canonical form, by match form. That includes two entries
 that differ only in the period (`p.o` and `p.o.`), which the
 [ambiguity checks](#ambiguity) do not compare.
 
-**Limits.** At most 8 ways to read the periods are followed at a time, in each
-lookup file, and the one closest to the text is always among them. The
+**Limits.** At most 8 ways to read the periods and slashes are followed at a
+time, in each lookup file, and the one closest to the text is always among them. The
 converted dictionaries need 4. A period or space that is in the text but not
 in the phrase matches only as above, and one that is in the phrase but not in
-the text never does, except for a space after a period: `PO Box` does not
-match `p.o. box`, and neither `N W` nor `N. W.` matches `nw`. Such spellings
-need a variant.
+the text never does, except for a space after a period or next to a slash:
+`PO Box` does not match `p.o. box`, and neither `N W` nor `N. W.` matches `nw`.
+Such spellings need a variant.
+
+Single letters joined by slashes that no phrase has as a whole give nothing,
+although each may mean something: `N/W` is neither "north" and "west" nor
+"northwest", and `C/A Coruña` is not a "calle". `C/ A Coruña` is.
 
 ### Parquet export: `dictionaries.zstd.parquet`
 

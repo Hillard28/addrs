@@ -1,0 +1,37 @@
+---
+source: crates/addrs-dict/tests/phrases.rs
+expression: out
+---
+# en
+Int’l
+    [Int’l] tokens 0..1, characters 0..5
+        synonyms: international
+Intʼl
+    [Intʼl] tokens 0..1, characters 0..5
+        synonyms: international
+Int`l
+    [Int`l] tokens 0..3, characters 0..5
+        synonyms: international
+Int´l
+    [Int´l] tokens 0..3, characters 0..5
+        synonyms: international
+
+# fr
+presqu’île
+    [presqu’île] tokens 0..1, characters 0..10
+        street_types: presqu'île, canonical
+Rond‐Point
+    [Rond‐Point] tokens 0..3, characters 0..10
+        street_types: rond-point, canonical
+rd‑pt
+    [rd‑pt] tokens 0..3, characters 0..5
+        street_types: rond-point
+rd–pt
+
+# he
+רח׳ הרצל
+    [רח׳] tokens 0..1, characters 0..3
+        street_types: רחוב
+רח’ הרצל
+    [רח’] tokens 0..2, characters 0..3
+        street_types: רחוב

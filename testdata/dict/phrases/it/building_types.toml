@@ -1,0 +1,9 @@
+[meta]
+language = "it"
+category = "building_types"
+sources = ["addrs"]
+license = "MIT OR Apache-2.0"
+
+[[entry]]
+canonical = "casa"
+variants = ["c"]

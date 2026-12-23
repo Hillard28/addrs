@@ -1,0 +1,9 @@
+[meta]
+language = "de"
+category = "unit_types_numbered"
+sources = ["addrs"]
+license = "MIT OR Apache-2.0"
+
+[[entry]]
+canonical = "wohnung"
+variants = ["whg", "/ w", "/ / w"]

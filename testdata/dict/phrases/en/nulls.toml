@@ -1,0 +1,9 @@
+[meta]
+language = "en"
+category = "nulls"
+sources = ["addrs"]
+license = "MIT OR Apache-2.0"
+
+[[entry]]
+canonical = "not applicable"
+variants = ["n / a"]

@@ -169,6 +169,23 @@ fn ascii_punctuation() {
     ));
 }
 
+/// Both forms agree on what an apostrophe and a hyphen is. The ASCII form
+/// leaves the backtick, which is ASCII, and Hebrew punctuation.
+#[test]
+fn ascii_has_the_apostrophes_and_hyphens_of_the_match_form() {
+    let mut left = Vec::new();
+    for c in char::MIN..=char::MAX {
+        let mut buffer = [0; 4];
+        let text: &str = c.encode_utf8(&mut buffer);
+        let normalized = crate::normalize(text);
+        if matches!(normalized.text(), "'" | "-") && ascii(text) != normalized.text() {
+            left.push(c);
+        }
+    }
+    // U+1FEF and U+FF40 are written as the backtick.
+    assert_eq!(left, ['`', '\u{5BE}', '\u{5F3}', '\u{1FEF}', '\u{FF40}']);
+}
+
 #[test]
 fn ascii_leaves_other_scripts() {
     for text in ["Οδός Αθηνάς", "посёлок й", "東京都", "강남대로", "רחוב"]

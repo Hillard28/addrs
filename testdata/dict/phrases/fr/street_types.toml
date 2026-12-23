@@ -1,0 +1,12 @@
+[meta]
+language = "fr"
+category = "street_types"
+sources = ["addrs"]
+license = "MIT OR Apache-2.0"
+
+[[entry]]
+canonical = "presqu'île"
+
+[[entry]]
+canonical = "rond-point"
+variants = ["rd-pt"]

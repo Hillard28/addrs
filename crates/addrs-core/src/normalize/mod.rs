@@ -2,9 +2,11 @@
 //!
 //! [`normalize`] gives the match form of the dictionary schema
 //! (`docs/spec/dictionaries.md`, "Terms"): [invisible characters](is_ignored)
-//! dropped, NFKC, full case folding, `İ`, `I`, `i` and `ı` all written as `i`,
-//! NFKC again, then every run of whitespace replaced by one space. `Straße`
-//! and `STRASSE` both become `strasse`, `１２` becomes `12`, `№` becomes `no`.
+//! dropped, `´` written as `'`, NFKC, full case folding, `İ`, `I`, `i` and `ı`
+//! all written as `i`, NFKC again, apostrophes (`’`, `ʼ`) written as `'` and
+//! hyphens (U+2010) as `-`, then every run of whitespace replaced by
+//! one space. `Straße` and `STRASSE` both become `strasse`, `１２` becomes
+//! `12`, `№` becomes `no`, `Int’l` becomes `int'l`.
 //!
 //! The four letters are one in every language, because Turkish and
 //! Azerbaijani capitals are typed both as `CADDESİ` and as `CADDESI`. So the
@@ -58,7 +60,7 @@ use crate::tokenize::{Token, TokenKind};
 /// ICU4X upgrade. A lookup file with another version is refused; without
 /// that, some of its phrases would silently never be found. The test
 /// `match_form_changes_need_a_new_version` fails until this is done.
-pub const MATCH_FORM_VERSION: u32 = 2;
+pub const MATCH_FORM_VERSION: u32 = 3;
 
 const FRACTION_SLASH: char = '\u{2044}';
 const DOTLESS_I: char = 'ı';
@@ -84,6 +86,49 @@ pub fn is_ignored(c: char) -> bool {
             | '\u{2066}'..='\u{2069}'
             | '\u{FEFF}'
     )
+}
+
+/// The acute accent as a character of its own, which is typed for an
+/// apostrophe (`O´Connell`), and GREEK OXIA, its canonical equivalent. NFKC
+/// makes a space and a combining accent of them, so they are replaced before
+/// it.
+fn is_acute(c: char) -> bool {
+    matches!(c, '\u{B4}' | '\u{1FFD}')
+}
+
+/// What [`normalize`] writes as `'`, besides [`is_acute`]: the characters
+/// that are typed for an apostrophe or look like one, the Hebrew geresh
+/// included. They are replaced after NFKC, which gives some of them: U+02BC
+/// from `ŉ`, two U+2032 from `″`.
+///
+/// Not among them: the quotation marks `‚ ‹ ›`, and `ꞌ ʾ ʿ`, which are letters.
+///
+/// The plain-ASCII form has to write each of them as `'` too, except the
+/// backtick, which is ASCII, and the geresh, which is Hebrew.
+fn is_apostrophe(c: char) -> bool {
+    matches!(
+        c,
+        '`' | '\u{2B9}'
+            | '\u{2BB}'
+            | '\u{2BC}'
+            | '\u{2BD}'
+            | '\u{2C8}'
+            | '\u{5F3}'
+            | '\u{2018}'
+            | '\u{2019}'
+            | '\u{201B}'
+            | '\u{2032}'
+    )
+}
+
+/// What [`normalize`] writes as `-`: U+2010 HYPHEN, which NFKC also makes of
+/// U+2011, and the Hebrew maqaf. Dashes and the minus sign stay, as they are
+/// not hyphens to the tokenizer either.
+///
+/// The plain-ASCII form has to write each of them as `-` too, except the
+/// maqaf, which is Hebrew.
+fn is_hyphen(c: char) -> bool {
+    matches!(c, '\u{5BE}' | '\u{2010}')
 }
 
 /// A range of the stored string, in code points and in bytes. Both are
@@ -255,16 +300,19 @@ pub fn normalize_tokens(text: &str, tokens: &[Token]) -> NormalizedTokens {
     out
 }
 
-/// Drops invisible characters, then NFKC, then full case folding, then one
-/// letter for the dotted and dotless i, then NFKC again.
+/// Drops invisible characters and replaces the acute accent, then NFKC, then
+/// full case folding, then one letter for the dotted and dotless i, then NFKC
+/// again, then one apostrophe and one hyphen.
 fn fold(text: &str) -> String {
     let nfkc = ComposingNormalizerBorrowed::new_nfkc();
     // First, so that what is on either side of one composes.
-    let visible = if text.contains(is_ignored) {
-        Cow::Owned(text.replace(is_ignored, ""))
-    } else {
-        Cow::Borrowed(text)
-    };
+    let mut visible = Cow::Borrowed(text);
+    if visible.contains(is_ignored) {
+        visible = Cow::Owned(visible.replace(is_ignored, ""));
+    }
+    if visible.contains(is_acute) {
+        visible = Cow::Owned(visible.replace(is_acute, "'"));
+    }
     let folded = CaseMapper::new()
         .fold_string(&nfkc.normalize(&visible))
         .into_owned();
@@ -273,11 +321,20 @@ fn fold(text: &str) -> String {
     } else {
         folded
     };
-    if nfkc.is_normalized(&folded) {
+    let mut folded = if nfkc.is_normalized(&folded) {
         folded
     } else {
         nfkc.normalize(&folded).into_owned()
+    };
+    // Last, since NFKC gives some of them. Nothing composes with `'` or `-`,
+    // so the result stays in NFKC.
+    if folded.contains(is_apostrophe) {
+        folded = folded.replace(is_apostrophe, "'");
     }
+    if folded.contains(is_hyphen) {
+        folded = folded.replace(is_hyphen, "-");
+    }
+    folded
 }
 
 /// Drops every dot above directly after `i` or `ı`, and turns `ı` into `i`.
@@ -345,8 +402,8 @@ impl<'a> Appender<'a> {
     }
 
     /// The fast path. ASCII is already in NFKC, folding it is lowercasing
-    /// it, and its only cluster of two characters is a line break, which is
-    /// whitespace.
+    /// it, the backtick is its only other apostrophe, and its only cluster of
+    /// two characters is a line break, which is whitespace.
     fn append_ascii(mut self, text: &str) {
         let mut rest = text;
         while !rest.is_empty() {
@@ -354,7 +411,11 @@ impl<'a> Appender<'a> {
             let (bytewise, after) = rest.split_at(run);
             if !bytewise.is_empty() {
                 let start = self.out.text.len();
-                self.out.text.push_str(bytewise);
+                if bytewise.contains('`') {
+                    self.out.text.push_str(&bytewise.replace('`', "'"));
+                } else {
+                    self.out.text.push_str(bytewise);
+                }
                 if let Some(added) = self.out.text.get_mut(start..) {
                     added.make_ascii_lowercase();
                 }
@@ -390,11 +451,15 @@ impl<'a> Appender<'a> {
             let (first, last) = (folded.chars().next(), folded.chars().next_back());
             // A cluster is normalized together with the one before it if it
             // starts with a mark, or with a character that composes with
-            // the end of the one before it.
+            // the end of the one before it. The mark U+0345 is folded to a
+            // letter, but NFKC has sorted it among the other marks by then.
             let composed = group
                 .as_ref()
                 .and_then(|group| composition.compose(group.last?, first?));
-            let is_mark = first.is_some_and(|c| ccc.get_u8(c) != 0);
+            let is_mark = [first, cluster.chars().next()]
+                .into_iter()
+                .flatten()
+                .any(|c| ccc.get_u8(c) != 0);
             match &mut group {
                 Some(group) if is_mark || composed.is_some() => {
                     group.text = text.get(group.start..end).unwrap_or(group.text);

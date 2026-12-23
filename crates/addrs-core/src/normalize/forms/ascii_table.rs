@@ -131,10 +131,11 @@ pub(super) fn ascii(c: char) -> Option<&'static str> {
         'Ᶎ' => "Z",
 
         // Quotation marks, apostrophes and hyphens. Our own: „ « » are " and
-        // ‚ ‹ › are ', where CLDR has ,, << >> , < and >. The apostrophes and
-        // hyphens must agree with the match form of `normalize`.
+        // ‚ ‹ › are ', where CLDR has ,, << >> , < and >, and ´ is ', which CLDR
+        // leaves as it is. What the match form of `normalize` writes as ' or -
+        // must be here too, except the Hebrew geresh and maqaf.
         '\u{2BA}' | '“' | '”' | '„' | '\u{201F}' | '\u{2033}' | '«' | '»' => "\"",
-        '\u{2B9}' | '\u{2BB}' | '\u{2BC}' | '\u{2BD}' | '\u{2C8}' | '\u{2018}' | '\u{2019}' | '\u{201A}' | '\u{201B}' | '\u{2032}' | '\u{2039}' | '\u{203A}' => "'",
+        '\u{B4}' | '\u{2B9}' | '\u{2BB}' | '\u{2BC}' | '\u{2BD}' | '\u{2C8}' | '\u{2018}' | '\u{2019}' | '\u{201A}' | '\u{201B}' | '\u{2032}' | '\u{2039}' | '\u{203A}' => "'",
         '\u{2D7}' | '\u{2010}' | '\u{2012}' | '\u{2013}' | '\u{2014}' | '\u{2015}' | '\u{2212}' => "-",
 
         // Other punctuation and symbols.
