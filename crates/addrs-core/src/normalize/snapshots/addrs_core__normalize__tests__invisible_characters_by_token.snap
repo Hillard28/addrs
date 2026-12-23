@@ -1,0 +1,12 @@
+---
+source: crates/addrs-core/src/normalize/tests.rs
+expression: "render_tokens(&[\"Haupt\\u{AD}straße 5\", \"רחוב \\u{200F}הרצל\",\n\"Main\\u{200B}St\", \"\\u{FEFF}\",])"
+---
+Haupt\u{ad}straße 5
+    [hauptstrasse] [ ] [5]
+רחוב \u{200f}הרצל
+    [רחוב] [ ] [] [הרצל]
+Main\u{200b}St
+    [main] [] [st]
+\u{feff}
+    []

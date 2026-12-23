@@ -6,4 +6,4 @@ license = "MIT OR Apache-2.0"
 
 [[entry]]
 canonical = "near"
-variants = ["ne\u200Bar", "near\uFEFF"]
+variants = ["ne\u200Bar", "near\uFEFF", "ne\u00ADar", "\u200Fnear", "near\u2069"]

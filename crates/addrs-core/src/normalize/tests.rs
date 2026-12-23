@@ -76,8 +76,9 @@ fn render_tokens(inputs: &[&str]) -> String {
 /// The match form as the dictionary schema defines it, on the whole string.
 fn match_form(text: &str) -> String {
     let nfkc = ComposingNormalizerBorrowed::new_nfkc();
+    let visible: String = text.chars().filter(|&c| !is_ignored(c)).collect();
     let folded = CaseMapper::new()
-        .fold_string(&nfkc.normalize(text))
+        .fold_string(&nfkc.normalize(&visible))
         .into_owned();
     let mut folded = folded.replace('ı', "i");
     while folded.contains("i\u{307}") {
@@ -160,16 +161,43 @@ fn dotted_and_dotless_i() {
     }
 }
 
-/// Kept as they are, so these words don't match the plain ones.
+/// Dropped, except the zero width non-joiner and joiner, and the variation
+/// selector, which belongs to the character before it.
 #[test]
 fn invisible_characters() {
     insta::assert_snapshot!(render(&[
         "Haupt\u{AD}straße",
         "\u{200F}רחוב",
+        "רחוב\u{200F} \u{200E}הרצל",
         "Main\u{200B}St",
         "\u{FEFF}Main",
+        "\u{202B}שד\u{202C}\u{2066}5\u{2069}",
+        "\u{61C}\u{2060}",
+        // What is on either side of one is normalized together.
+        "e\u{AD}\u{301}",
+        "ㄱ\u{200B}ㅏ",
+        "é \u{200F} é",
+        "خیابان\u{200C}ها",
+        "क्\u{200D}ष",
         "葛\u{E0100}城市",
     ]));
+}
+
+#[test]
+fn invisible_characters_by_token() {
+    insta::assert_snapshot!(render_tokens(&[
+        "Haupt\u{AD}straße 5",
+        "רחוב \u{200F}הרצל",
+        "Main\u{200B}St",
+        "\u{FEFF}",
+    ]));
+    let text = "a \u{200F}b";
+    let normalized = normalize_tokens(text, &tokenize(text));
+    assert_eq!(normalized.get(2), Some(""));
+    assert_eq!(normalized.range(2), Some(2..2));
+    assert_eq!(normalized.normalized().stored_range(2..2), None);
+    let after = normalized.normalized().stored_range(2..3);
+    assert_eq!(after.map(|stored| stored.chars), Some(3..4));
 }
 
 #[test]
@@ -253,6 +281,15 @@ fn stored_ranges() {
     assert_eq!(bytes(1..2), Some(1..2));
     assert_eq!(bytes(2..3), Some(2..4));
     assert_eq!(bytes(3..4), Some(4..5));
+
+    // A dropped character is in the range of what is around it, but not in
+    // that of either side.
+    let normalized = normalize("\u{200F}a\u{AD}ß\u{200F}");
+    assert_eq!(normalized.text(), "ass");
+    let chars = |range| normalized.stored_range(range).map(|stored| stored.chars);
+    assert_eq!(chars(0..1), Some(1..2));
+    assert_eq!(chars(1..3), Some(3..4));
+    assert_eq!(chars(0..3), Some(1..4));
 }
 
 #[test]
@@ -336,6 +373,8 @@ fn tricky() -> impl Strategy<Value = String> {
         "\u{3000}",
         "\u{2028}",
         "\u{AD}",
+        "\u{200B}",
+        "\u{200C}",
         "\u{200D}",
         "\u{200F}",
         "\u{600}",
@@ -360,7 +399,8 @@ fn any_text() -> impl Strategy<Value = String> {
 }
 
 /// Each normalized character maps to a stored range on grapheme cluster
-/// boundaries, in order; together they cover the stored string.
+/// boundaries, in order; together they cover the stored string, except for
+/// dropped characters.
 fn check_map(text: &str, normalized: &Normalized) -> Result<(), TestCaseError> {
     let boundaries: BTreeSet<usize> = GraphemeClusterSegmenter::new().segment_str(text).collect();
     let mut last = StoredRange {
@@ -368,8 +408,10 @@ fn check_map(text: &str, normalized: &Normalized) -> Result<(), TestCaseError> {
         bytes: 0..0,
     };
     for (_, stored) in mapped(normalized) {
-        prop_assert_eq!(stored.chars.start, last.chars.end);
-        prop_assert_eq!(stored.bytes.start, last.bytes.end);
+        let gap = text.get(last.bytes.end..stored.bytes.start);
+        let gap = gap.expect("ranges are in order");
+        prop_assert!(gap.chars().all(is_ignored), "{gap:?} is not mapped");
+        prop_assert_eq!(stored.chars.start, last.chars.end + gap.chars().count());
         prop_assert!(boundaries.contains(&stored.bytes.start));
         prop_assert!(boundaries.contains(&stored.bytes.end));
         let part = text.get(stored.bytes.clone()).expect("is in the text");
@@ -377,7 +419,8 @@ fn check_map(text: &str, normalized: &Normalized) -> Result<(), TestCaseError> {
         prop_assert!(!part.is_empty());
         last = stored;
     }
-    prop_assert_eq!(last.bytes.end, text.len());
+    let rest = text.get(last.bytes.end..).expect("is in the text");
+    prop_assert!(rest.chars().all(is_ignored), "{rest:?} is not mapped");
     Ok(())
 }
 
@@ -427,14 +470,20 @@ proptest! {
             } else {
                 alone.text().to_owned()
             };
-            prop_assert!(!expected.is_empty());
             prop_assert_eq!(normalized.get(index), Some(expected.as_str()));
             let stored = normalized
                 .range(index)
-                .and_then(|range| normalized.normalized().stored_range(range))
-                .expect("is mapped");
-            prop_assert_eq!(&stored.chars, &token.chars);
-            prop_assert_eq!(&stored.bytes, &token.bytes);
+                .and_then(|range| normalized.normalized().stored_range(range));
+            // The token without the dropped characters at its ends.
+            let stored_text = token.text(&text).expect("is in the text");
+            let visible = stored_text.trim_matches(is_ignored);
+            prop_assert_eq!(visible.is_empty(), stored.is_none());
+            prop_assert_eq!(visible.is_empty(), expected.is_empty());
+            if let Some(stored) = stored {
+                prop_assert_eq!(text.get(stored.bytes.clone()), Some(visible));
+                let before = stored_text.len() - stored_text.trim_start_matches(is_ignored).len();
+                prop_assert_eq!(stored.bytes.start, token.bytes.start + before);
+            }
         }
     }
 }
@@ -485,6 +534,7 @@ fn match_form_hash() -> u64 {
         " a ",
         "12½",
         "ΟΔΟΣ",
+        "e\u{AD}\u{301}",
     ] {
         hash.add(normalize(text).text());
     }
@@ -496,7 +546,7 @@ fn match_form_hash() -> u64 {
 /// add its hash to the list. Never change the hash of an existing version.
 #[test]
 fn match_form_changes_need_a_new_version() {
-    const HASHES: &[(u32, u64)] = &[(1, 0xa8c1_5a28_2c87_2d1d)];
+    const HASHES: &[(u32, u64)] = &[(1, 0xa8c1_5a28_2c87_2d1d), (2, 0x0942_b053_41de_393d)];
     let (version, expected) = *HASHES.last().expect("has version 1");
     assert_eq!(version, MATCH_FORM_VERSION, "add the new version's hash");
     let hash = match_form_hash();
