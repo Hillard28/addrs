@@ -1,0 +1,69 @@
+//! Transliteration of any string, through the routing and through the table
+//! engine: no panic, a form is in NFC, not blank and not the text itself,
+//! composed and decomposed text give the same, and Latin text has no form.
+
+#![no_main]
+
+use std::sync::LazyLock;
+
+use addrs_translit::{Table, transliterate};
+use icu_normalizer::{ComposingNormalizerBorrowed, DecomposingNormalizerBorrowed};
+use libfuzzer_sys::fuzz_target;
+
+static TABLES: LazyLock<[Table; 2]> = LazyLock::new(|| {
+    let compile = |name, text| Table::compile(name, text).expect("compiles");
+    [
+        compile(
+            "test",
+            include_str!("../../testdata/translit/tables/test.toml"),
+        ),
+        compile(
+            "test-nfd",
+            include_str!("../../testdata/translit/tables/test-nfd.toml"),
+        ),
+    ]
+});
+
+/// Every way through the routing.
+const PLACES: [(Option<&str>, Option<&str>); 13] = [
+    (None, None),
+    (Some("be"), None),
+    (Some("bg"), None),
+    (Some("kk"), None),
+    (Some("ky"), None),
+    (Some("mk"), None),
+    (Some("mn"), None),
+    (Some("ru"), None),
+    (Some("sr"), None),
+    (Some("uk"), None),
+    (Some("ja"), Some("JP")),
+    (Some("ko"), Some("KR")),
+    (Some("zh"), Some("CN")),
+];
+
+fuzz_target!(|input: (u8, &str)| {
+    let (place, text) = input;
+    let (language, country) = PLACES[usize::from(place) % PLACES.len()];
+    let nfc = ComposingNormalizerBorrowed::new_nfc();
+    let nfd = DecomposingNormalizerBorrowed::new_nfd();
+    let (composed, decomposed) = (nfc.normalize(text), nfd.normalize(text));
+
+    let form = transliterate(text, language, country);
+    if let Some(form) = &form {
+        assert!(nfc.is_normalized(form));
+        assert!(!form.trim().is_empty());
+        assert_ne!(*form, composed);
+    }
+    if text.is_ascii() {
+        assert_eq!(form, None);
+    }
+    assert_eq!(transliterate(&composed, language, country), form);
+    assert_eq!(transliterate(&decomposed, language, country), form);
+
+    for table in &*TABLES {
+        let form = table.transliterate(text);
+        assert!(nfc.is_normalized(&form));
+        assert_eq!(table.transliterate(&composed), form);
+        assert_eq!(table.transliterate(&decomposed), form);
+    }
+});

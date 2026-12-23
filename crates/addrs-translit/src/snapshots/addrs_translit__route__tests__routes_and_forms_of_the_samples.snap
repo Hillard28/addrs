@@ -1,0 +1,108 @@
+---
+source: crates/addrs-translit/src/route_tests.rs
+expression: out
+---
+Cyrl ru Москва | Icu4x(ru-Latn-t-ru-m0-bgn) | Moskva
+Cyrl ru Санкт-Петербург | Icu4x(ru-Latn-t-ru-m0-bgn) | Sankt-Peterburg
+Cyrl ru улица Ленина, дом 5 | Icu4x(ru-Latn-t-ru-m0-bgn) | ulitsa Lenina, dom 5
+Cyrl ru Новосибирск | Icu4x(ru-Latn-t-ru-m0-bgn) | Novosibirsk
+Cyrl ru проспект Мира 12, кв. 34 | Icu4x(ru-Latn-t-ru-m0-bgn) | prospekt Mira 12, kv. 34
+Cyrl ru Нижний Новгород | Icu4x(ru-Latn-t-ru-m0-bgn) | Nizhniy Novgorod
+Cyrl ru Щёлково, Садовая улица 7 | Icu4x(ru-Latn-t-ru-m0-bgn) | Shchëlkovo, Sadovaya ulitsa 7
+Cyrl ru Екатеринбург | Icu4x(ru-Latn-t-ru-m0-bgn) | Yekaterinburg
+Cyrl uk Київ, вулиця Хрещатик 22 | Icu4x(uk-Latn-t-uk-m0-bgn) | Kyyiv, vulytsya Khreshchatyk 22
+Cyrl uk Харків | Icu4x(uk-Latn-t-uk-m0-bgn) | Kharkiv
+Cyrl bg София, булевард Витоша 15 | Icu4x(bg-Latn-t-bg-m0-bgn) | Sofiya, bulevard Vitosha 15
+Cyrl sr Београд, Кнеза Михаила 10 | Icu4x(sr-Latn-t-sr-m0-bgn) | Beograd, Kneza Mihaila 10
+Grek el Αθήνα | Icu4x(und-Latn-t-und-grek-m0-ungegn) | Athí̱na
+Grek el Θεσσαλονίκη | Icu4x(und-Latn-t-und-grek-m0-ungegn) | Thessaloníki̱
+Grek el οδός Ερμού 12 | Icu4x(und-Latn-t-und-grek-m0-ungegn) | odós Ermoú 12
+Grek el Πειραιάς | Icu4x(und-Latn-t-und-grek-m0-ungegn) | Peiraiás
+Grek el Λεωφόρος Βασιλίσσης Σοφίας 5 | Icu4x(und-Latn-t-und-grek-m0-ungegn) | Leo̱fóros Vasilíssi̱s Sofías 5
+Grek el Ηράκλειο | Icu4x(und-Latn-t-und-grek-m0-ungegn) | I̱rákleio
+Grek el Πάτρα | Icu4x(und-Latn-t-und-grek-m0-ungegn) | Pátra
+Grek el Χαλκίδα | Icu4x(und-Latn-t-und-grek-m0-ungegn) | Chalkída
+Grek el πλατεία Συντάγματος | Icu4x(und-Latn-t-und-grek-m0-ungegn) | plateía Syntágmatos
+Grek el Κηφισιά | Icu4x(und-Latn-t-und-grek-m0-ungegn) | Ki̱fisiá
+Arab ar القاهرة | none | none
+Arab ar شارع التحرير | none | none
+Arab ar الرياض | none | none
+Arab ar دبي | none | none
+Arab ar بيروت | none | none
+Arab ar عمان | none | none
+Arab ar شارع الملك فهد | none | none
+Arab ar الدار البيضاء | none | none
+Arab fa تهران، خیابان ولیعصر | none | none
+Arab fa اصفهان | none | none
+Hebr he תל אביב | none | none
+Hebr he ירושלים | none | none
+Hebr he רחוב הרצל 10 | none | none
+Hebr he חיפה | none | none
+Hebr he באר שבע | none | none
+Hebr he שדרות רוטשילד | none | none
+Hebr he נתניה | none | none
+Hebr he רמת גן | none | none
+Hebr he אילת | none | none
+Hebr he רחוב יפו 5 | none | none
+Hani zh-Hans 北京市 | none | none
+Hani zh-Hans 上海市浦东新区 | none | none
+Hani zh-Hans 朝阳区建国路88号 | none | none
+Hani zh-Hans 广州市天河区 | none | none
+Hani zh-Hans 深圳 | none | none
+Hani zh-Hans 重庆 | none | none
+Hani zh-Hans 长安街 | none | none
+Hani zh-Hant 臺北市中正區 | none | none
+Hani zh-Hant 高雄市 | none | none
+Hani zh-Hant 香港中環皇后大道 | none | none
+Hani ja 東京都新宿区 | none | none
+Hani ja 大阪市 | none | none
+Hani ja 京都 | none | none
+Hrkt ja トウキョウ | Icu4x(ja-Latn-t-ja-hrkt-m0-bgn) | tōkyō
+Hrkt ja しんじゅく | Icu4x(ja-Latn-t-ja-hrkt-m0-bgn) | shinjuku
+Hrkt ja オオサカ | Icu4x(ja-Latn-t-ja-hrkt-m0-bgn) | oosaka
+Hrkt ja さっぽろ | Icu4x(ja-Latn-t-ja-hrkt-m0-bgn) | sapporo
+Hrkt ja ヨコハマ | Icu4x(ja-Latn-t-ja-hrkt-m0-bgn) | yokohama
+Hrkt ja にほんばし | Icu4x(ja-Latn-t-ja-hrkt-m0-bgn) | nihombashi
+Hrkt ja ギンザ | Icu4x(ja-Latn-t-ja-hrkt-m0-bgn) | ginza
+Hrkt ja ちゅうおうく | Icu4x(ja-Latn-t-ja-hrkt-m0-bgn) | chūōku
+Hrkt ja マンション | Icu4x(ja-Latn-t-ja-hrkt-m0-bgn) | manshon
+Hrkt ja ビル | Icu4x(ja-Latn-t-ja-hrkt-m0-bgn) | biru
+Hang ko 서울특별시 | none | none
+Hang ko 강남구 테헤란로 152 | none | none
+Hang ko 부산광역시 | none | none
+Hang ko 종로구 | none | none
+Hang ko 인천 | none | none
+Hang ko 대구 | none | none
+Hang ko 세종대로 110 | none | none
+Hang ko 신림동 | none | none
+Hang ko 경기도 수원시 | none | none
+Hang ko 제주특별자치도 | none | none
+Deva hi नई दिल्ली | Icu4x(und-Latn-t-und-deva) | na'ī dillī
+Deva hi मुंबई | Icu4x(und-Latn-t-und-deva) | mumba'ī
+Deva hi महात्मा गांधी मार्ग | Icu4x(und-Latn-t-und-deva) | mahātmā gāndhī mārga
+Deva hi जयपुर | Icu4x(und-Latn-t-und-deva) | jayapura
+Deva hi लखनऊ | Icu4x(und-Latn-t-und-deva) | lakhana'ū
+Deva hi गली नंबर 4 | Icu4x(und-Latn-t-und-deva) | galī nambara 4
+Deva mr पुणे | Icu4x(und-Latn-t-und-deva) | puṇē
+Deva ne काठमाडौं | Icu4x(und-Latn-t-und-deva) | kāṭhamāḍauṁ
+Deva hi वाराणसी | Icu4x(und-Latn-t-und-deva) | vārāṇasī
+Deva hi सेक्टर 15, नोएडा | Icu4x(und-Latn-t-und-deva) | sēkṭara 15, nō'ēḍā
+Thai th กรุงเทพมหานคร | none | none
+Thai th ถนนสุขุมวิท | none | none
+Thai th เชียงใหม่ | none | none
+Thai th ภูเก็ต | none | none
+Thai th แขวงคลองเตย | none | none
+Thai th ขอนแก่น | none | none
+Laoo lo ວຽງຈັນ | none | none
+Laoo lo ຫຼວງພະບາງ | none | none
+Laoo lo ຖະໜົນລ້ານຊ້າງ | none | none
+Laoo lo ສະຫວັນນະເຂດ | none | none
+Khmr km ភ្នំពេញ | none | none
+Khmr km សៀមរាប | none | none
+Khmr km បាត់ដំបង | none | none
+Khmr km ផ្លូវព្រះនរោត្តម | none | none
+Mymr my ရန်ကုန် | none | none
+Mymr my မန္တလေး | none | none
+Mymr my နေပြည်တော် | none | none
+Mymr my ဗဟန်းမြို့နယ် | none | none
+Mymr my ပြည်လမ်း | none | none

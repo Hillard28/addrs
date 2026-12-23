@@ -1,0 +1,63 @@
+# Transliteration tables
+
+One TOML file per table. `build.rs` compiles them into the crate, so a mistake
+is a build error that names the file and the key, and nothing generated is
+committed. `src/route.rs` picks the table for a script, by the file's name.
+
+```toml
+source = "CLDR 48, Greek-Latin/UNGEGN"
+license = "Unicode-3.0"
+form = "nfd"
+
+[classes]
+vowels = "αεηιουω"
+
+[[rules]]
+before = ["start", "vowels"]
+letters = { "ε" = "ye" }
+
+[letters]
+"ε" = "e"
+"ου" = "ou"
+```
+
+| Field | Meaning |
+| --- | --- |
+| `source` | Where the rules come from. Required |
+| `license` | The license of the file, as an SPDX expression. Required. A table made from CLDR's rules is `Unicode-3.0`, and starts with the license header that names it |
+| `form` | `nfc` or `nfd`: the form the text is put in before it is matched. All keys and classes are in this form. Required |
+| `[classes]` | Named sets of characters, for the conditions |
+| `[letters]` | Each key, of 1 to 16 characters, and what it becomes, which can be empty |
+| `[[rules]]` | Letters that apply only under a condition: `letters` as above, with `before`, `after` or both |
+
+## Conditions
+
+`before` tests the character before the key, and `after` the one after it.
+Each is one of these, or a list of them of which one must hold:
+
+- the name of a class: the character is in it
+- `start` (in `before`) or `end` (in `after`): the key is at that edge of a
+  word. The character next to it is not a letter, a mark or a number, or there
+  is none
+- either of these with `!` before it: the opposite. `!vowels` also holds where
+  there is no character
+
+With `skip_marks = true`, a rule's conditions look past combining marks, at
+most 30 of them.
+
+Conditions see the source text, not what it has become, and the whole text,
+not only the part in the table's script.
+
+## Matching
+
+From left to right, the longest key wins. If a key has several rules, the
+first whose conditions hold applies, in the order of the file, and `[letters]`
+comes last. If none holds, the next shorter key is tried. A character that no
+key covers stays as it is. The result is put in NFC, so a key can become a
+combining mark that goes on the letter before it: `"ー" = "\u0304"`.
+
+## Halfwidth kana
+
+`ｷﾞ` is two characters, and neither NFC nor NFD makes `ギ` of it. A kana table
+lists the halfwidth letters as keys of their own (`"ｷ" = "ki"`, `"ｷﾞ" = "gi"`)
+and in its classes. NFKC is not a way out: it would also change `12½`.

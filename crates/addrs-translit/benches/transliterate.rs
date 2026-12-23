@@ -1,5 +1,5 @@
-//! Speed of each ICU4X transform kept for a script ([`kept_transform`]), on
-//! the hand-written samples in `testdata/translit/samples.tsv`.
+//! Speed of the transform [`route`] picks for each script, on the hand-written
+//! samples in `testdata/translit/samples.tsv`.
 //!
 //! ```sh
 //! cargo bench -p addrs-translit --bench transliterate
@@ -7,9 +7,9 @@
 //!
 //! - `transliterate/<script>/<transform>`: every sample of that script and
 //!   language, one after another. Throughput is in input characters (code
-//!   points), so criterion's "elem/s" is characters per second.
-//! - `build/<transform>`: building the transliterator, which each thread
-//!   does once.
+//!   points), so criterion's "elem/s" is characters per second. An ICU4X
+//!   transform is built for every call, and its time includes that.
+//! - `build/<transform>`: building an ICU4X transform.
 //!
 //! These are regression checks. Numbers from CI runners are noisy and only
 //! catch large slowdowns. The headline numbers, compared with libpostal's
@@ -26,18 +26,17 @@ use std::collections::BTreeMap;
 use std::hint::black_box;
 use std::time::Duration;
 
-use addrs_translit::{Script, Transliterator, kept_transform};
+use addrs_translit::{Script, Transform, TransformKind, Transliterator, route};
 use criterion::{Criterion, Throughput, criterion_group, criterion_main};
 
-/// The samples of each kept transform, by script and transform ID.
-fn groups() -> BTreeMap<(Script, String), Vec<String>> {
-    let mut groups: BTreeMap<(Script, String), Vec<String>> = BTreeMap::new();
+/// The samples of each transform, by script and the transform's name.
+fn groups() -> BTreeMap<(Script, &'static str), (Transform, Vec<String>)> {
+    let mut groups = BTreeMap::new();
     for sample in common::load_samples() {
-        if let Some(id) = kept_transform(sample.script, &sample.lang) {
-            groups
-                .entry((sample.script, id))
-                .or_default()
-                .push(sample.text);
+        if let Some(transform) = route(sample.script, Some(&sample.lang), None) {
+            let group = groups.entry((sample.script, transform.name()));
+            let (_, texts) = group.or_insert_with(|| (transform, Vec::new()));
+            texts.push(sample.text);
         }
     }
     groups
@@ -45,14 +44,13 @@ fn groups() -> BTreeMap<(Script, String), Vec<String>> {
 
 fn transliterate(c: &mut Criterion) {
     let mut group = c.benchmark_group("transliterate");
-    for ((script, id), texts) in groups() {
-        let t = Transliterator::new(&id).expect("kept transform builds");
+    for ((script, name), (transform, texts)) in groups() {
         let chars: usize = texts.iter().map(|s| s.chars().count()).sum();
         group.throughput(Throughput::Elements(chars as u64));
-        group.bench_function(format!("{script}/{id}"), |b| {
+        group.bench_function(format!("{script}/{name}"), |b| {
             b.iter(|| {
                 for text in &texts {
-                    black_box(t.transliterate(black_box(text)));
+                    black_box(transform.transliterate(black_box(text)));
                 }
             });
         });
@@ -62,9 +60,13 @@ fn transliterate(c: &mut Criterion) {
 
 fn build(c: &mut Criterion) {
     let mut group = c.benchmark_group("build");
-    for (_, id) in groups().into_keys() {
-        group.bench_function(&id, |b| {
-            b.iter(|| black_box(Transliterator::new(black_box(&id)).expect("builds")));
+    for (transform, _) in groups().into_values() {
+        if transform.kind() != TransformKind::Icu4x {
+            continue;
+        }
+        let id = transform.name();
+        group.bench_function(id, |b| {
+            b.iter(|| black_box(Transliterator::new(black_box(id)).expect("builds")));
         });
     }
     group.finish();

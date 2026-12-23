@@ -1,18 +1,17 @@
 //! `translit-speed` on the hand-written transliteration fixture, with a
-//! stand-in for the libpostal worker, so it needs no libpostal. ICU4X runs
-//! for real, with very short timings.
+//! stand-in for the libpostal worker, so it needs no libpostal. addrs-translit
+//! runs for real, with very short timings.
 
 mod common;
 
 use std::path::{Path, PathBuf};
 
 use addrs_eval::translit_speed::protocol::{Outcome, SampleResult, WorkerOutput};
-use addrs_eval::translit_speed::report::{Context, Icu4xResult, Report, Verdict};
+use addrs_eval::translit_speed::report::{AddrsResult, Context, Report, Verdict};
 use addrs_eval::translit_speed::runner::Worker;
 use addrs_eval::translit_speed::samples::{Timed, read_samples, timed};
 use addrs_eval::translit_speed::timing::Timing;
-use addrs_eval::translit_speed::{Options, run};
-use addrs_translit::Transliterator;
+use addrs_eval::translit_speed::{Options, icu4x_version, run};
 
 fn samples_file() -> PathBuf {
     PathBuf::from(env!("CARGO_MANIFEST_DIR")).join("../../testdata/translit/samples.tsv")
@@ -69,11 +68,11 @@ impl Worker for FakeWorker {
 }
 
 #[test]
-fn times_the_kept_scripts_and_writes_reports() {
+fn times_the_scripts_with_a_route_and_writes_reports() {
     let eval = tempfile::tempdir().expect("tempdir");
     common::write_eval_dir(eval.path(), 1);
     let out_dir = eval.path().join("reports");
-    // libpostal a second per character: ICU4X meets the target even in a
+    // libpostal a second per character: addrs meets the target even in a
     // debug build.
     let worker = FakeWorker { ns_per_char: 1e9 };
     let summary = run(
@@ -102,12 +101,15 @@ fn times_the_kept_scripts_and_writes_reports() {
     assert_eq!(json["libpostal_data"], "libpostal-default");
     assert_eq!(json["release_build"], !cfg!(debug_assertions));
     assert_eq!(samples[0]["id"], "cyrl-01");
-    assert_eq!(samples[0]["icu4x_output"], "Moskva");
+    assert_eq!(samples[0]["addrs_output"], "Moskva");
+    assert_eq!(samples[0]["addrs_engine"], "icu4x");
+    assert_eq!(samples[0]["addrs_transform"], "ru-Latn-t-ru-m0-bgn");
+    assert_eq!(json["icu4x"], addrs_translit::ICU4X);
     assert_eq!(samples[0]["libpostal_transform"], "russian-latin-bgn");
     assert!(
         samples
             .iter()
-            .all(|s| s["icu4x_nanos"].as_f64().unwrap_or_default() > 0.0)
+            .all(|s| s["addrs_nanos"].as_f64().unwrap_or_default() > 0.0)
     );
 }
 
@@ -134,7 +136,7 @@ fn context() -> Context {
         tool: "addrs-eval 0.0.0".into(),
         release_build: true,
         cpu: Some("Test CPU".into()),
-        icu4x: addrs_translit::ICU4X.into(),
+        icu4x: Some(addrs_translit::ICU4X.into()),
         libpostal: Some("libpostal 1.1.4 (test build)".into()),
         libpostal_data: "libpostal-default".into(),
         samples_file: "testdata/translit/samples.tsv".into(),
@@ -143,9 +145,9 @@ fn context() -> Context {
     }
 }
 
-/// ICU4X's real outputs with made-up times per character: Cyrillic faster
+/// addrs-translit's real outputs with made-up times per character: Cyrillic faster
 /// than libpostal, Greek a near miss, kana a miss, Devanagari equal.
-fn fake_icu4x(timed: &[Timed]) -> Vec<Icu4xResult> {
+fn fake_addrs(timed: &[Timed]) -> Vec<AddrsResult> {
     timed
         .iter()
         .map(|t| {
@@ -155,9 +157,8 @@ fn fake_icu4x(timed: &[Timed]) -> Vec<Icu4xResult> {
                 "Hrkt" => 300.0,
                 _ => LIBPOSTAL_NS,
             };
-            let tr = Transliterator::new(&t.icu4x).expect("builds");
-            Icu4xResult {
-                output: tr.transliterate(&t.sample.text),
+            AddrsResult {
+                output: t.addrs.transliterate(&t.sample.text),
                 nanos: ns * chars(t),
             }
         })
@@ -170,7 +171,7 @@ fn report_snapshots() {
     let report = Report::assemble(
         context(),
         &timed,
-        &fake_icu4x(&timed),
+        &fake_addrs(&timed),
         &FakeWorker::output(&timed, LIBPOSTAL_NS),
     )
     .expect("assembles");
@@ -189,17 +190,26 @@ fn report_snapshots() {
 
     let debug = Report {
         release_build: false,
+        icu4x: None,
         ..report
     };
-    assert!(debug.to_markdown().contains("Debug build"));
+    let debug = debug.to_markdown();
+    assert!(debug.contains("Debug build"));
+    // The version is only there while an ICU4X transform is timed.
+    assert!(!debug.contains("- ICU4X:"));
+    assert_eq!(
+        icu4x_version(&timed).as_deref(),
+        Some(addrs_translit::ICU4X)
+    );
+    assert_eq!(icu4x_version(&[]), None);
 }
 
 #[test]
 fn refuses_worker_output_that_does_not_match() {
     let timed = timed(&read_samples(&samples_file()).expect("samples"));
-    let icu4x = fake_icu4x(&timed);
+    let addrs = fake_addrs(&timed);
     let good = FakeWorker::output(&timed, LIBPOSTAL_NS);
-    let assemble = |output: &WorkerOutput| Report::assemble(context(), &timed, &icu4x, output);
+    let assemble = |output: &WorkerOutput| Report::assemble(context(), &timed, &addrs, output);
     assemble(&good).expect("matches");
 
     let mut failed = good.clone();

@@ -1,0 +1,305 @@
+//! Picks what transliterates a script, and runs it on whole texts.
+
+use std::fmt;
+
+use icu_normalizer::ComposingNormalizerBorrowed;
+
+use crate::runs::{RunScript, RunText, runs, to_nfc, whole};
+use crate::{Script, Table, Transliterator, tables};
+
+/// Languages whose usual script is Cyrillic: those for which CLDR's likely
+/// subtags give `Cyrl` (ICU4X 2.4 data), in order.
+#[rustfmt::skip]
+const CYRILLIC_LANGUAGES: &[&str] = &[
+    "ab", "abq", "ady", "agx", "akv", "alr", "alt", "ani", "aqc", "atv", "av", "ba", "be", "bg",
+    "bhh", "bph", "bua", "bxm", "ce", "chm", "cji", "ckt", "clw", "crh", "cu", "cv", "dar", "ddo",
+    "dlg", "dng", "enf", "enh", "eve", "evn", "gdo", "gin", "gld", "huz", "inh", "itl", "jct",
+    "jdt", "kaa", "kap", "kbd", "kca", "ket", "khv", "kim", "kjh", "kk", "koi", "kpt", "kpy",
+    "krc", "krk", "kum", "kv", "kva", "ky", "lbe", "lez", "mdf", "mk", "mn", "mns", "mrj", "mtm",
+    "mud", "myv", "ndf", "neg", "nio", "niv", "nog", "oaa", "oac", "omk", "orv", "os", "osd",
+    "paq", "rsk", "ru", "rue", "rut", "sah", "sel", "sgh", "sia", "sjd", "sjt", "sr", "sty", "tab",
+    "tg", "tin", "tt", "tyv", "ude", "udi", "udm", "ugh", "uk", "ulc", "xal", "xas", "xdq", "xpm",
+    "xrm", "xrn", "xwo", "yai", "ykg", "ykh", "ynk", "yrk", "ysr", "yug", "yux", "zko", "zkz",
+];
+
+/// ICU4X's BGN/PCGN transform of the Cyrillic languages that have one.
+const CYRILLIC_BGN: &[(&str, &str)] = &[
+    ("be", "be-Latn-t-be-m0-bgn"),
+    ("bg", "bg-Latn-t-bg-m0-bgn"),
+    ("kk", "kk-Latn-t-kk-m0-bgn"),
+    ("ky", "ky-Latn-t-ky-m0-bgn"),
+    ("mk", "mk-Latn-t-mk-m0-bgn"),
+    ("mn", "mn-Latn-t-mn-m0-bgn"),
+    ("ru", "ru-Latn-t-ru-m0-bgn"),
+    ("sr", "sr-Latn-t-sr-m0-bgn"),
+    ("uk", "uk-Latn-t-uk-m0-bgn"),
+];
+
+/// ICU4X's transform for all other Cyrillic text.
+const CYRILLIC_GENERIC: &str = "und-Latn-t-und-cyrl";
+
+/// The language of Cyrillic text in a country, where one is clear. Belarus,
+/// Kazakhstan and Kyrgyzstan write both Russian and their own language in it.
+const CYRILLIC_COUNTRIES: &[(&str, &str)] = &[
+    ("BG", "bg"),
+    ("MK", "mk"),
+    ("MN", "mn"),
+    ("RS", "sr"),
+    ("RU", "ru"),
+    ("UA", "uk"),
+];
+
+/// Turns text in one script into Latin. It can be shared between threads and
+/// is cheap to copy.
+#[derive(Clone, Copy)]
+pub struct Transform(Runs);
+
+/// What a [`Transform`] runs.
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Hash)]
+#[non_exhaustive]
+pub enum TransformKind {
+    /// ICU4X's transform.
+    Icu4x,
+    /// A table of this crate.
+    Table,
+    /// Rules of this crate that are written in Rust.
+    Rules,
+}
+
+#[derive(Clone, Copy)]
+enum Runs {
+    /// By its BCP 47 transform ID. ICU4X's transliterator is neither `Send`
+    /// nor `Sync`, so it is built anew for every call, in about 1 µs.
+    Icu4x(&'static str),
+    Table(&'static Table),
+    #[cfg_attr(not(test), expect(dead_code, reason = "for Hangul, #20"))]
+    Rules {
+        name: &'static str,
+        apply: fn(&RunText<'_>, &mut String),
+    },
+}
+
+impl Transform {
+    pub fn kind(&self) -> TransformKind {
+        match self.0 {
+            Runs::Icu4x(_) => TransformKind::Icu4x,
+            Runs::Table(_) => TransformKind::Table,
+            Runs::Rules { .. } => TransformKind::Rules,
+        }
+    }
+
+    /// ICU4X's BCP 47 transform ID, or the name of the table or the rules.
+    pub fn name(&self) -> &'static str {
+        match self.0 {
+            Runs::Icu4x(name) | Runs::Rules { name, .. } => name,
+            Runs::Table(table) => table.name(),
+        }
+    }
+
+    /// Transliterates a text that is all in the transform's script, apart
+    /// from digits, spaces and punctuation. The result is in NFC. For text
+    /// that may hold several scripts, use [`transliterate`].
+    pub fn transliterate(&self, text: &str) -> String {
+        whole(text, |run, out| self.apply(run, out))
+    }
+
+    fn apply(&self, run: &RunText<'_>, out: &mut String) {
+        match self.0 {
+            // Every ID here builds, which a test checks.
+            Runs::Icu4x(id) => match Transliterator::new(id) {
+                Ok(transliterator) => out.push_str(&transliterator.transliterate(run.text)),
+                Err(_) => out.push_str(run.text),
+            },
+            Runs::Table(table) => table.apply(run, out),
+            Runs::Rules { apply, .. } => apply(run, out),
+        }
+    }
+}
+
+impl fmt::Debug for Transform {
+    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
+        write!(f, "{:?}({})", self.kind(), self.name())
+    }
+}
+
+/// Transliterates `text` to Latin, in NFC. Latin text in it stays as it is.
+///
+/// Gives `None`, which means that the text has no transliterated form, when
+///
+/// - nothing in it needs one: `Main St 5`
+/// - any of it is in a script without a [`route`], also one that [`Script`]
+///   does not have. Nobody writes an address that is transliterated only in
+///   part, so `新宿区ギンザビル` gives nothing, although kana has a route.
+///
+/// Han in a text that also has kana is Japanese, whatever `language` and
+/// `country` say, and has no route.
+///
+/// Call this on a **whole text, never token by token**. The tokenizer splits
+/// kana and Han into single characters, but `きょう` is `kyō` only together,
+/// and what a letter becomes can depend on the word around it.
+///
+/// `language` is a BCP 47 tag, and `country` an ISO 3166-1 alpha-2 code.
+///
+/// ```
+/// use addrs_translit::transliterate;
+///
+/// let latin = transliterate("улица Ленина, 5", Some("ru"), None);
+/// assert_eq!(latin.as_deref(), Some("ulitsa Lenina, 5"));
+/// assert_eq!(transliterate("Main St 5", Some("en"), None), None);
+/// assert_eq!(transliterate("ул. Руставели, თბილისი", Some("ru"), None), None);
+/// ```
+pub fn transliterate(text: &str, language: Option<&str>, country: Option<&str>) -> Option<String> {
+    transliterate_with(text, |script| route(script, language, country))
+}
+
+fn transliterate_with(text: &str, route: impl Fn(Script) -> Option<Transform>) -> Option<String> {
+    if text.is_ascii() {
+        return None;
+    }
+    let text = ComposingNormalizerBorrowed::new_nfc().normalize(text);
+    let runs = runs(&text);
+    let has_kana = runs
+        .iter()
+        .any(|run| run.script == RunScript::Known(Script::Kana));
+    let mut out = String::with_capacity(text.len());
+    for run in runs {
+        let run_text = text.get(run.range.clone())?;
+        match run.script {
+            RunScript::Latin => out.push_str(run_text),
+            RunScript::Other => return None,
+            RunScript::Known(Script::Han) if has_kana => return None,
+            RunScript::Known(script) => route(script)?.apply(
+                &RunText {
+                    before: text.get(..run.range.start)?,
+                    text: run_text,
+                    after: text.get(run.range.end..)?,
+                },
+                &mut out,
+            ),
+        }
+    }
+    let out = to_nfc(out);
+    (!out.trim().is_empty() && out != *text).then_some(out)
+}
+
+/// What transliterates `script`, or `None` if nothing does.
+///
+/// `language` is a BCP 47 tag, and `country` an ISO 3166-1 alpha-2 code. If
+/// there is no `country`, the region of the tag stands in for it.
+///
+/// | Script | Transform |
+/// | --- | --- |
+/// | Cyrillic | The BGN/PCGN one of the language, for be, bg, kk, ky, mk, mn, ru, sr and uk. For another language written in Cyrillic, a generic one. With no language, or one not written in Cyrillic, that of the country, for BG, MK, MN, RS, RU and UA, and otherwise the generic one |
+/// | Greek | UNGEGN |
+/// | Han | Pinyin, for language `zh`, or for country CN or TW unless the language is `ja`, `ko` or `yue`. Never for Hong Kong or Macau, given as the country or in the tag: place names there have Cantonese spellings. **No table yet**, so nothing |
+/// | Hangul | **No rules yet**, so nothing |
+/// | Kana | BGN/PCGN |
+/// | Devanagari | ISO 15919 |
+/// | Arabic, Hebrew, Thai, Lao, Khmer, Myanmar | None |
+///
+/// The language `zh` alone does not make a text Chinese if it also has kana:
+/// [`transliterate`] sees that, `route` does not.
+pub fn route(script: Script, language: Option<&str>, country: Option<&str>) -> Option<Transform> {
+    let place = Place::new(language, country);
+    let icu4x = |id| Some(Transform(Runs::Icu4x(id)));
+    match script {
+        Script::Cyrillic => icu4x(match place.cyrillic_language() {
+            Some(language) => find(CYRILLIC_BGN, language).unwrap_or(CYRILLIC_GENERIC),
+            None => CYRILLIC_GENERIC,
+        }),
+        Script::Greek => icu4x("und-Latn-t-und-grek-m0-ungegn"),
+        Script::Kana => icu4x("ja-Latn-t-ja-hrkt-m0-bgn"),
+        Script::Devanagari => icu4x("und-Latn-t-und-deva"),
+        Script::Han if place.is_chinese() => table("han"),
+        Script::Han
+        | Script::Hangul
+        | Script::Arabic
+        | Script::Hebrew
+        | Script::Thai
+        | Script::Lao
+        | Script::Khmer
+        | Script::Myanmar => None,
+    }
+}
+
+/// The table in `tables/<name>.toml`, if there is one.
+fn table(name: &str) -> Option<Transform> {
+    let table = tables().iter().find(|table| table.name() == name)?;
+    Some(Transform(Runs::Table(table)))
+}
+
+/// What a language tag and a country say, apart from capitals.
+struct Place {
+    /// The primary subtag. Empty for none and for `und`.
+    language: String,
+    /// Whether the tag names the script `Cyrl`.
+    is_cyrillic: bool,
+    /// The region of the tag. Empty for none.
+    region: String,
+    /// The country, or else the region of the tag. Empty for none.
+    country: String,
+}
+
+impl Place {
+    fn new(language: Option<&str>, country: Option<&str>) -> Self {
+        let mut subtags = language.unwrap_or("").split(['-', '_']);
+        let mut language = subtags.next().unwrap_or("").to_ascii_lowercase();
+        if language == "und" {
+            language.clear();
+        }
+        let (mut is_cyrillic, mut region) = (false, String::new());
+        // What follows a single letter is an extension.
+        for subtag in subtags.take_while(|subtag| subtag.len() > 1) {
+            match subtag.len() {
+                2 if region.is_empty() => region = subtag.to_ascii_uppercase(),
+                // Cantonese, in its older spelling `zh-yue`.
+                3 if language == "zh" && subtag.eq_ignore_ascii_case("yue") => {
+                    language = "yue".to_owned();
+                }
+                4 => is_cyrillic |= subtag.eq_ignore_ascii_case("Cyrl"),
+                _ => {}
+            }
+        }
+        let country = match country.map(str::trim) {
+            Some(country) if !country.is_empty() => country.to_ascii_uppercase(),
+            _ => region.clone(),
+        };
+        Self {
+            language,
+            is_cyrillic,
+            region,
+            country,
+        }
+    }
+
+    /// The language Cyrillic text is in, if that is known.
+    fn cyrillic_language(&self) -> Option<&str> {
+        let language = self.language.as_str();
+        if self.is_cyrillic || CYRILLIC_LANGUAGES.binary_search(&language).is_ok() {
+            return Some(language);
+        }
+        find(CYRILLIC_COUNTRIES, &self.country)
+    }
+
+    /// Whether Han text gets pinyin.
+    fn is_chinese(&self) -> bool {
+        let is_cantonese = |place: &str| matches!(place, "HK" | "MO");
+        if is_cantonese(&self.country) || is_cantonese(&self.region) {
+            return false;
+        }
+        match self.language.as_str() {
+            "zh" => true,
+            "ja" | "ko" | "yue" => false,
+            _ => matches!(self.country.as_str(), "CN" | "TW"),
+        }
+    }
+}
+
+fn find(pairs: &[(&str, &'static str)], key: &str) -> Option<&'static str> {
+    let (_, value) = pairs.iter().find(|(name, _)| *name == key)?;
+    Some(value)
+}
+
+#[cfg(test)]
+#[path = "route_tests.rs"]
+pub(crate) mod tests;

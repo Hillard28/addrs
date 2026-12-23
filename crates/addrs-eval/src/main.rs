@@ -41,13 +41,13 @@ enum Command {
     /// the `libpostal` feature.
     Run(RunArgs),
 
-    /// Time ICU4X's kept transliterators against libpostal's.
+    /// Time addrs's transliteration against libpostal's.
     ///
-    /// Times the samples of each script that stays on ICU4X (Cyrillic,
-    /// Greek, kana, Devanagari) with ICU4X and with libpostal's matching
-    /// transliterator, one thread, and writes `translit-speed.md` and `.json`
-    /// into `--out-dir`. libpostal runs in a child process. Needs a build
-    /// with the `libpostal` feature.
+    /// Times the samples of each script that addrs-translit has a transform
+    /// for, with that transform and with libpostal's matching transliterator,
+    /// one thread, and writes `translit-speed.md` and `.json` into
+    /// `--out-dir`. libpostal runs in a child process. Needs a build with the
+    /// `libpostal` feature.
     TranslitSpeed(TranslitSpeedArgs),
 
     /// Child process of `run`: loads one libpostal model and parses a set,

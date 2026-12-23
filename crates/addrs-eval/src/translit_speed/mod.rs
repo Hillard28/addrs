@@ -1,12 +1,12 @@
-//! `addrs-eval translit-speed`: times the ICU4X transforms kept for
-//! Cyrillic, Greek, kana and Devanagari against libpostal's matching
-//! transliterators, on the same samples with the same timing loop, and
-//! writes `translit-speed.md` and `.json` (decision log: "Transliteration
-//! speed against libpostal").
+//! `addrs-eval translit-speed`: times the transform addrs-translit picks for
+//! each script (ICU4X's, or a table of our own) against libpostal's matching
+//! transliterator, on the same samples with the same timing loop, and writes
+//! `translit-speed.md` and `.json` (decision log: "Transliteration speed
+//! against libpostal").
 //!
-//! ICU4X runs in this process through addrs-translit. libpostal runs in a
-//! child process (`addrs-eval libpostal-translit-worker`), like the parser
-//! baselines, with only its base data set up.
+//! addrs-translit runs in this process. libpostal runs in a child process
+//! (`addrs-eval libpostal-translit-worker`), like the parser baselines, with
+//! only its base data set up.
 //!
 //! - [`samples`]: the sample file and the transform each side runs.
 //! - [`timing`]: the shared timing loop.
@@ -28,15 +28,14 @@ pub mod timing;
 #[forbid(unsafe_code)]
 pub mod worker;
 
-use std::collections::HashMap;
 use std::fs;
 use std::hint::black_box;
 use std::path::{Path, PathBuf};
 
-use addrs_translit::Transliterator;
+use addrs_translit::TransformKind;
 use anyhow::{Context as _, ensure};
 
-use self::report::{Context, Icu4xResult, Report, Verdict};
+use self::report::{AddrsResult, Context, Report, Verdict};
 use self::runner::Worker;
 use self::samples::{Timed, read_samples, timed};
 use self::timing::{Timing, per_call_nanos};
@@ -75,7 +74,7 @@ pub fn run(opts: &Options, worker: &impl Worker) -> anyhow::Result<Summary> {
     let timed = timed(&all);
     ensure!(
         !timed.is_empty(),
-        "{} has no sample in a script that stays on ICU4X",
+        "{} has no sample in a script that both sides transliterate",
         opts.samples.display()
     );
     let manifest = EvalManifest::load(&opts.eval_dir)?;
@@ -83,8 +82,8 @@ pub fn run(opts: &Options, worker: &impl Worker) -> anyhow::Result<Summary> {
     let data_dir = set.path(&opts.eval_dir);
     check_data_dir(&data_dir)?;
 
-    eprintln!("ICU4X: timing {} samples", timed.len());
-    let icu4x = time_icu4x(&timed, opts.timing)?;
+    eprintln!("addrs: timing {} samples", timed.len());
+    let addrs = time_addrs(&timed, opts.timing);
     eprintln!("libpostal: timing {} samples", timed.len());
     let libpostal = worker.run(&data_dir, &opts.samples, opts.timing)?;
 
@@ -92,36 +91,39 @@ pub fn run(opts: &Options, worker: &impl Worker) -> anyhow::Result<Summary> {
         tool: format!("addrs-eval {}", env!("CARGO_PKG_VERSION")),
         release_build: !cfg!(debug_assertions),
         cpu: cpu_name(),
-        icu4x: addrs_translit::ICU4X.to_owned(),
+        icu4x: icu4x_version(&timed),
         libpostal: manifest.libpostal.as_ref().map(|l| l.description.clone()),
         libpostal_data: set.id.clone(),
         samples_file: opts.samples.display().to_string(),
         samples_left_out: (all.len() - timed.len()) as u64,
         timing: opts.timing,
     };
-    let report = Report::assemble(context, &timed, &icu4x, &libpostal)?;
+    let report = Report::assemble(context, &timed, &addrs, &libpostal)?;
     write_report(&report, &opts.out_dir)
 }
 
-/// Times each sample through addrs-translit, building each transform once.
-pub fn time_icu4x(timed: &[Timed], timing: Timing) -> anyhow::Result<Vec<Icu4xResult>> {
-    let mut built: HashMap<&str, Transliterator> = HashMap::new();
-    let mut out = Vec::with_capacity(timed.len());
-    for t in timed {
-        if !built.contains_key(t.icu4x.as_str()) {
-            let tr =
-                Transliterator::new(&t.icu4x).with_context(|| format!("sample {}", t.sample.id))?;
-            built.insert(&t.icu4x, tr);
-        }
-        let tr = &built[t.icu4x.as_str()];
-        let text = t.sample.text.as_str();
-        let output = tr.transliterate(text);
-        let nanos = per_call_nanos(timing, || {
-            black_box(tr.transliterate(black_box(text)));
-        });
-        out.push(Icu4xResult { output, nanos });
-    }
-    Ok(out)
+/// Times each sample through addrs-translit, the way expansion runs it: an
+/// ICU4X transform is built for every call.
+pub fn time_addrs(timed: &[Timed], timing: Timing) -> Vec<AddrsResult> {
+    timed
+        .iter()
+        .map(|t| {
+            let text = t.sample.text.as_str();
+            let output = t.addrs.transliterate(text);
+            let nanos = per_call_nanos(timing, || {
+                black_box(t.addrs.transliterate(black_box(text)));
+            });
+            AddrsResult { output, nanos }
+        })
+        .collect()
+}
+
+/// ICU4X's version, if any sample ran one of its transforms.
+pub fn icu4x_version(timed: &[Timed]) -> Option<String> {
+    let mut kinds = timed.iter().map(|t| t.addrs.kind());
+    kinds
+        .any(|kind| kind == TransformKind::Icu4x)
+        .then(|| addrs_translit::ICU4X.to_owned())
 }
 
 /// The processor's name from `/proc/cpuinfo`, on Linux.

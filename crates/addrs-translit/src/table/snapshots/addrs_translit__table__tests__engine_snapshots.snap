@@ -1,0 +1,54 @@
+---
+source: crates/addrs-translit/src/table/tests.rs
+expression: out
+---
+test
+  start of a word, after a vowel
+    Ере ере 5е-е ае xе
+    Yere yere 5e-ye aye xe
+  before a small letter
+    Ша ША Ш Ца
+    Sha SHА SH Tsa
+  both sides
+    ай айа й ай5 ай, ст
+    a aya y ay5 a, st
+  negated
+    га гд г
+    ga ghd gh
+  falls back to a shorter key
+    ого огон ого.
+    ovo ogon ovo.
+  longest key
+    тс тст キョウ キョ キ
+    t·s t·st kyō kyo ki
+  becomes nothing
+    ть ь
+    t 
+  becomes a mark on the letter before
+    ター カー ルー ー
+    tā kā ru 
+  fullwidth and halfwidth kana
+    ギンザビル ｷﾞﾝｻﾞﾋﾞﾙ ｻｰ ﾀｰ
+    ginzabiru ginzabiru sā tā
+  composed and decomposed
+    ガ ガ й й
+    ga ga y y
+  no key
+    ж 12½, № 5 Hôtel ｶ
+    ж 12½, № 5 Hôtel ｶ
+test-nfd
+  past marks
+    Ψι Ψ̓ι ΨΙ Θέ
+    Psi Psi PSΙ Thé
+  start, not past marks
+    ντο πάντα άντ
+    do pánda ánd
+  not at the start, before the end
+    σ ισ ίσ σι ισ́
+    s is̱ ís̱ si iś̱
+  the mark itself
+    ή η
+    é i̱
+  decomposed letters
+    ού ϋ ἀ
+    oú ÿ a

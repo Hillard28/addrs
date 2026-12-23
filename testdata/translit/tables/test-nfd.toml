@@ -1,0 +1,52 @@
+# The engine on decomposed text, and conditions that look past marks. Like
+# test.toml, not a romanization of anything.
+source = "hand-written"
+license = "MIT OR Apache-2.0"
+form = "nfd"
+
+[classes]
+lower = "αεηθινοπσςτυ"
+nasal = "ν"
+acute = "\u0301"
+
+[[rules]]
+after = "lower"
+skip_marks = true
+letters = { "Θ" = "Th", "Ψ" = "Ps" }
+
+[[rules]]
+before = "start"
+letters = { "ντ" = "d" }
+
+[[rules]]
+before = "!start"
+after = "end"
+skip_marks = true
+letters = { "σ" = "s\u0331" }
+
+# Without skip_marks, the mark itself is what comes after.
+[[rules]]
+after = "acute"
+letters = { "η" = "e" }
+
+[[rules]]
+before = "nasal"
+letters = { "τ" = "d" }
+
+[letters]
+"α" = "a"
+"ε" = "e"
+"η" = "i\u0331"
+"Θ" = "TH"
+"θ" = "th"
+"ι" = "i"
+"ν" = "n"
+"ο" = "o"
+"ου" = "ou"
+"π" = "p"
+"σ" = "s"
+"ς" = "s"
+"τ" = "t"
+"υ" = "y"
+"Ψ" = "PS"
+"\u0313" = ""
