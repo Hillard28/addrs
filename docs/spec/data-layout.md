@@ -112,22 +112,34 @@ folders are tiny and need none of the btrfs settings in the plan's
 ### Checks before a later stage reads a dataset
 
 Adopting a dataset hashes every byte of it once. Later `datagen` stages read
-a raw dataset only through its adopted-source manifest, and before they
-read it they check, cheaply, that it hasn't changed since:
+a raw dataset only through its adopted-source manifest. Before a stage
+reads it, or [skips itself](manifest.md#when-a-stage-is-skipped) because
+nothing changed, it checks, cheaply, that the dataset and its license entry
+are still the ones adopted:
 
 1. `_manifest.json` in the raw folder still [hashes](manifest.md#hashing-rule)
    to the adopted manifest's `raw.manifest_sha256`.
 2. Every listed file still exists as a regular file (under the
    [symlink rule](#symlinks)), with the size recorded in the adopted
    manifest.
+3. The adopted manifest's `license` table equals the dataset's current entry
+   in `configs/sources.toml`: the whole entry, attribution and notices
+   included. Values are compared, not text, so layout, comments and key
+   order in the file don't matter; the order of items in a list does.
 
-Either check failing is an error that names the dataset and says to run
-`datagen adopt` on it again. A full re-hash stays adopt's job; later stages
-never re-hash raw files.
+Any check failing is an error that names the dataset and says to run
+`datagen adopt` on it again. For the third, the error also names every field
+that differs (`attribution`, `notice[1].text`), or says that the entry is
+gone. Without it, a corrected license or attribution would never reach the
+output. A full re-hash stays adopt's job; later stages never re-hash raw
+files.
 
 Later `datagen` stages add their own folders under `ADDRS_WORK_DIR`. Each is
 specified when that stage is built. Ingest's folders (`ingest/<pipeline>/<product>/<version>/`)
-are in [records.md](records.md#work-layout).
+are in [records.md](records.md#work-layout). How every stage writes its
+folder, and the `stage.toml` in it, are in
+[manifest.md](manifest.md#stage-outputs-stagetoml); run manifests are at
+[`runs/<profile>/run.toml`](manifest.md#run-manifest-runtoml).
 
 ## Datasets adopted for development
 

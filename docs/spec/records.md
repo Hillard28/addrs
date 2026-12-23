@@ -18,9 +18,10 @@ flowchart LR
 
 Not covered here: Overture divisions (#83) and Overture places (#86) add
 their own tables to this spec when they are built. Row order, rows per
-file, row-group size and the stage manifest are in the stage-output spec
-(#62). How ingest resolves a per-record license, and how an upstream source is
-matched across OpenAddresses and Overture, are in
+file, row-group size and the stage manifest are in
+[manifest.md](manifest.md#stage-outputs-stagetoml). How ingest resolves a
+per-record license, and how an upstream source is matched across
+OpenAddresses and Overture, are in
 [manifest.md](manifest.md#upstream-address-sources-configsupstream-sourcestoml).
 
 ## Terms
@@ -314,6 +315,7 @@ $ADDRS_WORK_DIR/ingest/<pipeline>/<product>/<version>/
   <table>/part-00001.zstd.parquet
   …
   rejections.toml
+  stage.toml
 ```
 
 | Dataset | Tables |
@@ -325,8 +327,9 @@ $ADDRS_WORK_DIR/ingest/<pipeline>/<product>/<version>/
 - One folder per stage (`ingest`) and dataset, at the dataset's
   `<pipeline>/<product>/<version>` path.
 - Each table is a folder of Parquet files named `part-NNNNN.zstd.parquet`:
-  five digits, numbered from `00000` with no gaps. How rows are split
-  across files is in #62.
+  five digits, numbered from `00000` with no gaps. Row order and how rows
+  are split across files are in
+  [manifest.md](manifest.md#byte-identical-outputs).
 - ZSTD level 3 for this and every other intermediate stage ("Data pipeline"
   → Compression).
 - Each file's key-value metadata holds `addrs:table` (the table name) and
@@ -341,13 +344,14 @@ $ADDRS_WORK_DIR/ingest/<pipeline>/<product>/<version>/
 
 One per ingested dataset, beside its tables. It records what ingest read,
 wrote and left out, by reason and by upstream source, and holds no address
-text. It is deterministic (the same inputs, configs and `datagen` version
-give the same bytes) and holds no times; timings go in the stage's report.
+text. It is deterministic (the same inputs, configs and stage revision give
+the same bytes) and holds no times; timings go in the stage's report. The
+`datagen` version is in the `stage.toml` beside it, not here, so that a new
+version alone doesn't change the stage's output.
 
 ```toml
 format = 1
 dataset = "openaddresses/global/2026-12-14"
-tool = "datagen 0.1.0"
 
 [[table]]
 name = "records"
@@ -384,7 +388,6 @@ OpenAddresses copy is kept if it is covered, unless a source entry says
 | --- | --- |
 | `format` | This format's version, `1`. Readers refuse any other |
 | `dataset` | The dataset ID |
-| `tool` | `datagen` and its crate version |
 | `table` | One entry per table, in the order of the [work layout](#work-layout) |
 | `table.read` | Source records or lines read for the table |
 | `table.written` | Rows written |
