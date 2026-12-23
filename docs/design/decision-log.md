@@ -17,6 +17,114 @@ Affects: plan sections, specs, crates or issues it touches.
 
 <!-- Entries go below this line. -->
 
+## 2026-12-23 — Expansion: order, limit, and what is never silent
+
+Context: #75 builds `expand` in `addrs-expand` on the phrase lookup, the
+accent-free and plain-ASCII forms and the transliteration routing. How they
+are combined, what comes first under the limit, and whether there is a country
+were left to it.
+
+Decision:
+
+- **Choices.** A phrase becomes the canonical form of each of its readings.
+  The text as written stays too if a reading is `also_literal`, and always if
+  the phrase was only found by reading initials without their periods: `J.R.`
+  is "junior", but can also be a person's. `Phrase::joins_initials` tells.
+- **Spaces.** A replaced phrase gets a space next to a word or a number that
+  touches it (`St.Louis`, `C/Mayor`, `1/F`), and so do two numbers that touch
+  (`12½`). Not next to Han, kana, Thai, Lao, Khmer or Burmese, and not next to
+  punctuation.
+- **Forms** are made from each whole combination, not from the typed text: as
+  it is, in the language's ASCII spelling, in plain ASCII, without accents. Its
+  transliteration gets the same forms. So `ул. Ленина` gives `улица ленина`
+  and from that `ulitsa lenina`.
+- **Marks that transliteration adds** are left out in an extra form: `ʹ` and
+  `ʺ` for the soft and the hard sign, `’` (Bulgarian soft sign, `shin’ichi`)
+  and `·` (`Sovet·skaya`). Marks that the text itself has stay.
+  `addrs_translit::transliterate_both` gives both spellings.
+- **Order.** First the combination with the first choice of every phrase, then
+  those one step away from it, then two, earlier phrases changing first. The
+  choices of a phrase are in the order of the
+  [categories](../spec/dictionaries.md#categories), so street types come first,
+  and the text as written comes last. All forms of a combination come
+  together. Several languages take turns.
+- **Limit.** 100 variants by default for the whole address, all languages and
+  forms together. The caller can set another. A lower limit gives the first
+  variants of a higher one. What is past the limit is never built, so time and
+  memory do not depend on how many combinations there are.
+- **Nothing is silent.** The result says whether variants were left out, and
+  which of the requested languages have no dictionary. An `Expander` can't be
+  made without the lookup file for every language (`all`).
+- **Languages.** The primary subtag in lowercase picks the dictionary and the
+  ASCII spelling, so `de-AT` works like `de`. `no` and `nn` use the `nb`
+  dictionary, which already has `veg`, `vegen` and `gata`. Transliteration gets
+  the whole tag, for its region.
+- **Country.** An optional hint about the address. Today it picks the
+  transliteration, and language detection (#98) may use it too. SQL gets it as
+  well, in the same order as `addrs_parse`:
+  `addrs_expand(addr [, country, languages])`.
+- **Lowercase.** `İ` becomes `i` in every language, never `i` with U+0307,
+  which is what Unicode's rule gives. Turkish and Azerbaijani `I` to `ı` is
+  #129.
+
+Open: a plain `LIST(VARCHAR)` can't show that variants were left out, or that a
+language has no dictionary. This is to be settled when the SQL function is
+built.
+
+Known limits: a spelling with only some of its phrases or letters in ASCII is
+not among the variants. Punctuation, apostrophes and hyphens stay as typed
+until #129.
+
+Reason: on a sample of 38,447 place addresses from Overture (31 countries, up
+to 1,500 each, expanded in the main language of the country, for Canada in
+two), with the repository's dictionaries and all forms counted, 34 are
+truncated at 100 variants (0.09 %):
+
+| | Median | 90 % | 99 % | 99.9 % | Most | Truncated |
+| --- | --- | --- | --- | --- | --- | --- |
+| All | 2 | 6 | 24 | 96 | 432 | 0.09 % |
+| Canada (`en` and `fr`) | 9 | 24 | 98 | 237 | 392 | 0.80 % |
+| United States | 5 | 18 | 64 | 288 | 384 | 0.67 % |
+| India (`en`) | 2 | 8 | 54 | 192 | 432 | 0.47 % |
+| Russia | 4 | 9 | 28 | 60 | 216 | 0.07 % |
+
+ASCII text has no extra forms, and all English canonical forms are ASCII, so
+English addresses are truncated only for their ambiguous phrases. The forms of
+#129 multiply the count, so it has to measure again.
+
+Without the form without marks, `пл. Ленина` and `pl. Lenina` would have no
+variant in common (`ploshchad' lenina`, `ploshchad lenina`). In the sample,
+612 of 1,496 transliterated Russian addresses and 413 of 696 Ukrainian ones got
+such a mark, 153 of the Russian ones a `·`. Transliterating the typed text
+first and looking phrases up in the result was rejected: it only works where
+the dictionary also lists the Latin abbreviation. Going through combinations
+like an odometer was rejected, because under the limit the first phrases would
+never change. libpostal gives up at 100 combinations and returns the text
+almost as it was, without saying so.
+
+Affects: [plan.md](plan.md#normalization-expansion-and-language-detection)
+(Expansion row), [plan.md](plan.md#sql-functions) (`addrs_expand`);
+`addrs-expand`, `addrs-translit`, `addrs-dict`, `addrs-core`, `fuzz/`; #45,
+#47, #87, #98, #125, #129.
+
+## 2026-12-23 — Root expansion moves to v1.1
+
+Context: libpostal has a second kind of expansion that drops the words that
+don't tell two addresses apart (`E 106th St` gives `106`). 74 of the 89 checks
+in its `test_expand.c` are for it. It was not in the plan.
+
+Decision: it comes in v1.1 (#128), together with deduplication. v1.0 has only
+full expansion. The category of each reading is known where a phrase's choices
+are made (`choices` in `crates/addrs-expand/src/parts.rs`), so v1.1 can drop
+phrases by category there. It is not in the public API.
+
+Reason: libpostal uses root expansion mainly to find duplicates, and that is
+v1.1 work here. Without it there is nothing to test its rules against.
+
+Affects: [plan.md](plan.md#summary) (v1.1 scope),
+[plan.md](plan.md#relationship-to-libpostal) (v1.1 features); `addrs-expand`;
+#75, #87, #128.
+
 ## 2026-12-23 — Phrases are found without their accents, through extra keys
 
 Context: `find_phrases` looks up the text as typed, so `direccion`, `boite` and

@@ -1,0 +1,13 @@
+[meta]
+language = "el"
+category = "street_types"
+sources = ["addrs"]
+license = "MIT OR Apache-2.0"
+
+[[entry]]
+canonical = "λεωφόρος"
+variants = ["λεωφ"]
+
+[[entry]]
+canonical = "leoforos"
+variants = ["leof"]

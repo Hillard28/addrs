@@ -1,0 +1,24 @@
+---
+source: crates/addrs-expand/tests/expand.rs
+expression: "with_limit(AMBIGUOUS, 20).variants().join(\"\\n\")"
+---
+street drive street drive street
+saint drive street drive street
+street doctor street drive street
+street drive saint drive street
+street drive street doctor street
+street drive street drive saint
+st drive street drive street
+saint doctor street drive street
+saint drive saint drive street
+saint drive street doctor street
+saint drive street drive saint
+street doctor saint drive street
+street doctor street doctor street
+street doctor street drive saint
+street drive st drive street
+street drive saint doctor street
+street drive saint drive saint
+street drive street doctor saint
+street drive street drive st
+st doctor street drive street

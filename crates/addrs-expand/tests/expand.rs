@@ -1,0 +1,436 @@
+//! Expands hand-written addresses with the dictionaries of
+//! `testdata/expand/dictionaries/`, and some with the repository's own.
+
+mod common;
+
+use std::collections::HashSet;
+use std::fmt::Write as _;
+use std::sync::LazyLock;
+
+use addrs_expand::{DEFAULT_LIMIT, Expander, ExpanderError, Expansions, Options};
+use icu_normalizer::ComposingNormalizerBorrowed;
+use proptest::prelude::*;
+
+const FIXTURE: &str = "testdata/expand/dictionaries";
+
+type Fixture = Expander<Vec<u8>>;
+
+static EXPANDER: LazyLock<Fixture> =
+    LazyLock::new(|| Expander::new(common::lookups(FIXTURE)).expect("has `all`"));
+
+fn expand_in(languages: &[&str], address: &str) -> Expansions {
+    let options = Options {
+        languages,
+        ..Options::default()
+    };
+    EXPANDER.expand(address, &options)
+}
+
+/// All variants in `languages`, none of them left out.
+fn variants(languages: &[&str], address: &str) -> Vec<String> {
+    let expansions = expand_in(languages, address);
+    assert!(!expansions.is_truncated(), "{address}");
+    assert!(expansions.languages_without_dictionary().is_empty());
+    expansions.into_variants()
+}
+
+/// Each address with its variants, in order.
+fn render(languages: &[&str], addresses: &[&str]) -> String {
+    let mut out = String::new();
+    for address in addresses {
+        writeln!(out, "{}", address.escape_debug()).expect("writes");
+        for variant in variants(languages, address) {
+            writeln!(out, "    {}", variant.escape_debug()).expect("writes");
+        }
+    }
+    out
+}
+
+/// Whether two ways to write an address have a variant in common.
+fn share(languages: &[&str], one: &str, other: &str) -> bool {
+    let one = variants(languages, one);
+    variants(languages, other).iter().any(|v| one.contains(v))
+}
+
+#[test]
+fn english() {
+    insta::assert_snapshot!(render(
+        &["en"],
+        &[
+            "12 MAIN Street",
+            "12 Main Ave",
+            // Two readings, and the text as written.
+            "12  Main\tSt",
+            "Dr. Smith Dr",
+            // Phrases of `all`.
+            "5 MLK Ave",
+            "",
+            " \n ",
+        ]
+    ));
+}
+
+#[test]
+fn spaces_next_to_replaced_phrases() {
+    insta::assert_snapshot!(render(
+        &["en"],
+        &[
+            "St.Louis",
+            "1/F Main Ave",
+            "A&B",
+            // Punctuation stays next to the phrase.
+            "(Main Ave), 5",
+            "Main Ave,5",
+            // A canonical form is not replaced.
+            "Main-Avenue/5",
+        ]
+    ));
+    insta::assert_snapshot!(render(&["es"], &["C/Mayor 5", "C/ Ocho", "C/Mayor s/n"]));
+}
+
+#[test]
+fn numbers_that_touch() {
+    insta::assert_snapshot!(render(
+        &["en"],
+        &["12½ Main Ave", "12² Ave", "3① Ave", "12 1/2 Ave"]
+    ));
+    assert!(share(&["en"], "12½ Main Ave", "12 1/2 Main Avenue"));
+}
+
+/// No space in scripts without them, whatever is replaced.
+#[test]
+fn scripts_without_spaces() {
+    insta::assert_snapshot!(render(&["zh"], &["中山路12号", "人民大路5号 3室"]));
+    insta::assert_snapshot!(render(&["ja"], &["銀座ビルヂング5"]));
+    insta::assert_snapshot!(render(&["th"], &["ถ.สุขุมวิท 5"]));
+}
+
+#[test]
+fn initials_keep_the_text_as_written() {
+    insta::assert_snapshot!(render(&["en"], &["J.R. Smith", "JR Smith", "5 N.W. Ave"]));
+}
+
+#[test]
+fn accents_and_ascii() {
+    insta::assert_snapshot!(render(
+        &["de"],
+        &["König Straße 5", "Koenig Str. 5", "Konig Strasse 5"]
+    ));
+    insta::assert_snapshot!(render(&["sv"], &["van Gogh", "Van 2"]));
+    insta::assert_snapshot!(render(&["pt"], &["Rua Marco Polo"]));
+
+    let polo = variants(&["pt"], "Rua Marco Polo");
+    for expected in ["rua marco polo", "rua março polo"] {
+        assert!(polo.iter().any(|v| v == expected), "{expected}");
+    }
+}
+
+#[test]
+fn composed_and_decomposed_text_give_the_same() {
+    let composed = variants(&["de"], "K\u{F6}nig Str. 5");
+    assert_eq!(variants(&["de"], "Ko\u{308}nig Str. 5"), composed);
+}
+
+#[test]
+fn invisible_characters_are_left_out() {
+    assert_eq!(
+        variants(&["en"], "\u{200E}Ma\u{AD}in \u{200B} Ave\u{FEFF}"),
+        ["main avenue"]
+    );
+}
+
+#[test]
+fn transliteration() {
+    insta::assert_snapshot!(render(
+        &["ru"],
+        &[
+            "пл. Ленина",
+            "pl. Lenina",
+            "ул. Большая 5",
+            "ул. Советская 5"
+        ]
+    ));
+    insta::assert_snapshot!(render(&["el"], &["Λεωφ. Αθηνών 5"]));
+    insta::assert_snapshot!(render(&["ja"], &["しんいちビル 5", "東京ビル"]));
+}
+
+/// People leave out the soft and the hard sign, and the dot of `Sovet·skaya`.
+#[test]
+fn transliterated_text_matches_what_people_type() {
+    for (cyrillic, latin) in [
+        ("пл. Ленина", "pl. Lenina"),
+        ("площадь Ленина", "ploshchad Lenina"),
+        ("ул. Большая 5", "ul. Bolshaya 5"),
+        ("ул. Большая 5", "ul. Bol'shaya 5"),
+        ("ул. Подъездная 5", "ul. Podyezdnaya 5"),
+        ("ул. Советская 5", "ul. Sovetskaya 5"),
+    ] {
+        assert!(share(&["ru"], cyrillic, latin), "{cyrillic} {latin}");
+    }
+    // An apostrophe of the address itself is not such a mark.
+    let mixed = variants(&["ru"], "Большая O'Connell");
+    assert!(mixed.iter().any(|v| v == "bolshaya o'connell"));
+    assert!(mixed.iter().all(|v| !v.contains("oconnell")));
+}
+
+/// The routing gets the whole tag and the country.
+#[test]
+fn country_and_region() {
+    let first_latin = |languages: &[&str], country| {
+        let options = Options {
+            languages,
+            country,
+            ..Options::default()
+        };
+        let all = EXPANDER.expand("Жуковского 5", &options).into_variants();
+        all.into_iter().find(|v| v.starts_with(|c: char| c < 'Ͱ'))
+    };
+    let russian = Some("zhukovskogo 5".to_owned());
+    assert_eq!(first_latin(&["ru"], None), russian);
+    assert_eq!(first_latin(&["en"], Some("RU")), russian);
+    assert_eq!(first_latin(&["en-RU"], None), russian);
+    assert_eq!(first_latin(&[], Some("RU")), russian);
+    // The generic table.
+    assert_ne!(first_latin(&["en"], None), russian);
+}
+
+#[test]
+fn the_primary_subtag_picks_the_dictionary() {
+    let expected = variants(&["de"], "König Str. 5");
+    assert!(expected.iter().any(|v| v == "koenig strasse 5"));
+    for tag in ["de-AT", "DE", "de_CH", "De-Latn-DE"] {
+        assert_eq!(variants(&[tag], "König Str. 5"), expected, "{tag}");
+    }
+    let expected = variants(&["nb"], "Østre Gt 5");
+    for expected in ["østre gate 5", "oestre gate 5", "ostre gate 5"] {
+        assert!(
+            variants(&["no"], "Østre Gt 5")
+                .iter()
+                .any(|v| v == expected)
+        );
+    }
+    for tag in ["no", "nn", "nn-NO"] {
+        assert_eq!(variants(&[tag], "Østre Gt 5"), expected, "{tag}");
+    }
+}
+
+#[test]
+fn a_language_without_a_dictionary_is_reported() {
+    let expansions = expand_in(&["en", "xx-YY", "fr", "all", "", "und"], "5 MLK Ave");
+    assert_eq!(
+        expansions.languages_without_dictionary(),
+        ["xx-YY", "all", "", "und"]
+    );
+    // It is still expanded, with `all`.
+    assert_eq!(
+        expand_in(&["xx"], "5 MLK Ave").variants(),
+        ["5 martin luther king junior ave"]
+    );
+    // No language was asked for, so none is missing.
+    let expansions = expand_in(&[], "5 MLK Ave");
+    assert_eq!(expansions.variants(), ["5 martin luther king junior ave"]);
+    assert!(expansions.languages_without_dictionary().is_empty());
+}
+
+#[test]
+fn all_is_required_and_no_language_comes_twice() {
+    let without_all = common::lookups(FIXTURE)
+        .into_iter()
+        .filter(|lookup| lookup.header().language != "all");
+    assert_eq!(
+        Expander::new(without_all).expect_err("has no `all`"),
+        ExpanderError::NoAll
+    );
+    let twice = common::lookups(FIXTURE)
+        .into_iter()
+        .chain(common::lookups(FIXTURE));
+    assert_eq!(
+        Expander::new(twice).expect_err("has all of them twice"),
+        ExpanderError::Duplicate("all".to_owned())
+    );
+}
+
+#[test]
+fn dotted_i_in_any_language() {
+    for language in ["en", "tr", "de"] {
+        for address in ["İstanbul 5", "I\u{307}stanbul 5", "i\u{307}stanbul 5"] {
+            assert_eq!(
+                variants(&[language], address),
+                ["istanbul 5"],
+                "{language} {address}"
+            );
+        }
+    }
+    // Also with another mark between the two.
+    assert_eq!(
+        variants(&["en"], "I\u{323}\u{307} 5"),
+        ["\u{1ECB} 5", "i 5"]
+    );
+}
+
+#[test]
+fn several_languages_take_turns() {
+    let options = |limit| Options {
+        languages: &["en", "fr"],
+        limit,
+        ..Options::default()
+    };
+    // `R` is only French, and `St` only English.
+    let expansions = EXPANDER.expand("R St", &options(DEFAULT_LIMIT));
+    assert_eq!(
+        expansions.variants(),
+        ["r street", "rue st", "r saint", "r st"]
+    );
+    let first_two = EXPANDER.expand("R St", &options(2));
+    assert_eq!(first_two.variants(), ["r street", "rue st"]);
+    assert!(first_two.is_truncated());
+}
+
+/// Each `St` has three choices, and each `Dr` two.
+const AMBIGUOUS: &str = "St Dr St Dr St";
+
+fn with_limit(address: &str, limit: usize) -> Expansions {
+    let options = Options {
+        languages: &["en"],
+        limit,
+        ..Options::default()
+    };
+    EXPANDER.expand(address, &options)
+}
+
+#[test]
+fn the_limit_is_deterministic_and_never_silent() {
+    let expansions = with_limit(AMBIGUOUS, DEFAULT_LIMIT);
+    assert_eq!(expansions.variants().len(), DEFAULT_LIMIT);
+    assert!(expansions.is_truncated());
+    for _ in 0..5 {
+        assert_eq!(with_limit(AMBIGUOUS, DEFAULT_LIMIT), expansions);
+        // Nor does it depend on the instance: hash maps have random seeds.
+        let other = Expander::new(common::lookups(FIXTURE)).expect("has `all`");
+        let options = Options {
+            languages: &["en"],
+            ..Options::default()
+        };
+        assert_eq!(other.expand(AMBIGUOUS, &options), expansions);
+    }
+    insta::assert_snapshot!(with_limit(AMBIGUOUS, 20).variants().join("\n"));
+}
+
+#[test]
+fn the_limit_is_exact() {
+    let count = 3 * 2 * 3 * 2 * 3;
+    let all = with_limit(AMBIGUOUS, count);
+    assert_eq!(all.variants().len(), count);
+    assert!(!all.is_truncated());
+    assert_eq!(with_limit(AMBIGUOUS, usize::MAX), all);
+    for limit in 0..count {
+        let some = with_limit(AMBIGUOUS, limit);
+        assert_eq!(some.variants(), &all.variants()[..limit]);
+        assert!(some.is_truncated(), "{limit}");
+    }
+    // In the middle of the forms of one combination.
+    let options = |limit| Options {
+        languages: &["de"],
+        limit,
+        ..Options::default()
+    };
+    let forms = EXPANDER.expand("König Straße", &options(4));
+    assert_eq!(forms.variants().len(), 4);
+    assert!(!forms.is_truncated());
+    assert!(EXPANDER.expand("König Straße", &options(3)).is_truncated());
+    // Nothing to leave out.
+    assert_eq!(with_limit("", 0), Expansions::default());
+}
+
+/// The combinations of this text have more digits than fit in any integer.
+#[test]
+fn a_long_ambiguous_text_ends() {
+    let expansions = with_limit(&"St Dr. ".repeat(5_000), DEFAULT_LIMIT);
+    assert_eq!(expansions.variants().len(), DEFAULT_LIMIT);
+    assert!(expansions.is_truncated());
+}
+
+#[test]
+fn can_be_shared_between_threads() {
+    fn is_shared<T: Send + Sync>(_: &T) {}
+    is_shared(&*EXPANDER);
+}
+
+/// The repository's dictionaries have more readings than the fixture, so this
+/// only looks for some variants.
+#[test]
+fn with_the_dictionaries_of_the_repository() {
+    let expander = Expander::new(common::lookups("dictionaries")).expect("has `all`");
+    for (language, address, expected) in [
+        ("en", "123 Main St.Louis", "123 main saint louis"),
+        ("en", "P.O. Box 5", "post office box 5"),
+        ("en", "J.R. Smith", "j.r. smith"),
+        ("en", "J.R. Smith", "junior smith"),
+        ("de-AT", "König Straße 5", "koenig strasse 5"),
+        ("es", "C/ Ocho 5", "calle ocho 5"),
+        ("fr", "12 Bd. Voltaire", "12 boulevard voltaire"),
+        ("nn", "Store Gt 5", "store gata 5"),
+        ("no", "Lange V. 5", "lange veg 5"),
+        ("pt-BR", "R. Marco Polo", "rua marco polo"),
+        ("ru", "ул. Большая 5", "ulitsa bolshaya 5"),
+        ("ru", "ul. Bolshaya 5", "ulitsa bolshaya 5"),
+        ("ru", "пл. Ленина", "ploshchad lenina"),
+        ("ru", "pl. Lenina", "ploshchad lenina"),
+        ("zh", "中山路12号", "中山路12号"),
+    ] {
+        let options = Options {
+            languages: &[language],
+            ..Options::default()
+        };
+        let expansions = expander.expand(address, &options);
+        assert!(expansions.languages_without_dictionary().is_empty());
+        assert!(
+            expansions.variants().iter().any(|v| v == expected),
+            "{language} {address}: {:?}",
+            expansions.variants()
+        );
+    }
+}
+
+/// Text with phrases of the fixture, punctuation and any characters.
+fn addresses() -> impl Strategy<Value = String> {
+    let piece = prop_oneof![
+        4 => prop::sample::select(vec![
+            "St", "St.", "Dr", "J.R.", "C/", "/F", "&", "ул.", "Большая", "Straße", "Van",
+            "12", "½", "²", "路", "号", "しんいち", "ถ.", "İ", "I\u{307}", "’", "ʹ", "·",
+            "\u{AD}", "\u{200B}", "\u{301}", ".", ",",
+        ]).prop_map(str::to_owned),
+        2 => Just(" ".to_owned()),
+        1 => any::<char>().prop_map(String::from),
+    ];
+    prop::collection::vec(piece, 0..14).prop_map(|pieces| pieces.concat())
+}
+
+proptest! {
+    #[test]
+    fn invariants(
+        address in addresses(),
+        languages in prop::sample::subsequence(
+            vec!["en", "de-AT", "es", "ru", "sv", "ja", "zh-HK", "th", "xx"], 0..3),
+        country in prop::option::of(prop::sample::select(vec!["RU", "CN", "??"])),
+        limit in 0usize..40,
+    ) {
+        let options = Options { languages: &languages, country, limit };
+        let expansions = EXPANDER.expand(&address, &options);
+        let variants = expansions.variants();
+        prop_assert!(variants.len() <= limit);
+        prop_assert!(!expansions.is_truncated() || variants.len() == limit);
+        prop_assert_eq!(variants.iter().collect::<HashSet<_>>().len(), variants.len());
+        for variant in variants {
+            prop_assert!(!variant.is_empty());
+            prop_assert!(ComposingNormalizerBorrowed::new_nfc().is_normalized(variant));
+            prop_assert_eq!(&variant.split_whitespace().collect::<Vec<_>>().join(" "), variant);
+            let has_dotted_i = variant.contains("i\u{307}");
+            prop_assert!(!has_dotted_i);
+            prop_assert_eq!(&variant.to_lowercase(), variant);
+        }
+        let more = EXPANDER.expand(&address, &Options { limit: limit + 5, ..options });
+        prop_assert!(more.variants().starts_with(variants));
+        prop_assert!(expansions.is_truncated() || more == expansions);
+    }
+}

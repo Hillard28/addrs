@@ -1,0 +1,6 @@
+---
+source: crates/addrs-expand/tests/expand.rs
+expression: "render(&[\"ja\"], &[\"銀座ビルヂング5\"])"
+---
+銀座ビルヂング5
+    銀座ビル5

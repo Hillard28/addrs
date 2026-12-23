@@ -1,0 +1,21 @@
+[meta]
+language = "ru"
+category = "street_types"
+sources = ["addrs"]
+license = "MIT OR Apache-2.0"
+
+[[entry]]
+canonical = "улица"
+variants = ["ул"]
+
+[[entry]]
+canonical = "ulitsa"
+variants = ["ul"]
+
+[[entry]]
+canonical = "площадь"
+variants = ["пл"]
+
+[[entry]]
+canonical = "ploshchad"
+variants = ["pl"]

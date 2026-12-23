@@ -1,0 +1,9 @@
+---
+source: crates/addrs-expand/tests/expand.rs
+expression: "render(&[\"el\"], &[\"Λεωφ. Αθηνών 5\"])"
+---
+Λεωφ. Αθηνών 5
+    λεωφόρος αθηνών 5
+    λεωφορος αθηνων 5
+    leo\u{331}fóros athi\u{331}nó\u{331}n 5
+    leoforos athinon 5

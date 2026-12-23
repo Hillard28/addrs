@@ -109,6 +109,16 @@ dependencies = [
 [[package]]
 name = "addrs-expand"
 version = "0.0.0"
+dependencies = [
+ "addrs-core",
+ "addrs-dict",
+ "addrs-translit",
+ "criterion",
+ "icu_normalizer",
+ "insta",
+ "proptest",
+ "thiserror 2.0.21",
+]
 
 [[package]]
 name = "addrs-langid"

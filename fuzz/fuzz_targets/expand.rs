@@ -1,0 +1,76 @@
+//! Expansion of any string with the repository's dictionaries: no panic, no
+//! more variants than the limit, each once, in NFC, lowercase and with single
+//! spaces, a lower limit gives the first ones of a higher one, and variants
+//! are left out only when the limit is reached.
+
+#![no_main]
+
+use std::collections::HashSet;
+use std::path::Path;
+use std::sync::LazyLock;
+
+use addrs_dict::{Checks, Lookup, compile, load};
+use addrs_expand::{Expander, Options};
+use icu_normalizer::ComposingNormalizerBorrowed;
+use libfuzzer_sys::fuzz_target;
+
+static EXPANDER: LazyLock<Expander<Vec<u8>>> = LazyLock::new(|| {
+    let root = Path::new(env!("CARGO_MANIFEST_DIR")).join("../dictionaries");
+    let files = compile(&load(&root).expect("loads")).expect("compiles");
+    let lookups = files.lookups.into_iter();
+    Expander::new(lookups.map(|file| Lookup::open(file.bytes, Checks::Full).expect("opens")))
+        .expect("has `all`")
+});
+
+/// Languages with different dictionaries, ASCII forms and routes, and one
+/// without a dictionary.
+const LANGUAGES: [&[&str]; 14] = [
+    &[],
+    &["en"],
+    &["de-AT"],
+    &["es", "pt-BR"],
+    &["fr", "nl"],
+    &["it"],
+    &["nn"],
+    &["ru"],
+    &["uk", "ru"],
+    &["bg", "el"],
+    &["ja"],
+    &["zh-HK", "en"],
+    &["tr", "th"],
+    &["xx", "en-RU"],
+];
+const COUNTRIES: [Option<&str>; 4] = [None, Some("RU"), Some("CN"), Some("DE")];
+
+fuzz_target!(|input: (u8, u8, u8, &str)| {
+    let (languages, country, limit, address) = input;
+    let options = Options {
+        languages: LANGUAGES[usize::from(languages) % LANGUAGES.len()],
+        country: COUNTRIES[usize::from(country) % COUNTRIES.len()],
+        limit: usize::from(limit) % 64,
+    };
+    let expansions = EXPANDER.expand(address, &options);
+    let variants = expansions.variants();
+    assert!(variants.len() <= options.limit);
+    assert!(!expansions.is_truncated() || variants.len() == options.limit);
+    assert_eq!(
+        variants.iter().collect::<HashSet<_>>().len(),
+        variants.len()
+    );
+    for variant in variants {
+        assert!(!variant.is_empty());
+        assert!(ComposingNormalizerBorrowed::new_nfc().is_normalized(variant));
+        assert_eq!(variant.to_lowercase(), *variant);
+        let words: Vec<_> = variant.split_whitespace().collect();
+        assert_eq!(words.join(" "), *variant);
+    }
+    let more = EXPANDER.expand(
+        address,
+        &Options {
+            limit: options.limit + 1,
+            ..options
+        },
+    );
+    assert!(more.variants().starts_with(variants));
+    assert!(expansions.is_truncated() || more == expansions);
+});

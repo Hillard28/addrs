@@ -8,3 +8,21 @@ repository.workspace = true
 
 [lints]
 workspace = true
+
+[dependencies]
+addrs-core.workspace = true
+addrs-dict.workspace = true
+addrs-translit.workspace = true
+icu_normalizer = { workspace = true, features = ["compiled_data"] }
+thiserror.workspace = true
+
+[dev-dependencies]
+# `build` compiles the dictionaries of the tests.
+addrs-dict = { workspace = true, features = ["build"] }
+criterion.workspace = true
+insta.workspace = true
+proptest.workspace = true
+
+[[bench]]
+name = "expand"
+harness = false

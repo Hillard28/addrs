@@ -1,0 +1,8 @@
+---
+source: crates/addrs-expand/tests/expand.rs
+expression: "render(&[\"zh\"], &[\"中山路12号\", \"人民大路5号 3室\"])"
+---
+中山路12号
+    中山路12號
+人民大路5号 3室
+    人民大道5號 3室

@@ -16,6 +16,9 @@ cargo-fuzz = true
 
 [dependencies]
 addrs-core = { path = "../crates/addrs-core" }
+# `build` compiles the dictionaries.
+addrs-dict = { path = "../crates/addrs-dict", features = ["build"] }
+addrs-expand = { path = "../crates/addrs-expand" }
 # `build` compiles the test table.
 addrs-translit = { path = "../crates/addrs-translit", features = ["build"] }
 # The same versions as the main workspace.
@@ -51,6 +54,13 @@ bench = false
 [[bin]]
 name = "transliterate"
 path = "fuzz_targets/transliterate.rs"
+test = false
+doc = false
+bench = false
+
+[[bin]]
+name = "expand"
+path = "fuzz_targets/expand.rs"
 test = false
 doc = false
 bench = false
