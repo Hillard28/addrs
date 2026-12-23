@@ -9,7 +9,7 @@ use std::sync::LazyLock;
 
 use addrs_core::normalize::NormalizedTokens;
 use addrs_core::tokenize::is_han_or_kana;
-use addrs_core::{Token, TokenKind, normalize, normalize_tokens, tokenize};
+use addrs_core::{Normalized, Token, TokenKind, normalize, normalize_tokens, tokenize};
 use addrs_dict::{
     ALL, Category, Checks, Dictionaries, DictionaryFile, Entry, Lookup, Meta, Phrase, Reading,
     Source, compile, find_phrases, load,
@@ -609,8 +609,8 @@ fn parts(reading: Reading<'_>) -> (Category, String, bool, bool) {
     )
 }
 
-/// The match forms of every phrase of the fixture, in any language, and all
-/// that they start with.
+/// The match forms of every phrase of the fixture, in any language, with and
+/// without its accents, and all that they start with.
 static STARTS: LazyLock<BTreeSet<String>> = LazyLock::new(|| {
     let files = dictionaries("testdata/dict/phrases").files;
     let mut out = BTreeSet::new();
@@ -619,9 +619,12 @@ static STARTS: LazyLock<BTreeSet<String>> = LazyLock::new(|| {
         .flat_map(|f| &f.entries)
         .flat_map(Entry::phrases)
     {
-        let form = normalize(phrase).text().to_owned();
-        out.extend(form.char_indices().map(|(at, _)| form[..at].to_owned()));
-        out.insert(form);
+        let text = Normalized::visible(phrase);
+        for form in [phrase, text.accent_free().text(), text.ascii().text()] {
+            let form = normalize(form).text().to_owned();
+            out.extend(form.char_indices().map(|(at, _)| form[..at].to_owned()));
+            out.insert(form);
+        }
     }
     out
 });
@@ -785,6 +788,7 @@ fn addresses() -> impl Strategy<Value = String> {
         "z", "5", "½", "1/2", "5a", "番", "地", "丁", "目", "ת", "ד", "רח'", ",", "-", "\n",
         "\u{200F}", "\u{AD}", "\u{200B}", "\u{200D}", "．", "s", "c", "C/", "/", "/", " / ", "s/n",
         "c/o", "／", "f", "/F", "l", "raya", "em", "1", "2", "a", "가", "Int", "'", "’", "`", "´",
+        "sin", "número", "numero",
     ];
     let part = prop_oneof![
         3 => proptest::sample::select(PARTS),

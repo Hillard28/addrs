@@ -44,6 +44,10 @@ required-features = ["build"]
 name = "phrases"
 required-features = ["build"]
 
+[[test]]
+name = "plain_forms"
+required-features = ["build"]
+
 [[bench]]
 name = "open"
 harness = false

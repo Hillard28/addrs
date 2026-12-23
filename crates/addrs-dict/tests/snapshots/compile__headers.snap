@@ -12,6 +12,7 @@ inputs_sha256 = "4551710660ccee375175fbce68ccb2a990a836e520d0576f7b419a88af84190
 built_by = "addrs-dict <version>"
 body_version = 1
 match_form_version = 3
+plain_form_version = 1
 
 [[source]]
 name = "addrs"
@@ -27,6 +28,7 @@ inputs_sha256 = "bd5c934544fc7a5bd4efbc4dbec79b87bc2ea1a79759d86b856f2f78a1ddc6e
 built_by = "addrs-dict <version>"
 body_version = 1
 match_form_version = 3
+plain_form_version = 1
 
 [[source]]
 name = "libpostal"
@@ -47,6 +49,7 @@ inputs_sha256 = "9940b9929f7142bf1e19ac1824f6d611c0c1aa327ad57b6bcc255afdb969ace
 built_by = "addrs-dict <version>"
 body_version = 1
 match_form_version = 3
+plain_form_version = 1
 
 [[source]]
 name = "libpostal"
@@ -62,11 +65,12 @@ language = "tr"
 license = "MIT OR Apache-2.0"
 categories = ["street_types"]
 entries = 1
-keys = 2
+keys = 3
 inputs_sha256 = "542e50b2dede9daca0b8e8327d08c85cf42c4a9959071efc9b27c1f75ae84b6b"
 built_by = "addrs-dict <version>"
 body_version = 1
 match_form_version = 3
+plain_form_version = 1
 
 [[source]]
 name = "addrs"

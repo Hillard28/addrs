@@ -1,0 +1,112 @@
+---
+source: crates/addrs-dict/src/plain/tests.rs
+expression: fixture_keys()
+---
+# all.fst
+jorg muller
+    jörg müller in people
+jörg müller
+    jörg müller in people, canonical
+# da.fst
+gaard
+    gård in concatenated_suffixes_inseparable
+    gaard in place_names, canonical
+gard
+    gård in concatenated_suffixes_inseparable
+    gaard in place_names
+gård
+    gård in concatenated_suffixes_inseparable, canonical
+    gaard in place_names
+soe
+    sydøst in directionals, also literal
+sydoest
+    sydøst in directionals
+sydost
+    sydøst in directionals
+sydøst
+    sydøst in directionals, canonical
+sø
+    sydøst in directionals
+# de.fst
+niederoesterreich
+    niederösterreich in toponyms
+niederosterreich
+    niederösterreich in toponyms
+niederösterreich
+    niederösterreich in toponyms, canonical
+no
+    nummer in number
+noe
+    niederösterreich in toponyms, also literal
+nummer
+    nummer in number, canonical
+nö
+    niederösterreich in toponyms
+oest.
+    österreich in toponyms
+oesterreich
+    österreich in toponyms
+ost
+    ost in directionals, canonical
+osterreich
+    österreich in toponyms
+öst.
+    österreich in toponyms
+österreich
+    österreich in toponyms, canonical
+# es.fst
+direccion
+    dirección in place_names
+dirección
+    dirección in place_names, canonical
+n / ext
+    número exterior in house_numbers
+n / éxt
+    número exterior in house_numbers
+num ext
+    número exterior in house_numbers, also literal
+numero exterior
+    número exterior in house_numbers
+núm ext
+    número exterior in house_numbers, also literal
+número exterior
+    número exterior in house_numbers, canonical
+p i s
+    piso in house_numbers, also literal
+p í s
+    piso in house_numbers
+pis.
+    piso in house_numbers, also literal
+piso
+    piso in house_numbers, canonical
+pís.
+    piso in house_numbers
+# sv.fst
+vaa
+    våning in level_types_numbered, also literal
+vaan
+    våning in level_types_numbered
+vaang
+    våning in level_types_numbered
+vaaning
+    våning in level_types_numbered
+vagen
+    vägen in concatenated_suffixes_separable
+    vägen in street_types
+van
+    våning in level_types_numbered, also literal
+vang
+    våning in level_types_numbered
+vaning
+    våning in level_types_numbered
+vägen
+    vägen in concatenated_suffixes_separable, canonical
+    vägen in street_types, canonical
+vå
+    våning in level_types_numbered
+vån
+    våning in level_types_numbered
+vång
+    våning in level_types_numbered
+våning
+    våning in level_types_numbered, canonical

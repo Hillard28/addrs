@@ -8,6 +8,7 @@ use crate::dictionary::{Dictionaries, DictionaryFile, Source};
 use crate::export;
 use crate::lookup::write::{WriteError, write};
 use crate::lookup::{Header, HeaderSource, Reading};
+use crate::plain::Written;
 use crate::read::{LICENSES, match_form};
 
 /// The name of the Parquet table.
@@ -85,6 +86,7 @@ pub fn compile(dictionaries: &Dictionaries) -> Result<Compiled, CompileError> {
 fn lookup_file(files: &[&DictionaryFile]) -> Result<LookupFile, CompileError> {
     let directory = files.first().map_or("", |file| &file.directory).to_owned();
     let mut readings: BTreeMap<String, Vec<Reading<'_>>> = BTreeMap::new();
+    let mut written = Written::default();
     let mut entries = 0;
     for file in files {
         for entry in &file.entries {
@@ -98,10 +100,23 @@ fn lookup_file(files: &[&DictionaryFile]) -> Result<LookupFile, CompileError> {
             }
             for (form, also_literal) in forms {
                 let is_canonical = form == canonical_form;
+                written.add(&form, &canonical_form);
                 readings.entry(form).or_default().push(Reading {
                     category: file.category,
                     canonical: &entry.canonical,
                     is_canonical,
+                    also_literal,
+                });
+            }
+        }
+    }
+    for file in files {
+        for entry in &file.entries {
+            for (form, also_literal) in written.plain_keys(entry, &directory) {
+                readings.entry(form).or_default().push(Reading {
+                    category: file.category,
+                    canonical: &entry.canonical,
+                    is_canonical: false,
                     also_literal,
                 });
             }

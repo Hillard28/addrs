@@ -35,6 +35,16 @@ pub const MAGIC: &[u8; 8] = b"ADDRSDIC";
 
 const CONTAINER_VERSION: u16 = 1;
 const BODY_VERSION: u32 = 1;
+/// The version of the keys for phrases typed without their accents or in
+/// plain ASCII.
+///
+/// Raise it whenever a phrase gets other such keys, or other readings for
+/// them: through a change of `Normalized::accent_free`, `ascii` or `ascii_in`
+/// in `addrs-core`, the ASCII table and new Unicode data included, or of the
+/// rules in `plain`. A file with another version is refused; without that,
+/// some phrases would silently never be found. The test
+/// `plain_form_changes_need_a_new_version` fails until this is done.
+pub(crate) const PLAIN_FORM_VERSION: u32 = 1;
 /// The magic, the container version and the header's length.
 const PREFIX_LEN: usize = 14;
 /// The three counts at the start of the body.
@@ -76,6 +86,14 @@ pub enum OpenError {
          version {expected}: build it again, or use a matching release"
     )]
     MatchFormVersion { found: u32, expected: u32 },
+
+    /// Its keys for phrases typed without accents were made by other rules,
+    /// so some lookups would find nothing.
+    #[error(
+        "the lookup file was built with plain form version {found}, but this program uses \
+         version {expected}: build it again, or use a matching release"
+    )]
+    PlainFormVersion { found: u32, expected: u32 },
 
     #[error("the lookup file is damaged: {0}")]
     Damaged(String),
@@ -131,10 +149,12 @@ pub struct Reading<'a> {
     pub category: Category,
     /// The entry's canonical form, as it is written in the dictionary.
     pub canonical: &'a str,
-    /// Whether the phrase is the canonical form, by match form.
+    /// Whether the phrase is the canonical form, by match form. Not set when
+    /// it is the canonical form without its accents.
     pub is_canonical: bool,
     /// Whether the phrase may also be ordinary text, to be kept as written
-    /// as well as expanded.
+    /// as well as expanded. Always set for a phrase of three letters that is
+    /// only found because its accents were left out.
     pub also_literal: bool,
 }
 
@@ -219,6 +239,12 @@ impl<D: AsRef<[u8]>> Lookup<D> {
         value
             .into_iter()
             .flat_map(|value| self.readings_with_value(value))
+    }
+
+    /// Every key, in order.
+    #[cfg(all(test, feature = "build"))]
+    pub(crate) fn keys(&self) -> Vec<String> {
+        self.map.stream().into_str_keys().expect("are UTF-8")
     }
 
     /// The readings of the key with this value.
@@ -398,6 +424,13 @@ impl Header {
             return Err(OpenError::MatchFormVersion {
                 found,
                 expected: MATCH_FORM_VERSION,
+            });
+        }
+        let found = version(table, "plain_form_version")?;
+        if found != PLAIN_FORM_VERSION {
+            return Err(OpenError::PlainFormVersion {
+                found,
+                expected: PLAIN_FORM_VERSION,
             });
         }
         let categories = array(table, "categories")?

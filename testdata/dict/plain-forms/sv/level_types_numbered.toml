@@ -1,0 +1,10 @@
+[meta]
+language = "sv"
+category = "level_types_numbered"
+sources = ["addrs"]
+license = "MIT OR Apache-2.0"
+
+# Two letters: no key. Three: also literal. Four: like the phrase.
+[[entry]]
+canonical = "våning"
+variants = ["vå", "vån", "vång"]

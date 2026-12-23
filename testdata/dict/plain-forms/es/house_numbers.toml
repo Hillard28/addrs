@@ -1,0 +1,17 @@
+[meta]
+language = "es"
+category = "house_numbers"
+sources = ["addrs"]
+license = "MIT OR Apache-2.0"
+
+# Literal as written, so also without the accent. The last one has a slash, and
+# its accent in the second word.
+[[entry]]
+canonical = "número exterior"
+variants = ["núm ext", "n / éxt"]
+also_literal = ["núm ext"]
+
+# Three letters, however many other characters.
+[[entry]]
+canonical = "piso"
+variants = ["p í s", "pís."]

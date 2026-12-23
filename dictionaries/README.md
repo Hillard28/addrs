@@ -14,6 +14,12 @@ cargo nextest run -p addrs-dict --features build
 Without `--features build`, the second command skips the dictionary checks and
 still passes.
 
+Don't list a phrase again without its accents or in plain ASCII: the build adds
+those forms (`direccion` for `dirección`). Only forms of one or two letters need
+a variant of their own. If a new accented phrase can't get one of its forms, a
+test in `crates/addrs-dict/tests/plain_forms.rs` says so: write the form as a
+variant, or add it to the exceptions there.
+
 Most files were converted from libpostal once, by
 `cargo xtask convert-libpostal-dicts`, and are edited by hand since then. When
 you first edit such a file, change its `sources` to `["libpostal", "addrs"]`
