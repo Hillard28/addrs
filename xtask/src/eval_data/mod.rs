@@ -16,7 +16,7 @@
 
 mod list;
 mod manifest;
-mod tools;
+pub mod tools;
 
 #[cfg(test)]
 mod tests;

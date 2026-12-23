@@ -1,0 +1,11 @@
+---
+source: xtask/src/convert_dicts/tests.rs
+expression: totals
+---
+Totals {
+    files_read: 14,
+    files_written: 8,
+    entries: 14,
+    phrases: 30,
+    bytes: 7086,
+}

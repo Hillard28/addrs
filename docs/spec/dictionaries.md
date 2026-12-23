@@ -9,6 +9,7 @@ level words, directionals, stopwords and the like), each with its standard
 
 ```mermaid
 flowchart LR
+  ex["configs/libpostal-exclusions.toml<br/>lines left out"] --> conv
   lp["libpostal resources/dictionaries<br/>commit 25099c50, MIT"] --> conv["cargo xtask convert-libpostal-dicts<br/>run once"]
   conv --> toml["dictionaries/&lt;lang&gt;/&lt;category&gt;.toml<br/>committed, checked"]
   conv --> sum["dictionaries/libpostal-conversion.toml<br/>coverage summary"]
@@ -62,8 +63,8 @@ dictionaries/
   code where one exists, otherwise the ISO 639-3 code (`ast`, `fil`, `gsw`,
   `pap`). These are libpostal's folder names. One file holds every script
   the language is written in; there are no script or region subtags.
-- `all/` holds lists that apply to every language (shop and restaurant
-  chains, a few abbreviations for well-known people). At run time, the
+- `all/` holds lists that apply to every language (a few abbreviations for
+  well-known people, and later shop and restaurant chains). At run time, the
   `all` directory is loaded along with every language. The checks treat it
   as part of every language's scope (see [Ambiguity](#ambiguity)).
 - `<category>` is one of the [categories](#categories).
@@ -145,7 +146,7 @@ table is a change to this spec.
 
 | Source | What | License of its entries |
 | --- | --- | --- |
-| `libpostal` | libpostal's `resources/dictionaries`, converted once (see [Converting libpostal's dictionaries](#converting-libpostals-dictionaries)). Credited in `NOTICE` with libpostal's copyright notice and the commit | `MIT` |
+| `libpostal` | libpostal's `resources/dictionaries`, converted once, without the [lines left out](#lines-left-out) (see [Converting libpostal's dictionaries](#converting-libpostals-dictionaries)). Credited in `NOTICE` with libpostal's copyright notice and the commit | `MIT` |
 | `addrs` | Written for this project. Contributions come in under the project license | `MIT OR Apache-2.0` |
 
 The only allowed combinations:
@@ -175,9 +176,12 @@ to one:
 | Other | `stopwords`, `synonyms`, `nulls` |
 
 What each category holds is as described in libpostal's
-`resources/dictionaries/README.md`. Three entries in that table need a
+`resources/dictionaries/README.md`. Four entries in that table need a
 note:
 
+- `chains` has no files yet. libpostal's chain lists come from OSM and are
+  [left out](#lines-left-out); the category waits for a list of our own
+  from Overture places (#121).
 - `stopwords` (prepositions, articles and other very common words) is an
   ordinary category: mostly entries with no variants, plus a few with some
   (`and` with variant `&`).
@@ -480,6 +484,11 @@ is kept only so its coverage test can run. Moving to a newer libpostal
 commit would mean converting the whole set again ([L9](#layout-and-fields)). Its output must pass every
 [check](#checks).
 
+It refuses a checkout at another commit or with local changes in
+`resources/dictionaries`, a taplo other than 0.10.0, and an output folder
+that holds anything but a `README.md`: once converted, the files are edited
+by hand, and are never replaced.
+
 ### Reading
 
 A libpostal file has one entry per non-empty line: phrases separated by
@@ -487,15 +496,98 @@ A libpostal file has one entry per non-empty line: phrases separated by
 with no variants. The converter refuses a file whose name is not one of
 libpostal's 40 file names, and a line with an empty phrase.
 
+### Lines left out
+
+libpostal is MIT, but some of its lines were taken from sources whose license
+MIT cannot replace. `configs/libpostal-exclusions.toml` lists them, and the
+converter leaves them out before anything else happens to them. The list is
+part of the provenance of every converted file, so adding or removing a line
+is a licensing decision.
+
+What it holds at commit 25099c50, by the libpostal commit that added the text:
+
+| Files | Lines | Taken from | Reason |
+| --- | --- | --- | --- |
+| `all/given_names`, `all/surnames` | all: 12,715 and 49,375 | Wikipedia (CC BY-SA), as libpostal's README says | `share_alike_source` |
+| `uk/place_names` (e23951a9), `ru/place_names` (0bcaf816) | 161 and 159 | OpenStreetMap wiki (CC BY-SA 2.0), Nominatim special phrases | `share_alike_source` |
+| `ja/place_names`, `ja/street_types` (cc89b768), `de/toponyms` (ecfdbc3e) | 16, 7 and 7 | OpenStreetMap wiki | `share_alike_source` |
+| 9 files in `el` (8d33b62d) | 81, and 10 in part | OpenStreetMap wiki, `Name finder/Abbreviations` | `share_alike_source` |
+| `chains` in `all` and 17 languages (6ec14f11; `id`: 60cde05c) | all: 629 | Frequent OSM venue names. Not stated for `id` (5 lines), which is left out with the others | `osm_derived` |
+
+- **Lines in part.** The Greek commit also added phrases to 10 lines that were
+  there before. Those lines are converted with the phrases they had before it.
+- **Name lists.** Only the two lists in `all/` are left out. The per-language
+  `given_names` and `surnames` files are abbreviations (`mª` for María).
+- **Chains.** Profiles without OSM data hold nothing taken from OSM, and the
+  dictionaries go into every profile.
+- **What stays.** libpostal's README says that most of its dictionaries
+  started from counts of the most common words in OSM street and venue names,
+  which were then translated, sorted and extended by hand. Those are kept: the
+  words are ordinary vocabulary, not a copy of a list. The license review
+  before release has to confirm this (see the
+  [plan](../design/plan.md#licensing-and-data-provenance)).
+- **Also for the license review.** libpostal's history names other sources, or
+  hints at them. These lines are converted, and the review looks at each:
+  - `pl/street_types`: 8 lines from the Polish TERYT street register
+    (libpostal PR #334, 2ee412c9).
+  - `en/street_types`: 34 lines from New York State's address standard (PR #14,
+    21cf7245).
+  - `hi`, 6 files: 39 lines picked from a "Hindi ngrams list" (PR #617,
+    18b29866), probably libpostal's own word counts over OSM names.
+  - `en/street_types`: lines from a contributor's own database, not named (PR
+    #324, fd2b864b and c0b77010).
+  - `en`, 5 files: lines from a contributor's own scripts for Australian
+    addresses (PR #28, 5f3747e1).
+  - `el`: the lines from before 8d33b62d. That commit adds "more fleshed out"
+    lists after a "recent" update of the wiki page, so the earlier ones may
+    have drawn on the same page. The history does not say.
+
+The format:
+
+```toml
+format = 1
+libpostal_commit = "25099c506612b34b23b1bfe286ca6321fcf06f35"
+
+[[exclusion]]
+upstream = "resources/dictionaries/el/street_types.txt"
+reason = "share_alike_source"
+source = "OpenStreetMap wiki, https://…"
+commit = "8d33b62da26f714aa974dc4268d331a2f83fe380"
+lines = ["5-10", "12"]
+sha256 = "…64 lowercase hexadecimal characters…"
+
+[[exclusion.trimmed]]
+line = 3
+keep = ["λεωφόρος"]
+```
+
+| Field | Meaning |
+| --- | --- |
+| `format` | `1` |
+| `libpostal_commit` | The commit the line numbers belong to. The converter refuses any other |
+| `upstream` | The file's path from the libpostal repository root. At most one `[[exclusion]]` per file |
+| `reason` | `share_alike_source` or `osm_derived` (see [drop reasons](#summary-dictionarieslibpostal-conversiontoml)) |
+| `source` | Where the text came from, as far as libpostal says |
+| `commit` | The libpostal commit that added it |
+| `whole_file` | `true` when no line of the file is converted. Then `lines` and `trimmed` are left out |
+| `lines` | The lines left out: numbers from 1, or ranges with both ends included |
+| `sha256` | SHA-256 of the lines this item names, whole or in part, in file order, each followed by LF. The converter refuses lines that do not match |
+| `[[exclusion.trimmed]]` | A `line` of which only the phrases in `keep` are converted, in the line's order |
+
+The list gives numbers instead of the text because the repository must not
+hold the share-alike text itself. The hash makes sure that the numbers still
+name the lines that were reviewed.
+
 ### Text fixes
 
-Applied to every phrase, in this order: remove leading and trailing
+Applied to every phrase that is not [left out](#lines-left-out), in this
+order: remove leading and trailing
 whitespace, replace runs of whitespace with one space, remove U+200B ZERO
 WIDTH SPACE (it is never part of a spelling, and [T4](#text) rejects
 it), apply NFC, lowercase, apply NFC again. Each phrase the fixes
 change is listed in the summary with its old and new text. Survey of
 commit 25099c50, for scale: 9 phrases with stray spaces, 2 not in NFC,
-5 with capitals outside the dropped name lists (in `be`, `bg` and `ru`,
+5 with capitals (in `be`, `bg` and `ru`,
 one of them in `ru/ambiguous_expansions.txt`),
 and 2 stray U+200B in `da/near.txt`, both in one phrase before
 the word `mig`.
@@ -509,8 +601,8 @@ the word `mig`.
 - **Repeated canonical forms.** Lines in one file whose canonical forms
   share a match form are merged into one entry: the first line's position
   and canonical form, then every later line's phrases appended in order.
-  Each merge is listed in the summary. (At commit 25099c50 there are 26
-  such lines outside the name lists, and all of them repeat the canonical
+  Each merge is listed in the summary. (At commit 25099c50 there are 23
+  such lines, and all of them repeat the canonical
   form exactly.)
 - **Repeated phrases.** After merging, a phrase identical as stored to an
   earlier phrase of the same entry is dropped (reason
@@ -521,23 +613,21 @@ the word `mig`.
   entry's `also_literal`, written as the entry's own phrase, and that
   entry's file lists `ambiguous_expansions.txt` in `upstream_files`. A phrase that
   matches no entry is dropped (reason `no_entry`); it would mark nothing.
-  At commit 25099c50: 555 phrases in 43 files, 539 matched, and 16 matched
-  nothing (`en`: `b h k m p q t v y z`; `fr`: `pe`; `id`: `l`, `pu`,
-  `r r`; `nb` and `sv`: `k`).
+  At commit 25099c50: 555 phrases in 43 files. One is left out with the
+  Greek lines, 532 matched, and 22 matched nothing (`all`: `ck`; `en`:
+  `b h k m p q t v y z`; `fr`: `pe`; `id`: `l`, `pu`, `r r`; `ja`:
+  `中 大 小 銀 高`; `nb` and `sv`: `k`). `ck` and the Japanese ones marked
+  phrases of lines that are left out.
 - **`ambiguous_with`.** The converter adds the references that
   [A1 and A2](#ambiguity) require, sorted by language, category and
-  canonical form. Survey at commit 25099c50, under that scope: 580 phrase
-  match forms are ambiguous, 1,077 entries get `ambiguous_with`, and 11
-  phrases involve an `all/` entry (for example `ing` in the `de`, `es`,
-  `it` and `sk` personal titles against the chain `ing`). By comparison,
-  libpostal's own `ambiguous_expansions` marks only 133 of these.
-- **Name lists dropped.** `all/given_names.txt` (12,715 lines) and
-  `all/surnames.txt` (49,375 lines) are not converted (reason
-  `share_alike_source`). libpostal's README says they were taken from
-  Wikipedia, whose text is CC BY-SA, a share-alike license, so relicensing
-  a list taken from it under MIT is doubtful. The per-language
-  `given_names` and `surnames` files are abbreviations (`mª` for María)
-  and are converted.
+  canonical form. Survey at commit 25099c50, under that scope: 550 phrase
+  match forms are ambiguous and 1,011 entries get `ambiguous_with`. None
+  involves an `all/` entry, now that the chains are left out. By comparison,
+  libpostal's own `ambiguous_expansions` marks only 132 of these.
+
+A file with no lines left has no output: at commit 25099c50, `uk` and `ja`
+`place_names`, and five of the Greek files. In all, the conversion writes 763
+files with 9,142 entries and 20,599 phrases.
 
 ### Summary: `dictionaries/libpostal-conversion.toml`
 
@@ -554,6 +644,7 @@ output = "en/street_types.toml"
 output_sha256 = "…64 lowercase hexadecimal characters…"
 lines_read = 301
 phrases_read = 1412
+lines_dropped = 0
 lines_merged = 1
 entries_written = 300
 phrases_written = 1408
@@ -578,9 +669,10 @@ to = "cll"
 | `libpostal_commit` | The commit converted |
 | `[[file]]` | One per libpostal file read, sorted by `upstream` |
 | `upstream` | The file's path from the libpostal repository root |
-| `output` | The TOML file written. Left out for a file that produced no file of its own: `ambiguous_expansions.txt`, which feeds `also_literal`, and a dropped name list |
+| `output` | The TOML file written. Left out for a file that produced no file of its own: `ambiguous_expansions.txt`, which feeds `also_literal`, and a file whose lines are all left out |
 | `output_sha256` | SHA-256 of the output file as the conversion wrote it, taplo-formatted, as in the [hashing rule](manifest.md#hashing-rule). Present exactly when `output` is |
 | `lines_read`, `phrases_read` | Non-empty lines and phrases read |
+| `lines_dropped` | Lines [left out](#lines-left-out) as a whole. A line of which some phrases are kept does not count |
 | `lines_merged` | Lines merged into an earlier entry of the same file |
 | `entries_written`, `phrases_written` | Entries and phrases (canonical forms plus variants) written for this file. For a file with no `output`, `entries_written` is 0; for `ambiguous_expansions.txt`, `phrases_written` is the number of its phrases that matched an entry |
 | `[[file.dropped]]` | One per reason with a count above zero: `reason` and `count` |
@@ -591,7 +683,8 @@ Drop reasons, all counted in phrases:
 
 | Reason | Meaning |
 | --- | --- |
-| `share_alike_source` | The whole file was not converted: `all/given_names.txt` and `all/surnames.txt` |
+| `share_alike_source` | [Left out](#lines-left-out): taken from a source under a share-alike license |
+| `osm_derived` | [Left out](#lines-left-out): a list made from OSM data |
 | `repeated_phrase` | A phrase identical, after the text fixes, to an earlier phrase of the same entry |
 | `no_entry` | An `ambiguous_expansions` phrase that matches no phrase in its directory |
 
@@ -600,10 +693,12 @@ The coverage test checks, for every `[[file]]`:
 - **C1.** `phrases_read` = `phrases_written` + the sum of its `dropped`
   counts, so every phrase read is either written or dropped for a stated
   reason.
-- **C2.** For a file with an `output`: `lines_read` = `entries_written` +
-  `lines_merged`, and the `lines` of its `merged` items add up to
+- **C2.** For every file but `ambiguous_expansions.txt`: `lines_read` =
+  `entries_written` + `lines_merged` + `lines_dropped`, and the `lines` of
+  its `merged` items add up to
   `lines_merged` plus the number of `merged` items.
-- **C3.** For a file with an `output` whose committed bytes still have the
+- **C3.** Every `output` exists. For a file with an `output` whose
+  committed bytes still have the
   SHA-256 `output_sha256`: the file's entries and phrases, counted now,
   equal `entries_written` and `phrases_written`.
 - **C4.** For a file with an `output` whose committed bytes no longer have
@@ -613,9 +708,14 @@ The coverage test checks, for every `[[file]]`:
   not. The test's output lists every such edited file.
 - **C5.** Every `.toml` file under `dictionaries/` whose `meta.sources`
   includes `libpostal` is the `output` of exactly one `[[file]]`.
+- **C6.** `lines_dropped` is the number of lines the
+  [exclusion list](#lines-left-out) names for the file, or `lines_read` where
+  it names the whole file, and is dropped for the reason given there. Every
+  file the list names is in the summary.
 
-With a libpostal checkout (locally, not in CI), the test also re-reads each
-upstream file and checks `lines_read` and `phrases_read`.
+With a libpostal checkout (locally, not in CI), the test also converts it
+again in memory. The result must agree with the whole summary, and with the
+entries of every converted file that has not been edited.
 
 Why a hash: comparing the committed files with the summary's counts would
 fail at the first hand edit, and editing the summary to follow would make

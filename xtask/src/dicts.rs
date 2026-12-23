@@ -41,8 +41,8 @@ pub fn run(root: &Path, out_dir: &Path) -> anyhow::Result<Summary> {
         .collect();
     files.push((PARQUET_FILE.to_owned(), compiled.parquet));
 
-    let staging = sibling(&out_dir, "staging")?;
-    let replaced = sibling(&out_dir, "replaced")?;
+    let staging = sibling(&out_dir, "build-dicts-staging")?;
+    let replaced = sibling(&out_dir, "build-dicts-replaced")?;
     for left_over in [&staging, &replaced] {
         remove(left_over)?;
     }
@@ -119,17 +119,17 @@ fn is_output(path: &Path) -> std::io::Result<bool> {
 }
 
 /// A hidden folder next to `out_dir`, for this command only.
-fn sibling(out_dir: &Path, purpose: &str) -> anyhow::Result<PathBuf> {
+pub fn sibling(out_dir: &Path, purpose: &str) -> anyhow::Result<PathBuf> {
     let Some(name) = out_dir.file_name() else {
         bail!("{} can't be replaced", out_dir.display());
     };
     let mut hidden = OsString::from(".");
     hidden.push(name);
-    hidden.push(format!(".build-dicts-{purpose}"));
+    hidden.push(format!(".{purpose}"));
     Ok(out_dir.with_file_name(hidden))
 }
 
-fn remove(folder: &Path) -> anyhow::Result<()> {
+pub fn remove(folder: &Path) -> anyhow::Result<()> {
     match fs::remove_dir_all(folder) {
         Err(err) if err.kind() != ErrorKind::NotFound => {
             Err(err).with_context(|| format!("failed to remove {}", folder.display()))
@@ -138,7 +138,7 @@ fn remove(folder: &Path) -> anyhow::Result<()> {
     }
 }
 
-fn rename(from: &Path, to: &Path) -> anyhow::Result<()> {
+pub fn rename(from: &Path, to: &Path) -> anyhow::Result<()> {
     fs::rename(from, to)
         .with_context(|| format!("failed to move {} to {}", from.display(), to.display()))
 }

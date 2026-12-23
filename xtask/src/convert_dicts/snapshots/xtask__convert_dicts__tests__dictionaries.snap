@@ -1,0 +1,135 @@
+---
+source: xtask/src/convert_dicts/tests.rs
+expression: text
+---
+=== all/people.toml
+[meta]
+language = "all"
+category = "people"
+sources = ["libpostal"]
+license = "MIT"
+upstream_commit = "0123456789abcdef0123456789abcdef01234567"
+upstream_files = ["resources/dictionaries/all/people.txt"]
+
+[[entry]]
+canonical = "jane q example"
+variants = ["jqe", "j q example"]
+
+=== de/near.toml
+[meta]
+language = "de"
+category = "near"
+sources = ["libpostal"]
+license = "MIT"
+upstream_commit = "0123456789abcdef0123456789abcdef01234567"
+upstream_files = ["resources/dictionaries/de/near.txt"]
+
+[[entry]]
+canonical = "nahe bei"
+variants = ["nähe bei"]
+
+[[entry]]
+canonical = "neben an/bei"
+
+=== de/toponyms.toml
+[meta]
+language = "de"
+category = "toponyms"
+sources = ["libpostal"]
+license = "MIT"
+upstream_commit = "0123456789abcdef0123456789abcdef01234567"
+upstream_files = ["resources/dictionaries/de/toponyms.txt"]
+
+[[entry]]
+canonical = "zweite"
+variants = ["z"]
+
+=== el/street_types.toml
+[meta]
+language = "el"
+category = "street_types"
+sources = ["libpostal"]
+license = "MIT"
+upstream_commit = "0123456789abcdef0123456789abcdef01234567"
+upstream_files = ["resources/dictionaries/el/street_types.txt"]
+
+[[entry]]
+canonical = "πλατεία"
+variants = ["πλατεια"]
+
+[[entry]]
+canonical = "οδός"
+variants = ["οδος"]
+
+=== en/directionals.toml
+[meta]
+language = "en"
+category = "directionals"
+sources = ["libpostal"]
+license = "MIT"
+upstream_commit = "0123456789abcdef0123456789abcdef01234567"
+upstream_files = ["resources/dictionaries/en/directionals.txt", "resources/dictionaries/en/ambiguous_expansions.txt"]
+
+[[entry]]
+canonical = "the \"south\" side"
+variants = ["s\\\\s"]
+
+[[entry]]
+canonical = "south"
+variants = ["s"]
+also_literal = ["s"]
+
+=== en/personal_titles.toml
+[meta]
+language = "en"
+category = "personal_titles"
+sources = ["libpostal"]
+license = "MIT"
+upstream_commit = "0123456789abcdef0123456789abcdef01234567"
+upstream_files = ["resources/dictionaries/en/personal_titles.txt", "resources/dictionaries/en/ambiguous_expansions.txt"]
+
+[[entry]]
+canonical = "saint"
+variants = ["st"]
+also_literal = ["st"]
+ambiguous_with = [{ category = "street_types", canonical = "street" }]
+
+[[entry]]
+canonical = "justice of the q"
+variants = ["jqe"]
+ambiguous_with = [{ category = "people", canonical = "jane q example", language = "all" }]
+
+=== en/place_names.toml
+[meta]
+language = "en"
+category = "place_names"
+sources = ["libpostal"]
+license = "MIT"
+upstream_commit = "0123456789abcdef0123456789abcdef01234567"
+upstream_files = ["resources/dictionaries/en/place_names.txt"]
+
+[[entry]]
+canonical = "south"
+
+=== en/street_types.toml
+[meta]
+language = "en"
+category = "street_types"
+sources = ["libpostal"]
+license = "MIT"
+upstream_commit = "0123456789abcdef0123456789abcdef01234567"
+upstream_files = ["resources/dictionaries/en/street_types.txt", "resources/dictionaries/en/ambiguous_expansions.txt"]
+
+[[entry]]
+canonical = "avenue"
+variants = ["ave", "av", "aven"]
+
+[[entry]]
+canonical = "street"
+variants = ["st", "str"]
+also_literal = ["st"]
+ambiguous_with = [{ category = "personal_titles", canonical = "saint" }]
+
+[[entry]]
+canonical = "square"
+variants = ["sq"]

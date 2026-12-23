@@ -11,13 +11,16 @@ publish = false
 workspace = true
 
 [dependencies]
+addrs-core.workspace = true
 addrs-dict = { workspace = true, features = ["build"] }
 anyhow.workspace = true
 clap.workspace = true
 dotenvy.workspace = true
+icu_normalizer = { workspace = true, features = ["compiled_data"] }
 serde.workspace = true
 sha2.workspace = true
 toml.workspace = true
 
 [dev-dependencies]
+insta.workspace = true
 tempfile.workspace = true

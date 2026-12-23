@@ -1,0 +1,321 @@
+# Lines of libpostal's dictionaries that are not converted, because of where
+# they came from. Read by `cargo xtask convert-libpostal-dicts` and by the
+# coverage test. Format: docs/spec/dictionaries.md, "Lines left out".
+#
+# The lines are given by number, not quoted: this repository must not hold
+# text under a share-alike license. `sha256` ties the numbers to the text.
+# `keep` holds the phrases a line already had before `commit` added others.
+
+format = 1
+libpostal_commit = "25099c506612b34b23b1bfe286ca6321fcf06f35"
+
+[[exclusion]]
+upstream = "resources/dictionaries/all/chains.txt"
+reason = "osm_derived"
+source = "frequent OpenStreetMap venue names, through https://github.com/openvenues/chain_stores"
+commit = "6ec14f11f62ab47d31fbd1a131625a5cd8ddb671"
+whole_file = true
+sha256 = "1cc71188253aad9e8292237de3b12dbb011d5686ffdcf5739e0361be067c371e"
+
+[[exclusion]]
+upstream = "resources/dictionaries/all/given_names.txt"
+reason = "share_alike_source"
+source = "Wikipedia, stated in libpostal's resources/dictionaries/README.md"
+commit = "163d8b7143787450b314b1cfdda8579122291996"
+whole_file = true
+sha256 = "d2282c4048672ef17d040a3086357682c4e460d367f971514d924dd2ae65d6cc"
+
+[[exclusion]]
+upstream = "resources/dictionaries/all/surnames.txt"
+reason = "share_alike_source"
+source = "Wikipedia, stated in libpostal's resources/dictionaries/README.md"
+commit = "163d8b7143787450b314b1cfdda8579122291996"
+whole_file = true
+sha256 = "63a47dde713c82eeb8f1b84998fc9dc7b8c9656c4eb25c8026883ec59d1e57e2"
+
+[[exclusion]]
+upstream = "resources/dictionaries/be/chains.txt"
+reason = "osm_derived"
+source = "frequent OpenStreetMap venue names, through https://github.com/openvenues/chain_stores"
+commit = "6ec14f11f62ab47d31fbd1a131625a5cd8ddb671"
+whole_file = true
+sha256 = "f928a58cc3b4ae1870ddd9c4ff4adc0044d43d353915a9ec1b50852225b24675"
+
+[[exclusion]]
+upstream = "resources/dictionaries/cs/chains.txt"
+reason = "osm_derived"
+source = "frequent OpenStreetMap venue names, through https://github.com/openvenues/chain_stores"
+commit = "6ec14f11f62ab47d31fbd1a131625a5cd8ddb671"
+whole_file = true
+sha256 = "5646d4a3b31174de1173acc0ac09837830d0b0a373dc26f04844e09849b591e1"
+
+[[exclusion]]
+upstream = "resources/dictionaries/de/chains.txt"
+reason = "osm_derived"
+source = "frequent OpenStreetMap venue names, through https://github.com/openvenues/chain_stores"
+commit = "6ec14f11f62ab47d31fbd1a131625a5cd8ddb671"
+whole_file = true
+sha256 = "f151be8d2f66e7c05ef58fd1384a30cc6a5bbc8ffdb780e84c0b0e1821b41595"
+
+[[exclusion]]
+upstream = "resources/dictionaries/de/toponyms.txt"
+reason = "share_alike_source"
+source = "OpenStreetMap wiki, page not named"
+commit = "ecfdbc3ec2fc3d9267e98a5a5c7f51a2b4542922"
+lines = ["1-4", "7-9"]
+sha256 = "57781897e615e5885346e36a63d7758418953ab4754f381a472fa839538260e6"
+
+[[exclusion]]
+upstream = "resources/dictionaries/el/ambiguous_expansions.txt"
+reason = "share_alike_source"
+source = "OpenStreetMap wiki, https://wiki.openstreetmap.org/wiki/Name_finder/Abbreviations"
+commit = "8d33b62da26f714aa974dc4268d331a2f83fe380"
+lines = ["1"]
+sha256 = "ef83e2720995b1a2c0076ff26fa7e41bc3ef4902d975c57ea91ba34ad5fa25c0"
+
+[[exclusion]]
+upstream = "resources/dictionaries/el/building_types.txt"
+reason = "share_alike_source"
+source = "OpenStreetMap wiki, https://wiki.openstreetmap.org/wiki/Name_finder/Abbreviations"
+commit = "8d33b62da26f714aa974dc4268d331a2f83fe380"
+lines = ["1-2"]
+sha256 = "17a166fa7be72ad3cb4eeeb7e7b1351279081ba446524eb9c547f0c401eb46f7"
+
+[[exclusion]]
+upstream = "resources/dictionaries/el/given_names.txt"
+reason = "share_alike_source"
+source = "OpenStreetMap wiki, https://wiki.openstreetmap.org/wiki/Name_finder/Abbreviations"
+commit = "8d33b62da26f714aa974dc4268d331a2f83fe380"
+lines = ["1-6"]
+sha256 = "4563704e155eed9e89e05a84812a01d9f894d7a0673b73b7b10d67a3e8bde77d"
+
+[[exclusion]]
+upstream = "resources/dictionaries/el/personal_titles.txt"
+reason = "share_alike_source"
+source = "OpenStreetMap wiki, https://wiki.openstreetmap.org/wiki/Name_finder/Abbreviations"
+commit = "8d33b62da26f714aa974dc4268d331a2f83fe380"
+lines = ["5-10"]
+sha256 = "545f5400bbbaa359ac46e42d177a02a00499b2b8b73abaf9b29a569333d3094a"
+
+[[exclusion.trimmed]]
+line = 1
+keep = ["αγίου", "αγιου"]
+
+[[exclusion.trimmed]]
+line = 2
+keep = ["agiou"]
+
+[[exclusion.trimmed]]
+line = 3
+keep = ["αγίας", "αγιας"]
+
+[[exclusion.trimmed]]
+line = 4
+keep = ["agías"]
+
+[[exclusion.trimmed]]
+line = 11
+keep = ["στρατηγού", "στρατηγου"]
+
+[[exclusion.trimmed]]
+line = 12
+keep = ["stratigoú", "stratigou"]
+
+[[exclusion]]
+upstream = "resources/dictionaries/el/place_names.txt"
+reason = "share_alike_source"
+source = "OpenStreetMap wiki, https://wiki.openstreetmap.org/wiki/Name_finder/Abbreviations"
+commit = "8d33b62da26f714aa974dc4268d331a2f83fe380"
+lines = ["1-14", "17-18"]
+sha256 = "d89e3cf831fae433c7dece40b0129d7b6c2f239725516b133a4b6e69ab4f8fe8"
+
+[[exclusion]]
+upstream = "resources/dictionaries/el/qualifiers.txt"
+reason = "share_alike_source"
+source = "OpenStreetMap wiki, https://wiki.openstreetmap.org/wiki/Name_finder/Abbreviations"
+commit = "8d33b62da26f714aa974dc4268d331a2f83fe380"
+lines = ["1-6"]
+sha256 = "f84a68834d4d57ab04d29ee74c2a69e233c411001d2628cce037b0b8d3f471ce"
+
+[[exclusion]]
+upstream = "resources/dictionaries/el/street_types.txt"
+reason = "share_alike_source"
+source = "OpenStreetMap wiki, https://wiki.openstreetmap.org/wiki/Name_finder/Abbreviations"
+commit = "8d33b62da26f714aa974dc4268d331a2f83fe380"
+sha256 = "28006d62cb8305e7b34c2e85fa4d207867670d544b8462b7c3ad57730c9cf1a1"
+
+[[exclusion.trimmed]]
+line = 3
+keep = ["λεωφόρος"]
+
+[[exclusion.trimmed]]
+line = 4
+keep = ["leoforos"]
+
+[[exclusion.trimmed]]
+line = 5
+keep = ["πλατεία", "πλατεια"]
+
+[[exclusion.trimmed]]
+line = 6
+keep = ["plateía", "plateia"]
+
+[[exclusion]]
+upstream = "resources/dictionaries/el/synonyms.txt"
+reason = "share_alike_source"
+source = "OpenStreetMap wiki, https://wiki.openstreetmap.org/wiki/Name_finder/Abbreviations"
+commit = "8d33b62da26f714aa974dc4268d331a2f83fe380"
+lines = ["1-41"]
+sha256 = "8f7e738d059696aec7d1e6cd12867359008ef14584e5aa3124432fb0174f4e39"
+
+[[exclusion]]
+upstream = "resources/dictionaries/el/toponyms.txt"
+reason = "share_alike_source"
+source = "OpenStreetMap wiki, https://wiki.openstreetmap.org/wiki/Name_finder/Abbreviations"
+commit = "8d33b62da26f714aa974dc4268d331a2f83fe380"
+lines = ["1-3"]
+sha256 = "a5e6fc6192bf5c1c9ad6552f01cc8a8eb39e27bb7426423aedb25b9121e17191"
+
+[[exclusion]]
+upstream = "resources/dictionaries/en/chains.txt"
+reason = "osm_derived"
+source = "frequent OpenStreetMap venue names, through https://github.com/openvenues/chain_stores"
+commit = "6ec14f11f62ab47d31fbd1a131625a5cd8ddb671"
+whole_file = true
+sha256 = "8909871e95651589df602d0fa27b385eb856237d7c224ae7ff7a6b52c34d63b6"
+
+[[exclusion]]
+upstream = "resources/dictionaries/fi/chains.txt"
+reason = "osm_derived"
+source = "frequent OpenStreetMap venue names, through https://github.com/openvenues/chain_stores"
+commit = "6ec14f11f62ab47d31fbd1a131625a5cd8ddb671"
+whole_file = true
+sha256 = "eae5f0e222ac4e23314633ece679383f19563b1b4492ff02c27159ee102d78c2"
+
+[[exclusion]]
+upstream = "resources/dictionaries/fr/chains.txt"
+reason = "osm_derived"
+source = "frequent OpenStreetMap venue names, through https://github.com/openvenues/chain_stores"
+commit = "6ec14f11f62ab47d31fbd1a131625a5cd8ddb671"
+whole_file = true
+sha256 = "09fa0aa896cd7c8bc52c4e8cf543913969c0a7d5be3e28aecb21324e8a49e226"
+
+[[exclusion]]
+upstream = "resources/dictionaries/id/chains.txt"
+reason = "osm_derived"
+source = "not named; left out with the other chain lists"
+commit = "60cde05c3d813fe40a9f3959231bb29292392463"
+whole_file = true
+sha256 = "8c6b5452ebb9b36d12745ea4fb0a5fdde19816d590243bc2d9feecbbf3751cc4"
+
+[[exclusion]]
+upstream = "resources/dictionaries/it/chains.txt"
+reason = "osm_derived"
+source = "frequent OpenStreetMap venue names, through https://github.com/openvenues/chain_stores"
+commit = "6ec14f11f62ab47d31fbd1a131625a5cd8ddb671"
+whole_file = true
+sha256 = "6874be65028d19ae89293f3cfeff27dbda4a0964535d1e68664c470f59bb1699"
+
+[[exclusion]]
+upstream = "resources/dictionaries/ja/chains.txt"
+reason = "osm_derived"
+source = "frequent OpenStreetMap venue names, through https://github.com/openvenues/chain_stores"
+commit = "6ec14f11f62ab47d31fbd1a131625a5cd8ddb671"
+whole_file = true
+sha256 = "7451c1c9785af4a35660eb2a9349057de05097ae0708fcf3e4fc397caee6a49e"
+
+[[exclusion]]
+upstream = "resources/dictionaries/ja/place_names.txt"
+reason = "share_alike_source"
+source = "OpenStreetMap wiki, page not named"
+commit = "cc89b768d840c104d30d07bef11d19f11f794bab"
+lines = ["1-16"]
+sha256 = "c027dda38ef4942fc80feef5879349b76563a94d4d96d3c867603d7e12a4dd40"
+
+[[exclusion]]
+upstream = "resources/dictionaries/ja/street_types.txt"
+reason = "share_alike_source"
+source = "OpenStreetMap wiki, page not named"
+commit = "cc89b768d840c104d30d07bef11d19f11f794bab"
+lines = ["13-18", "55"]
+sha256 = "8398874751bbdff1f584535dcbb635b28448fb9a9d4958959a9407a41e9172a6"
+
+[[exclusion]]
+upstream = "resources/dictionaries/nl/chains.txt"
+reason = "osm_derived"
+source = "frequent OpenStreetMap venue names, through https://github.com/openvenues/chain_stores"
+commit = "6ec14f11f62ab47d31fbd1a131625a5cd8ddb671"
+whole_file = true
+sha256 = "e2189714de4439d1a1d27a68b11cbdc6c241ad9890410371860e4f0b5a5b27bb"
+
+[[exclusion]]
+upstream = "resources/dictionaries/pl/chains.txt"
+reason = "osm_derived"
+source = "frequent OpenStreetMap venue names, through https://github.com/openvenues/chain_stores"
+commit = "6ec14f11f62ab47d31fbd1a131625a5cd8ddb671"
+whole_file = true
+sha256 = "c0a95e1d0fb673a265a42bb275d357f2a643d20e17f7c7edf7362659a63d59c4"
+
+[[exclusion]]
+upstream = "resources/dictionaries/ru/chains.txt"
+reason = "osm_derived"
+source = "frequent OpenStreetMap venue names, through https://github.com/openvenues/chain_stores"
+commit = "6ec14f11f62ab47d31fbd1a131625a5cd8ddb671"
+whole_file = true
+sha256 = "968c545a2387444c6368e7006dd97dad18efc8fbe643080886d40590182a58dd"
+
+[[exclusion]]
+upstream = "resources/dictionaries/ru/place_names.txt"
+reason = "share_alike_source"
+source = "OpenStreetMap wiki, https://wiki.openstreetmap.org/wiki/Nominatim/Special_Phrases/RU"
+commit = "0bcaf816c4ce0dc5a126d58ea73b880c1d2fd7fd"
+lines = ["1-159"]
+sha256 = "398a582aeae299d0bf69156e406cc643038fd8c76645f286795b0401a802f093"
+
+[[exclusion]]
+upstream = "resources/dictionaries/sl/chains.txt"
+reason = "osm_derived"
+source = "frequent OpenStreetMap venue names, through https://github.com/openvenues/chain_stores"
+commit = "6ec14f11f62ab47d31fbd1a131625a5cd8ddb671"
+whole_file = true
+sha256 = "1dbed19ecf097ee0787fac8c9ea7b1804234aa3bd4d5dfa3e05d03911feebdac"
+
+[[exclusion]]
+upstream = "resources/dictionaries/th/chains.txt"
+reason = "osm_derived"
+source = "frequent OpenStreetMap venue names, through https://github.com/openvenues/chain_stores"
+commit = "6ec14f11f62ab47d31fbd1a131625a5cd8ddb671"
+whole_file = true
+sha256 = "d5a4d4363446835f24df1de6a98f28bb006aeea49dea9b8daaded90cd19c8390"
+
+[[exclusion]]
+upstream = "resources/dictionaries/tr/chains.txt"
+reason = "osm_derived"
+source = "frequent OpenStreetMap venue names, through https://github.com/openvenues/chain_stores"
+commit = "6ec14f11f62ab47d31fbd1a131625a5cd8ddb671"
+whole_file = true
+sha256 = "d029fab82c697a83ea6e27cd9a51c8c19535b80e65f89dfc38a213682d0fdb40"
+
+[[exclusion]]
+upstream = "resources/dictionaries/uk/chains.txt"
+reason = "osm_derived"
+source = "frequent OpenStreetMap venue names, through https://github.com/openvenues/chain_stores"
+commit = "6ec14f11f62ab47d31fbd1a131625a5cd8ddb671"
+whole_file = true
+sha256 = "f4750dd7ab5999aa6b03e06be5f39e6b592f8bf67aea4ce87b74391eb2d6f9a5"
+
+[[exclusion]]
+upstream = "resources/dictionaries/uk/place_names.txt"
+reason = "share_alike_source"
+source = "OpenStreetMap wiki, https://wiki.openstreetmap.org/wiki/Nominatim/Special_Phrases/UK"
+commit = "e23951a90fbabb3bf006121bc89dfdd21db43046"
+lines = ["1-161"]
+sha256 = "634e4fae5aa6645b1c45b50d1e7b3dd021a573fefe863fe80745bf81132a970b"
+
+[[exclusion]]
+upstream = "resources/dictionaries/zh/chains.txt"
+reason = "osm_derived"
+source = "frequent OpenStreetMap venue names, through https://github.com/openvenues/chain_stores"
+commit = "6ec14f11f62ab47d31fbd1a131625a5cd8ddb671"
+whole_file = true
+sha256 = "e064aadd21e117b6260c5fad3bd5281120425fb16d5be7337bbf7b7ded2c2850"

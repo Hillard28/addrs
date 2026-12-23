@@ -2,6 +2,7 @@
 
 #![forbid(unsafe_code)]
 
+mod convert_dicts;
 mod dicts;
 mod eval_data;
 
@@ -32,6 +33,22 @@ enum Task {
     /// Check the dictionaries and compile them: a lookup file per language
     /// (en.fst) and one Parquet table.
     BuildDicts(BuildDicts),
+
+    /// Convert libpostal's dictionaries to TOML. Runs once: after that, the
+    /// files are edited by hand. Needs git and taplo 0.10.0.
+    ConvertLibpostalDicts(ConvertLibpostalDicts),
+}
+
+#[derive(Debug, Args)]
+struct ConvertLibpostalDicts {
+    /// A libpostal checkout, at the commit the exclusion list names.
+    #[arg(long, value_name = "DIR")]
+    libpostal_src: PathBuf,
+
+    /// The folder to write to, which may hold a README and nothing else
+    /// [default: dictionaries in the workspace].
+    #[arg(long, value_name = "DIR")]
+    out_dir: Option<PathBuf>,
 }
 
 #[derive(Debug, Args)]
@@ -77,6 +94,7 @@ fn main() -> anyhow::Result<()> {
     match Cli::parse().task {
         Task::FetchEvalData(args) => fetch_eval_data(args),
         Task::BuildDicts(args) => build_dicts(args),
+        Task::ConvertLibpostalDicts(args) => convert_libpostal_dicts(args),
     }
 }
 
@@ -97,6 +115,28 @@ fn build_dicts(args: BuildDicts) -> anyhow::Result<()> {
         summary.lookup_bytes,
         addrs_dict::PARQUET_FILE,
         args.out_dir.display()
+    );
+    Ok(())
+}
+
+fn convert_libpostal_dicts(args: ConvertLibpostalDicts) -> anyhow::Result<()> {
+    let root = workspace_root();
+    let options = convert_dicts::Options {
+        libpostal_src: args.libpostal_src,
+        exclusions: root.join(convert_dicts::EXCLUSIONS),
+        taplo_config: root.join(".taplo.toml"),
+        out_dir: args.out_dir.unwrap_or_else(|| root.join("dictionaries")),
+    };
+    let totals = convert_dicts::run(&options)?;
+    eprintln!(
+        "done: {} libpostal files read; {} dictionaries with {} entries and {} phrases written \
+         to {}, {} bytes with the summary",
+        totals.files_read,
+        totals.files_written,
+        totals.entries,
+        totals.phrases,
+        options.out_dir.display(),
+        totals.bytes
     );
     Ok(())
 }
