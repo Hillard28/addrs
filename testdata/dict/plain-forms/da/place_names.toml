@@ -1,0 +1,12 @@
+[meta]
+language = "da"
+category = "place_names"
+sources = ["addrs"]
+license = "MIT OR Apache-2.0"
+
+[[entry]]
+canonical = "gaard"
+variants = ["gård"]
+ambiguous_with = [
+  { category = "concatenated_suffixes_inseparable", canonical = "gård" },
+]

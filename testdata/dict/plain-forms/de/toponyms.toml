@@ -1,0 +1,15 @@
+[meta]
+language = "de"
+category = "toponyms"
+sources = ["addrs"]
+license = "MIT OR Apache-2.0"
+
+# "ost." would add a meaning to the text "Ost.", but "oest." is new.
+[[entry]]
+canonical = "österreich"
+variants = ["öst."]
+
+# "no" is written, and means something else.
+[[entry]]
+canonical = "niederösterreich"
+variants = ["nö"]

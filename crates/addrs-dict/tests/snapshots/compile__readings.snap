@@ -49,5 +49,7 @@ street
 # tr.fst
 sok
     sokağı in street_types
+sokagi
+    sokağı in street_types
 sokaği
     sokağı in street_types, canonical

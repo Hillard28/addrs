@@ -1,0 +1,9 @@
+[meta]
+language = "sv"
+category = "concatenated_suffixes_separable"
+sources = ["addrs"]
+license = "MIT OR Apache-2.0"
+
+# "vagen" is written in another category, for the same canonical form.
+[[entry]]
+canonical = "vägen"

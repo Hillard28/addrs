@@ -27,6 +27,12 @@ const MAX_PATHS: usize = 8;
 /// after it, so phrases never overlap. A phrase starts and ends where tokens
 /// do: `straße` is not found in `Hauptstraße`.
 ///
+/// # Accents
+///
+/// A phrase is also found without its accents and in plain ASCII: `Direccion`
+/// is `dirección`, and `Gard` and `Gaard` are the Danish `gård`. All accents
+/// have to be left out, and forms of one or two letters are not found.
+///
 /// # Periods
 ///
 /// - A period right after a word may be left out of the phrase, whether it is

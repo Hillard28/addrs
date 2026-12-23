@@ -1,0 +1,8 @@
+[meta]
+language = "es"
+category = "place_names"
+sources = ["addrs"]
+license = "MIT OR Apache-2.0"
+
+[[entry]]
+canonical = "dirección"

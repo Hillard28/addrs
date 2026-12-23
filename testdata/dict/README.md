@@ -10,7 +10,10 @@ One folder per rule of [`docs/spec/dictionaries.md`](../../docs/spec/dictionarie
 as snapshots. `f1/` is checked by taplo in CI instead. `skipped/` holds trees
 where a file that can't be read keeps entries from being compared for ambiguity.
 `crates/addrs-dict/tests/compile.rs` compiles `build/`, and `phrases.rs` finds
-the phrases of `phrases/` in addresses.
+the phrases of `phrases/` in addresses. `crates/addrs-dict/src/plain/tests.rs`
+compiles `plain-forms/`, one case per rule for phrases without their accents.
+Its keys are part of the hash behind `PLAIN_FORM_VERSION`, so any
+change to it needs a new version: test other cases elsewhere.
 
 Characters that can't be seen, or that an editor may change, are written as TOML
 escapes. `l3/fail/` is the exception: it holds a byte order mark and invalid

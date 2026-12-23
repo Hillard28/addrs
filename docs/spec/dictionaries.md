@@ -19,9 +19,11 @@ flowchart LR
 ```
 
 Not covered here: rules for numbers written as words (#78 decides their
-format), and the accent-free, plain-ASCII, Arabic and Hebrew forms the
-plan's Unicode normalization row adds at expansion time. Those are made by
-code and never listed in a dictionary.
+format), and the accent-free, plain-ASCII, Arabic and Hebrew forms of the
+address text, which the plan's Unicode normalization row adds at expansion
+time. Those are made by code. The accent-free and plain-ASCII forms of the
+phrases themselves are covered here: the build makes them, so a dictionary
+need not list them (see [Plain forms](#plain-forms)).
 
 ## Terms
 
@@ -72,6 +74,18 @@ code and never listed in a dictionary.
   changes, whether through our own rules or through an ICU4X or Unicode
   upgrade. A test hashes the match forms of every Unicode code point and
   fails if they change without a new version.
+- **Plain forms:** a phrase as it is typed without its accents or in plain
+  ASCII: the match forms of `Normalized::accent_free`, `ascii` and
+  `ascii_in(<dir>)` in `addrs-core`, called on the stored text. The last one
+  is a language's own ASCII spelling, where it has one. `gård` has `gard`, and
+  in Danish also `gaard`. Forms that are the phrase's own match form do not
+  count.
+- **Plain form version:** a whole number for the [plain forms](#terms) and the
+  rules that make keys of them (`PLAIN_FORM_VERSION` in `addrs-dict`). It is
+  raised whenever a phrase gets other keys, or other readings for them. A test
+  hashes the plain forms of every Unicode code point and the lookup files of
+  `testdata/dict/plain-forms/`, which has a case for every rule, and fails if
+  they change without a new version.
 - **Phrase:** an entry's canonical form or one of its variants. A phrase
   may be several words (`p.o. box`); lookups match it against tokens.
 - **Directory:** one folder under `dictionaries/`, either a language or
@@ -390,6 +404,7 @@ inputs_sha256 = "…64 lowercase hexadecimal characters…"
 built_by = "addrs-dict 0.1.0"
 body_version = 1
 match_form_version = 3
+plain_form_version = 1
 
 [[source]]
 name = "libpostal"
@@ -408,10 +423,11 @@ upstream_commit = "25099c506612b34b23b1bfe286ca6321fcf06f35"
 | `built_by` | `addrs-dict` and its version |
 | `body_version` | Version of the body layout. A reader refuses a version it does not know |
 | `match_form_version` | The [match form version](#terms) the keys were made with. A reader refuses any version but its own, and the error names both. Otherwise the file would open normally and some lookups would find nothing, with no sign that anything is wrong |
+| `plain_form_version` | The [plain form version](#terms) the keys were made with. Refused in the same way, and for the same reason |
 | `[[source]]` | One per source in the union of the input files' sources, in the sources table's order: `name`, `license`, and `upstream_commit` for `libpostal` |
 
 A reader refuses a file that has the wrong magic, an unknown container or
-body version, another match form version, a header length that runs past the
+body version, another match form or plain form version, a header length that runs past the
 end of the file, a header that is not valid TOML, or a header missing any
 field above. It checks the versions in the header before the other fields,
 since another version may have other fields.
@@ -441,20 +457,53 @@ The body is internal to `addrs-dict`, which both writes and reads it;
 fixed here:
 
 - One FST key per distinct phrase match form in the directory, as UTF-8
-  bytes.
+  bytes, and the keys for [plain forms](#plain-forms).
 - Each key's value points to the key's readings: one per entry with a
-  phrase of that match form. A reading gives the category, the canonical
+  phrase of that match form or plain form. A reading gives the category, the canonical
   form (stored text) and two flags:
-  - `canonical`: set when the canonical form's match form is the key.
+  - `canonical`: set when the canonical form's match form is the key. So it
+    is not set for a plain form of the canonical form.
   - `also_literal`: set when any of the entry's phrases with that match
-    form is in `also_literal`.
+    form is in `also_literal`. For plain forms, see [below](#plain-forms).
 
   Phrases of one entry that share a match form collapse into one reading.
 - `ambiguous_with` is not stored. A key with readings for more than one
   canonical form is ambiguous by definition, so the readings already say
   everything a lookup needs. The checks guarantee every such case is
   marked in the TOML files, and the Parquet export keeps the markings for
-  queries.
+  queries. They do not compare plain forms: a test on the repository's
+  dictionaries does.
+
+#### Plain forms
+
+Every phrase of an entry also gets keys for its [plain forms](#terms), with
+the entry's reading, so that `direccion` finds `dirección` although no
+dictionary lists it. This includes prefixes, suffixes and elisions. The rules,
+for each plain form that is not the match form of a phrase of the same entry:
+
+- **What is written wins.** If the directory has a phrase with this match
+  form, the entry gets a reading there only if one of that key's written
+  phrases has the same canonical form, by match form. So German `no` stays
+  "nummer" and "nordost", and is not `nö` (Niederösterreich) as well. Swedish
+  `vagen`, written as a street type, is also the suffix `vägen`.
+- **The last period does not count** in that comparison, because `Ost.` in a
+  text is looked up as `ost` and as `ost.`. German `öst.` (Österreich) gets no
+  key `ost.`, since `ost` is "east".
+- **Short forms.** For a form that is not written:
+  - With one or two letters, there is no key: Danish `på` is not found as
+    `pa`, which is in `P.A. Hansen`.
+  - With three letters, the reading is always `also_literal`: Swedish `van` is
+    "våning" in `van 2`, but not in `van Gogh`.
+
+  Letters are counted, not characters: `i p e` and `vla.` have three.
+- **Otherwise** `also_literal` is that of the phrase, or set if it is for any
+  of several phrases with the same plain form.
+
+A phrase that needs a plain form these rules leave out lists it as a variant.
+`all/` has no language, so its phrases get no language form.
+
+Known limit: a phrase typed with only some of its accents is not found:
+`habitation à loyer modere` for `habitation à loyer modéré`.
 
 #### Input hash
 
@@ -478,6 +527,9 @@ How phrases are found in address text (`addrs_dict::find_phrases`). The text
 is tokenized, and each token is normalized on its own
 (`addrs_core::normalize_tokens`).
 
+- **Accents.** A phrase is also found without its accents, in plain ASCII and
+  in its language's ASCII spelling, all of them left out at once, through the
+  keys for its [plain forms](#plain-forms).
 - **What is searched.** The lookup file of one language and `all.fst`,
   together, as one dictionary. For several languages, each is searched by
   itself.
@@ -543,7 +595,8 @@ although each may mean something: `N/W` is neither "north" and "west" nor
 
 One file per build, covering every directory, ZSTD-compressed. One row per
 phrase per entry, the canonical form included, with stored phrases as
-written (not collapsed by match form). DuckDB queries and datagen's
+written (not collapsed by match form). [Plain forms](#plain-forms) are not in
+it: no source has them, and `addrs-core` makes them. DuckDB queries and datagen's
 abbreviation variations read it.
 
 | Column | Arrow type | Null | Meaning |

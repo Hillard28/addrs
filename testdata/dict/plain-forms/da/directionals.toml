@@ -1,0 +1,10 @@
+[meta]
+language = "da"
+category = "directionals"
+sources = ["addrs"]
+license = "MIT OR Apache-2.0"
+
+# No key so: two letters. The key soe has three, so it is also literal.
+[[entry]]
+canonical = "sydøst"
+variants = ["sø"]

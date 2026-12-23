@@ -17,6 +17,58 @@ Affects: plan sections, specs, crates or issues it touches.
 
 <!-- Entries go below this line. -->
 
+## 2026-12-23 — Phrases are found without their accents, through extra keys
+
+Context: `find_phrases` looks up the text as typed, so `direccion`, `boite` and
+`gard` were missed where the dictionaries have only `dirección`, `boîte` and
+`gård` (#131). 228 phrases lack at least one of the forms from "Accent-free and
+plain-ASCII forms".
+
+Decision (full text in [the dictionary spec](../spec/dictionaries.md#plain-forms)):
+when lookup files are compiled, each phrase also gets its accent-free form, its
+plain-ASCII form and its language's ASCII spelling as keys, with the same
+readings. The TOML files and `find_phrases` do not change.
+
+- **What is written wins, unless it means the same.** A form that the directory
+  already has as a phrase gets the extra reading only if that phrase has the
+  same canonical form. So no written phrase becomes ambiguous.
+- **Short forms.** One or two letters: no key. Three letters: always
+  `also_literal`. Four or more: like the phrase. Letters count, not characters.
+- **The last period does not count** when a form is compared with the written
+  phrases, because the lookup reads `Ost.` both with and without it.
+- **`plain_form_version`** is a new required header field, starting at 1. A
+  reader refuses another version, as with `match_form_version`. A test hashes
+  the forms of every code point and the keys and readings of the fixture
+  `testdata/dict/plain-forms/`, so that a change of the forms or of the rules
+  needs a new version. **A change to the ASCII table therefore means that
+  published models are built again.**
+- **The Parquet export leaves the forms out.**
+
+Known limits: a phrase typed with only some of its accents is not found. 29
+plain forms do not lead to their phrase: 14 are written with another meaning or
+as an entry of their own, 14 have one or two letters, and `ost.` is the last
+period. A test lists each with its reason, and fails if one is missing or no
+longer needed. Another test fails if a plain form adds a meaning that neither
+the accented phrase nor a written one has. Today none does.
+
+Reason: extra keys cover entries that are added later, and cost nothing at
+lookup time. The lookup files grow from 513,375 to 519,080 bytes
+(+1.1 %), for 234 more keys and the header field.
+Without the exception for the same meaning, Swedish `vagen` would be a street
+type but not the suffix `vägen`, which #125 needs. Of the 14 keys left out for
+their length, most are something else in an address: Welsh `sw` would be `sŵ`
+(zoo), and `P.A. Hansen` would hold the Danish `på`. The few that are useful can
+be written as variants. Three letters are often a word or a name too, as in
+`van Gogh`, but `van 2` is worth finding, so expansion keeps both. Raising
+`body_version` instead was rejected, because the layout stays the same. Leaving
+the ASCII table out of the version was rejected too: an older file would miss
+phrases with no sign of it.
+
+Affects: [docs/spec/dictionaries.md](../spec/dictionaries.md) (Terms, Lookup
+files, Plain forms, Phrase lookups, Parquet export),
+[plan.md](plan.md#normalization-expansion-and-language-detection) (Dictionary
+outputs row); `addrs-dict`; #75, #87, #122, #125.
+
 ## 2026-12-23 — One apostrophe and one hyphen in the match form; phrase lookups read slashes loosely
 
 Context: the converted dictionaries store slashes with spaces (`s / n`, `c /`),

@@ -7,7 +7,10 @@ use std::num::TryFromIntError;
 use addrs_core::normalize::MATCH_FORM_VERSION;
 use toml::Value;
 
-use super::{ALSO_LITERAL, BODY_VERSION, CONTAINER_VERSION, Header, IS_CANONICAL, MAGIC, Reading};
+use super::{
+    ALSO_LITERAL, BODY_VERSION, CONTAINER_VERSION, Header, IS_CANONICAL, MAGIC, PLAIN_FORM_VERSION,
+    Reading,
+};
 
 /// Why a lookup file can't be written.
 #[derive(Debug, thiserror::Error)]
@@ -105,7 +108,8 @@ impl Header {
              inputs_sha256 = {}\n\
              built_by = {}\n\
              body_version = {BODY_VERSION}\n\
-             match_form_version = {MATCH_FORM_VERSION}\n",
+             match_form_version = {MATCH_FORM_VERSION}\n\
+             plain_form_version = {PLAIN_FORM_VERSION}\n",
             quoted(&self.language),
             quoted(&self.license),
             categories.join(", "),

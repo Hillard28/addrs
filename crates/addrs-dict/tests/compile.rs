@@ -4,7 +4,7 @@ use std::collections::BTreeSet;
 use std::fmt::Write as _;
 use std::path::{Path, PathBuf};
 
-use addrs_core::normalize;
+use addrs_core::{Normalized, normalize};
 use addrs_dict::{
     Checks, CompileError, Compiled, Dictionaries, Lookup, PARQUET_FILE, Upstream, compile, load,
 };
@@ -126,7 +126,14 @@ fn keys_and_readings() {
             .iter()
             .filter(|f| f.directory == file.directory)
             .flat_map(|f| f.entries.iter().flat_map(|entry| entry.phrases()))
-            .map(match_form)
+            .flat_map(|phrase| {
+                let text = Normalized::visible(phrase);
+                let language = text.ascii_in(&file.directory);
+                let plain = [Some(text.accent_free()), Some(text.ascii()), language];
+                let plain = plain.into_iter().flatten().map(|f| match_form(f.text()));
+                plain.chain([match_form(phrase)]).collect::<Vec<_>>()
+            })
+            .filter(|key| lookup.get(key).next().is_some())
             .collect();
         // So the snapshot shows every key the file has.
         assert_eq!(lookup.header().keys, keys.len() as u64);

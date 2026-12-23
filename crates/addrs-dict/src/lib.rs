@@ -27,6 +27,8 @@ mod layout;
 mod load;
 mod lookup;
 #[cfg(feature = "build")]
+mod plain;
+#[cfg(feature = "build")]
 mod problem;
 #[cfg(feature = "build")]
 mod read;

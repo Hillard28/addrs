@@ -32,6 +32,7 @@ inputs_sha256 = "00"
 built_by = "a test"
 body_version = 1
 match_form_version = {MATCH_FORM_VERSION}
+plain_form_version = {PLAIN_FORM_VERSION}
 [[source]]
 name = "libpostal"
 license = "MIT"
@@ -186,10 +187,20 @@ fn refuses_another_version_and_names_both() {
             expected: MATCH_FORM_VERSION
         }
     );
+    let plain_form =
+        refused(|p| *p.line("plain_form_version") = "plain_form_version = 7000".into());
+    assert_eq!(
+        plain_form,
+        OpenError::PlainFormVersion {
+            found: 7000,
+            expected: PLAIN_FORM_VERSION
+        }
+    );
     for (error, found, expected) in [
         (container, 2, 1),
         (body, 2, 1),
         (match_form, 7000, MATCH_FORM_VERSION),
+        (plain_form, 7000, PLAIN_FORM_VERSION),
     ] {
         let message = error.to_string();
         assert!(message.contains(&format!("version {found}")), "{message}");
@@ -254,6 +265,7 @@ fn refuses_a_header_without_one_of_its_fields() {
         "built_by",
         "body_version",
         "match_form_version",
+        "plain_form_version",
     ] {
         assert_eq!(
             refused(|p| p.line(field).clear()),
@@ -263,16 +275,16 @@ fn refuses_a_header_without_one_of_its_fields() {
         assert_eq!(wrong_type, OpenError::HeaderField(field));
     }
     assert_eq!(
-        refused(|p| p.header.truncate(9)),
+        refused(|p| p.header.truncate(10)),
         OpenError::HeaderField("source")
     );
-    // The lines of [[source]] for libpostal are 10 to 12, for addrs 14 and 15.
+    // The lines of [[source]] for libpostal are 11 to 13, for addrs 15 and 16.
     for (line, field) in [
-        (10, "source.name"),
-        (11, "source.license"),
-        (12, "source.upstream_commit"),
-        (14, "source.name"),
-        (15, "source.license"),
+        (11, "source.name"),
+        (12, "source.license"),
+        (13, "source.upstream_commit"),
+        (15, "source.name"),
+        (16, "source.license"),
     ] {
         assert_eq!(
             refused(|p| p.header[line].clear()),
