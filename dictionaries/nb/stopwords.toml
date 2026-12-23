@@ -1,0 +1,115 @@
+[meta]
+language = "nb"
+category = "stopwords"
+sources = ["libpostal"]
+license = "MIT"
+upstream_commit = "25099c506612b34b23b1bfe286ca6321fcf06f35"
+upstream_files = [
+  "resources/dictionaries/nb/stopwords.txt",
+  "resources/dictionaries/nb/ambiguous_expansions.txt",
+]
+
+[[entry]]
+canonical = "av"
+
+[[entry]]
+canonical = "bak"
+
+[[entry]]
+canonical = "bakerst"
+
+[[entry]]
+canonical = "den"
+
+[[entry]]
+canonical = "det"
+
+[[entry]]
+canonical = "de"
+
+[[entry]]
+canonical = "dei"
+
+[[entry]]
+canonical = "en"
+
+[[entry]]
+canonical = "et"
+ambiguous_with = [{ category = "level_types_numbered", canonical = "etasje" }]
+
+[[entry]]
+canonical = "e"
+
+[[entry]]
+canonical = "ei"
+
+[[entry]]
+canonical = "ein"
+
+[[entry]]
+canonical = "eit"
+
+[[entry]]
+canonical = "for"
+
+[[entry]]
+canonical = "foran"
+
+[[entry]]
+canonical = "fra"
+
+[[entry]]
+canonical = "i"
+
+[[entry]]
+canonical = "mellom"
+
+[[entry]]
+canonical = "imellom"
+
+[[entry]]
+canonical = "med"
+
+[[entry]]
+canonical = "nær"
+
+[[entry]]
+canonical = "naer"
+
+[[entry]]
+canonical = "nærmest"
+
+[[entry]]
+canonical = "naermest"
+
+[[entry]]
+canonical = "nest"
+
+[[entry]]
+canonical = "og"
+variants = ["&"]
+also_literal = ["&"]
+
+[[entry]]
+canonical = "overfor"
+
+[[entry]]
+canonical = "over"
+
+[[entry]]
+canonical = "på"
+
+[[entry]]
+canonical = "paa"
+
+[[entry]]
+canonical = "til"
+
+[[entry]]
+canonical = "intil"
+
+[[entry]]
+canonical = "ved"
+
+[[entry]]
+canonical = "ved siden av"

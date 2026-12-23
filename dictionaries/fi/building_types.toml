@@ -1,0 +1,16 @@
+[meta]
+language = "fi"
+category = "building_types"
+sources = ["libpostal"]
+license = "MIT"
+upstream_commit = "25099c506612b34b23b1bfe286ca6321fcf06f35"
+upstream_files = ["resources/dictionaries/fi/building_types.txt"]
+
+[[entry]]
+canonical = "huvila"
+
+[[entry]]
+canonical = "koti"
+
+[[entry]]
+canonical = "talo"

@@ -1,0 +1,13 @@
+[meta]
+language = "he"
+category = "entrances"
+sources = ["libpostal"]
+license = "MIT"
+upstream_commit = "25099c506612b34b23b1bfe286ca6321fcf06f35"
+upstream_files = ["resources/dictionaries/he/entrances.txt"]
+
+[[entry]]
+canonical = "כניסה"
+
+[[entry]]
+canonical = "knisa"

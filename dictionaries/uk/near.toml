@@ -1,0 +1,80 @@
+[meta]
+language = "uk"
+category = "near"
+sources = ["libpostal"]
+license = "MIT"
+upstream_commit = "25099c506612b34b23b1bfe286ca6321fcf06f35"
+upstream_files = ["resources/dictionaries/uk/near.txt"]
+
+[[entry]]
+canonical = "біля"
+
+[[entry]]
+canonical = "bilya"
+
+[[entry]]
+canonical = "близько"
+
+[[entry]]
+canonical = "blyzʹko"
+variants = ["blyzko"]
+
+[[entry]]
+canonical = "навколо"
+
+[[entry]]
+canonical = "navkolo"
+
+[[entry]]
+canonical = "під"
+
+[[entry]]
+canonical = "pid"
+
+[[entry]]
+canonical = "поблизу"
+
+[[entry]]
+canonical = "poblyzu"
+
+[[entry]]
+canonical = "поруч"
+
+[[entry]]
+canonical = "poruch"
+
+[[entry]]
+canonical = "поруч тут"
+
+[[entry]]
+canonical = "poruch tut"
+
+[[entry]]
+canonical = "поруч з"
+
+[[entry]]
+canonical = "poruch z"
+
+[[entry]]
+canonical = "поруч зі мною"
+
+[[entry]]
+canonical = "poruch zi mnoyu"
+
+[[entry]]
+canonical = "тут"
+
+[[entry]]
+canonical = "tut"
+
+[[entry]]
+canonical = "у"
+
+[[entry]]
+canonical = "u"
+
+[[entry]]
+canonical = "в"
+
+[[entry]]
+canonical = "v"

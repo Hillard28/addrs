@@ -1,0 +1,25 @@
+[meta]
+language = "sk"
+category = "house_numbers"
+sources = ["libpostal"]
+license = "MIT"
+upstream_commit = "25099c506612b34b23b1bfe286ca6321fcf06f35"
+upstream_files = ["resources/dictionaries/sk/house_numbers.txt"]
+
+[[entry]]
+canonical = "súpisné číslo"
+variants = [
+  "s.č.",
+  "s.č",
+  "s. č.",
+  "s č",
+  "sč",
+  "s. č",
+  "supisne cislo",
+  "s.c.",
+  "s.c",
+  "s. c.",
+  "s c",
+  "sc",
+  "s. c",
+]

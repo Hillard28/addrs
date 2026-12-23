@@ -1,0 +1,240 @@
+[meta]
+language = "pt"
+category = "street_types"
+sources = ["libpostal"]
+license = "MIT"
+upstream_commit = "25099c506612b34b23b1bfe286ca6321fcf06f35"
+upstream_files = [
+  "resources/dictionaries/pt/street_types.txt",
+  "resources/dictionaries/pt/ambiguous_expansions.txt",
+]
+
+[[entry]]
+canonical = "acesso"
+
+[[entry]]
+canonical = "alameda"
+variants = ["al"]
+ambiguous_with = [{ category = "toponyms", canonical = "alagoas" }]
+
+[[entry]]
+canonical = "autoestrada"
+variants = ["auto estrada", "auto estr", "autoestr"]
+
+[[entry]]
+canonical = "avenida"
+variants = ["av", "ava", "ave"]
+
+[[entry]]
+canonical = "avenida marginal"
+variants = ["ave marg", "av marg", "ava marg"]
+
+[[entry]]
+canonical = "azinhaga"
+variants = ["az"]
+
+[[entry]]
+canonical = "bairro"
+variants = ["b", "bº", "b°", "bo", "brº", "br°", "bro"]
+also_literal = ["b"]
+
+[[entry]]
+canonical = "beco"
+variants = ["bc", "bco"]
+
+[[entry]]
+canonical = "calçada"
+variants = ["calcada", "cc"]
+ambiguous_with = [{ category = "place_names", canonical = "centro comercial" }]
+
+[[entry]]
+canonical = "calçadinha"
+variants = ["caclcadinha", "ccnh"]
+
+[[entry]]
+canonical = "câmara municipal"
+variants = ["camara municipal", "cm", "c.m.", "c. m."]
+
+[[entry]]
+canonical = "caminho"
+variants = ["cam", "camno"]
+
+[[entry]]
+canonical = "direito"
+variants = ["dto", "dt"]
+
+[[entry]]
+canonical = "esquerdo"
+variants = ["esq"]
+ambiguous_with = [{ category = "cross_streets", canonical = "esquina" }]
+
+[[entry]]
+canonical = "estrada"
+variants = ["estr"]
+
+[[entry]]
+canonical = "estrada marginal"
+variants = ["estr marg"]
+
+[[entry]]
+canonical = "estrada municipal"
+variants = ["em", "e m", "estr m"]
+ambiguous_with = [
+  { category = "cross_streets", canonical = "em" },
+  { category = "near", canonical = "em" },
+  { category = "stopwords", canonical = "em" },
+]
+
+[[entry]]
+canonical = "estrada nacional"
+variants = ["en", "e n", "estr n"]
+
+[[entry]]
+canonical = "estrada regional"
+variants = ["er", "e r", "estr r"]
+
+[[entry]]
+canonical = "frei"
+variants = ["fr"]
+
+[[entry]]
+canonical = "frente"
+variants = ["ft"]
+
+[[entry]]
+canonical = "itinerário complementar"
+variants = ["itinerario complementar", "ic", "i c"]
+
+[[entry]]
+canonical = "itinerário principal"
+variants = ["itinerario principal", "ip", "i p"]
+
+[[entry]]
+canonical = "largo"
+variants = ["lg", "l"]
+also_literal = ["l"]
+ambiguous_with = [{ category = "street_types", canonical = "lugar" }]
+
+[[entry]]
+canonical = "lugar"
+variants = ["lg", "lug"]
+ambiguous_with = [{ category = "street_types", canonical = "largo" }]
+
+[[entry]]
+canonical = "parada"
+variants = ["pda"]
+
+[[entry]]
+canonical = "particular"
+variants = ["part"]
+
+[[entry]]
+canonical = "ponto"
+variants = ["pto", "pnto"]
+ambiguous_with = [
+  { category = "place_names", canonical = "porto" },
+  { category = "synonyms", canonical = "pátio" },
+]
+
+[[entry]]
+canonical = "praça"
+variants = ["praca", "pç", "pc", "pr", "pça", "pca"]
+ambiguous_with = [
+  { category = "personal_titles", canonical = "pastor" },
+  { category = "toponyms", canonical = "paraná" },
+]
+
+[[entry]]
+canonical = "praceta"
+variants = ["pct", "pctª", "pcta"]
+
+[[entry]]
+canonical = "projectada"
+variants = ["proj"]
+
+[[entry]]
+canonical = "prolongamento"
+variants = ["prolng"]
+
+[[entry]]
+canonical = "quinta"
+variants = ["qu", "qta"]
+
+[[entry]]
+canonical = "rampa"
+
+[[entry]]
+canonical = "retorno"
+variants = ["ret"]
+
+[[entry]]
+canonical = "rodovia"
+variants = ["rod", "rvia", "rdvia"]
+
+[[entry]]
+canonical = "rodoanel"
+
+[[entry]]
+canonical = "rotunda"
+variants = ["rot"]
+
+[[entry]]
+canonical = "rua"
+variants = ["r"]
+also_literal = ["r"]
+ambiguous_with = [{ category = "stopwords", canonical = "rio" }]
+
+[[entry]]
+canonical = "rua particular"
+variants = ["r part", "rpart"]
+
+[[entry]]
+canonical = "ruas"
+variants = ["rs"]
+ambiguous_with = [{ category = "toponyms", canonical = "rio grande do sul" }]
+
+[[entry]]
+canonical = "ruela"
+
+[[entry]]
+canonical = "sitio"
+
+[[entry]]
+canonical = "transversal"
+variants = ["transv"]
+
+[[entry]]
+canonical = "travessa"
+variants = ["tv", "trav", "trv"]
+
+[[entry]]
+canonical = "tunel"
+
+[[entry]]
+canonical = "urbanizacao"
+variants = ["urb"]
+ambiguous_with = [{ category = "qualifiers", canonical = "urbanização" }]
+
+[[entry]]
+canonical = "via"
+variants = ["v"]
+also_literal = ["v"]
+
+[[entry]]
+canonical = "viaduto"
+variants = ["vd", "vdto"]
+
+[[entry]]
+canonical = "viela"
+variants = ["ve"]
+
+[[entry]]
+canonical = "vila"
+variants = ["vl"]
+
+[[entry]]
+canonical = "volta"
+
+[[entry]]
+canonical = "zona"
+variants = ["zn"]

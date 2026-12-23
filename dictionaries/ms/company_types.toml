@@ -1,0 +1,33 @@
+[meta]
+language = "ms"
+category = "company_types"
+sources = ["libpostal"]
+license = "MIT"
+upstream_commit = "25099c506612b34b23b1bfe286ca6321fcf06f35"
+upstream_files = ["resources/dictionaries/ms/company_types.txt"]
+
+[[entry]]
+canonical = "bank"
+
+[[entry]]
+canonical = "berhad"
+variants = ["bhd"]
+
+[[entry]]
+canonical = "kelab"
+
+[[entry]]
+canonical = "kelab bola sepak"
+
+[[entry]]
+canonical = "persatuan"
+
+[[entry]]
+canonical = "sendirian berhad"
+variants = ["sdn bhd"]
+
+[[entry]]
+canonical = "syarikat"
+
+[[entry]]
+canonical = "yayasan"

@@ -1,0 +1,135 @@
+[meta]
+language = "pt"
+category = "toponyms"
+sources = ["libpostal"]
+license = "MIT"
+upstream_commit = "25099c506612b34b23b1bfe286ca6321fcf06f35"
+upstream_files = ["resources/dictionaries/pt/toponyms.txt"]
+
+[[entry]]
+canonical = "lisboa"
+variants = ["lxa", "lx.a", "lex.a", "lexa"]
+
+[[entry]]
+canonical = "acre"
+variants = ["ac"]
+
+[[entry]]
+canonical = "alagoas"
+variants = ["al"]
+ambiguous_with = [{ category = "street_types", canonical = "alameda" }]
+
+[[entry]]
+canonical = "amapá"
+variants = ["amapa", "ap"]
+ambiguous_with = [
+  { category = "unit_types_numbered", canonical = "apartamento" },
+]
+
+[[entry]]
+canonical = "amazonas"
+variants = ["am"]
+
+[[entry]]
+canonical = "bahia"
+variants = ["ba"]
+
+[[entry]]
+canonical = "ceará"
+variants = ["ceara", "ce"]
+
+[[entry]]
+canonical = "distrito federal"
+variants = ["df"]
+
+[[entry]]
+canonical = "espírito santo"
+variants = ["espirito santo", "es"]
+
+[[entry]]
+canonical = "goiás"
+variants = ["goias", "go"]
+
+[[entry]]
+canonical = "maranhão"
+variants = ["maranhao", "ma"]
+ambiguous_with = [{ category = "personal_titles", canonical = "mestra" }]
+
+[[entry]]
+canonical = "mato grosso"
+variants = ["mt"]
+
+[[entry]]
+canonical = "mato grosso do sul"
+variants = ["ms"]
+
+[[entry]]
+canonical = "minas gerais"
+variants = ["mg"]
+
+[[entry]]
+canonical = "pará"
+variants = ["para", "pa"]
+ambiguous_with = [{ category = "stopwords", canonical = "para" }]
+
+[[entry]]
+canonical = "paraíba"
+variants = ["paraiba", "pb"]
+
+[[entry]]
+canonical = "paraná"
+variants = ["parana", "pr"]
+ambiguous_with = [
+  { category = "personal_titles", canonical = "pastor" },
+  { category = "street_types", canonical = "praça" },
+]
+
+[[entry]]
+canonical = "pernambuco"
+variants = ["pe"]
+ambiguous_with = [{ category = "personal_titles", canonical = "padre" }]
+
+[[entry]]
+canonical = "piauí"
+variants = ["piaui", "pi"]
+ambiguous_with = [{ category = "level_types_numbered", canonical = "piso" }]
+
+[[entry]]
+canonical = "rio de janeiro"
+variants = ["rj"]
+
+[[entry]]
+canonical = "rio grande do norte"
+variants = ["rn"]
+
+[[entry]]
+canonical = "rio grande do sul"
+variants = ["rs"]
+ambiguous_with = [{ category = "street_types", canonical = "ruas" }]
+
+[[entry]]
+canonical = "rondônia"
+variants = ["rondonia", "ro"]
+ambiguous_with = [{ category = "synonyms", canonical = "ribeiro" }]
+
+[[entry]]
+canonical = "roraima"
+variants = ["rr"]
+
+[[entry]]
+canonical = "santa catarina"
+variants = ["sc"]
+ambiguous_with = [{ category = "company_types", canonical = "sport clube" }]
+
+[[entry]]
+canonical = "são paulo"
+variants = ["sao paulo", "sp"]
+
+[[entry]]
+canonical = "sergipe"
+variants = ["se"]
+ambiguous_with = [{ category = "directionals", canonical = "sudeste" }]
+
+[[entry]]
+canonical = "tocantins"
+variants = ["to"]

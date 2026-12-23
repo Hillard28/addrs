@@ -1,0 +1,84 @@
+[meta]
+language = "fr"
+category = "near"
+sources = ["libpostal"]
+license = "MIT"
+upstream_commit = "25099c506612b34b23b1bfe286ca6321fcf06f35"
+upstream_files = [
+  "resources/dictionaries/fr/near.txt",
+  "resources/dictionaries/fr/ambiguous_expansions.txt",
+]
+
+[[entry]]
+canonical = "a"
+also_literal = ["a"]
+ambiguous_with = [{ category = "stopwords", canonical = "à" }]
+
+[[entry]]
+canonical = "à"
+
+[[entry]]
+canonical = "à coté"
+variants = ["a cote"]
+ambiguous_with = [{ category = "stopwords", canonical = "à côté" }]
+
+[[entry]]
+canonical = "à coté de"
+variants = ["a cote de"]
+ambiguous_with = [{ category = "stopwords", canonical = "à côté de" }]
+
+[[entry]]
+canonical = "à proximité de"
+variants = ["a proximite de"]
+
+[[entry]]
+canonical = "à proximité de là"
+variants = ["a proximite de la"]
+
+[[entry]]
+canonical = "à proximité de moi"
+variants = ["a proximite de moi"]
+
+[[entry]]
+canonical = "aux environs de"
+
+[[entry]]
+canonical = "dans"
+
+[[entry]]
+canonical = "dans les alentours"
+
+[[entry]]
+canonical = "en"
+ambiguous_with = [{ category = "synonyms", canonical = "enceinte" }]
+
+[[entry]]
+canonical = "par ici"
+
+[[entry]]
+canonical = "près de"
+variants = ["pres de"]
+
+[[entry]]
+canonical = "près de moi"
+variants = ["pres de moi"]
+
+[[entry]]
+canonical = "près d'ici"
+variants = ["pres d'ici", "près dici", "pres dici"]
+
+[[entry]]
+canonical = "près de là"
+variants = ["pres de la"]
+
+[[entry]]
+canonical = "proche"
+
+[[entry]]
+canonical = "proche de"
+
+[[entry]]
+canonical = "proche de chez moi"
+
+[[entry]]
+canonical = "proches des"

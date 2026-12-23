@@ -1,0 +1,70 @@
+[meta]
+language = "af"
+category = "directionals"
+sources = ["libpostal"]
+license = "MIT"
+upstream_commit = "25099c506612b34b23b1bfe286ca6321fcf06f35"
+upstream_files = [
+  "resources/dictionaries/af/directionals.txt",
+  "resources/dictionaries/af/ambiguous_expansions.txt",
+]
+
+[[entry]]
+canonical = "noord"
+variants = ["n"]
+also_literal = ["n"]
+
+[[entry]]
+canonical = "noordoos"
+variants = ["noord oos", "no", "n.o.", "n.o", "n o"]
+ambiguous_with = [{ category = "directionals", canonical = "noordooste" }]
+
+[[entry]]
+canonical = "noordooste"
+variants = ["noord ooste", "no", "n.o.", "n.o", "n o"]
+ambiguous_with = [{ category = "directionals", canonical = "noordoos" }]
+
+[[entry]]
+canonical = "noordwes"
+variants = ["noord wes", "nw", "n.w.", "n.w", "n w"]
+ambiguous_with = [{ category = "directionals", canonical = "noordweste" }]
+
+[[entry]]
+canonical = "noordweste"
+variants = ["noord weste", "nw", "n.w.", "n.w", "n w"]
+ambiguous_with = [{ category = "directionals", canonical = "noordwes" }]
+
+[[entry]]
+canonical = "oos"
+variants = ["o"]
+also_literal = ["o"]
+
+[[entry]]
+canonical = "suidoos"
+variants = ["zuid oost", "so", "s.o.", "s.o", "s o"]
+ambiguous_with = [{ category = "directionals", canonical = "suidooste" }]
+
+[[entry]]
+canonical = "suidooste"
+variants = ["suid ooste", "so", "s.o.", "s.o", "s o"]
+ambiguous_with = [{ category = "directionals", canonical = "suidoos" }]
+
+[[entry]]
+canonical = "suidwest"
+variants = ["sw", "s.w.", "s.w", "s w"]
+ambiguous_with = [{ category = "directionals", canonical = "suidwesten" }]
+
+[[entry]]
+canonical = "suidwesten"
+variants = ["sw", "s.w.", "s.w", "s w"]
+ambiguous_with = [{ category = "directionals", canonical = "suidwest" }]
+
+[[entry]]
+canonical = "suid"
+variants = ["s"]
+also_literal = ["s"]
+
+[[entry]]
+canonical = "west"
+variants = ["w"]
+also_literal = ["w"]

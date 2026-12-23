@@ -1,0 +1,59 @@
+[meta]
+language = "da"
+category = "near"
+sources = ["libpostal"]
+license = "MIT"
+upstream_commit = "25099c506612b34b23b1bfe286ca6321fcf06f35"
+upstream_files = ["resources/dictionaries/da/near.txt"]
+
+[[entry]]
+canonical = "i"
+
+[[entry]]
+canonical = "i nærheden af mig"
+variants = ["i naerheden af mig"]
+
+[[entry]]
+canonical = "i nærheden"
+variants = ["i naerheden"]
+
+[[entry]]
+canonical = "i nærheden af"
+variants = ["i naerheden af"]
+
+[[entry]]
+canonical = "nær"
+variants = ["naer"]
+
+[[entry]]
+canonical = "nær her"
+variants = ["naer her"]
+
+[[entry]]
+canonical = "nær mig"
+variants = ["naer mig"]
+
+[[entry]]
+canonical = "om"
+
+[[entry]]
+canonical = "omkring her"
+
+[[entry]]
+canonical = "på"
+variants = ["paa"]
+
+[[entry]]
+canonical = "rundt her"
+
+[[entry]]
+canonical = "tæt på her"
+variants = ["taet paa her", "taet pa her"]
+
+[[entry]]
+canonical = "tæt på mig"
+variants = ["taet paa mig", "taet pa mig"]
+
+[[entry]]
+canonical = "tæt ved"
+variants = ["taet ved"]

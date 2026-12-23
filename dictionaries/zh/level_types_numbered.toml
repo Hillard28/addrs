@@ -1,0 +1,24 @@
+[meta]
+language = "zh"
+category = "level_types_numbered"
+sources = ["libpostal"]
+license = "MIT"
+upstream_commit = "25099c506612b34b23b1bfe286ca6321fcf06f35"
+upstream_files = ["resources/dictionaries/zh/level_types_numbered.txt"]
+
+[[entry]]
+canonical = "楼"
+
+[[entry]]
+canonical = "樓"
+
+[[entry]]
+canonical = "lóu"
+variants = ["lou"]
+
+[[entry]]
+canonical = "层"
+
+[[entry]]
+canonical = "céng"
+variants = ["ceng"]

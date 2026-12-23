@@ -1,0 +1,50 @@
+[meta]
+language = "ka"
+category = "street_types"
+sources = ["libpostal"]
+license = "MIT"
+upstream_commit = "25099c506612b34b23b1bfe286ca6321fcf06f35"
+upstream_files = [
+  "resources/dictionaries/ka/street_types.txt",
+  "resources/dictionaries/ka/ambiguous_expansions.txt",
+]
+
+[[entry]]
+canonical = "ქუჩა"
+variants = ["ქ"]
+also_literal = ["ქ"]
+
+[[entry]]
+canonical = "ქუჩის"
+
+[[entry]]
+canonical = "ქუჩაზე"
+
+[[entry]]
+canonical = "ქუცა"
+
+[[entry]]
+canonical = "შესახვევი"
+variants = ["შეს"]
+
+[[entry]]
+canonical = "გამზირი"
+variants = ["გამზ"]
+
+[[entry]]
+canonical = "მოედანი"
+
+[[entry]]
+canonical = "ხიდი"
+
+[[entry]]
+canonical = "ხეივანი"
+
+[[entry]]
+canonical = "გზატკეცილი"
+
+[[entry]]
+canonical = "ბულვარი"
+
+[[entry]]
+canonical = "ჩიხი"

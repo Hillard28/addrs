@@ -1,0 +1,31 @@
+[meta]
+language = "es"
+category = "surnames"
+sources = ["libpostal"]
+license = "MIT"
+upstream_commit = "25099c506612b34b23b1bfe286ca6321fcf06f35"
+upstream_files = ["resources/dictionaries/es/surnames.txt"]
+
+[[entry]]
+canonical = "fernández"
+variants = ["fernandez", "fdez"]
+
+[[entry]]
+canonical = "lópez"
+variants = ["lopez", "lpez"]
+
+[[entry]]
+canonical = "hernández"
+variants = ["hernandez", "hdez"]
+
+[[entry]]
+canonical = "gonzález"
+variants = ["gonzalez", "glez"]
+
+[[entry]]
+canonical = "martínez"
+variants = ["martinez", "mnez"]
+
+[[entry]]
+canonical = "rodríguez"
+variants = ["rodriguez", "rguez"]

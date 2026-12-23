@@ -1,0 +1,47 @@
+[meta]
+language = "et"
+category = "street_types"
+sources = ["libpostal"]
+license = "MIT"
+upstream_commit = "25099c506612b34b23b1bfe286ca6321fcf06f35"
+upstream_files = [
+  "resources/dictionaries/et/street_types.txt",
+  "resources/dictionaries/et/ambiguous_expansions.txt",
+]
+
+[[entry]]
+canonical = "allee"
+
+[[entry]]
+canonical = "esplanaadi"
+
+[[entry]]
+canonical = "maantee"
+variants = ["mnt"]
+
+[[entry]]
+canonical = "pargi"
+
+[[entry]]
+canonical = "plats"
+
+[[entry]]
+canonical = "puiestee"
+variants = ["pst"]
+
+[[entry]]
+canonical = "raudtee"
+variants = ["rdt"]
+
+[[entry]]
+canonical = "raudteejaam"
+variants = ["rdtj"]
+
+[[entry]]
+canonical = "tänav"
+variants = ["tanav", "tn"]
+
+[[entry]]
+canonical = "tee"
+variants = ["t"]
+also_literal = ["t"]

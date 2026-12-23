@@ -1,0 +1,95 @@
+[meta]
+language = "af"
+category = "street_types"
+sources = ["libpostal"]
+license = "MIT"
+upstream_commit = "25099c506612b34b23b1bfe286ca6321fcf06f35"
+upstream_files = [
+  "resources/dictionaries/af/street_types.txt",
+  "resources/dictionaries/af/ambiguous_expansions.txt",
+]
+
+[[entry]]
+canonical = "baan"
+
+[[entry]]
+canonical = "boulevard"
+variants = ["blvd"]
+
+[[entry]]
+canonical = "dijk"
+variants = ["dk"]
+
+[[entry]]
+canonical = "dwarsstraat"
+variants = ["dwstr"]
+
+[[entry]]
+canonical = "dwarsweg"
+variants = ["dwwg"]
+
+[[entry]]
+canonical = "hof"
+variants = ["h"]
+also_literal = ["h"]
+
+[[entry]]
+canonical = "hoofstraat"
+
+[[entry]]
+canonical = "kade"
+variants = ["kd"]
+
+[[entry]]
+canonical = "laan"
+variants = ["ln"]
+
+[[entry]]
+canonical = "lange"
+variants = ["l"]
+also_literal = ["l"]
+ambiguous_with = [{ category = "street_types", canonical = "lang" }]
+
+[[entry]]
+canonical = "lang"
+variants = ["l"]
+also_literal = ["l"]
+ambiguous_with = [{ category = "street_types", canonical = "lange" }]
+
+[[entry]]
+canonical = "pad"
+
+[[entry]]
+canonical = "park"
+variants = ["pk"]
+
+[[entry]]
+canonical = "plein"
+variants = ["pln"]
+
+[[entry]]
+canonical = "plantsoen"
+variants = ["plnts"]
+
+[[entry]]
+canonical = "singel"
+variants = ["sngl"]
+
+[[entry]]
+canonical = "sloot"
+
+[[entry]]
+canonical = "straat"
+variants = ["str"]
+
+[[entry]]
+canonical = "steenweg"
+variants = ["stwg"]
+
+[[entry]]
+canonical = "verlengde"
+variants = ["verl"]
+
+[[entry]]
+canonical = "weg"
+variants = ["wg"]

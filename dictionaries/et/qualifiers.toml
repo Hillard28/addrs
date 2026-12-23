@@ -1,0 +1,30 @@
+[meta]
+language = "et"
+category = "qualifiers"
+sources = ["libpostal"]
+license = "MIT"
+upstream_commit = "25099c506612b34b23b1bfe286ca6321fcf06f35"
+upstream_files = ["resources/dictionaries/et/qualifiers.txt"]
+
+[[entry]]
+canonical = "kubermang"
+variants = ["kub"]
+
+[[entry]]
+canonical = "küla"
+variants = ["kula"]
+
+[[entry]]
+canonical = "maakond"
+variants = ["mk"]
+
+[[entry]]
+canonical = "oblast"
+variants = ["obl"]
+
+[[entry]]
+canonical = "rajoon"
+variants = ["raj"]
+
+[[entry]]
+canonical = "vald"

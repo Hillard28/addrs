@@ -1,0 +1,55 @@
+[meta]
+language = "sr"
+category = "personal_titles"
+sources = ["libpostal"]
+license = "MIT"
+upstream_commit = "25099c506612b34b23b1bfe286ca6321fcf06f35"
+upstream_files = ["resources/dictionaries/sr/personal_titles.txt"]
+
+[[entry]]
+canonical = "доктор"
+variants = ["др"]
+
+[[entry]]
+canonical = "doktor"
+variants = ["dr"]
+
+[[entry]]
+canonical = "генерала"
+variants = ["ген"]
+
+[[entry]]
+canonical = "generala"
+variants = ["gen"]
+
+[[entry]]
+canonical = "краља"
+
+[[entry]]
+canonical = "kralja"
+
+[[entry]]
+canonical = "кнеза"
+
+[[entry]]
+canonical = "kneza"
+
+[[entry]]
+canonical = "светог"
+variants = ["св"]
+
+[[entry]]
+canonical = "svetor"
+variants = ["sv"]
+
+[[entry]]
+canonical = "владике"
+
+[[entry]]
+canonical = "vladike"
+
+[[entry]]
+canonical = "војводе"
+
+[[entry]]
+canonical = "vojvode"

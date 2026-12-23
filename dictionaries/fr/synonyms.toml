@@ -1,0 +1,77 @@
+[meta]
+language = "fr"
+category = "synonyms"
+sources = ["libpostal"]
+license = "MIT"
+upstream_commit = "25099c506612b34b23b1bfe286ca6321fcf06f35"
+upstream_files = [
+  "resources/dictionaries/fr/synonyms.txt",
+  "resources/dictionaries/fr/ambiguous_expansions.txt",
+]
+
+[[entry]]
+canonical = "baston"
+variants = ["bast"]
+
+[[entry]]
+canonical = "bourg"
+variants = ["brg"]
+
+[[entry]]
+canonical = "charmille"
+variants = ["chi"]
+
+[[entry]]
+canonical = "colline"
+variants = ["coli"]
+
+[[entry]]
+canonical = "collines"
+variants = ["colis"]
+
+[[entry]]
+canonical = "enceinte"
+variants = ["en"]
+ambiguous_with = [
+  { category = "near", canonical = "en" },
+  { category = "stopwords", canonical = "en" },
+]
+
+[[entry]]
+canonical = "fleuve"
+variants = ["fl"]
+
+[[entry]]
+canonical = "grand"
+variants = ["gd", "gr", "g"]
+also_literal = ["g"]
+ambiguous_with = [
+  { category = "street_types", canonical = "grand rue" },
+  { category = "unit_directions", canonical = "gauche" },
+]
+
+[[entry]]
+canonical = "mont"
+variants = ["mt", "mnt"]
+
+[[entry]]
+canonical = "petite"
+variants = ["p", "pt"]
+also_literal = ["p"]
+ambiguous_with = [{ category = "unit_types_numbered", canonical = "porte" }]
+
+[[entry]]
+canonical = "porche"
+variants = ["pch"]
+
+[[entry]]
+canonical = "rivière"
+variants = ["riviere", "riv"]
+
+[[entry]]
+canonical = "village"
+variants = ["vge"]
+
+[[entry]]
+canonical = "villages"
+variants = ["vges"]

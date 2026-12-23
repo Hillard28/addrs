@@ -1,0 +1,59 @@
+[meta]
+language = "de"
+category = "near"
+sources = ["libpostal"]
+license = "MIT"
+upstream_commit = "25099c506612b34b23b1bfe286ca6321fcf06f35"
+upstream_files = ["resources/dictionaries/de/near.txt"]
+
+[[entry]]
+canonical = "bei"
+
+[[entry]]
+canonical = "hier in der nähe"
+variants = ["hier in der nahe", "hier in der naehe"]
+
+[[entry]]
+canonical = "hier in der gegend"
+
+[[entry]]
+canonical = "in"
+
+[[entry]]
+canonical = "in der nähe"
+variants = ["in der nahe", "in der naehe"]
+
+[[entry]]
+canonical = "in der nähe hier"
+variants = ["in der nahe hier", "in der naehe hier"]
+
+[[entry]]
+canonical = "in der nähe von"
+variants = ["in der nahe von", "in der naehe von"]
+
+[[entry]]
+canonical = "in meiner nähe"
+variants = ["in meiner nahe", "in meiner naehe"]
+
+[[entry]]
+canonical = "in der nähe zu mir"
+variants = ["in der nahe zu mir", "in der naehe zu mir"]
+
+[[entry]]
+canonical = "im"
+
+[[entry]]
+canonical = "nah"
+
+[[entry]]
+canonical = "nähe"
+variants = ["nahe", "naehe"]
+
+[[entry]]
+canonical = "nahe an"
+
+[[entry]]
+canonical = "um"
+
+[[entry]]
+canonical = "nahe gelegen"

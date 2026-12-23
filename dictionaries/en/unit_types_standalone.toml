@@ -1,0 +1,85 @@
+[meta]
+language = "en"
+category = "unit_types_standalone"
+sources = ["libpostal"]
+license = "MIT"
+upstream_commit = "25099c506612b34b23b1bfe286ca6321fcf06f35"
+upstream_files = [
+  "resources/dictionaries/en/unit_types_standalone.txt",
+  "resources/dictionaries/en/ambiguous_expansions.txt",
+]
+
+[[entry]]
+canonical = "front"
+variants = ["frnt"]
+
+[[entry]]
+canonical = "garage"
+variants = ["grge"]
+
+[[entry]]
+canonical = "lobby"
+variants = ["lby", "lbby"]
+
+[[entry]]
+canonical = "lower left"
+variants = ["lower l", "lwr l"]
+
+[[entry]]
+canonical = "lower right"
+variants = ["lower r", "lwr r"]
+
+[[entry]]
+canonical = "maisonette"
+variants = ["msnt"]
+
+[[entry]]
+canonical = "penthouse"
+variants = ["pths", "ph", "pent house"]
+
+[[entry]]
+canonical = "rear"
+
+[[entry]]
+canonical = "rear lower"
+variants = ["rear lwr"]
+
+[[entry]]
+canonical = "side"
+variants = ["sd"]
+also_literal = ["sd"]
+ambiguous_with = [{ category = "toponyms", canonical = "south dakota" }]
+
+[[entry]]
+canonical = "top floor left"
+variants = ["tfl", "t f l", "t.f.l", "t / f / l"]
+
+[[entry]]
+canonical = "top floor right"
+variants = ["tfr", "t f r", "t.f.r", "t / f / r"]
+
+[[entry]]
+canonical = "top left"
+variants = ["tl", "t l", "t.l", "t / l"]
+
+[[entry]]
+canonical = "top right"
+variants = ["tr", "t r", "t.r", "t / r"]
+ambiguous_with = [
+  { category = "street_names", canonical = "terrace" },
+  { category = "street_names", canonical = "track" },
+  { category = "street_names", canonical = "trail" },
+  { category = "street_types", canonical = "terrace" },
+  { category = "street_types", canonical = "township road" },
+  { category = "street_types", canonical = "township route" },
+  { category = "street_types", canonical = "track" },
+  { category = "street_types", canonical = "trail" },
+]
+
+[[entry]]
+canonical = "upper left"
+variants = ["upper l", "upr left", "uppr left", "upr l", "uppr l"]
+
+[[entry]]
+canonical = "upper right"
+variants = ["upper r", "upr right", "uppr right", "upr r", "uppr r"]

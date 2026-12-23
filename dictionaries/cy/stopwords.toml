@@ -1,0 +1,16 @@
+[meta]
+language = "cy"
+category = "stopwords"
+sources = ["libpostal"]
+license = "MIT"
+upstream_commit = "25099c506612b34b23b1bfe286ca6321fcf06f35"
+upstream_files = ["resources/dictionaries/cy/stopwords.txt"]
+
+[[entry]]
+canonical = "dan"
+
+[[entry]]
+canonical = "y"
+
+[[entry]]
+canonical = "yr"

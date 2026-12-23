@@ -1,0 +1,28 @@
+[meta]
+language = "fr"
+category = "unit_directions"
+sources = ["libpostal"]
+license = "MIT"
+upstream_commit = "25099c506612b34b23b1bfe286ca6321fcf06f35"
+upstream_files = [
+  "resources/dictionaries/fr/unit_directions.txt",
+  "resources/dictionaries/fr/ambiguous_expansions.txt",
+]
+
+[[entry]]
+canonical = "arrière"
+variants = ["arriere"]
+
+[[entry]]
+canonical = "avant"
+
+[[entry]]
+canonical = "gauche"
+variants = ["g"]
+also_literal = ["g"]
+ambiguous_with = [{ category = "synonyms", canonical = "grand" }]
+
+[[entry]]
+canonical = "droit"
+variants = ["dr"]
+ambiguous_with = [{ category = "personal_titles", canonical = "docteur" }]

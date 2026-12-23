@@ -1,0 +1,25 @@
+[meta]
+language = "cs"
+category = "house_numbers"
+sources = ["libpostal"]
+license = "MIT"
+upstream_commit = "25099c506612b34b23b1bfe286ca6321fcf06f35"
+upstream_files = ["resources/dictionaries/cs/house_numbers.txt"]
+
+[[entry]]
+canonical = "číslo popisné"
+variants = [
+  "č.p.",
+  "č.p",
+  "č. p.",
+  "č p",
+  "čp",
+  "č. p",
+  "cislo popisne",
+  "c.p.",
+  "c.p",
+  "c. p.",
+  "c p",
+  "cp",
+  "c. p",
+]

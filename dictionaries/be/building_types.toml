@@ -1,0 +1,20 @@
+[meta]
+language = "be"
+category = "building_types"
+sources = ["libpostal"]
+license = "MIT"
+upstream_commit = "25099c506612b34b23b1bfe286ca6321fcf06f35"
+upstream_files = [
+  "resources/dictionaries/be/building_types.txt",
+  "resources/dictionaries/be/ambiguous_expansions.txt",
+]
+
+[[entry]]
+canonical = "корпус"
+variants = ["к"]
+also_literal = ["к"]
+
+[[entry]]
+canonical = "korpus"
+variants = ["k"]
+also_literal = ["k"]

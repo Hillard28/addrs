@@ -1,0 +1,19 @@
+[meta]
+language = "sv"
+category = "staircases"
+sources = ["libpostal"]
+license = "MIT"
+upstream_commit = "25099c506612b34b23b1bfe286ca6321fcf06f35"
+upstream_files = ["resources/dictionaries/sv/staircases.txt"]
+
+[[entry]]
+canonical = "uppgång"
+variants = ["uppgaang", "uppgang"]
+
+[[entry]]
+canonical = "uppgång höger"
+variants = ["uh", "u.h", "u h", "uppgaang hoger", "uppgang hoger"]
+
+[[entry]]
+canonical = "uppgång vänster"
+variants = ["uv", "u.v", "u v", "uppgaang vanster", "uppgang vanster"]

@@ -1,0 +1,95 @@
+[meta]
+language = "pl"
+category = "synonyms"
+sources = ["libpostal"]
+license = "MIT"
+upstream_commit = "25099c506612b34b23b1bfe286ca6321fcf06f35"
+upstream_files = [
+  "resources/dictionaries/pl/synonyms.txt",
+  "resources/dictionaries/pl/ambiguous_expansions.txt",
+]
+
+[[entry]]
+canonical = "administracja"
+variants = ["admin", "adm"]
+ambiguous_with = [{ category = "personal_titles", canonical = "admirał" }]
+
+[[entry]]
+canonical = "adres"
+variants = ["adr"]
+
+[[entry]]
+canonical = "batalion"
+variants = ["baon", "bn"]
+ambiguous_with = [
+  { category = "place_names", canonical = "biblioteka narodowa" },
+]
+
+[[entry]]
+canonical = "botanika"
+variants = ["bot"]
+
+[[entry]]
+canonical = "bracia"
+variants = ["b-cia", "bcia"]
+
+[[entry]]
+canonical = "brygada"
+variants = ["bryg"]
+
+[[entry]]
+canonical = "centralny"
+variants = ["centr"]
+
+[[entry]]
+canonical = "cieśnina"
+variants = ["cieśn"]
+
+[[entry]]
+canonical = "dolny"
+variants = ["dln"]
+
+[[entry]]
+canonical = "federacja"
+variants = ["fed"]
+
+[[entry]]
+canonical = "górny"
+variants = ["g"]
+also_literal = ["g"]
+
+[[entry]]
+canonical = "jezioro"
+variants = ["jez"]
+
+[[entry]]
+canonical = "narodowy"
+variants = ["nar"]
+
+[[entry]]
+canonical = "państwowy"
+variants = ["państw"]
+
+[[entry]]
+canonical = "republika"
+variants = ["rep"]
+
+[[entry]]
+canonical = "rzeka"
+variants = ["rz"]
+
+[[entry]]
+canonical = "siostry"
+variants = ["ss"]
+
+[[entry]]
+canonical = "stary"
+variants = ["st"]
+ambiguous_with = [
+  { category = "personal_suffixes", canonical = "starszy" },
+  { category = "place_names", canonical = "stacja" },
+]
+
+[[entry]]
+canonical = "szeregowy"
+variants = ["szer", "szereg"]

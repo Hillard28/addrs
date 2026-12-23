@@ -1,0 +1,46 @@
+[meta]
+language = "ca"
+category = "unit_types_numbered"
+sources = ["libpostal"]
+license = "MIT"
+upstream_commit = "25099c506612b34b23b1bfe286ca6321fcf06f35"
+upstream_files = ["resources/dictionaries/ca/unit_types_numbered.txt"]
+
+[[entry]]
+canonical = "apartament"
+variants = ["apmt"]
+
+[[entry]]
+canonical = "casa"
+
+[[entry]]
+canonical = "habitació"
+variants = ["hab", "habitacio"]
+
+[[entry]]
+canonical = "lletra"
+
+[[entry]]
+canonical = "lot"
+variants = ["lt"]
+
+[[entry]]
+canonical = "oficina"
+variants = ["of"]
+
+[[entry]]
+canonical = "parcel·la"
+variants = ["parc", "parcella"]
+ambiguous_with = [{ category = "place_names", canonical = "parc" }]
+
+[[entry]]
+canonical = "porta"
+variants = ["pta"]
+
+[[entry]]
+canonical = "sala"
+
+[[entry]]
+canonical = "unitat"
+variants = ["un"]
+ambiguous_with = [{ category = "stopwords", canonical = "un" }]

@@ -1,0 +1,33 @@
+[meta]
+language = "sr"
+category = "unit_types_numbered"
+sources = ["libpostal"]
+license = "MIT"
+upstream_commit = "25099c506612b34b23b1bfe286ca6321fcf06f35"
+upstream_files = ["resources/dictionaries/sr/unit_types_numbered.txt"]
+
+[[entry]]
+canonical = "апартман"
+variants = ["ап", "апт"]
+
+[[entry]]
+canonical = "apartman"
+variants = ["ap", "apt"]
+
+[[entry]]
+canonical = "канцеларија"
+
+[[entry]]
+canonical = "kancelarija"
+
+[[entry]]
+canonical = "соба"
+
+[[entry]]
+canonical = "soba"
+
+[[entry]]
+canonical = "стан"
+
+[[entry]]
+canonical = "stan"

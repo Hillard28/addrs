@@ -1,0 +1,29 @@
+[meta]
+language = "lv"
+category = "street_types"
+sources = ["libpostal"]
+license = "MIT"
+upstream_commit = "25099c506612b34b23b1bfe286ca6321fcf06f35"
+upstream_files = [
+  "resources/dictionaries/lv/street_types.txt",
+  "resources/dictionaries/lv/ambiguous_expansions.txt",
+]
+
+[[entry]]
+canonical = "bulvāris"
+variants = ["bulvaris"]
+
+[[entry]]
+canonical = "ceļš"
+variants = ["cels"]
+
+[[entry]]
+canonical = "gatve"
+variants = ["g"]
+also_literal = ["g"]
+
+[[entry]]
+canonical = "iela"
+
+[[entry]]
+canonical = "prospekts"

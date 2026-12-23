@@ -1,0 +1,28 @@
+[meta]
+language = "ro"
+category = "building_types"
+sources = ["libpostal"]
+license = "MIT"
+upstream_commit = "25099c506612b34b23b1bfe286ca6321fcf06f35"
+upstream_files = ["resources/dictionaries/ro/building_types.txt"]
+
+[[entry]]
+canonical = "anexa"
+
+[[entry]]
+canonical = "bloc"
+variants = ["blc", "bl"]
+
+[[entry]]
+canonical = "casa"
+
+[[entry]]
+canonical = "cladirea"
+variants = ["cladire"]
+ambiguous_with = [{ category = "unit_types_numbered", canonical = "cladire" }]
+
+[[entry]]
+canonical = "complex"
+
+[[entry]]
+canonical = "garaj"

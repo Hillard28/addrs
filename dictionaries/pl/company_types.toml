@@ -1,0 +1,23 @@
+[meta]
+language = "pl"
+category = "company_types"
+sources = ["libpostal"]
+license = "MIT"
+upstream_commit = "25099c506612b34b23b1bfe286ca6321fcf06f35"
+upstream_files = ["resources/dictionaries/pl/company_types.txt"]
+
+[[entry]]
+canonical = "spółka"
+variants = ["s-ka"]
+
+[[entry]]
+canonical = "spółka akcyjna"
+variants = ["s-ka akc"]
+
+[[entry]]
+canonical = "spółdzielnia"
+variants = ["spółdz", "spnia"]
+
+[[entry]]
+canonical = "stowarzyszenie"
+variants = ["stow"]

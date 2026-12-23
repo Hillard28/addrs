@@ -1,0 +1,107 @@
+[meta]
+language = "es"
+category = "unit_types_numbered"
+sources = ["libpostal"]
+license = "MIT"
+upstream_commit = "25099c506612b34b23b1bfe286ca6321fcf06f35"
+upstream_files = [
+  "resources/dictionaries/es/unit_types_numbered.txt",
+  "resources/dictionaries/es/ambiguous_expansions.txt",
+]
+
+[[entry]]
+canonical = "apartamento"
+variants = ["apto", "apt", "apartamiento", "ap"]
+ambiguous_with = [{ category = "street_types", canonical = "autopista" }]
+
+[[entry]]
+canonical = "ático"
+variants = ["át", "atico", "at"]
+
+[[entry]]
+canonical = "casa"
+
+[[entry]]
+canonical = "consultorio"
+variants = ["cn"]
+ambiguous_with = [{ category = "street_types", canonical = "camino nuevo" }]
+
+[[entry]]
+canonical = "departamento"
+variants = ["dpto", "dept", "dep", "dto", "depto"]
+
+[[entry]]
+canonical = "interior"
+variants = ["int", "in"]
+ambiguous_with = [{ category = "personal_titles", canonical = "intendente" }]
+
+[[entry]]
+canonical = "número interior"
+variants = [
+  "no int",
+  "# int",
+  "nº int",
+  "n° int",
+  "№ int",
+  "n.º int",
+  "n.° int",
+  "núm int",
+  "númr int",
+  "numr int",
+  "númro int",
+  "numro int",
+  "núm.ro int",
+  "nr int",
+  "num.ro int",
+  "nro int",
+  "n.ro int",
+  "no in",
+  "# in",
+  "nº in",
+  "n° in",
+  "№ in",
+  "n.º in",
+  "n.° in",
+  "núm in",
+  "númr in",
+  "numr in",
+  "númro in",
+  "numro in",
+  "núm.ro in",
+  "nr in",
+  "num.ro in",
+  "nro in",
+  "n.ro in",
+]
+
+[[entry]]
+canonical = "letra"
+
+[[entry]]
+canonical = "lote"
+variants = ["lt"]
+
+[[entry]]
+canonical = "oficina"
+variants = ["of", "ofc"]
+
+[[entry]]
+canonical = "parcela"
+
+[[entry]]
+canonical = "puerta"
+variants = ["pta"]
+ambiguous_with = [{ category = "personal_titles", canonical = "presidenta" }]
+
+[[entry]]
+canonical = "sala"
+
+[[entry]]
+canonical = "suite"
+variants = ["ste"]
+
+[[entry]]
+canonical = "unidad"
+variants = ["unid", "udad", "un"]
+also_literal = ["un"]
+ambiguous_with = [{ category = "stopwords", canonical = "un" }]

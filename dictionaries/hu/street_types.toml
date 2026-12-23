@@ -1,0 +1,137 @@
+[meta]
+language = "hu"
+category = "street_types"
+sources = ["libpostal"]
+license = "MIT"
+upstream_commit = "25099c506612b34b23b1bfe286ca6321fcf06f35"
+upstream_files = [
+  "resources/dictionaries/hu/street_types.txt",
+  "resources/dictionaries/hu/ambiguous_expansions.txt",
+]
+
+[[entry]]
+canonical = "árok"
+variants = ["arok"]
+
+[[entry]]
+canonical = "dűlő"
+variants = ["dulo", "d.", "d"]
+also_literal = ["d"]
+ambiguous_with = [{ category = "directionals", canonical = "dél" }]
+
+[[entry]]
+canonical = "fasor"
+
+[[entry]]
+canonical = "fasora"
+
+[[entry]]
+canonical = "főközlekedési út"
+variants = ["főút", "fout"]
+
+[[entry]]
+canonical = "határút"
+variants = ["hatarut"]
+
+[[entry]]
+canonical = "kapu"
+
+[[entry]]
+canonical = "kert"
+
+[[entry]]
+canonical = "körönd"
+variants = ["korond", "krnd"]
+
+[[entry]]
+canonical = "körvasútsor"
+variants = ["korvasutsor"]
+
+[[entry]]
+canonical = "körút"
+variants = ["korut", "krt"]
+
+[[entry]]
+canonical = "köz"
+variants = ["koz"]
+
+[[entry]]
+canonical = "lakótelep"
+variants = ["lakotelep", "ltp.", "ltp"]
+
+[[entry]]
+canonical = "lejtő"
+variants = ["lejto"]
+
+[[entry]]
+canonical = "lépcső"
+variants = ["lepcso"]
+
+[[entry]]
+canonical = "liget"
+
+[[entry]]
+canonical = "mező"
+variants = ["mezo"]
+
+[[entry]]
+canonical = "országút"
+variants = ["orszagut"]
+
+[[entry]]
+canonical = "park"
+
+[[entry]]
+canonical = "parkja"
+
+[[entry]]
+canonical = "rakpart"
+variants = ["rkpt", "rkp", "rpt"]
+
+[[entry]]
+canonical = "sétány"
+variants = ["setany", "stny.", "stny", "sét"]
+
+[[entry]]
+canonical = "sor"
+variants = ["s.", "s"]
+
+[[entry]]
+canonical = "sugárút"
+variants = ["sugarut", "sgrt.", "sgrt", "srt.", "srt", "sgt.", "sgt"]
+
+[[entry]]
+canonical = "sziget"
+
+[[entry]]
+canonical = "telep"
+
+[[entry]]
+canonical = "tér"
+variants = ["ter"]
+
+[[entry]]
+canonical = "tere"
+
+[[entry]]
+canonical = "tanya"
+variants = ["t.", "t"]
+
+[[entry]]
+canonical = "udvar"
+
+[[entry]]
+canonical = "utca"
+variants = ["u.", "u"]
+also_literal = ["u"]
+ambiguous_with = [{ category = "street_types", canonical = "út" }]
+
+[[entry]]
+canonical = "út"
+variants = ["ut", "u.", "u"]
+also_literal = ["u"]
+ambiguous_with = [{ category = "street_types", canonical = "utca" }]
+
+[[entry]]
+canonical = "útja"
+variants = ["utja"]

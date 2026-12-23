@@ -1,0 +1,30 @@
+[meta]
+language = "ro"
+category = "directionals"
+sources = ["libpostal"]
+license = "MIT"
+upstream_commit = "25099c506612b34b23b1bfe286ca6321fcf06f35"
+upstream_files = [
+  "resources/dictionaries/ro/directionals.txt",
+  "resources/dictionaries/ro/ambiguous_expansions.txt",
+]
+
+[[entry]]
+canonical = "est"
+variants = ["e"]
+also_literal = ["e"]
+
+[[entry]]
+canonical = "nord"
+variants = ["n"]
+also_literal = ["n"]
+
+[[entry]]
+canonical = "sud"
+variants = ["s"]
+also_literal = ["s"]
+
+[[entry]]
+canonical = "vest"
+variants = ["v"]
+also_literal = ["v"]

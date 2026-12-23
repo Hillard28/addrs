@@ -1,0 +1,67 @@
+[meta]
+language = "bg"
+category = "near"
+sources = ["libpostal"]
+license = "MIT"
+upstream_commit = "25099c506612b34b23b1bfe286ca6321fcf06f35"
+upstream_files = ["resources/dictionaries/bg/near.txt"]
+
+[[entry]]
+canonical = "близо до"
+
+[[entry]]
+canonical = "blizo do"
+
+[[entry]]
+canonical = "близо до мен"
+
+[[entry]]
+canonical = "blizo do men"
+
+[[entry]]
+canonical = "наблизо"
+
+[[entry]]
+canonical = "nablizo"
+
+[[entry]]
+canonical = "около"
+
+[[entry]]
+canonical = "okolo"
+
+[[entry]]
+canonical = "по целия тук"
+
+[[entry]]
+canonical = "po tseliya tuk"
+
+[[entry]]
+canonical = "тук"
+
+[[entry]]
+canonical = "tuk"
+
+[[entry]]
+canonical = "в"
+
+[[entry]]
+canonical = "v"
+
+[[entry]]
+canonical = "в близост до"
+
+[[entry]]
+canonical = "v blizost do"
+
+[[entry]]
+canonical = "в близост до тук"
+
+[[entry]]
+canonical = "v blizost do tuk"
+
+[[entry]]
+canonical = "в района на"
+
+[[entry]]
+canonical = "v raĭona na"

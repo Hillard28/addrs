@@ -1,0 +1,31 @@
+[meta]
+language = "it"
+category = "building_types"
+sources = ["libpostal"]
+license = "MIT"
+upstream_commit = "25099c506612b34b23b1bfe286ca6321fcf06f35"
+upstream_files = [
+  "resources/dictionaries/it/building_types.txt",
+  "resources/dictionaries/it/ambiguous_expansions.txt",
+]
+
+[[entry]]
+canonical = "casa"
+variants = ["c", "ca", "ca'"]
+also_literal = ["c"]
+ambiguous_with = [{ category = "toponyms", canonical = "cagliari" }]
+
+[[entry]]
+canonical = "casetto"
+variants = ["c.etto"]
+
+[[entry]]
+canonical = "edificio"
+variants = ["edif.o", "edifo"]
+
+[[entry]]
+canonical = "palazzina"
+
+[[entry]]
+canonical = "palazzo"
+variants = ["pal.zo", "palzo"]

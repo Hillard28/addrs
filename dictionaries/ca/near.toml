@@ -1,0 +1,45 @@
+[meta]
+language = "ca"
+category = "near"
+sources = ["libpostal"]
+license = "MIT"
+upstream_commit = "25099c506612b34b23b1bfe286ca6321fcf06f35"
+upstream_files = ["resources/dictionaries/ca/near.txt"]
+
+[[entry]]
+canonical = "a"
+
+[[entry]]
+canonical = "a prop de"
+
+[[entry]]
+canonical = "a prop"
+
+[[entry]]
+canonical = "a prop d'aquí"
+variants = ["a prop d'aqui", "a prop daquí", "a prop daqui"]
+
+[[entry]]
+canonical = "a prop meu"
+
+[[entry]]
+canonical = "aquí"
+variants = ["aqui"]
+
+[[entry]]
+canonical = "dins"
+
+[[entry]]
+canonical = "en"
+
+[[entry]]
+canonical = "prop"
+
+[[entry]]
+canonical = "prop de"
+
+[[entry]]
+canonical = "proper"
+
+[[entry]]
+canonical = "proper a"

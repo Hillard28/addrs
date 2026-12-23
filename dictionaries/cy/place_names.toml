@@ -1,0 +1,75 @@
+[meta]
+language = "cy"
+category = "place_names"
+sources = ["libpostal"]
+license = "MIT"
+upstream_commit = "25099c506612b34b23b1bfe286ca6321fcf06f35"
+upstream_files = ["resources/dictionaries/cy/place_names.txt"]
+
+[[entry]]
+canonical = "banc"
+
+[[entry]]
+canonical = "castell"
+
+[[entry]]
+canonical = "capel"
+
+[[entry]]
+canonical = "coleg"
+
+[[entry]]
+canonical = "efail"
+
+[[entry]]
+canonical = "eglwys"
+
+[[entry]]
+canonical = "felin"
+
+[[entry]]
+canonical = "fferm"
+
+[[entry]]
+canonical = "fflat"
+
+[[entry]]
+canonical = "fflatiau"
+
+[[entry]]
+canonical = "ffynnon"
+
+[[entry]]
+canonical = "gwesty"
+
+[[entry]]
+canonical = "maes awyr"
+
+[[entry]]
+canonical = "pont"
+variants = ["bont"]
+
+[[entry]]
+canonical = "rhodfa'r"
+variants = ["rhodfar"]
+
+[[entry]]
+canonical = "sarn"
+
+[[entry]]
+canonical = "sinema"
+
+[[entry]]
+canonical = "stad"
+
+[[entry]]
+canonical = "sŵ"
+
+[[entry]]
+canonical = "swyddfa"
+
+[[entry]]
+canonical = "treath"
+
+[[entry]]
+canonical = "ysgol"

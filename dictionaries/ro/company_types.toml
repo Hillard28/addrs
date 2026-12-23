@@ -1,0 +1,27 @@
+[meta]
+language = "ro"
+category = "company_types"
+sources = ["libpostal"]
+license = "MIT"
+upstream_commit = "25099c506612b34b23b1bfe286ca6321fcf06f35"
+upstream_files = ["resources/dictionaries/ro/company_types.txt"]
+
+[[entry]]
+canonical = "banca"
+
+[[entry]]
+canonical = "organizatie neguvernamentala"
+variants = ["ong"]
+
+[[entry]]
+canonical = "societate comerciala"
+variants = ["sc"]
+ambiguous_with = [{ category = "staircases", canonical = "scara" }]
+
+[[entry]]
+canonical = "societate cu raspundere limitata"
+variants = ["srl"]
+
+[[entry]]
+canonical = "societate pe actiuni"
+variants = ["sa"]

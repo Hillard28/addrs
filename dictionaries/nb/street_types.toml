@@ -1,0 +1,111 @@
+[meta]
+language = "nb"
+category = "street_types"
+sources = ["libpostal"]
+license = "MIT"
+upstream_commit = "25099c506612b34b23b1bfe286ca6321fcf06f35"
+upstream_files = [
+  "resources/dictionaries/nb/street_types.txt",
+  "resources/dictionaries/nb/ambiguous_expansions.txt",
+]
+
+[[entry]]
+canonical = "allè"
+variants = ["alle"]
+
+[[entry]]
+canonical = "allèen"
+variants = ["alleen"]
+
+[[entry]]
+canonical = "bakken"
+
+[[entry]]
+canonical = "bukt"
+
+[[entry]]
+canonical = "byen"
+
+[[entry]]
+canonical = "dalen"
+
+[[entry]]
+canonical = "flate"
+
+[[entry]]
+canonical = "gata"
+variants = ["g", "gt"]
+also_literal = ["g"]
+ambiguous_with = [{ category = "street_types", canonical = "gate" }]
+
+[[entry]]
+canonical = "gate"
+variants = ["g", "gt"]
+also_literal = ["g"]
+ambiguous_with = [{ category = "street_types", canonical = "gata" }]
+
+[[entry]]
+canonical = "gaten"
+
+[[entry]]
+canonical = "lia"
+
+[[entry]]
+canonical = "park"
+
+[[entry]]
+canonical = "plassen"
+variants = ["pl"]
+
+[[entry]]
+canonical = "stortorget"
+
+[[entry]]
+canonical = "stredet"
+
+[[entry]]
+canonical = "svingen"
+
+[[entry]]
+canonical = "veg"
+variants = ["v"]
+also_literal = ["v"]
+ambiguous_with = [
+  { category = "directionals", canonical = "vest" },
+  { category = "street_types", canonical = "vegen" },
+  { category = "street_types", canonical = "vei" },
+  { category = "street_types", canonical = "veien" },
+]
+
+[[entry]]
+canonical = "vegen"
+variants = ["v", "vn"]
+also_literal = ["v"]
+ambiguous_with = [
+  { category = "directionals", canonical = "vest" },
+  { category = "street_types", canonical = "veg" },
+  { category = "street_types", canonical = "vei" },
+  { category = "street_types", canonical = "veien" },
+]
+
+[[entry]]
+canonical = "vei"
+variants = ["v"]
+also_literal = ["v"]
+ambiguous_with = [
+  { category = "directionals", canonical = "vest" },
+  { category = "street_types", canonical = "veg" },
+  { category = "street_types", canonical = "vegen" },
+  { category = "street_types", canonical = "veien" },
+]
+
+[[entry]]
+canonical = "veien"
+variants = ["v", "vn"]
+also_literal = ["v"]
+ambiguous_with = [
+  { category = "directionals", canonical = "vest" },
+  { category = "street_types", canonical = "veg" },
+  { category = "street_types", canonical = "vegen" },
+  { category = "street_types", canonical = "vei" },
+]

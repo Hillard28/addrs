@@ -1,0 +1,53 @@
+[meta]
+language = "hr"
+category = "street_types"
+sources = ["libpostal"]
+license = "MIT"
+upstream_commit = "25099c506612b34b23b1bfe286ca6321fcf06f35"
+upstream_files = [
+  "resources/dictionaries/hr/street_types.txt",
+  "resources/dictionaries/hr/ambiguous_expansions.txt",
+]
+
+[[entry]]
+canonical = "aleja"
+variants = ["al"]
+
+[[entry]]
+canonical = "avenija"
+variants = ["av"]
+
+[[entry]]
+canonical = "bulevar"
+variants = ["bul"]
+
+[[entry]]
+canonical = "cesta"
+variants = ["c"]
+also_literal = ["c"]
+
+[[entry]]
+canonical = "klanac"
+
+[[entry]]
+canonical = "most"
+
+[[entry]]
+canonical = "prilaz"
+
+[[entry]]
+canonical = "put"
+
+[[entry]]
+canonical = "šetalište"
+variants = ["setaliste"]
+
+[[entry]]
+canonical = "stube"
+
+[[entry]]
+canonical = "trg"
+
+[[entry]]
+canonical = "ulica"
+variants = ["ul"]

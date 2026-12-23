@@ -1,0 +1,39 @@
+[meta]
+language = "lt"
+category = "street_types"
+sources = ["libpostal"]
+license = "MIT"
+upstream_commit = "25099c506612b34b23b1bfe286ca6321fcf06f35"
+upstream_files = [
+  "resources/dictionaries/lt/street_types.txt",
+  "resources/dictionaries/lt/ambiguous_expansions.txt",
+]
+
+[[entry]]
+canonical = "aikštė"
+variants = ["a", "aikste"]
+also_literal = ["a"]
+
+[[entry]]
+canonical = "alėja"
+variants = ["al", "aleja"]
+
+[[entry]]
+canonical = "akligatvis"
+
+[[entry]]
+canonical = "gatvė"
+variants = ["g", "gatve"]
+also_literal = ["g"]
+
+[[entry]]
+canonical = "plentas"
+variants = ["pl"]
+
+[[entry]]
+canonical = "prospektas"
+variants = ["pr"]
+
+[[entry]]
+canonical = "skersgatvis"
+variants = ["skg"]

@@ -1,0 +1,10 @@
+[meta]
+language = "tr"
+category = "level_types_basement"
+sources = ["libpostal"]
+license = "MIT"
+upstream_commit = "25099c506612b34b23b1bfe286ca6321fcf06f35"
+upstream_files = ["resources/dictionaries/tr/level_types_basement.txt"]
+
+[[entry]]
+canonical = "bodrum"

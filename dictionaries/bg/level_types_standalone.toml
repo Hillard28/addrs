@@ -1,0 +1,21 @@
+[meta]
+language = "bg"
+category = "level_types_standalone"
+sources = ["libpostal"]
+license = "MIT"
+upstream_commit = "25099c506612b34b23b1bfe286ca6321fcf06f35"
+upstream_files = ["resources/dictionaries/bg/level_types_standalone.txt"]
+
+[[entry]]
+canonical = "партер"
+
+[[entry]]
+canonical = "parter"
+
+[[entry]]
+canonical = "приземен етаж"
+variants = ["приземен ет"]
+
+[[entry]]
+canonical = "prizemen etazh"
+variants = ["prizemen et"]

@@ -1,0 +1,21 @@
+[meta]
+language = "lt"
+category = "directionals"
+sources = ["libpostal"]
+license = "MIT"
+upstream_commit = "25099c506612b34b23b1bfe286ca6321fcf06f35"
+upstream_files = ["resources/dictionaries/lt/directionals.txt"]
+
+[[entry]]
+canonical = "pietūs"
+variants = ["pietus"]
+
+[[entry]]
+canonical = "rytai"
+
+[[entry]]
+canonical = "šiaurė"
+variants = ["siaure"]
+
+[[entry]]
+canonical = "vakarai"

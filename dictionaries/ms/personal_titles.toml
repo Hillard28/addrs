@@ -1,0 +1,279 @@
+[meta]
+language = "ms"
+category = "personal_titles"
+sources = ["libpostal"]
+license = "MIT"
+upstream_commit = "25099c506612b34b23b1bfe286ca6321fcf06f35"
+upstream_files = ["resources/dictionaries/ms/personal_titles.txt"]
+
+[[entry]]
+canonical = "ahli dewan undangan negeri"
+variants = ["adun"]
+
+[[entry]]
+canonical = "bintara kanan"
+
+[[entry]]
+canonical = "bintara muda"
+
+[[entry]]
+canonical = "brigedier jeneral"
+
+[[entry]]
+canonical = "cik"
+
+[[entry]]
+canonical = "datin"
+
+[[entry]]
+canonical = "datin paduka"
+
+[[entry]]
+canonical = "datin paduka patinggi"
+
+[[entry]]
+canonical = "datin paduka seri"
+
+[[entry]]
+canonical = "datin paduka seri panglima"
+
+[[entry]]
+canonical = "datin paduka seri utama"
+
+[[entry]]
+canonical = "dato"
+
+[[entry]]
+canonical = "dato paduka"
+
+[[entry]]
+canonical = "dato sri"
+variants = ["dato seri"]
+
+[[entry]]
+canonical = "dato wira"
+
+[[entry]]
+canonical = "datuk"
+
+[[entry]]
+canonical = "datuk seri"
+
+[[entry]]
+canonical = "doktor"
+variants = ["dr"]
+
+[[entry]]
+canonical = "encik"
+variants = ["en"]
+
+[[entry]]
+canonical = "fil marsyal"
+
+[[entry]]
+canonical = "flait sarjan"
+
+[[entry]]
+canonical = "hakim"
+
+[[entry]]
+canonical = "jeneral"
+
+[[entry]]
+canonical = "kadet kanan"
+
+[[entry]]
+canonical = "kapten"
+
+[[entry]]
+canonical = "kolonel"
+
+[[entry]]
+canonical = "komander"
+
+[[entry]]
+canonical = "korporal"
+
+[[entry]]
+canonical = "korporal udara"
+
+[[entry]]
+canonical = "laksamana"
+
+[[entry]]
+canonical = "laksamana armada"
+
+[[entry]]
+canonical = "laksamana madya"
+
+[[entry]]
+canonical = "laksamana muda"
+
+[[entry]]
+canonical = "laksamana pertama"
+
+[[entry]]
+canonical = "lans korporal"
+
+[[entry]]
+canonical = "laskar kanan"
+
+[[entry]]
+canonical = "laskar kelas kedua"
+
+[[entry]]
+canonical = "laskar kelas pertama"
+
+[[entry]]
+canonical = "laskar muda"
+
+[[entry]]
+canonical = "laskar udara kanan"
+
+[[entry]]
+canonical = "laskar udara kelas kedua"
+
+[[entry]]
+canonical = "laskar udara kelas pertama"
+
+[[entry]]
+canonical = "leftenan"
+
+[[entry]]
+canonical = "leftenan jeneral"
+
+[[entry]]
+canonical = "leftenan kolonel"
+
+[[entry]]
+canonical = "leftenan komander"
+
+[[entry]]
+canonical = "leftenan madya"
+
+[[entry]]
+canonical = "leftenan muda"
+
+[[entry]]
+canonical = "marsyal tentera udara"
+
+[[entry]]
+canonical = "mejar"
+
+[[entry]]
+canonical = "mejar jeneral"
+
+[[entry]]
+canonical = "menteri"
+
+[[entry]]
+canonical = "naib pengerusi"
+
+[[entry]]
+canonical = "parajurit muda"
+
+[[entry]]
+canonical = "pegawai"
+
+[[entry]]
+canonical = "pegawai kadet"
+
+[[entry]]
+canonical = "pegawai waran kelas kedua"
+
+[[entry]]
+canonical = "pegawai waran kelas pertama"
+
+[[entry]]
+canonical = "pengerusi"
+
+[[entry]]
+canonical = "perdana menteri"
+
+[[entry]]
+canonical = "prebet"
+
+[[entry]]
+canonical = "presiden"
+
+[[entry]]
+canonical = "puan"
+variants = ["pn"]
+
+[[entry]]
+canonical = "puan sri"
+
+[[entry]]
+canonical = "putera"
+variants = ["putra"]
+
+[[entry]]
+canonical = "puteri"
+variants = ["putri"]
+
+[[entry]]
+canonical = "raja"
+
+[[entry]]
+canonical = "rekrut"
+
+[[entry]]
+canonical = "sarjan"
+
+[[entry]]
+canonical = "sarjan udara"
+
+[[entry]]
+canonical = "sharifah"
+
+[[entry]]
+canonical = "staff sarjan"
+
+[[entry]]
+canonical = "sultan"
+
+[[entry]]
+canonical = "syed"
+
+[[entry]]
+canonical = "tan sri"
+
+[[entry]]
+canonical = "tengku"
+
+[[entry]]
+canonical = "timbalan perdana menteri"
+
+[[entry]]
+canonical = "timbalan presiden"
+
+[[entry]]
+canonical = "toh puan"
+
+[[entry]]
+canonical = "to puan"
+
+[[entry]]
+canonical = "tuan"
+
+[[entry]]
+canonical = "tun"
+
+[[entry]]
+canonical = "wakil"
+
+[[entry]]
+canonical = "wakil-wakil"
+
+[[entry]]
+canonical = "yang berhormat"
+
+[[entry]]
+canonical = "yang di-pertuan agong"
+variants = ["agong"]
+
+[[entry]]
+canonical = "yang di-pertuan besar"
+
+[[entry]]
+canonical = "yang di-pertua negeri"

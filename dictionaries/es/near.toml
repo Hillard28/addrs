@@ -1,0 +1,43 @@
+[meta]
+language = "es"
+category = "near"
+sources = ["libpostal"]
+license = "MIT"
+upstream_commit = "25099c506612b34b23b1bfe286ca6321fcf06f35"
+upstream_files = ["resources/dictionaries/es/near.txt"]
+
+[[entry]]
+canonical = "acá"
+
+[[entry]]
+canonical = "aca"
+
+[[entry]]
+canonical = "cerca"
+
+[[entry]]
+canonical = "cerca de"
+
+[[entry]]
+canonical = "cerca de acá"
+variants = ["cerca de aca"]
+
+[[entry]]
+canonical = "cerca de aquí"
+variants = ["cerca de aqui"]
+
+[[entry]]
+canonical = "cerca de mì"
+variants = ["cerca de mi"]
+
+[[entry]]
+canonical = "en"
+ambiguous_with = [{ category = "synonyms", canonical = "enero" }]
+
+[[entry]]
+canonical = "por aquí"
+variants = ["por aqui"]
+
+[[entry]]
+canonical = "próximo"
+variants = ["proximo"]

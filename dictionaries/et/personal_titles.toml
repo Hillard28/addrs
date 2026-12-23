@@ -1,0 +1,59 @@
+[meta]
+language = "et"
+category = "personal_titles"
+sources = ["libpostal"]
+license = "MIT"
+upstream_commit = "25099c506612b34b23b1bfe286ca6321fcf06f35"
+upstream_files = ["resources/dictionaries/et/personal_titles.txt"]
+
+[[entry]]
+canonical = "doktor"
+variants = ["dr"]
+
+[[entry]]
+canonical = "härra"
+variants = ["harra", "hr"]
+
+[[entry]]
+canonical = "kapteen"
+variants = ["kpt"]
+
+[[entry]]
+canonical = "kolonel"
+variants = ["kol"]
+
+[[entry]]
+canonical = "kolonelleitnant"
+variants = ["kol.-ltn", "kol-ltn", "kol ltn"]
+
+[[entry]]
+canonical = "major"
+variants = ["mjr"]
+
+[[entry]]
+canonical = "noorem leitnant"
+variants = ["n.-ltn", "n-ltn", "n ltn"]
+
+[[entry]]
+canonical = "proua"
+variants = ["pr"]
+
+[[entry]]
+canonical = "preili"
+variants = ["prl"]
+
+[[entry]]
+canonical = "professor"
+variants = ["prof"]
+
+[[entry]]
+canonical = "pühak"
+variants = ["puhak"]
+
+[[entry]]
+canonical = "seltsimees"
+variants = ["sm"]
+
+[[entry]]
+canonical = "vanem leitnant"
+variants = ["v.-ltn", "v-ltn", "v ltn"]

@@ -1,0 +1,215 @@
+[meta]
+language = "es"
+category = "toponyms"
+sources = ["libpostal"]
+license = "MIT"
+upstream_commit = "25099c506612b34b23b1bfe286ca6321fcf06f35"
+upstream_files = [
+  "resources/dictionaries/es/toponyms.txt",
+  "resources/dictionaries/es/ambiguous_expansions.txt",
+]
+
+[[entry]]
+canonical = "barcelona"
+variants = ["barna", "bar.na"]
+
+[[entry]]
+canonical = "buenos aires"
+variants = ["bs as", "bs.as"]
+
+[[entry]]
+canonical = "capital federal"
+variants = ["cap fed"]
+
+[[entry]]
+canonical = "ciudad de méxico"
+variants = ["c méx", "c mex", "c de méx", "c de mex", "ciudad de mexico"]
+
+[[entry]]
+canonical = "distrito federal"
+variants = ["df", "d.f", "d f"]
+
+[[entry]]
+canonical = "distrito capital"
+variants = ["dc", "d.c", "d c"]
+
+[[entry]]
+canonical = "distrito nacional"
+variants = ["dn", "d.n", "d n"]
+
+[[entry]]
+canonical = "madrid"
+variants = ["madd"]
+
+[[entry]]
+canonical = "aguascalientes"
+variants = ["ag"]
+also_literal = ["ag"]
+ambiguous_with = [{ category = "synonyms", canonical = "agosto" }]
+
+[[entry]]
+canonical = "baja california"
+variants = ["bn"]
+also_literal = ["bn"]
+
+[[entry]]
+canonical = "baja california sur"
+variants = ["bs"]
+also_literal = ["bs"]
+
+[[entry]]
+canonical = "campeche"
+variants = ["cm"]
+also_literal = ["cm"]
+ambiguous_with = [{ category = "street_types", canonical = "camino" }]
+
+[[entry]]
+canonical = "chiapas"
+variants = ["cp"]
+also_literal = ["cp"]
+ambiguous_with = [
+  { category = "personal_titles", canonical = "cabo primero" },
+  { category = "postcodes", canonical = "codigo postal" },
+]
+
+[[entry]]
+canonical = "chihuahua"
+variants = ["ch"]
+also_literal = ["ch"]
+ambiguous_with = [{ category = "street_types", canonical = "camino hondo" }]
+
+[[entry]]
+canonical = "coahuila"
+variants = ["ca"]
+also_literal = ["ca"]
+ambiguous_with = [
+  { category = "company_types", canonical = "compañía" },
+  { category = "company_types", canonical = "compañía anónima" },
+  { category = "street_types", canonical = "calle" },
+]
+
+[[entry]]
+canonical = "colima"
+variants = ["cl"]
+also_literal = ["cl"]
+ambiguous_with = [{ category = "street_types", canonical = "calle" }]
+
+[[entry]]
+canonical = "durango"
+variants = ["du"]
+also_literal = ["du"]
+
+[[entry]]
+canonical = "guanajuato"
+variants = ["gt"]
+also_literal = ["gt"]
+
+[[entry]]
+canonical = "guerrero"
+variants = ["gr"]
+also_literal = ["gr"]
+ambiguous_with = [{ category = "synonyms", canonical = "grande" }]
+
+[[entry]]
+canonical = "hidalgo"
+variants = ["hi"]
+also_literal = ["hi"]
+
+[[entry]]
+canonical = "jalisco"
+variants = ["ja"]
+also_literal = ["ja"]
+
+[[entry]]
+canonical = "méxico"
+variants = ["mexico", "mx"]
+also_literal = ["mx"]
+
+[[entry]]
+canonical = "michoacán"
+variants = ["michoacan", "mc"]
+also_literal = ["mc"]
+
+[[entry]]
+canonical = "morelos"
+variants = ["mr"]
+also_literal = ["mr"]
+
+[[entry]]
+canonical = "nayarit"
+variants = ["na"]
+also_literal = ["na"]
+
+[[entry]]
+canonical = "nuevo león"
+variants = ["nuevo leon", "nl"]
+also_literal = ["nl"]
+
+[[entry]]
+canonical = "oaxaca"
+variants = ["oa"]
+also_literal = ["oa"]
+
+[[entry]]
+canonical = "puebla"
+variants = ["pu"]
+also_literal = ["pu"]
+
+[[entry]]
+canonical = "querétaro"
+variants = ["queretaro", "qe"]
+also_literal = ["qe"]
+
+[[entry]]
+canonical = "quintana roo"
+variants = ["qr"]
+also_literal = ["qr"]
+
+[[entry]]
+canonical = "san luis potosí"
+variants = ["san luis potosi", "sl"]
+also_literal = ["sl"]
+ambiguous_with = [
+  { category = "company_types", canonical = "sociedad limitada" },
+]
+
+[[entry]]
+canonical = "sinaloa"
+variants = ["si"]
+also_literal = ["si"]
+
+[[entry]]
+canonical = "sonora"
+variants = ["so"]
+also_literal = ["so"]
+ambiguous_with = [{ category = "level_types_basement", canonical = "sótano" }]
+
+[[entry]]
+canonical = "tabasco"
+variants = ["tb"]
+also_literal = ["tb"]
+
+[[entry]]
+canonical = "tamaulipas"
+variants = ["tm"]
+also_literal = ["tm"]
+
+[[entry]]
+canonical = "tlaxcala"
+variants = ["tl"]
+also_literal = ["tl"]
+
+[[entry]]
+canonical = "veracruz"
+variants = ["ve"]
+also_literal = ["ve"]
+
+[[entry]]
+canonical = "yucatán"
+variants = ["yucatan", "yu"]
+also_literal = ["yu"]
+
+[[entry]]
+canonical = "zacatecas"
+variants = ["za"]
+also_literal = ["za"]

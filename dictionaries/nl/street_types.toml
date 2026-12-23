@@ -1,0 +1,105 @@
+[meta]
+language = "nl"
+category = "street_types"
+sources = ["libpostal"]
+license = "MIT"
+upstream_commit = "25099c506612b34b23b1bfe286ca6321fcf06f35"
+upstream_files = [
+  "resources/dictionaries/nl/street_types.txt",
+  "resources/dictionaries/nl/ambiguous_expansions.txt",
+]
+
+[[entry]]
+canonical = "baan"
+
+[[entry]]
+canonical = "dijk"
+variants = ["dk"]
+
+[[entry]]
+canonical = "dwarsstraat"
+variants = ["dwstr"]
+
+[[entry]]
+canonical = "dwarsweg"
+variants = ["dwwg"]
+
+[[entry]]
+canonical = "gracht"
+variants = ["gr"]
+
+[[entry]]
+canonical = "hof"
+variants = ["h"]
+also_literal = ["h"]
+
+[[entry]]
+canonical = "hoofdstraat"
+
+[[entry]]
+canonical = "kade"
+variants = ["kd"]
+
+[[entry]]
+canonical = "laan"
+variants = ["ln"]
+
+[[entry]]
+canonical = "lange"
+variants = ["l"]
+also_literal = ["l"]
+ambiguous_with = [
+  { category = "street_types", canonical = "lang" },
+  { category = "unit_directions", canonical = "links" },
+]
+
+[[entry]]
+canonical = "lang"
+variants = ["l"]
+also_literal = ["l"]
+ambiguous_with = [
+  { category = "street_types", canonical = "lange" },
+  { category = "unit_directions", canonical = "links" },
+]
+
+[[entry]]
+canonical = "leane"
+
+[[entry]]
+canonical = "loane"
+
+[[entry]]
+canonical = "park"
+variants = ["pk"]
+
+[[entry]]
+canonical = "plein"
+variants = ["pln"]
+
+[[entry]]
+canonical = "plantsoen"
+variants = ["plnts"]
+
+[[entry]]
+canonical = "singel"
+variants = ["sngl"]
+
+[[entry]]
+canonical = "straat"
+variants = ["str"]
+
+[[entry]]
+canonical = "steenweg"
+variants = ["stwg"]
+
+[[entry]]
+canonical = "verlengde"
+variants = ["verl"]
+
+[[entry]]
+canonical = "vliet"
+variants = ["vlt"]
+
+[[entry]]
+canonical = "weg"
+variants = ["wg"]

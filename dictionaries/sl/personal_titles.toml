@@ -1,0 +1,21 @@
+[meta]
+language = "sl"
+category = "personal_titles"
+sources = ["libpostal"]
+license = "MIT"
+upstream_commit = "25099c506612b34b23b1bfe286ca6321fcf06f35"
+upstream_files = ["resources/dictionaries/sl/personal_titles.txt"]
+
+[[entry]]
+canonical = "bratov"
+variants = ["br"]
+
+[[entry]]
+canonical = "sveta"
+variants = ["sv"]
+ambiguous_with = [{ category = "personal_titles", canonical = "sveti" }]
+
+[[entry]]
+canonical = "sveti"
+variants = ["sv"]
+ambiguous_with = [{ category = "personal_titles", canonical = "sveta" }]

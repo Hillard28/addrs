@@ -1,0 +1,443 @@
+[meta]
+language = "ca"
+category = "place_names"
+sources = ["libpostal"]
+license = "MIT"
+upstream_commit = "25099c506612b34b23b1bfe286ca6321fcf06f35"
+upstream_files = [
+  "resources/dictionaries/ca/place_names.txt",
+  "resources/dictionaries/ca/ambiguous_expansions.txt",
+]
+
+[[entry]]
+canonical = "aeroport"
+
+[[entry]]
+canonical = "afers exteriors"
+
+[[entry]]
+canonical = "ajuntament"
+
+[[entry]]
+canonical = "alberg"
+
+[[entry]]
+canonical = "ambaixada"
+
+[[entry]]
+canonical = "aparcament"
+variants = ["aparc"]
+
+[[entry]]
+canonical = "apartaments"
+
+[[entry]]
+canonical = "arbreda"
+
+[[entry]]
+canonical = "atlètic"
+variants = ["atletic"]
+
+[[entry]]
+canonical = "auditori"
+
+[[entry]]
+canonical = "autoescola"
+
+[[entry]]
+canonical = "balneari"
+
+[[entry]]
+canonical = "banc"
+
+[[entry]]
+canonical = "banys"
+
+[[entry]]
+canonical = "bar"
+
+[[entry]]
+canonical = "biblioteca"
+variants = ["bibl"]
+
+[[entry]]
+canonical = "borda"
+
+[[entry]]
+canonical = "botiga"
+
+[[entry]]
+canonical = "cafeteria"
+
+[[entry]]
+canonical = "cafè"
+variants = ["cafe"]
+
+[[entry]]
+canonical = "camp"
+
+[[entry]]
+canonical = "cantina"
+
+[[entry]]
+canonical = "capella"
+
+[[entry]]
+canonical = "casa"
+
+[[entry]]
+canonical = "casas"
+
+[[entry]]
+canonical = "caseriu"
+
+[[entry]]
+canonical = "cases"
+
+[[entry]]
+canonical = "casino"
+
+[[entry]]
+canonical = "castell"
+
+[[entry]]
+canonical = "cementiri"
+variants = ["cem"]
+
+[[entry]]
+canonical = "centre commercial"
+
+[[entry]]
+canonical = "centre de salut"
+
+[[entry]]
+canonical = "centre juvenil"
+
+[[entry]]
+canonical = "cinema"
+
+[[entry]]
+canonical = "club"
+
+[[entry]]
+canonical = "club nocturn"
+
+[[entry]]
+canonical = "club social"
+
+[[entry]]
+canonical = "clínica"
+
+[[entry]]
+canonical = "col·legi públic"
+variants = ["cp", "collegi públic", "collegi public", "col·legi public"]
+ambiguous_with = [{ category = "postcodes", canonical = "codi postal" }]
+
+[[entry]]
+canonical = "col·legi"
+variants = ["col·l", "collegi", "coll"]
+
+[[entry]]
+canonical = "comissari de policia"
+
+[[entry]]
+canonical = "comissaria"
+variants = ["com"]
+
+[[entry]]
+canonical = "convent"
+variants = ["convt"]
+
+[[entry]]
+canonical = "cooperativa"
+
+[[entry]]
+canonical = "corretatge"
+
+[[entry]]
+canonical = "correus"
+variants = ["corr"]
+
+[[entry]]
+canonical = "crematori"
+
+[[entry]]
+canonical = "dentista"
+
+[[entry]]
+canonical = "devesa"
+
+[[entry]]
+canonical = "disseminat"
+
+[[entry]]
+canonical = "escola universitària"
+variants = ["eu", "e u", "escola universitaria"]
+
+[[entry]]
+canonical = "escola"
+variants = ["esc"]
+ambiguous_with = [{ category = "staircases", canonical = "escala" }]
+
+[[entry]]
+canonical = "escola propera"
+variants = ["esc propera"]
+
+[[entry]]
+canonical = "escoles"
+
+[[entry]]
+canonical = "església"
+variants = ["esglesia", "esgl"]
+
+[[entry]]
+canonical = "esglésies"
+variants = ["esglesies"]
+
+[[entry]]
+canonical = "estacionament"
+variants = ["estac"]
+
+[[entry]]
+canonical = "estació"
+variants = ["est", "estacio"]
+ambiguous_with = [{ category = "directionals", canonical = "est" }]
+
+[[entry]]
+canonical = "estadi"
+
+[[entry]]
+canonical = "farmàcia"
+variants = ["farmacia"]
+
+[[entry]]
+canonical = "ferrocarril"
+
+[[entry]]
+canonical = "ferrocarrils"
+
+[[entry]]
+canonical = "fleca"
+
+[[entry]]
+canonical = "font"
+
+[[entry]]
+canonical = "forn"
+
+[[entry]]
+canonical = "fàbrica"
+
+[[entry]]
+canonical = "gelateria"
+
+[[entry]]
+canonical = "gelat"
+
+[[entry]]
+canonical = "granja"
+
+[[entry]]
+canonical = "hipòdrom"
+
+[[entry]]
+canonical = "hisenda"
+
+[[entry]]
+canonical = "hospital"
+variants = ["hosp"]
+
+[[entry]]
+canonical = "hostal"
+
+[[entry]]
+canonical = "hotel"
+variants = ["h"]
+also_literal = ["h"]
+
+[[entry]]
+canonical = "institut"
+
+[[entry]]
+canonical = "llibreria"
+
+[[entry]]
+canonical = "jardí d'infància"
+variants = ["jardí dinfància", "jardi d'infancia", "jardi dinfancia"]
+
+[[entry]]
+canonical = "jutjat"
+
+[[entry]]
+canonical = "magatzem"
+
+[[entry]]
+canonical = "memorial"
+
+[[entry]]
+canonical = "mercat"
+
+[[entry]]
+canonical = "metge"
+
+[[entry]]
+canonical = "metges"
+
+[[entry]]
+canonical = "mirador"
+
+[[entry]]
+canonical = "mobles"
+
+[[entry]]
+canonical = "moll"
+
+[[entry]]
+canonical = "monestir"
+variants = ["mtir"]
+
+[[entry]]
+canonical = "monument"
+variants = ["mon"]
+
+[[entry]]
+canonical = "museu"
+variants = ["mus"]
+
+[[entry]]
+canonical = "oficina de canvi"
+
+[[entry]]
+canonical = "palau"
+
+[[entry]]
+canonical = "palaus"
+
+[[entry]]
+canonical = "parc"
+ambiguous_with = [{ category = "unit_types_numbered", canonical = "parcel·la" }]
+
+[[entry]]
+canonical = "parc de bombers"
+
+[[entry]]
+canonical = "pastisseria"
+
+[[entry]]
+canonical = "pavelló"
+variants = ["pav", "pavello"]
+
+[[entry]]
+canonical = "pedrera"
+
+[[entry]]
+canonical = "peixateria"
+
+[[entry]]
+canonical = "pilar"
+
+[[entry]]
+canonical = "planta"
+variants = ["pl"]
+ambiguous_with = [{ category = "street_types", canonical = "plaça" }]
+
+[[entry]]
+canonical = "platja"
+
+[[entry]]
+canonical = "pobla"
+
+[[entry]]
+canonical = "poble"
+
+[[entry]]
+canonical = "policia"
+
+[[entry]]
+canonical = "pont"
+
+[[entry]]
+canonical = "port"
+
+[[entry]]
+canonical = "porta"
+
+[[entry]]
+canonical = "pre escola"
+variants = ["preescola", "pre-escola"]
+
+[[entry]]
+canonical = "presó"
+variants = ["preso"]
+
+[[entry]]
+canonical = "pub"
+
+[[entry]]
+canonical = "punt de reciclatge"
+
+[[entry]]
+canonical = "ranxo"
+
+[[entry]]
+canonical = "raval"
+
+[[entry]]
+canonical = "refugi"
+
+[[entry]]
+canonical = "restaurant"
+
+[[entry]]
+canonical = "rierol"
+
+[[entry]]
+canonical = "ruïnes"
+variants = ["ruines"]
+
+[[entry]]
+canonical = "sanatori"
+
+[[entry]]
+canonical = "santuari"
+
+[[entry]]
+canonical = "sauna"
+
+[[entry]]
+canonical = "societat"
+
+[[entry]]
+canonical = "supermercat"
+variants = ["super mercat"]
+
+[[entry]]
+canonical = "taller"
+
+[[entry]]
+canonical = "tallers"
+
+[[entry]]
+canonical = "taverna"
+
+[[entry]]
+canonical = "teatre"
+
+[[entry]]
+canonical = "temple"
+
+[[entry]]
+canonical = "torre"
+
+[[entry]]
+canonical = "trànsit"
+
+[[entry]]
+canonical = "universitat"
+variants = ["uni", "univ"]
+
+[[entry]]
+canonical = "vila"
+
+[[entry]]
+canonical = "xarcuteria"

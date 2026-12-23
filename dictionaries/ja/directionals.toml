@@ -1,0 +1,57 @@
+[meta]
+language = "ja"
+category = "directionals"
+sources = ["libpostal"]
+license = "MIT"
+upstream_commit = "25099c506612b34b23b1bfe286ca6321fcf06f35"
+upstream_files = ["resources/dictionaries/ja/directionals.txt"]
+
+[[entry]]
+canonical = "北"
+
+[[entry]]
+canonical = "kita"
+
+[[entry]]
+canonical = "南"
+
+[[entry]]
+canonical = "minami"
+
+[[entry]]
+canonical = "東"
+
+[[entry]]
+canonical = "higashi"
+
+[[entry]]
+canonical = "西"
+
+[[entry]]
+canonical = "nishi"
+
+[[entry]]
+canonical = "北東"
+
+[[entry]]
+canonical = "hokutō"
+variants = ["hokuto", "hokutou"]
+
+[[entry]]
+canonical = "北西"
+
+[[entry]]
+canonical = "hokusei"
+
+[[entry]]
+canonical = "南東"
+
+[[entry]]
+canonical = "nantō"
+variants = ["nanto", "nantou"]
+
+[[entry]]
+canonical = "南西"
+
+[[entry]]
+canonical = "nansei"

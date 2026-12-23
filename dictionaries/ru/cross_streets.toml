@@ -1,0 +1,45 @@
+[meta]
+language = "ru"
+category = "cross_streets"
+sources = ["libpostal"]
+license = "MIT"
+upstream_commit = "25099c506612b34b23b1bfe286ca6321fcf06f35"
+upstream_files = [
+  "resources/dictionaries/ru/cross_streets.txt",
+  "resources/dictionaries/ru/ambiguous_expansions.txt",
+]
+
+[[entry]]
+canonical = "&"
+also_literal = ["&"]
+ambiguous_with = [{ category = "stopwords", canonical = "и" }]
+
+[[entry]]
+canonical = "и"
+
+[[entry]]
+canonical = "i"
+
+[[entry]]
+canonical = "между"
+
+[[entry]]
+canonical = "mezhdu"
+
+[[entry]]
+canonical = "на углу"
+
+[[entry]]
+canonical = "na uglu"
+
+[[entry]]
+canonical = "углу"
+
+[[entry]]
+canonical = "uglu"
+
+[[entry]]
+canonical = "угол"
+
+[[entry]]
+canonical = "ugol"

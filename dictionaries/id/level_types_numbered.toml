@@ -1,0 +1,16 @@
+[meta]
+language = "id"
+category = "level_types_numbered"
+sources = ["libpostal"]
+license = "MIT"
+upstream_commit = "25099c506612b34b23b1bfe286ca6321fcf06f35"
+upstream_files = [
+  "resources/dictionaries/id/level_types_numbered.txt",
+  "resources/dictionaries/id/ambiguous_expansions.txt",
+]
+
+[[entry]]
+canonical = "lantai"
+variants = ["lt", "ltai", "lt."]
+also_literal = ["lt"]
+ambiguous_with = [{ category = "personal_titles", canonical = "letnan" }]

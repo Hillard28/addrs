@@ -1,0 +1,84 @@
+[meta]
+language = "ru"
+category = "directionals"
+sources = ["libpostal"]
+license = "MIT"
+upstream_commit = "25099c506612b34b23b1bfe286ca6321fcf06f35"
+upstream_files = [
+  "resources/dictionaries/ru/directionals.txt",
+  "resources/dictionaries/ru/ambiguous_expansions.txt",
+]
+
+[[entry]]
+canonical = "север"
+variants = ["с"]
+also_literal = ["с"]
+
+[[entry]]
+canonical = "sever"
+variants = ["s"]
+also_literal = ["s"]
+
+[[entry]]
+canonical = "северо-востоку"
+variants = ["северо востоку"]
+
+[[entry]]
+canonical = "severo-vostoku"
+variants = ["severo vostoku"]
+
+[[entry]]
+canonical = "северо-запад"
+variants = ["северо запад"]
+
+[[entry]]
+canonical = "severo-zapad"
+variants = ["severo zapad"]
+
+[[entry]]
+canonical = "восток"
+variants = ["в"]
+also_literal = ["в"]
+ambiguous_with = [{ category = "near", canonical = "в" }]
+
+[[entry]]
+canonical = "vostok"
+variants = ["v"]
+also_literal = ["v"]
+ambiguous_with = [{ category = "near", canonical = "v" }]
+
+[[entry]]
+canonical = "юг"
+variants = ["ю"]
+also_literal = ["ю"]
+
+[[entry]]
+canonical = "yug"
+variants = ["y"]
+also_literal = ["y"]
+
+[[entry]]
+canonical = "юго-востоку"
+variants = ["юго востоку"]
+
+[[entry]]
+canonical = "yugo-vostoku"
+variants = ["yugo vostoku"]
+
+[[entry]]
+canonical = "юго-западу"
+variants = ["юго западу"]
+
+[[entry]]
+canonical = "yugo-zapadu"
+variants = ["yugo zapadu"]
+
+[[entry]]
+canonical = "запад"
+variants = ["з"]
+also_literal = ["з"]
+
+[[entry]]
+canonical = "zapad"
+variants = ["z"]
+also_literal = ["z"]

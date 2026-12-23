@@ -1,0 +1,105 @@
+[meta]
+language = "af"
+category = "personal_titles"
+sources = ["libpostal"]
+license = "MIT"
+upstream_commit = "25099c506612b34b23b1bfe286ca6321fcf06f35"
+upstream_files = [
+  "resources/dictionaries/af/personal_titles.txt",
+  "resources/dictionaries/af/ambiguous_expansions.txt",
+]
+
+[[entry]]
+canonical = "baron"
+
+[[entry]]
+canonical = "broer"
+variants = ["br"]
+
+[[entry]]
+canonical = "dokter"
+variants = ["dr"]
+
+[[entry]]
+canonical = "dominee"
+variants = ["ds"]
+
+[[entry]]
+canonical = "generaal"
+variants = ["gen"]
+
+[[entry]]
+canonical = "kolonel"
+variants = ["kol"]
+
+[[entry]]
+canonical = "koning"
+variants = ["kon"]
+ambiguous_with = [{ category = "personal_titles", canonical = "koningin" }]
+
+[[entry]]
+canonical = "koningin"
+variants = ["kon"]
+ambiguous_with = [{ category = "personal_titles", canonical = "koning" }]
+
+[[entry]]
+canonical = "kort"
+variants = ["k"]
+also_literal = ["k"]
+
+[[entry]]
+canonical = "korte"
+variants = ["kte"]
+
+[[entry]]
+canonical = "meester"
+variants = ["mr"]
+
+[[entry]]
+canonical = "mejuffrouw"
+variants = ["mej"]
+
+[[entry]]
+canonical = "minister"
+variants = ["min"]
+
+[[entry]]
+canonical = "monseigneur"
+variants = ["mgr"]
+
+[[entry]]
+canonical = "pastoor"
+variants = ["past"]
+
+[[entry]]
+canonical = "pater"
+
+[[entry]]
+canonical = "president"
+variants = ["pres", "pr"]
+ambiguous_with = [{ category = "personal_titles", canonical = "prins" }]
+
+[[entry]]
+canonical = "prins"
+variants = ["pr"]
+ambiguous_with = [{ category = "personal_titles", canonical = "president" }]
+
+[[entry]]
+canonical = "prinses"
+variants = ["prs"]
+
+[[entry]]
+canonical = "professor"
+variants = ["prof"]
+
+[[entry]]
+canonical = "sint"
+variants = ["st"]
+
+[[entry]]
+canonical = "suster"
+variants = ["sr"]
+
+[[entry]]
+canonical = "vrouwe"
+variants = ["vr"]

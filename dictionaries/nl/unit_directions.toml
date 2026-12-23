@@ -1,0 +1,23 @@
+[meta]
+language = "nl"
+category = "unit_directions"
+sources = ["libpostal"]
+license = "MIT"
+upstream_commit = "25099c506612b34b23b1bfe286ca6321fcf06f35"
+upstream_files = [
+  "resources/dictionaries/nl/unit_directions.txt",
+  "resources/dictionaries/nl/ambiguous_expansions.txt",
+]
+
+[[entry]]
+canonical = "links"
+variants = ["l"]
+also_literal = ["l"]
+ambiguous_with = [
+  { category = "street_types", canonical = "lang" },
+  { category = "street_types", canonical = "lange" },
+]
+
+[[entry]]
+canonical = "rechts"
+variants = ["r"]

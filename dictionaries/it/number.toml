@@ -1,0 +1,20 @@
+[meta]
+language = "it"
+category = "number"
+sources = ["libpostal"]
+license = "MIT"
+upstream_commit = "25099c506612b34b23b1bfe286ca6321fcf06f35"
+upstream_files = [
+  "resources/dictionaries/it/number.txt",
+  "resources/dictionaries/it/ambiguous_expansions.txt",
+]
+
+[[entry]]
+canonical = "numero"
+variants = ["nº", "n°", "no", "n.º", "n.°", "n.o", "n", "#", "№"]
+also_literal = ["n"]
+ambiguous_with = [
+  { category = "directionals", canonical = "nord" },
+  { category = "directionals", canonical = "nord ovest" },
+  { category = "toponyms", canonical = "novara" },
+]

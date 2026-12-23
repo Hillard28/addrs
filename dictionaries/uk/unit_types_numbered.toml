@@ -1,0 +1,49 @@
+[meta]
+language = "uk"
+category = "unit_types_numbered"
+sources = ["libpostal"]
+license = "MIT"
+upstream_commit = "25099c506612b34b23b1bfe286ca6321fcf06f35"
+upstream_files = ["resources/dictionaries/uk/unit_types_numbered.txt"]
+
+[[entry]]
+canonical = "квартира"
+variants = ["кв"]
+ambiguous_with = [{ category = "qualifiers", canonical = "квартал" }]
+
+[[entry]]
+canonical = "kvartyra"
+variants = ["kv"]
+ambiguous_with = [{ category = "qualifiers", canonical = "kvartal" }]
+
+[[entry]]
+canonical = "кабінет"
+variants = ["каб", "к-т", "к"]
+
+[[entry]]
+canonical = "kabinet"
+variants = ["kab", "k-t", "k"]
+
+[[entry]]
+canonical = "кімната"
+variants = ["км"]
+
+[[entry]]
+canonical = "kimnata"
+variants = ["km"]
+
+[[entry]]
+canonical = "літера"
+variants = ["літ"]
+
+[[entry]]
+canonical = "litera"
+variants = ["lit"]
+
+[[entry]]
+canonical = "офіс"
+variants = ["оф"]
+
+[[entry]]
+canonical = "ofis"
+variants = ["of"]

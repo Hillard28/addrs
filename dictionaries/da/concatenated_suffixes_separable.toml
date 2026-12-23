@@ -1,0 +1,39 @@
+[meta]
+language = "da"
+category = "concatenated_suffixes_separable"
+sources = ["libpostal"]
+license = "MIT"
+upstream_commit = "25099c506612b34b23b1bfe286ca6321fcf06f35"
+upstream_files = [
+  "resources/dictionaries/da/concatenated_suffixes_separable.txt",
+]
+
+[[entry]]
+canonical = "banen"
+
+[[entry]]
+canonical = "dammen"
+
+[[entry]]
+canonical = "gade"
+
+[[entry]]
+canonical = "grænsen"
+
+[[entry]]
+canonical = "plads"
+
+[[entry]]
+canonical = "stræde"
+variants = ["straede"]
+
+[[entry]]
+canonical = "torv"
+
+[[entry]]
+canonical = "vej"
+variants = ["v."]
+
+[[entry]]
+canonical = "vænge"
+variants = ["vaenge"]

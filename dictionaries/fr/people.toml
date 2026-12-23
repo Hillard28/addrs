@@ -1,0 +1,11 @@
+[meta]
+language = "fr"
+category = "people"
+sources = ["libpostal"]
+license = "MIT"
+upstream_commit = "25099c506612b34b23b1bfe286ca6321fcf06f35"
+upstream_files = ["resources/dictionaries/fr/people.txt"]
+
+[[entry]]
+canonical = "charles de gaulle"
+variants = ["cdg", "c.d.g", "c d g"]

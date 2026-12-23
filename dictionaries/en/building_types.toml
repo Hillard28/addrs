@@ -1,0 +1,104 @@
+[meta]
+language = "en"
+category = "building_types"
+sources = ["libpostal"]
+license = "MIT"
+upstream_commit = "25099c506612b34b23b1bfe286ca6321fcf06f35"
+upstream_files = [
+  "resources/dictionaries/en/building_types.txt",
+  "resources/dictionaries/en/ambiguous_expansions.txt",
+]
+
+[[entry]]
+canonical = "annex"
+variants = ["anex", "annx", "anx"]
+
+[[entry]]
+canonical = "annexe"
+
+[[entry]]
+canonical = "building"
+variants = ["bdg", "bld", "bldg", "blg"]
+
+[[entry]]
+canonical = "bungalow"
+variants = ["bongalow", "bunglow", "bungalo", "bngw", "bnglw"]
+
+[[entry]]
+canonical = "cabin"
+variants = ["cabn"]
+
+[[entry]]
+canonical = "cottage"
+variants = ["ctg", "ctge"]
+ambiguous_with = [
+  { category = "street_names", canonical = "cutting" },
+  { category = "street_types", canonical = "cutting" },
+]
+
+[[entry]]
+canonical = "duplex"
+variants = ["dup", "dupl"]
+also_literal = ["dup"]
+
+[[entry]]
+canonical = "factory"
+variants = ["fcty", "fty", "fy"]
+ambiguous_with = [
+  { category = "street_names", canonical = "fairway" },
+  { category = "street_names", canonical = "ferry" },
+  { category = "street_types", canonical = "fairway" },
+  { category = "street_types", canonical = "ferry" },
+]
+
+[[entry]]
+canonical = "farm"
+variants = ["frm"]
+
+[[entry]]
+canonical = "garage"
+variants = ["grge"]
+
+[[entry]]
+canonical = "house"
+variants = ["hse", "hous", "hs", "ho"]
+ambiguous_with = [{ category = "place_names", canonical = "high school" }]
+
+[[entry]]
+canonical = "maisonette"
+variants = ["msnt"]
+
+[[entry]]
+canonical = "reserve"
+variants = ["rsve", "rsrv", "rsv"]
+ambiguous_with = [{ category = "place_names", canonical = "reservation" }]
+
+[[entry]]
+canonical = "shed"
+variants = ["shd"]
+
+[[entry]]
+canonical = "tower"
+variants = ["twr"]
+
+[[entry]]
+canonical = "townhouse"
+variants = ["tnhs"]
+
+[[entry]]
+canonical = "trailer"
+variants = ["trlr"]
+
+[[entry]]
+canonical = "villa"
+variants = ["vlla", "vl"]
+ambiguous_with = [
+  { category = "qualifiers", canonical = "village" },
+  { category = "street_names", canonical = "vale" },
+  { category = "street_types", canonical = "vale" },
+  { category = "synonyms", canonical = "ville" },
+]
+
+[[entry]]
+canonical = "warehouse"
+variants = ["we", "whs"]

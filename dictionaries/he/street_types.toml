@@ -1,0 +1,31 @@
+[meta]
+language = "he"
+category = "street_types"
+sources = ["libpostal"]
+license = "MIT"
+upstream_commit = "25099c506612b34b23b1bfe286ca6321fcf06f35"
+upstream_files = ["resources/dictionaries/he/street_types.txt"]
+
+[[entry]]
+canonical = "שדרות"
+
+[[entry]]
+canonical = "כביש"
+
+[[entry]]
+canonical = "סמטת"
+
+[[entry]]
+canonical = "כיכר"
+
+[[entry]]
+canonical = "רחוב"
+
+[[entry]]
+canonical = "צומת"
+
+[[entry]]
+canonical = "כביש מהיר"
+
+[[entry]]
+canonical = "כביש ראשי"

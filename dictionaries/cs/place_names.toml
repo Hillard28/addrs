@@ -1,0 +1,175 @@
+[meta]
+language = "cs"
+category = "place_names"
+sources = ["libpostal"]
+license = "MIT"
+upstream_commit = "25099c506612b34b23b1bfe286ca6321fcf06f35"
+upstream_files = ["resources/dictionaries/cs/place_names.txt"]
+
+[[entry]]
+canonical = "banka"
+
+[[entry]]
+canonical = "čajovná"
+variants = ["cajovna"]
+
+[[entry]]
+canonical = "chrám"
+variants = ["chram"]
+
+[[entry]]
+canonical = "cukrárna"
+variants = ["cukrarna"]
+
+[[entry]]
+canonical = "divadlo"
+
+[[entry]]
+canonical = "dům"
+variants = ["dum"]
+
+[[entry]]
+canonical = "galérie"
+variants = ["galerie"]
+
+[[entry]]
+canonical = "gymnázium"
+variants = ["gymnazium"]
+
+[[entry]]
+canonical = "hlavní nádražní"
+variants = ["hlavni nadrazni", "hl nád", "hl nad"]
+
+[[entry]]
+canonical = "hospoda"
+
+[[entry]]
+canonical = "hostinec"
+
+[[entry]]
+canonical = "hřbitovní"
+variants = ["hrbitovni"]
+
+[[entry]]
+canonical = "hrad"
+
+[[entry]]
+canonical = "kaple"
+
+[[entry]]
+canonical = "katedralá"
+variants = ["katedrala"]
+
+[[entry]]
+canonical = "kavárna"
+variants = ["kavarna"]
+
+[[entry]]
+canonical = "kino"
+
+[[entry]]
+canonical = "knihkupectví"
+variants = ["knihkupectvi"]
+
+[[entry]]
+canonical = "knihovna"
+
+[[entry]]
+canonical = "komerční banka"
+variants = ["komercni banka"]
+
+[[entry]]
+canonical = "kostel"
+
+[[entry]]
+canonical = "koupaliště"
+variants = ["koupaliste"]
+
+[[entry]]
+canonical = "kulturní dům"
+variants = ["kulturni dum"]
+
+[[entry]]
+canonical = "lékárna"
+variants = ["lekarna"]
+
+[[entry]]
+canonical = "mateřská škola"
+variants = ["materska skola"]
+
+[[entry]]
+canonical = "městský úřad"
+variants = ["mestsky urad"]
+
+[[entry]]
+canonical = "most"
+
+[[entry]]
+canonical = "muzeum"
+
+[[entry]]
+canonical = "nádražní"
+variants = ["nadrazni", "nád", "nad"]
+
+[[entry]]
+canonical = "obecní úřad"
+variants = ["obecni urad"]
+
+[[entry]]
+canonical = "pekárna"
+variants = ["pekarna"]
+
+[[entry]]
+canonical = "penzion"
+
+[[entry]]
+canonical = "pivnice"
+
+[[entry]]
+canonical = "pivovar"
+
+[[entry]]
+canonical = "poliklinika"
+
+[[entry]]
+canonical = "potraviny"
+
+[[entry]]
+canonical = "restaurace"
+
+[[entry]]
+canonical = "škola"
+variants = ["skola"]
+
+[[entry]]
+canonical = "školní"
+variants = ["skolni"]
+
+[[entry]]
+canonical = "stadionu"
+
+[[entry]]
+canonical = "trh"
+
+[[entry]]
+canonical = "úřad"
+variants = ["urad"]
+
+[[entry]]
+canonical = "vêž"
+variants = ["vez"]
+
+[[entry]]
+canonical = "vinárna"
+variants = ["vinarna"]
+
+[[entry]]
+canonical = "zahrada"
+
+[[entry]]
+canonical = "základní škola"
+variants = ["zakladni skola"]
+
+[[entry]]
+canonical = "zámek"
+variants = ["zamek"]

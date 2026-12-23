@@ -1,0 +1,16 @@
+[meta]
+language = "pt"
+category = "post_office"
+sources = ["libpostal"]
+license = "MIT"
+upstream_commit = "25099c506612b34b23b1bfe286ca6321fcf06f35"
+upstream_files = ["resources/dictionaries/pt/post_office.txt"]
+
+[[entry]]
+canonical = "apartado"
+variants = ["apdo", "aptdo"]
+
+[[entry]]
+canonical = "caixa postal"
+variants = ["cp", "c.p", "c p", "cxp"]
+ambiguous_with = [{ category = "postcodes", canonical = "código postal" }]

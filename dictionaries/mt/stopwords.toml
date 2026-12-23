@@ -1,0 +1,27 @@
+[meta]
+language = "mt"
+category = "stopwords"
+sources = ["libpostal"]
+license = "MIT"
+upstream_commit = "25099c506612b34b23b1bfe286ca6321fcf06f35"
+upstream_files = [
+  "resources/dictionaries/mt/stopwords.txt",
+  "resources/dictionaries/mt/ambiguous_expansions.txt",
+]
+
+[[entry]]
+canonical = "il"
+
+[[entry]]
+canonical = "is"
+
+[[entry]]
+canonical = "ta"
+
+[[entry]]
+canonical = "tar"
+
+[[entry]]
+canonical = "u"
+variants = ["&"]
+also_literal = ["&"]

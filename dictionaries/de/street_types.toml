@@ -1,0 +1,174 @@
+[meta]
+language = "de"
+category = "street_types"
+sources = ["libpostal"]
+license = "MIT"
+upstream_commit = "25099c506612b34b23b1bfe286ca6321fcf06f35"
+upstream_files = [
+  "resources/dictionaries/de/street_types.txt",
+  "resources/dictionaries/de/ambiguous_expansions.txt",
+]
+
+[[entry]]
+canonical = "allee"
+variants = ["a", "al"]
+also_literal = ["a"]
+
+[[entry]]
+canonical = "autobahn"
+
+[[entry]]
+canonical = "bach"
+
+[[entry]]
+canonical = "bad"
+
+[[entry]]
+canonical = "bahnhof"
+variants = ["bhf", "bf"]
+
+[[entry]]
+canonical = "boulevard"
+variants = ["bd"]
+
+[[entry]]
+canonical = "brücke"
+variants = ["br", "brucke", "bruecke"]
+
+[[entry]]
+canonical = "bühl"
+variants = ["buhl", "buehl"]
+
+[[entry]]
+canonical = "chaussee"
+variants = ["ch"]
+also_literal = ["ch"]
+
+[[entry]]
+canonical = "damm"
+variants = ["d"]
+also_literal = ["d"]
+
+[[entry]]
+canonical = "forsthaus"
+variants = ["fh"]
+ambiguous_with = [{ category = "place_names", canonical = "fachhochschule" }]
+
+[[entry]]
+canonical = "gasse"
+variants = ["g"]
+also_literal = ["g"]
+ambiguous_with = [{ category = "street_types", canonical = "große" }]
+
+[[entry]]
+canonical = "graben"
+variants = ["gr"]
+ambiguous_with = [{ category = "street_types", canonical = "große" }]
+
+[[entry]]
+canonical = "großser"
+variants = ["grosser"]
+
+[[entry]]
+canonical = "große"
+variants = ["grosse", "gr", "g"]
+also_literal = ["g"]
+ambiguous_with = [
+  { category = "street_types", canonical = "gasse" },
+  { category = "street_types", canonical = "graben" },
+]
+
+[[entry]]
+canonical = "großes"
+variants = ["grosses"]
+
+[[entry]]
+canonical = "heiligen"
+
+[[entry]]
+canonical = "hof"
+variants = ["h"]
+also_literal = ["h"]
+
+[[entry]]
+canonical = "kamp"
+variants = ["k"]
+also_literal = ["k"]
+
+[[entry]]
+canonical = "obere"
+variants = ["ob"]
+ambiguous_with = [
+  { category = "personal_titles", canonical = "oberburgermeister" },
+  { category = "stopwords", canonical = "ob" },
+  { category = "street_types", canonical = "oberer" },
+]
+
+[[entry]]
+canonical = "oberer"
+variants = ["ob"]
+ambiguous_with = [
+  { category = "personal_titles", canonical = "oberburgermeister" },
+  { category = "stopwords", canonical = "ob" },
+  { category = "street_types", canonical = "obere" },
+]
+
+[[entry]]
+canonical = "oberes"
+
+[[entry]]
+canonical = "pfad"
+
+[[entry]]
+canonical = "platz"
+variants = ["pl"]
+
+[[entry]]
+canonical = "quelle"
+variants = ["qu"]
+
+[[entry]]
+canonical = "rundwanderweg"
+variants = ["rww"]
+
+[[entry]]
+canonical = "siedlung"
+variants = ["sdlg"]
+
+[[entry]]
+canonical = "steg"
+
+[[entry]]
+canonical = "stiege"
+variants = ["stg"]
+
+[[entry]]
+canonical = "straße"
+variants = ["str", "strasse"]
+
+[[entry]]
+canonical = "ufer"
+
+[[entry]]
+canonical = "untere"
+variants = ["u"]
+also_literal = ["u"]
+
+[[entry]]
+canonical = "unterer"
+
+[[entry]]
+canonical = "unteres"
+
+[[entry]]
+canonical = "weg"
+variants = ["w"]
+also_literal = ["w"]
+ambiguous_with = [
+  { category = "directionals", canonical = "west" },
+  { category = "unit_types_numbered", canonical = "wohnung" },
+]
+
+[[entry]]
+canonical = "wiese"
+variants = ["ws"]

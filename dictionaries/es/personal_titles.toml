@@ -1,0 +1,574 @@
+[meta]
+language = "es"
+category = "personal_titles"
+sources = ["libpostal"]
+license = "MIT"
+upstream_commit = "25099c506612b34b23b1bfe286ca6321fcf06f35"
+upstream_files = [
+  "resources/dictionaries/es/personal_titles.txt",
+  "resources/dictionaries/es/ambiguous_expansions.txt",
+]
+
+[[entry]]
+canonical = "abad"
+variants = ["abd"]
+
+[[entry]]
+canonical = "abogada"
+variants = ["abga", "abgda", "abg.da"]
+
+[[entry]]
+canonical = "abogado"
+variants = ["abg", "abgdo", "abg.do"]
+
+[[entry]]
+canonical = "administrador"
+variants = ["admor", "adm.or", "admr"]
+
+[[entry]]
+canonical = "administradora"
+variants = ["admora", "adm.ora", "admra"]
+
+[[entry]]
+canonical = "agrimensor"
+variants = ["agrim"]
+
+[[entry]]
+canonical = "alcalde"
+variants = ["alcde"]
+
+[[entry]]
+canonical = "alférez"
+variants = ["alf", "alferez", "alfz"]
+
+[[entry]]
+canonical = "almirante"
+variants = ["alm", "almte", "alte"]
+
+[[entry]]
+canonical = "alteza"
+
+[[entry]]
+canonical = "arquitecto"
+variants = ["arq"]
+
+[[entry]]
+canonical = "arquitecta"
+variants = ["arqa"]
+
+[[entry]]
+canonical = "arquitectors"
+variants = ["arqs", "arqos"]
+
+[[entry]]
+canonical = "arzobispo"
+variants = ["arz"]
+
+[[entry]]
+canonical = "barón"
+variants = ["baron", "bar"]
+ambiguous_with = [{ category = "place_names", canonical = "bar" }]
+
+[[entry]]
+canonical = "baronesa"
+
+[[entry]]
+canonical = "brigadier"
+variants = ["brg", "bg", "brig"]
+ambiguous_with = [{ category = "synonyms", canonical = "brigada" }]
+
+[[entry]]
+canonical = "brigadier general"
+variants = [
+  "brg general",
+  "brg gral",
+  "brg genl",
+  "brg gnal",
+  "brg gn",
+  "bg general",
+  "bg gral",
+  "bg genl",
+  "bg gnal",
+  "bg gn",
+  "brig general",
+  "brig gral",
+  "brig genl",
+  "brig gnal",
+  "brig gn",
+]
+
+[[entry]]
+canonical = "caballero"
+variants = ["cab"]
+
+[[entry]]
+canonical = "cabo primero"
+variants = ["cp", "c.p.", "c.p", "c p"]
+also_literal = ["cp"]
+ambiguous_with = [
+  { category = "postcodes", canonical = "codigo postal" },
+  { category = "toponyms", canonical = "chiapas" },
+]
+
+[[entry]]
+canonical = "cabo segundo"
+variants = ["cs", "c.s.", "c.s", "c s"]
+
+[[entry]]
+canonical = "cabo tercero"
+variants = ["ct", "c.t.", "c.t", "c t"]
+ambiguous_with = [{ category = "street_types", canonical = "carretera" }]
+
+[[entry]]
+canonical = "cacique"
+variants = ["cque"]
+
+[[entry]]
+canonical = "capitán"
+variants = ["cap", "capt", "ctn", "cptn", "capitan"]
+
+[[entry]]
+canonical = "cardenal"
+variants = ["card", "cnal"]
+
+[[entry]]
+canonical = "clérigo"
+variants = ["clg", "clerigo"]
+
+[[entry]]
+canonical = "comandante"
+variants = ["cmdt", "cmte", "comte", "cte"]
+
+[[entry]]
+canonical = "comisario"
+variants = ["cmro"]
+
+[[entry]]
+canonical = "conde"
+variants = ["cde"]
+
+[[entry]]
+canonical = "condesa"
+variants = ["cdesa"]
+
+[[entry]]
+canonical = "consejal"
+variants = ["cjal"]
+
+[[entry]]
+canonical = "consejero"
+variants = ["cons", "consejo"]
+
+[[entry]]
+canonical = "contralmirante"
+variants = ["contralmte"]
+
+[[entry]]
+canonical = "coronel"
+variants = ["cnel", "col", "crn"]
+ambiguous_with = [{ category = "qualifiers", canonical = "colonia" }]
+
+[[entry]]
+canonical = "diacono"
+variants = ["diac"]
+
+[[entry]]
+canonical = "diacona"
+variants = ["diaca"]
+
+[[entry]]
+canonical = "diputado"
+variants = ["dip"]
+
+[[entry]]
+canonical = "director"
+variants = ["dir"]
+ambiguous_with = [{ category = "place_names", canonical = "dirección" }]
+
+[[entry]]
+canonical = "directora"
+variants = ["dira", "dir.a"]
+
+[[entry]]
+canonical = "doctor"
+variants = ["dr"]
+
+[[entry]]
+canonical = "doctora"
+variants = ["dra"]
+
+[[entry]]
+canonical = "don"
+variants = ["d"]
+also_literal = ["d"]
+ambiguous_with = [{ category = "unit_directions", canonical = "derecha" }]
+
+[[entry]]
+canonical = "doña"
+variants = ["dona", "dª", "dna", "d.a", "d.ª"]
+
+[[entry]]
+canonical = "dragoneante"
+variants = ["dg"]
+ambiguous_with = [{ category = "street_types", canonical = "diagonal" }]
+
+[[entry]]
+canonical = "duque"
+variants = ["dq"]
+
+[[entry]]
+canonical = "duquesa"
+variants = ["dqsa", "dqa"]
+
+[[entry]]
+canonical = "embajador"
+variants = ["emb"]
+
+[[entry]]
+canonical = "enfermera"
+variants = ["enf", "enfa"]
+
+[[entry]]
+canonical = "escritor"
+
+[[entry]]
+canonical = "escritora"
+
+[[entry]]
+canonical = "excelencia"
+variants = ["exca", "exc.a"]
+
+[[entry]]
+canonical = "excelentisima"
+variants = ["excma"]
+
+[[entry]]
+canonical = "excelentisimo"
+variants = ["excmo"]
+
+[[entry]]
+canonical = "fray"
+variants = ["fr"]
+
+[[entry]]
+canonical = "gendarme"
+variants = ["gdme"]
+
+[[entry]]
+canonical = "general"
+variants = ["gral", "genl", "gnal", "gn"]
+
+[[entry]]
+canonical = "gobernadora"
+variants = ["gdora", "goba"]
+
+[[entry]]
+canonical = "gobernador"
+variants = ["gdor", "gob"]
+ambiguous_with = [{ category = "synonyms", canonical = "gobierno" }]
+
+[[entry]]
+canonical = "hermana"
+variants = ["hna"]
+
+[[entry]]
+canonical = "hermanas"
+variants = ["hnas"]
+
+[[entry]]
+canonical = "hermano"
+variants = ["hno"]
+
+[[entry]]
+canonical = "hermanos"
+variants = ["hnos"]
+
+[[entry]]
+canonical = "infanta"
+variants = ["infa", "infta"]
+ambiguous_with = [{ category = "synonyms", canonical = "infantería" }]
+
+[[entry]]
+canonical = "infante"
+variants = ["inf", "infte"]
+
+[[entry]]
+canonical = "ingeniera"
+variants = ["inga"]
+
+[[entry]]
+canonical = "ingeniero"
+variants = ["ing", "ingo"]
+
+[[entry]]
+canonical = "inspector"
+variants = ["insp"]
+
+[[entry]]
+canonical = "intendente"
+variants = ["int"]
+ambiguous_with = [{ category = "unit_types_numbered", canonical = "interior" }]
+
+[[entry]]
+canonical = "jefe"
+variants = ["jf"]
+
+[[entry]]
+canonical = "juez"
+variants = ["jz"]
+
+[[entry]]
+canonical = "licenciada"
+variants = ["lda", "lica", "lic.a"]
+
+[[entry]]
+canonical = "licenciado"
+variants = ["ldo", "lic", "lico", "lic.o"]
+
+[[entry]]
+canonical = "locutor"
+variants = ["loc"]
+ambiguous_with = [{ category = "building_types", canonical = "local" }]
+
+[[entry]]
+canonical = "madre"
+variants = ["me", "m.e"]
+
+[[entry]]
+canonical = "maestro"
+variants = ["mstro", "mtro"]
+ambiguous_with = [{ category = "personal_titles", canonical = "ministro" }]
+
+[[entry]]
+canonical = "majestad"
+
+[[entry]]
+canonical = "mariscal"
+variants = ["mscal"]
+
+[[entry]]
+canonical = "marques"
+variants = ["mq", "marqs"]
+
+[[entry]]
+canonical = "marquesa"
+variants = ["mqa", "marqsa"]
+
+[[entry]]
+canonical = "mayor"
+variants = ["my", "may"]
+ambiguous_with = [{ category = "synonyms", canonical = "mayo" }]
+
+[[entry]]
+canonical = "mayor de brigada"
+variants = ["may brig", "my brig"]
+
+[[entry]]
+canonical = "mayor general"
+variants = ["mg", "m.g.", "m.g", "m g", "my gen", "my gral"]
+
+[[entry]]
+canonical = "ministerio"
+variants = ["min"]
+
+[[entry]]
+canonical = "ministro"
+variants = ["mtro"]
+ambiguous_with = [{ category = "personal_titles", canonical = "maestro" }]
+
+[[entry]]
+canonical = "monseñor"
+variants = ["monsenor", "mons", "msnr"]
+
+[[entry]]
+canonical = "notario"
+variants = ["not"]
+
+[[entry]]
+canonical = "nuestra señora"
+variants = ["nuestra senora", "ns", "n s", "ntra sra"]
+
+[[entry]]
+canonical = "obispo"
+variants = ["ob"]
+
+[[entry]]
+canonical = "padre"
+variants = ["pe", "p.e", "pdre", "p.dre"]
+
+[[entry]]
+canonical = "piloto fluvial"
+variants = ["plto flvial"]
+
+[[entry]]
+canonical = "presidenta"
+variants = ["pdta", "presa", "pres.a", "presida", "presid.a", "pta"]
+ambiguous_with = [
+  { category = "place_names", canonical = "puerta" },
+  { category = "unit_types_numbered", canonical = "puerta" },
+]
+
+[[entry]]
+canonical = "presidente"
+variants = ["pdte", "pres", "presid", "pte"]
+ambiguous_with = [{ category = "directionals", canonical = "poniente" }]
+
+[[entry]]
+canonical = "príncipe"
+variants = ["principe"]
+
+[[entry]]
+canonical = "principal"
+variants = ["pral"]
+
+[[entry]]
+canonical = "procurador"
+variants = ["proc"]
+
+[[entry]]
+canonical = "profesor"
+variants = ["prof", "profr"]
+
+[[entry]]
+canonical = "profesora"
+variants = ["prof.ª", "prof.a", "profª", "profa", "profrª", "profra"]
+
+[[entry]]
+canonical = "reina"
+variants = ["ra"]
+
+[[entry]]
+canonical = "reverendo"
+variants = ["rvdo", "rdo", "rvd", "rev"]
+ambiguous_with = [{ category = "synonyms", canonical = "revolucion" }]
+
+[[entry]]
+canonical = "reverendisima"
+variants = ["rma", "rvdma"]
+
+[[entry]]
+canonical = "reverendisimo"
+variants = ["rmo", "rvdmo"]
+
+[[entry]]
+canonical = "rey"
+
+[[entry]]
+canonical = "reyes"
+
+[[entry]]
+canonical = "san"
+variants = ["s"]
+also_literal = ["s"]
+ambiguous_with = [{ category = "directionals", canonical = "sur" }]
+
+[[entry]]
+canonical = "santa"
+variants = ["stª", "st.ª", "sta", "st.a"]
+
+[[entry]]
+canonical = "sant"
+variants = ["st"]
+
+[[entry]]
+canonical = "santo"
+variants = ["stº", "st°", "sto", "st.o", "st.º", "st.°"]
+
+[[entry]]
+canonical = "sargento"
+variants = ["sarg", "sgto", "sargto"]
+
+[[entry]]
+canonical = "sargento ayudante"
+variants = ["sarg ay", "sgto ay", "sargto ay"]
+
+[[entry]]
+canonical = "sargento mayor"
+variants = ["sm", "s.m.", "s.m", "s m", "sarg my", "sgto my", "sargto my"]
+
+[[entry]]
+canonical = "sargento primero"
+variants = ["sp", "s.p.", "s.p", "s p"]
+
+[[entry]]
+canonical = "sargento segundo"
+variants = ["sg", "s.g.", "s.g", "s g"]
+
+[[entry]]
+canonical = "sargento viceprimero"
+variants = ["sargento vice primero", "sv", "s.v.", "s.v", "s v"]
+
+[[entry]]
+canonical = "secretario"
+variants = ["secreto", "secto", "sect.o"]
+
+[[entry]]
+canonical = "secretaria"
+variants = ["secreta", "secta", "sect.a"]
+
+[[entry]]
+canonical = "senador"
+variants = ["sen"]
+
+[[entry]]
+canonical = "señor"
+variants = ["sr", "senor"]
+
+[[entry]]
+canonical = "señora"
+variants = ["sª", "s.ª", "srª", "sra", "sr.ª", "s.ra", "senora"]
+ambiguous_with = [
+  { category = "company_types", canonical = "sociedad anónima" },
+]
+
+[[entry]]
+canonical = "señores"
+variants = ["srs", "sres", "s.res", "senores"]
+
+[[entry]]
+canonical = "señorita"
+variants = ["srta", "s.rta", "senorita"]
+
+[[entry]]
+canonical = "serenisima"
+variants = ["serma", "ser.ma"]
+
+[[entry]]
+canonical = "serenisimo"
+variants = ["sermo", "ser.mo"]
+
+[[entry]]
+canonical = "soldado"
+variants = ["sold"]
+
+[[entry]]
+canonical = "subteniente"
+variants = ["subte", "stn"]
+
+[[entry]]
+canonical = "teniente"
+variants = ["tn", "tte"]
+
+[[entry]]
+canonical = "teniente coronel"
+variants = ["tcnl", "tte cnel", "tte col", "tn cnel", "tn col"]
+
+[[entry]]
+canonical = "teniente general"
+variants = ["tn gral", "tte gral", "tn gen", "tte gen"]
+
+[[entry]]
+canonical = "teniente primero"
+variants = ["tte pro", "tn pro"]
+
+[[entry]]
+canonical = "vicealmirante"
+variants = ["vice almirante", "v alm", "v alte", "v almte"]
+
+[[entry]]
+canonical = "vizconde"
+variants = ["vde"]
+
+[[entry]]
+canonical = "vizcondesa"
+variants = ["vdesa"]

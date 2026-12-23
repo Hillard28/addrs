@@ -1,0 +1,22 @@
+[meta]
+language = "fi"
+category = "directionals"
+sources = ["libpostal"]
+license = "MIT"
+upstream_commit = "25099c506612b34b23b1bfe286ca6321fcf06f35"
+upstream_files = ["resources/dictionaries/fi/directionals.txt"]
+
+[[entry]]
+canonical = "etelä"
+variants = ["etela"]
+
+[[entry]]
+canonical = "itään"
+variants = ["itaan"]
+
+[[entry]]
+canonical = "länsi"
+variants = ["lansi"]
+
+[[entry]]
+canonical = "pohja"

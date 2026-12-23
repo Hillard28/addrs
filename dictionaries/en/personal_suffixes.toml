@@ -1,0 +1,20 @@
+[meta]
+language = "en"
+category = "personal_suffixes"
+sources = ["libpostal"]
+license = "MIT"
+upstream_commit = "25099c506612b34b23b1bfe286ca6321fcf06f35"
+upstream_files = ["resources/dictionaries/en/personal_suffixes.txt"]
+
+[[entry]]
+canonical = "junior"
+variants = ["jr", "jnr"]
+
+[[entry]]
+canonical = "senior"
+variants = ["sr", "snr"]
+ambiguous_with = [
+  { category = "personal_titles", canonical = "sister" },
+  { category = "street_types", canonical = "state road" },
+  { category = "street_types", canonical = "state route" },
+]

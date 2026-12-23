@@ -1,0 +1,51 @@
+[meta]
+language = "fr"
+category = "unit_types_numbered"
+sources = ["libpostal"]
+license = "MIT"
+upstream_commit = "25099c506612b34b23b1bfe286ca6321fcf06f35"
+upstream_files = [
+  "resources/dictionaries/fr/unit_types_numbered.txt",
+  "resources/dictionaries/fr/ambiguous_expansions.txt",
+]
+
+[[entry]]
+canonical = "appartement"
+variants = ["app", "ap", "appt", "apt", "appart"]
+
+[[entry]]
+canonical = "bureau"
+variants = ["bur"]
+
+[[entry]]
+canonical = "boîte"
+variants = ["bte"]
+
+[[entry]]
+canonical = "chambre"
+
+[[entry]]
+canonical = "lotissement"
+variants = ["lot"]
+
+[[entry]]
+canonical = "parcelle"
+
+[[entry]]
+canonical = "porte"
+variants = ["p", "pte"]
+also_literal = ["p"]
+ambiguous_with = [
+  { category = "street_types", canonical = "pointe" },
+  { category = "synonyms", canonical = "petite" },
+]
+
+[[entry]]
+canonical = "salle"
+
+[[entry]]
+canonical = "suite"
+
+[[entry]]
+canonical = "unité"
+variants = ["u", "unite"]

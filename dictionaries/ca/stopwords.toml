@@ -1,0 +1,108 @@
+[meta]
+language = "ca"
+category = "stopwords"
+sources = ["libpostal"]
+license = "MIT"
+upstream_commit = "25099c506612b34b23b1bfe286ca6321fcf06f35"
+upstream_files = [
+  "resources/dictionaries/ca/stopwords.txt",
+  "resources/dictionaries/ca/ambiguous_expansions.txt",
+]
+
+[[entry]]
+canonical = "a"
+
+[[entry]]
+canonical = "al"
+
+[[entry]]
+canonical = "al constat"
+
+[[entry]]
+canonical = "amb"
+
+[[entry]]
+canonical = "damunt"
+
+[[entry]]
+canonical = "darrera"
+
+[[entry]]
+canonical = "davant"
+
+[[entry]]
+canonical = "de"
+
+[[entry]]
+canonical = "del"
+
+[[entry]]
+canonical = "des"
+
+[[entry]]
+canonical = "dels"
+
+[[entry]]
+canonical = "el"
+
+[[entry]]
+canonical = "els"
+
+[[entry]]
+canonical = "es"
+
+[[entry]]
+canonical = "entre"
+
+[[entry]]
+canonical = "i"
+variants = ["&"]
+also_literal = ["&"]
+ambiguous_with = [{ category = "cross_streets", canonical = "&" }]
+
+[[entry]]
+canonical = "l'"
+
+[[entry]]
+canonical = "la"
+
+[[entry]]
+canonical = "les"
+
+[[entry]]
+canonical = "li"
+
+[[entry]]
+canonical = "lo"
+
+[[entry]]
+canonical = "los"
+
+[[entry]]
+canonical = "na"
+
+[[entry]]
+canonical = "prop de"
+
+[[entry]]
+canonical = "sa"
+
+[[entry]]
+canonical = "se"
+ambiguous_with = [{ category = "directionals", canonical = "sudest" }]
+
+[[entry]]
+canonical = "ses"
+
+[[entry]]
+canonical = "sobre"
+
+[[entry]]
+canonical = "sota"
+
+[[entry]]
+canonical = "un"
+ambiguous_with = [{ category = "unit_types_numbered", canonical = "unitat" }]
+
+[[entry]]
+canonical = "una"

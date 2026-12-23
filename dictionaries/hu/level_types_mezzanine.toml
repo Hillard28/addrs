@@ -1,0 +1,15 @@
+[meta]
+language = "hu"
+category = "level_types_mezzanine"
+sources = ["libpostal"]
+license = "MIT"
+upstream_commit = "25099c506612b34b23b1bfe286ca6321fcf06f35"
+upstream_files = ["resources/dictionaries/hu/level_types_mezzanine.txt"]
+
+[[entry]]
+canonical = "félemelet"
+variants = ["felemelet", "félem", "1/2 em", "1/2em"]
+
+[[entry]]
+canonical = "magasföldszint"
+variants = ["magasfoldszint", "mgfszt", "mgfsz", "mfszt", "mfsz"]

@@ -1,0 +1,50 @@
+[meta]
+language = "vi"
+category = "street_types"
+sources = ["libpostal"]
+license = "MIT"
+upstream_commit = "25099c506612b34b23b1bfe286ca6321fcf06f35"
+upstream_files = [
+  "resources/dictionaries/vi/street_types.txt",
+  "resources/dictionaries/vi/ambiguous_expansions.txt",
+]
+
+[[entry]]
+canonical = "công trường"
+variants = ["cong truong", "ct", "c t"]
+
+[[entry]]
+canonical = "đại lộ"
+variants = ["dai lo", "đl", "d l"]
+
+[[entry]]
+canonical = "đường"
+variants = ["duong", "d"]
+also_literal = ["d"]
+
+[[entry]]
+canonical = "đường hẻm"
+variants = ["duong hem"]
+
+[[entry]]
+canonical = "đường nhỏ"
+variants = ["duong nho"]
+
+[[entry]]
+canonical = "đường phố"
+variants = ["duong pho"]
+
+[[entry]]
+canonical = "ngõ"
+
+[[entry]]
+canonical = "quảng trường"
+variants = ["quang truong", "qt", "q t"]
+
+[[entry]]
+canonical = "quốc lộ"
+variants = ["quoc lo", "ql", "q l"]
+
+[[entry]]
+canonical = "tỉnh lộ"
+variants = ["tinh lo", "tl", "t l"]

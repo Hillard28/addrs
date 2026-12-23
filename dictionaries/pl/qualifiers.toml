@@ -1,0 +1,41 @@
+[meta]
+language = "pl"
+category = "qualifiers"
+sources = ["libpostal"]
+license = "MIT"
+upstream_commit = "25099c506612b34b23b1bfe286ca6321fcf06f35"
+upstream_files = ["resources/dictionaries/pl/qualifiers.txt"]
+
+[[entry]]
+canonical = "blok"
+variants = ["bl"]
+
+[[entry]]
+canonical = "dzielnica"
+variants = ["dziel"]
+
+[[entry]]
+canonical = "gmina"
+variants = ["gm"]
+
+[[entry]]
+canonical = "kwartał"
+variants = ["kwartal", "kw"]
+
+[[entry]]
+canonical = "okręg"
+variants = ["ok"]
+
+[[entry]]
+canonical = "osiedle"
+variants = ["os"]
+
+[[entry]]
+canonical = "wieś"
+
+[[entry]]
+canonical = "wyspa"
+
+[[entry]]
+canonical = "województwo"
+variants = ["wojewodztwo", "woj"]

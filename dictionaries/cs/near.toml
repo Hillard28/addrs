@@ -1,0 +1,56 @@
+[meta]
+language = "cs"
+category = "near"
+sources = ["libpostal"]
+license = "MIT"
+upstream_commit = "25099c506612b34b23b1bfe286ca6321fcf06f35"
+upstream_files = [
+  "resources/dictionaries/cs/near.txt",
+  "resources/dictionaries/cs/ambiguous_expansions.txt",
+]
+
+[[entry]]
+canonical = "blízko"
+variants = ["blizko"]
+
+[[entry]]
+canonical = "okolo"
+
+[[entry]]
+canonical = "poblíž"
+variants = ["pobliz"]
+
+[[entry]]
+canonical = "tady"
+
+[[entry]]
+canonical = "tady poblíž"
+variants = ["tady pobliz"]
+
+[[entry]]
+canonical = "u"
+ambiguous_with = [{ category = "street_types", canonical = "ulice" }]
+
+[[entry]]
+canonical = "v"
+also_literal = ["v"]
+ambiguous_with = [{ category = "directionals", canonical = "východ" }]
+
+[[entry]]
+canonical = "v blízkém okolí"
+variants = ["v blizkem okoli"]
+
+[[entry]]
+canonical = "v blízkosti"
+variants = ["v blizkosti"]
+
+[[entry]]
+canonical = "v blízkosti mně"
+variants = ["v blizkosti mne"]
+
+[[entry]]
+canonical = "v okolí"
+variants = ["v okoli"]
+
+[[entry]]
+canonical = "ve"

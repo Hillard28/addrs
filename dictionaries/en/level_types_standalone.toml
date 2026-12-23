@@ -1,0 +1,90 @@
+[meta]
+language = "en"
+category = "level_types_standalone"
+sources = ["libpostal"]
+license = "MIT"
+upstream_commit = "25099c506612b34b23b1bfe286ca6321fcf06f35"
+upstream_files = [
+  "resources/dictionaries/en/level_types_standalone.txt",
+  "resources/dictionaries/en/ambiguous_expansions.txt",
+]
+
+[[entry]]
+canonical = "ground"
+variants = ["g", "gd"]
+also_literal = ["g"]
+
+[[entry]]
+canonical = "ground floor"
+variants = ["gdfl", "gd fl", "gd/fl", "gd / fl", "gf", "g / f"]
+
+[[entry]]
+canonical = "ground level"
+variants = [
+  "gd lvl",
+  "g lvl",
+  "g level",
+  "gd level",
+  "ground lvl",
+  "gd / lvl",
+  "gl",
+  "g / l",
+]
+ambiguous_with = [
+  { category = "street_names", canonical = "glade" },
+  { category = "street_types", canonical = "glade" },
+]
+
+[[entry]]
+canonical = "lobby"
+
+[[entry]]
+canonical = "lower ground floor"
+variants = ["lg", "lgf", "lgfl", "l / g", "l / gf", "l / g / f", "l / g / fl"]
+
+[[entry]]
+canonical = "lower level"
+variants = ["lwr level", "lower lvl", "lwr lvl"]
+
+[[entry]]
+canonical = "podium"
+variants = ["pd"]
+ambiguous_with = [{ category = "place_names", canonical = "police department" }]
+
+[[entry]]
+canonical = "podium level"
+variants = [
+  "podium lev",
+  "podium levl",
+  "podium lvel",
+  "podium lvl",
+  "podium l",
+  "pd level",
+  "pd lev",
+  "pd levl",
+  "pd lvel",
+  "pd lvl",
+  "pd l",
+]
+
+[[entry]]
+canonical = "rooftop"
+variants = ["rt", "rf", "r / t"]
+ambiguous_with = [
+  { category = "street_names", canonical = "retreat" },
+  { category = "street_names", canonical = "route" },
+  { category = "street_types", canonical = "retreat" },
+  { category = "street_types", canonical = "route" },
+]
+
+[[entry]]
+canonical = "top floor"
+variants = ["top fl", "top / f", "tf", "t.f", "t f", "t / f"]
+
+[[entry]]
+canonical = "upper ground floor"
+variants = ["ug", "ugf", "ugfl", "ug / f", "ug / fl"]
+
+[[entry]]
+canonical = "upper"
+variants = ["uppr", "upr"]

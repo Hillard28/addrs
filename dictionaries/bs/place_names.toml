@@ -1,0 +1,37 @@
+[meta]
+language = "bs"
+category = "place_names"
+sources = ["libpostal"]
+license = "MIT"
+upstream_commit = "25099c506612b34b23b1bfe286ca6321fcf06f35"
+upstream_files = ["resources/dictionaries/bs/place_names.txt"]
+
+[[entry]]
+canonical = "crkva"
+
+[[entry]]
+canonical = "dom"
+
+[[entry]]
+canonical = "džamija"
+variants = ["dzamija"]
+
+[[entry]]
+canonical = "gradina"
+
+[[entry]]
+canonical = "kula"
+
+[[entry]]
+canonical = "luka"
+
+[[entry]]
+canonical = "most"
+
+[[entry]]
+canonical = "školska"
+variants = ["skolska"]
+
+[[entry]]
+canonical = "tvornička"
+variants = ["tvornicka"]

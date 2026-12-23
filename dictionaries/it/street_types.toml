@@ -1,0 +1,694 @@
+[meta]
+language = "it"
+category = "street_types"
+sources = ["libpostal"]
+license = "MIT"
+upstream_commit = "25099c506612b34b23b1bfe286ca6321fcf06f35"
+upstream_files = [
+  "resources/dictionaries/it/street_types.txt",
+  "resources/dictionaries/it/ambiguous_expansions.txt",
+]
+
+[[entry]]
+canonical = "accesso"
+variants = ["acc.so", "accso"]
+
+[[entry]]
+canonical = "alto"
+variants = ["alt"]
+
+[[entry]]
+canonical = "alzaia"
+variants = ["alz"]
+
+[[entry]]
+canonical = "androna"
+variants = ["and"]
+
+[[entry]]
+canonical = "angolo"
+variants = ["ang.", "ang"]
+
+[[entry]]
+canonical = "arco"
+variants = ["arc"]
+
+[[entry]]
+canonical = "autostrada"
+variants = ["aut.da", "autda", "aut"]
+
+[[entry]]
+canonical = "audostradale"
+variants = ["aut.sle", "autsle", "aut sle", "aut.ale", "autale"]
+
+[[entry]]
+canonical = "autostrade"
+variants = ["aut.de", "autde"]
+
+[[entry]]
+canonical = "baluardo"
+variants = ["bdo"]
+
+[[entry]]
+canonical = "banchina"
+variants = ["bna"]
+
+[[entry]]
+canonical = "bivio"
+variants = ["biv"]
+
+[[entry]]
+canonical = "borgata"
+variants = ["bga"]
+
+[[entry]]
+canonical = "borgo"
+variants = ["b.go", "bgo"]
+
+[[entry]]
+canonical = "bretella"
+variants = ["br.lla", "brlla"]
+
+[[entry]]
+canonical = "bretelle"
+variants = ["br.lle", "brlle"]
+
+[[entry]]
+canonical = "brigata"
+variants = ["bgt"]
+
+[[entry]]
+canonical = "calata"
+variants = ["clt"]
+
+[[entry]]
+canonical = "calle"
+variants = ["cal"]
+
+[[entry]]
+canonical = "campiello"
+variants = ["cpl"]
+
+[[entry]]
+canonical = "campo"
+variants = ["c.po", "cpo"]
+
+[[entry]]
+canonical = "canale"
+variants = ["cnl"]
+
+[[entry]]
+canonical = "cantone"
+variants = ["cat"]
+
+[[entry]]
+canonical = "casale"
+variants = ["cas"]
+
+[[entry]]
+canonical = "cascina"
+variants = ["c.na", "cna"]
+
+[[entry]]
+canonical = "cavalcavia"
+variants = ["cavalc.a", "cavalca"]
+
+[[entry]]
+canonical = "chiusa"
+variants = ["c.usa", "cusa"]
+
+[[entry]]
+canonical = "circonvallazione"
+variants = ["circonv.e", "circonve", "crv"]
+
+[[entry]]
+canonical = "contrà"
+variants = ["con", "contra'"]
+ambiguous_with = [{ category = "stopwords", canonical = "con" }]
+
+[[entry]]
+canonical = "contrada"
+variants = ["contr.a", "contra", "c.da", "cda", "cnt"]
+ambiguous_with = [
+  { category = "personal_titles", canonical = "corpo d'armata" },
+]
+
+[[entry]]
+canonical = "corso"
+variants = ["c.so", "cso"]
+
+[[entry]]
+canonical = "corte"
+variants = ["c.te", "cte"]
+ambiguous_with = [{ category = "place_names", canonical = "casette" }]
+
+[[entry]]
+canonical = "cortile"
+variants = ["c.ile", "ctile", "c.le", "cle"]
+ambiguous_with = [{ category = "synonyms", canonical = "colle" }]
+
+[[entry]]
+canonical = "cortina"
+variants = ["ctn"]
+
+[[entry]]
+canonical = "costa"
+variants = ["cta"]
+ambiguous_with = [{ category = "place_names", canonical = "casetta" }]
+
+[[entry]]
+canonical = "crocevia"
+variants = ["cra"]
+
+[[entry]]
+canonical = "cupa"
+variants = ["cup"]
+
+[[entry]]
+canonical = "discesa"
+variants = ["dis"]
+
+[[entry]]
+canonical = "ferrata"
+variants = ["f.rata", "frata"]
+
+[[entry]]
+canonical = "fondamenta"
+variants = ["f.ta", "fta", "fon"]
+
+[[entry]]
+canonical = "fondo"
+variants = ["fdo"]
+
+[[entry]]
+canonical = "forca"
+variants = ["f.ca", "fca"]
+
+[[entry]]
+canonical = "forcella"
+variants = ["forc.la", "forcla"]
+
+[[entry]]
+canonical = "foro"
+variants = ["for"]
+
+[[entry]]
+canonical = "frazione"
+variants = ["fraz.e", "fraze", "frz", "fraz"]
+
+[[entry]]
+canonical = "frazioni"
+variants = ["fraz.i", "frazi"]
+
+[[entry]]
+canonical = "galleria"
+variants = ["gall.a", "galla", "gal"]
+
+[[entry]]
+canonical = "gallerie"
+variants = ["gall.e", "galle"]
+
+[[entry]]
+canonical = "genna"
+variants = ["g.na", "gna"]
+
+[[entry]]
+canonical = "genne"
+variants = ["g.ne", "gne"]
+
+[[entry]]
+canonical = "gradini"
+variants = ["grd"]
+
+[[entry]]
+canonical = "interrato"
+variants = ["int"]
+ambiguous_with = [{ category = "unit_types_numbered", canonical = "interno" }]
+
+[[entry]]
+canonical = "larghetto"
+variants = ["lgt"]
+
+[[entry]]
+canonical = "largo"
+variants = ["l.go", "lgo"]
+ambiguous_with = [{ category = "synonyms", canonical = "lungo" }]
+
+[[entry]]
+canonical = "logge"
+variants = ["lge"]
+
+[[entry]]
+canonical = "lungadige"
+variants = ["lgd"]
+
+[[entry]]
+canonical = "lungargine"
+variants = ["lug"]
+
+[[entry]]
+canonical = "lungarno"
+variants = ["lno"]
+
+[[entry]]
+canonical = "lungo"
+variants = ["lun"]
+
+[[entry]]
+canonical = "lungolago"
+variants = ["llg"]
+
+[[entry]]
+canonical = "lungomare"
+variants = ["lre"]
+
+[[entry]]
+canonical = "lungotevere"
+variants = ["lgv"]
+
+[[entry]]
+canonical = "località"
+variants = ["localita", "loc", "loc.ta", "locta"]
+
+[[entry]]
+canonical = "molo"
+variants = ["mlo"]
+
+[[entry]]
+canonical = "monte"
+variants = ["mte"]
+
+[[entry]]
+canonical = "passaggio"
+variants = ["pas"]
+
+[[entry]]
+canonical = "passeggiata"
+variants = ["pss"]
+
+[[entry]]
+canonical = "piazza"
+variants = ["p.za", "p.zza", "pza", "pzza"]
+
+[[entry]]
+canonical = "piazzale"
+variants = ["p.le", "ple"]
+
+[[entry]]
+canonical = "piazzetta"
+variants = ["p.ta", "pta", "pzt"]
+ambiguous_with = [{ category = "street_types", canonical = "porta" }]
+
+[[entry]]
+canonical = "ponte"
+variants = ["p.te", "pte"]
+
+[[entry]]
+canonical = "pontile"
+variants = ["ptl"]
+
+[[entry]]
+canonical = "porta"
+variants = ["p.ta", "pta"]
+ambiguous_with = [{ category = "street_types", canonical = "piazzetta" }]
+
+[[entry]]
+canonical = "portici"
+variants = ["prt"]
+
+[[entry]]
+canonical = "portico"
+variants = ["pro"]
+
+[[entry]]
+canonical = "presso"
+variants = ["pre"]
+
+[[entry]]
+canonical = "prolungamento"
+variants = ["plg"]
+
+[[entry]]
+canonical = "provinciale"
+
+[[entry]]
+canonical = "quartiere"
+variants = ["qua"]
+
+[[entry]]
+canonical = "rampa"
+variants = ["rpa"]
+
+[[entry]]
+canonical = "rampe"
+variants = ["rpe"]
+
+[[entry]]
+canonical = "regione"
+variants = ["reg"]
+
+[[entry]]
+canonical = "rio"
+variants = ["rii"]
+
+[[entry]]
+canonical = "rio terà"
+variants = ["rit", "rio tera'"]
+
+[[entry]]
+canonical = "ripa"
+variants = ["ri"]
+ambiguous_with = [{ category = "toponyms", canonical = "rieti" }]
+
+[[entry]]
+canonical = "riva"
+variants = ["rva"]
+
+[[entry]]
+canonical = "riviera"
+variants = ["riv"]
+
+[[entry]]
+canonical = "rotabile"
+variants = ["rtb"]
+
+[[entry]]
+canonical = "rotonda"
+variants = ["rtd"]
+
+[[entry]]
+canonical = "sacca"
+variants = ["scc"]
+
+[[entry]]
+canonical = "salita"
+variants = ["sal"]
+
+[[entry]]
+canonical = "salizada"
+variants = ["s.da", "sda"]
+
+[[entry]]
+canonical = "scala"
+variants = ["scl"]
+
+[[entry]]
+canonical = "scale"
+variants = ["sce"]
+
+[[entry]]
+canonical = "scali"
+variants = ["sci"]
+
+[[entry]]
+canonical = "scalinata"
+variants = ["sca"]
+
+[[entry]]
+canonical = "sdrucciolo"
+variants = ["sdr"]
+
+[[entry]]
+canonical = "sestiere"
+variants = ["ses"]
+
+[[entry]]
+canonical = "sottopassaggio"
+variants = ["sps"]
+
+[[entry]]
+canonical = "spadaria"
+variants = ["spd"]
+
+[[entry]]
+canonical = "spalto"
+variants = ["spa"]
+ambiguous_with = [
+  { category = "company_types", canonical = "società per azioni" },
+]
+
+[[entry]]
+canonical = "stazione"
+variants = ["staz", "sta"]
+ambiguous_with = [{ category = "company_types", canonical = "società" }]
+
+[[entry]]
+canonical = "strada"
+variants = ["s", "str.a", "stra", "str"]
+also_literal = ["s"]
+ambiguous_with = [
+  { category = "directionals", canonical = "sud" },
+  { category = "personal_titles", canonical = "san" },
+  { category = "personal_titles", canonical = "santa" },
+  { category = "personal_titles", canonical = "santo" },
+]
+
+[[entry]]
+canonical = "strada comunale"
+variants = ["sc", "s.c.", "s.c", "s c", "stc"]
+
+[[entry]]
+canonical = "strada nuova"
+variants = ["snu"]
+
+[[entry]]
+canonical = "strada provinciale"
+variants = [
+  "sp",
+  "s.p.",
+  "s.p",
+  "s p",
+  "str provinciale",
+  "s provinciale",
+  "str.prov",
+  "str prov",
+  "s.prov",
+  "s prov",
+  "stp",
+]
+ambiguous_with = [
+  { category = "personal_titles", canonical = "santo padre" },
+  { category = "toponyms", canonical = "la spezia" },
+]
+
+[[entry]]
+canonical = "strada privata"
+variants = ["spr"]
+
+[[entry]]
+canonical = "strada regionale"
+variants = [
+  "sr",
+  "s.r.",
+  "s.r",
+  "s r",
+  "str.reg",
+  "str reg",
+  "str r",
+  "str.r",
+  "str reginale",
+  "s reginale",
+]
+ambiguous_with = [{ category = "toponyms", canonical = "siracusa" }]
+
+[[entry]]
+canonical = "strada statale"
+variants = [
+  "ss",
+  "s.s.",
+  "s.s",
+  "s s",
+  "str.s",
+  "str s",
+  "str.st",
+  "str st",
+  "str statale",
+  "s statale",
+  "sts",
+]
+ambiguous_with = [
+  { category = "company_types", canonical = "società semplice" },
+  { category = "personal_titles", canonical = "santi" },
+  { category = "toponyms", canonical = "sassari" },
+]
+
+[[entry]]
+canonical = "strada vecchia"
+variants = ["sve"]
+
+[[entry]]
+canonical = "strada vicinale"
+variants = [
+  "sv",
+  "s.v.",
+  "s.v",
+  "s v",
+  "str.vic",
+  "str vic",
+  "str vicinale",
+  "s vicinale",
+  "svc",
+]
+ambiguous_with = [{ category = "toponyms", canonical = "savona" }]
+
+[[entry]]
+canonical = "stradale"
+variants = ["sdl"]
+
+[[entry]]
+canonical = "stradello"
+variants = ["stl"]
+
+[[entry]]
+canonical = "stradetta"
+variants = ["stt"]
+
+[[entry]]
+canonical = "stradone"
+variants = ["std"]
+
+[[entry]]
+canonical = "stretta"
+variants = ["str.ta", "strta"]
+
+[[entry]]
+canonical = "strette"
+variants = ["str.te", "strte"]
+
+[[entry]]
+canonical = "stretti"
+variants = ["str.ti", "strti"]
+
+[[entry]]
+canonical = "stretto"
+variants = ["str.to", "strto", "sto"]
+
+[[entry]]
+canonical = "superstrada"
+
+[[entry]]
+canonical = "supportico"
+variants = ["sup"]
+
+[[entry]]
+canonical = "tangenziale"
+
+[[entry]]
+canonical = "traversa"
+variants = ["tra"]
+ambiguous_with = [{ category = "cross_streets", canonical = "tra" }]
+
+[[entry]]
+canonical = "traversa nuova"
+variants = ["tnu"]
+
+[[entry]]
+canonical = "traversa privata"
+variants = ["tpr"]
+
+[[entry]]
+canonical = "traversa strada statale"
+variants = ["tra s.s."]
+
+[[entry]]
+canonical = "traversa vicinale"
+variants = ["tvc"]
+
+[[entry]]
+canonical = "varco"
+variants = ["var"]
+
+[[entry]]
+canonical = "via"
+variants = ["v"]
+also_literal = ["v"]
+
+[[entry]]
+canonical = "via comunale"
+variants = ["vc", "v.c.", "v.c", "v c", "vcm"]
+ambiguous_with = [{ category = "toponyms", canonical = "vercelli" }]
+
+[[entry]]
+canonical = "via nuova"
+variants = ["vnu"]
+
+[[entry]]
+canonical = "via privata"
+variants = ["vpr"]
+
+[[entry]]
+canonical = "via provincale"
+variants = ["vp", "v.p.", "v.p", "v p", "v provinciale", "vpv"]
+
+[[entry]]
+canonical = "via statale"
+variants = ["vs", "v.s.", "v.s", "v s"]
+ambiguous_with = [{ category = "toponyms", canonical = "medio campidano" }]
+
+[[entry]]
+canonical = "via vecchia"
+variants = ["vve"]
+
+[[entry]]
+canonical = "via vicinale"
+variants = ["vvc"]
+
+[[entry]]
+canonical = "viale"
+variants = ["v.le", "vle", "vl"]
+
+[[entry]]
+canonical = "viale privato"
+variants = ["vlp"]
+
+[[entry]]
+canonical = "vicoletto"
+variants = ["vct"]
+
+[[entry]]
+canonical = "vicolo"
+variants = ["v.lo", "vlo"]
+
+[[entry]]
+canonical = "vicolo largo"
+variants = ["vcl"]
+
+[[entry]]
+canonical = "vicolo privato"
+variants = ["vcp"]
+
+[[entry]]
+canonical = "vicolo nuovo"
+variants = ["vcn"]
+
+[[entry]]
+canonical = "vicolo vecchio"
+variants = ["vcv"]
+
+[[entry]]
+canonical = "vico"
+variants = ["vic"]
+
+[[entry]]
+canonical = "villa"
+variants = ["vla"]
+
+[[entry]]
+canonical = "villaggio"
+variants = ["vil"]
+
+[[entry]]
+canonical = "viuzzo"
+variants = ["vzo"]
+
+[[entry]]
+canonical = "vocabolo"
+variants = ["voc"]
+
+[[entry]]
+canonical = "volta"
+variants = ["vta"]
+
+[[entry]]
+canonical = "zona industriale"
+variants = ["zin", "z.i."]

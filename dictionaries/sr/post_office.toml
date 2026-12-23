@@ -1,0 +1,29 @@
+[meta]
+language = "sr"
+category = "post_office"
+sources = ["libpostal"]
+license = "MIT"
+upstream_commit = "25099c506612b34b23b1bfe286ca6321fcf06f35"
+upstream_files = ["resources/dictionaries/sr/post_office.txt"]
+
+[[entry]]
+canonical = "поштански фах"
+variants = ["пф", "п.ф", "п ф", "пошт фах"]
+
+[[entry]]
+canonical = "poštanski fah"
+variants = ["pf", "p.f", "p f", "postanski fah", "pošt fah"]
+
+[[entry]]
+canonical = "поштански претинац"
+
+[[entry]]
+canonical = "poštanski pretinac"
+variants = ["pošt pretinac", "postanski pretinac", "post pretinac"]
+
+[[entry]]
+canonical = "поштански преградак"
+
+[[entry]]
+canonical = "poštanski pregradak"
+variants = ["pošt pregradak", "postanski pregradak", "post pregradak"]

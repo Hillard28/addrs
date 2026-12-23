@@ -1,0 +1,34 @@
+[meta]
+language = "ro"
+category = "qualifiers"
+sources = ["libpostal"]
+license = "MIT"
+upstream_commit = "25099c506612b34b23b1bfe286ca6321fcf06f35"
+upstream_files = ["resources/dictionaries/ro/qualifiers.txt"]
+
+[[entry]]
+canonical = "bloc"
+variants = ["bl"]
+
+[[entry]]
+canonical = "cartier"
+variants = ["cartierul"]
+
+[[entry]]
+canonical = "comuna"
+variants = ["comunā"]
+
+[[entry]]
+canonical = "kilometrul"
+variants = ["kilometru", "km"]
+
+[[entry]]
+canonical = "sat"
+variants = ["satul"]
+
+[[entry]]
+canonical = "sector"
+variants = ["sectorul", "sect"]
+
+[[entry]]
+canonical = "zona"

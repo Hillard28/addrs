@@ -1,0 +1,44 @@
+[meta]
+language = "sr"
+category = "place_names"
+sources = ["libpostal"]
+license = "MIT"
+upstream_commit = "25099c506612b34b23b1bfe286ca6321fcf06f35"
+upstream_files = ["resources/dictionaries/sr/place_names.txt"]
+
+[[entry]]
+canonical = "банка"
+
+[[entry]]
+canonical = "banka"
+
+[[entry]]
+canonical = "црква"
+
+[[entry]]
+canonical = "crkva"
+
+[[entry]]
+canonical = "дом"
+
+[[entry]]
+canonical = "dom"
+
+[[entry]]
+canonical = "ресторан"
+
+[[entry]]
+canonical = "restoran"
+
+[[entry]]
+canonical = "школа"
+
+[[entry]]
+canonical = "škola"
+variants = ["skola"]
+
+[[entry]]
+canonical = "виноград"
+
+[[entry]]
+canonical = "vinograd"

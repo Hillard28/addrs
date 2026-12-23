@@ -1,0 +1,33 @@
+[meta]
+language = "nb"
+category = "level_types_numbered"
+sources = ["libpostal"]
+license = "MIT"
+upstream_commit = "25099c506612b34b23b1bfe286ca6321fcf06f35"
+upstream_files = [
+  "resources/dictionaries/nb/level_types_numbered.txt",
+  "resources/dictionaries/nb/ambiguous_expansions.txt",
+]
+
+[[entry]]
+canonical = "etasje"
+variants = ["et", "etg"]
+ambiguous_with = [{ category = "stopwords", canonical = "et" }]
+
+[[entry]]
+canonical = "hovedetasje"
+variants = ["h"]
+also_literal = ["h"]
+
+[[entry]]
+canonical = "loftsetasje"
+variants = ["l"]
+also_literal = ["l"]
+
+[[entry]]
+canonical = "loft"
+
+[[entry]]
+canonical = "underetasje"
+variants = ["u"]
+also_literal = ["u"]

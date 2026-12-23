@@ -1,0 +1,177 @@
+[meta]
+language = "de"
+category = "directionals"
+sources = ["libpostal"]
+license = "MIT"
+upstream_commit = "25099c506612b34b23b1bfe286ca6321fcf06f35"
+upstream_files = [
+  "resources/dictionaries/de/directionals.txt",
+  "resources/dictionaries/de/ambiguous_expansions.txt",
+]
+
+[[entry]]
+canonical = "nord"
+variants = ["n"]
+also_literal = ["n"]
+
+[[entry]]
+canonical = "norden"
+
+[[entry]]
+canonical = "nördlich"
+variants = ["nördl", "nordl", "nordlich", "noerdlich"]
+
+[[entry]]
+canonical = "nördliche"
+variants = ["nordliche", "noerdliche"]
+
+[[entry]]
+canonical = "nördlicher"
+variants = ["nordlicher", "noerdlicher"]
+
+[[entry]]
+canonical = "nördliches"
+variants = ["nordliches", "noerdliches"]
+
+[[entry]]
+canonical = "nordost"
+variants = ["no"]
+ambiguous_with = [{ category = "number", canonical = "nummer" }]
+
+[[entry]]
+canonical = "nordosten"
+
+[[entry]]
+canonical = "nordöstlich"
+variants = ["nordostlich", "nordoestlich"]
+
+[[entry]]
+canonical = "nordwest"
+variants = ["nw"]
+
+[[entry]]
+canonical = "nordwestliche"
+
+[[entry]]
+canonical = "ost"
+variants = ["o"]
+also_literal = ["o"]
+ambiguous_with = [{ category = "stopwords", canonical = "ob" }]
+
+[[entry]]
+canonical = "osten"
+
+[[entry]]
+canonical = "östlich"
+variants = ["östl", "ostlich", "ostl", "oestlich"]
+
+[[entry]]
+canonical = "östliche"
+variants = ["ostliche", "oestliche"]
+
+[[entry]]
+canonical = "östlicher"
+variants = ["ostlicher", "oestlicher"]
+
+[[entry]]
+canonical = "östliches"
+variants = ["ostliches", "oestliches"]
+
+[[entry]]
+canonical = "süd"
+variants = ["s", "sud", "sued"]
+also_literal = ["s"]
+ambiguous_with = [{ category = "synonyms", canonical = "see" }]
+
+[[entry]]
+canonical = "süden"
+variants = ["suden", "sueden"]
+
+[[entry]]
+canonical = "südlich"
+variants = ["südl", "sudl", "sudlich", "suedlich"]
+
+[[entry]]
+canonical = "südliche"
+variants = ["sudliche", "suedliche"]
+
+[[entry]]
+canonical = "südlicher"
+variants = ["sudlicher", "suedlicher"]
+
+[[entry]]
+canonical = "südliches"
+variants = ["sudliches", "suedliches"]
+
+[[entry]]
+canonical = "südost"
+variants = ["so", "sudost", "suedost"]
+
+[[entry]]
+canonical = "südosten"
+variants = ["sudosten", "suedosten"]
+
+[[entry]]
+canonical = "südöstlich"
+variants = ["sudostlich", "suedoestlich"]
+
+[[entry]]
+canonical = "südöstliche"
+variants = ["sudostliche", "suedoestliche"]
+
+[[entry]]
+canonical = "südöstlicher"
+variants = ["sudostlicher", "suedoestlicher"]
+
+[[entry]]
+canonical = "südöstliches"
+variants = ["sudostliches", "suedoestliches"]
+
+[[entry]]
+canonical = "südwest"
+variants = ["sw", "sudwest", "suedwest"]
+
+[[entry]]
+canonical = "südwesten"
+variants = ["sudwesten", "suedwesten"]
+
+[[entry]]
+canonical = "südwestlich"
+variants = ["sudwestlich", "suedwestlich"]
+
+[[entry]]
+canonical = "südwestliche"
+variants = ["sudwestliche", "suedwestliche"]
+
+[[entry]]
+canonical = "südwestlicher"
+variants = ["sudwestlicher", "suedwestlicher"]
+
+[[entry]]
+canonical = "südwestliches"
+variants = ["sudwestliches", "suedwestliches"]
+
+[[entry]]
+canonical = "west"
+variants = ["w"]
+also_literal = ["w"]
+ambiguous_with = [
+  { category = "street_types", canonical = "weg" },
+  { category = "unit_types_numbered", canonical = "wohnung" },
+]
+
+[[entry]]
+canonical = "westen"
+
+[[entry]]
+canonical = "westlich"
+variants = ["westl"]
+
+[[entry]]
+canonical = "westliche"
+
+[[entry]]
+canonical = "westlicher"
+
+[[entry]]
+canonical = "westliches"

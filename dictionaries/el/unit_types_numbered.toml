@@ -1,0 +1,31 @@
+[meta]
+language = "el"
+category = "unit_types_numbered"
+sources = ["libpostal"]
+license = "MIT"
+upstream_commit = "25099c506612b34b23b1bfe286ca6321fcf06f35"
+upstream_files = ["resources/dictionaries/el/unit_types_numbered.txt"]
+
+[[entry]]
+canonical = "διαμέρισμα"
+variants = ["διαμερισμα"]
+
+[[entry]]
+canonical = "diamérisma"
+variants = ["diamerisma"]
+
+[[entry]]
+canonical = "δωμάτιο"
+variants = ["δωματιο"]
+
+[[entry]]
+canonical = "domátio"
+variants = ["domatio"]
+
+[[entry]]
+canonical = "γραφείου"
+variants = ["γραφειου"]
+
+[[entry]]
+canonical = "grafeíou"
+variants = ["grafeiou"]

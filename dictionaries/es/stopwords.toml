@@ -1,0 +1,104 @@
+[meta]
+language = "es"
+category = "stopwords"
+sources = ["libpostal"]
+license = "MIT"
+upstream_commit = "25099c506612b34b23b1bfe286ca6321fcf06f35"
+upstream_files = [
+  "resources/dictionaries/es/stopwords.txt",
+  "resources/dictionaries/es/ambiguous_expansions.txt",
+]
+
+[[entry]]
+canonical = "a"
+
+[[entry]]
+canonical = "al"
+
+[[entry]]
+canonical = "allende"
+
+[[entry]]
+canonical = "cerca"
+
+[[entry]]
+canonical = "con"
+
+[[entry]]
+canonical = "de"
+
+[[entry]]
+canonical = "debajo"
+
+[[entry]]
+canonical = "del"
+
+[[entry]]
+canonical = "dela"
+
+[[entry]]
+canonical = "des"
+
+[[entry]]
+canonical = "detras"
+
+[[entry]]
+canonical = "el"
+
+[[entry]]
+canonical = "en"
+ambiguous_with = [{ category = "synonyms", canonical = "enero" }]
+
+[[entry]]
+canonical = "encima"
+
+[[entry]]
+canonical = "enfrente"
+
+[[entry]]
+canonical = "junta"
+
+[[entry]]
+canonical = "hasta"
+
+[[entry]]
+canonical = "la"
+
+[[entry]]
+canonical = "lado"
+
+[[entry]]
+canonical = "las"
+
+[[entry]]
+canonical = "lo"
+
+[[entry]]
+canonical = "los"
+
+[[entry]]
+canonical = "mas"
+
+[[entry]]
+canonical = "para"
+variants = ["pa"]
+
+[[entry]]
+canonical = "por"
+
+[[entry]]
+canonical = "sin"
+
+[[entry]]
+canonical = "un"
+also_literal = ["un"]
+ambiguous_with = [{ category = "unit_types_numbered", canonical = "unidad" }]
+
+[[entry]]
+canonical = "una"
+
+[[entry]]
+canonical = "y"
+variants = ["&"]
+also_literal = ["&"]
+ambiguous_with = [{ category = "cross_streets", canonical = "&" }]

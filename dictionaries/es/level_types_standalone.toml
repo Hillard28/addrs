@@ -1,0 +1,40 @@
+[meta]
+language = "es"
+category = "level_types_standalone"
+sources = ["libpostal"]
+license = "MIT"
+upstream_commit = "25099c506612b34b23b1bfe286ca6321fcf06f35"
+upstream_files = ["resources/dictionaries/es/level_types_standalone.txt"]
+
+[[entry]]
+canonical = "bajo"
+variants = ["bjo", "bo", "bº", "b°"]
+ambiguous_with = [{ category = "qualifiers", canonical = "barrio" }]
+
+[[entry]]
+canonical = "bajos"
+variants = ["bjos", "bjs"]
+
+[[entry]]
+canonical = "planta baja"
+variants = ["pb", "pl baja"]
+
+[[entry]]
+canonical = "planta primera"
+variants = ["pl primera"]
+
+[[entry]]
+canonical = "piso principal"
+variants = ["pso pral", "piso ppal", "p ppal", "piso pral", "p pral"]
+
+[[entry]]
+canonical = "planta principal"
+variants = ["ppl", "pl ppal", "pl pral", "pl pr"]
+
+[[entry]]
+canonical = "principal"
+variants = ["pral", "ppal", "pr"]
+ambiguous_with = [
+  { category = "qualifiers", canonical = "polígono residencial" },
+  { category = "street_types", canonical = "polígono residencial" },
+]

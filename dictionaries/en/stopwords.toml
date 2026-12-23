@@ -1,0 +1,68 @@
+[meta]
+language = "en"
+category = "stopwords"
+sources = ["libpostal"]
+license = "MIT"
+upstream_commit = "25099c506612b34b23b1bfe286ca6321fcf06f35"
+upstream_files = [
+  "resources/dictionaries/en/stopwords.txt",
+  "resources/dictionaries/en/ambiguous_expansions.txt",
+]
+
+[[entry]]
+canonical = "a"
+also_literal = ["a"]
+
+[[entry]]
+canonical = "and"
+variants = ["&"]
+also_literal = ["&"]
+ambiguous_with = [{ category = "cross_streets", canonical = "&" }]
+
+[[entry]]
+canonical = "all"
+
+[[entry]]
+canonical = "at"
+
+[[entry]]
+canonical = "between"
+variants = ["betw", "btwn", "btw", "btween", "b / t"]
+
+[[entry]]
+canonical = "by"
+ambiguous_with = [{ category = "street_types", canonical = "bay" }]
+
+[[entry]]
+canonical = "for"
+
+[[entry]]
+canonical = "in"
+also_literal = ["in"]
+ambiguous_with = [{ category = "toponyms", canonical = "indiana" }]
+
+[[entry]]
+canonical = "of"
+
+[[entry]]
+canonical = "on"
+also_literal = ["on"]
+ambiguous_with = [{ category = "toponyms", canonical = "ontario" }]
+
+[[entry]]
+canonical = "the"
+
+[[entry]]
+canonical = "to"
+
+[[entry]]
+canonical = "via"
+also_literal = ["via"]
+ambiguous_with = [
+  { category = "street_names", canonical = "viaduct" },
+  { category = "street_types", canonical = "viaduct" },
+]
+
+[[entry]]
+canonical = "opposite"
+variants = ["opp"]

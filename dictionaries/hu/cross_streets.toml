@@ -1,0 +1,31 @@
+[meta]
+language = "hu"
+category = "cross_streets"
+sources = ["libpostal"]
+license = "MIT"
+upstream_commit = "25099c506612b34b23b1bfe286ca6321fcf06f35"
+upstream_files = [
+  "resources/dictionaries/hu/cross_streets.txt",
+  "resources/dictionaries/hu/ambiguous_expansions.txt",
+]
+
+[[entry]]
+canonical = "&"
+also_literal = ["&"]
+ambiguous_with = [{ category = "stopwords", canonical = "és" }]
+
+[[entry]]
+canonical = "és"
+variants = ["es"]
+
+[[entry]]
+canonical = "és a"
+variants = ["es a"]
+
+[[entry]]
+canonical = "és az"
+variants = ["es az"]
+
+[[entry]]
+canonical = "között"
+variants = ["kozott"]

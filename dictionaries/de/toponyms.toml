@@ -1,0 +1,106 @@
+[meta]
+language = "de"
+category = "toponyms"
+sources = ["libpostal"]
+license = "MIT"
+upstream_commit = "25099c506612b34b23b1bfe286ca6321fcf06f35"
+upstream_files = ["resources/dictionaries/de/toponyms.txt"]
+
+[[entry]]
+canonical = "burgenländ"
+variants = ["burgenlaend", "burgenland", "bgld"]
+
+[[entry]]
+canonical = "burgenländische"
+variants = ["burgenlaendische", "burgenlandische"]
+
+[[entry]]
+canonical = "niederösterreich"
+variants = ["nö", "niederoesterreich", "niederosterreich"]
+
+[[entry]]
+canonical = "niederösterreichisch"
+variants = ["niederosterreichisch", "niederoesterreichisch"]
+
+[[entry]]
+canonical = "niederösterreichische"
+variants = ["niederosterreichische", "niederoesterreichische"]
+
+[[entry]]
+canonical = "niederösterreichischer"
+variants = ["niederosterreichischer", "niederoesterreichischer"]
+
+[[entry]]
+canonical = "niederösterreichisches"
+variants = ["niederosterreichisches", "niederoesterreichisches"]
+
+[[entry]]
+canonical = "oberösterreich"
+variants = ["oö", "oberoesterreich", "oberosterreich"]
+
+[[entry]]
+canonical = "oberösterreichisch"
+variants = ["oberosterreichisch", "oberoesterreichisch"]
+
+[[entry]]
+canonical = "oberösterreichische"
+variants = ["oberosterreichische", "oberoesterreichische"]
+
+[[entry]]
+canonical = "oberösterreichischer"
+variants = ["oberosterreichischer", "oberoesterreichischer"]
+
+[[entry]]
+canonical = "oberösterreichisches"
+variants = ["oberosterreichisches", "oberoesterreichisches"]
+
+[[entry]]
+canonical = "österreich"
+variants = ["österr", "oesterr", "osterr", "öst."]
+
+[[entry]]
+canonical = "österreichisch"
+variants = ["osterreichisch", "oesterreichisch"]
+
+[[entry]]
+canonical = "österreichische"
+variants = ["osterreichische", "oesterreichische"]
+
+[[entry]]
+canonical = "österreichischer"
+variants = ["osterreichischer", "oesterreichischer"]
+
+[[entry]]
+canonical = "österreichisches"
+variants = ["osterreichisches", "oesterreichisches"]
+
+[[entry]]
+canonical = "österreichischer alpenverein"
+variants = [
+  "öav",
+  "oav",
+  "osterreichischer alpenverein",
+  "oesterreichischer alpenverein",
+]
+
+[[entry]]
+canonical = "österreichischer gebirgsverein"
+variants = [
+  "ögb",
+  "ogb",
+  "osterreichischer gebirgsverein",
+  "oesterreichischer gebirgsverein",
+]
+
+[[entry]]
+canonical = "österreichischer touristenklub"
+variants = [
+  "ötk",
+  "otk",
+  "osterreichischer touristenklub",
+  "oesterreichischer touristenklub",
+]
+
+[[entry]]
+canonical = "wiener"
+variants = ["wr"]

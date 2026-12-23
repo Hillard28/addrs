@@ -1,0 +1,102 @@
+[meta]
+language = "is"
+category = "street_types"
+sources = ["libpostal"]
+license = "MIT"
+upstream_commit = "25099c506612b34b23b1bfe286ca6321fcf06f35"
+upstream_files = ["resources/dictionaries/is/street_types.txt"]
+
+[[entry]]
+canonical = "barð"
+variants = ["baro"]
+
+[[entry]]
+canonical = "borg"
+
+[[entry]]
+canonical = "borgir"
+
+[[entry]]
+canonical = "braut"
+
+[[entry]]
+canonical = "byggð"
+variants = ["byggo"]
+
+[[entry]]
+canonical = "fell"
+
+[[entry]]
+canonical = "gata"
+
+[[entry]]
+canonical = "gerði"
+variants = ["geroi"]
+
+[[entry]]
+canonical = "grund"
+
+[[entry]]
+canonical = "hagi"
+
+[[entry]]
+canonical = "háls"
+variants = ["hals"]
+
+[[entry]]
+canonical = "hjalli"
+
+[[entry]]
+canonical = "hlíð"
+variants = ["hlio"]
+
+[[entry]]
+canonical = "holt"
+
+[[entry]]
+canonical = "land"
+
+[[entry]]
+canonical = "lundur"
+
+[[entry]]
+canonical = "melur"
+
+[[entry]]
+canonical = "múli"
+variants = ["muli"]
+
+[[entry]]
+canonical = "nes"
+
+[[entry]]
+canonical = "sel"
+
+[[entry]]
+canonical = "sendi"
+
+[[entry]]
+canonical = "stræti"
+variants = ["straeti"]
+
+[[entry]]
+canonical = "teigur"
+
+[[entry]]
+canonical = "torg"
+
+[[entry]]
+canonical = "tún"
+variants = ["tun"]
+
+[[entry]]
+canonical = "vangur"
+
+[[entry]]
+canonical = "vegi"
+
+[[entry]]
+canonical = "vegur"
+
+[[entry]]
+canonical = "vellir"

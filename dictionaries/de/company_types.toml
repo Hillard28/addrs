@@ -1,0 +1,44 @@
+[meta]
+language = "de"
+category = "company_types"
+sources = ["libpostal"]
+license = "MIT"
+upstream_commit = "25099c506612b34b23b1bfe286ca6321fcf06f35"
+upstream_files = ["resources/dictionaries/de/company_types.txt"]
+
+[[entry]]
+canonical = "ag"
+variants = ["aktiengesellschaft"]
+
+[[entry]]
+canonical = "eingetragener verein"
+variants = ["ev", "e v"]
+
+[[entry]]
+canonical = "firma"
+variants = ["fa"]
+
+[[entry]]
+canonical = "fußball club"
+variants = ["fussball club", "fc", "f c"]
+
+[[entry]]
+canonical = "gmbh"
+variants = [
+  "gesellschaft mit beschränkter haftung",
+  "gesellschaft mit beschrankter haftung",
+  "gesellschaft mit beschraenkter haftung",
+]
+
+[[entry]]
+canonical = "gesellschaft"
+variants = ["ges"]
+
+[[entry]]
+canonical = "kg"
+variants = ["kommanditgesellschaft"]
+ambiguous_with = [{ category = "synonyms", canonical = "kogel" }]
+
+[[entry]]
+canonical = "ohg"
+variants = ["offene handelsgesellschaft"]

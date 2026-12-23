@@ -1,0 +1,33 @@
+[meta]
+language = "vi"
+category = "qualifiers"
+sources = ["libpostal"]
+license = "MIT"
+upstream_commit = "25099c506612b34b23b1bfe286ca6321fcf06f35"
+upstream_files = [
+  "resources/dictionaries/vi/qualifiers.txt",
+  "resources/dictionaries/vi/ambiguous_expansions.txt",
+]
+
+[[entry]]
+canonical = "phường"
+variants = ["ph", "p"]
+also_literal = ["p"]
+
+[[entry]]
+canonical = "quận"
+variants = ["quan", "q"]
+also_literal = ["q"]
+
+[[entry]]
+canonical = "thành phố"
+variants = ["thanh pho", "tp", "t p"]
+
+[[entry]]
+canonical = "thị xã"
+variants = ["thi xa", "tx", "t x"]
+
+[[entry]]
+canonical = "thị trấn"
+variants = ["thi tran", "tt", "t t"]
+ambiguous_with = [{ category = "place_names", canonical = "trung tâm" }]

@@ -1,0 +1,456 @@
+[meta]
+language = "pt"
+category = "personal_titles"
+sources = ["libpostal"]
+license = "MIT"
+upstream_commit = "25099c506612b34b23b1bfe286ca6321fcf06f35"
+upstream_files = [
+  "resources/dictionaries/pt/personal_titles.txt",
+  "resources/dictionaries/pt/ambiguous_expansions.txt",
+]
+
+[[entry]]
+canonical = "advogado"
+variants = ["advo", "adv.o"]
+
+[[entry]]
+canonical = "alferes"
+variants = ["alf"]
+
+[[entry]]
+canonical = "almirante"
+variants = ["alm"]
+
+[[entry]]
+canonical = "arcebispo"
+variants = ["arco", "arc.o"]
+
+[[entry]]
+canonical = "barao"
+variants = ["bar"]
+ambiguous_with = [{ category = "place_names", canonical = "bar" }]
+
+[[entry]]
+canonical = "baronesa"
+
+[[entry]]
+canonical = "bispo"
+variants = ["bpo", "b.po"]
+
+[[entry]]
+canonical = "brigadeiro"
+variants = ["brg", "brig"]
+
+[[entry]]
+canonical = "cacique"
+variants = ["cac"]
+
+[[entry]]
+canonical = "capitão"
+variants = ["capitao", "cap", "capt"]
+
+[[entry]]
+canonical = "capitão de corveta"
+variants = ["capitao de corveta", "cap corv"]
+
+[[entry]]
+canonical = "capitão de fragata"
+variants = ["capitao de fragata", "cap frag"]
+
+[[entry]]
+canonical = "capitão de mar e guerra"
+variants = ["capitao de mar e guerra", "cap m g", "cap mg"]
+
+[[entry]]
+canonical = "capitão tenente"
+variants = ["capitao tenente", "cap ten", "cap tte"]
+
+[[entry]]
+canonical = "cardeal"
+variants = ["card"]
+
+[[entry]]
+canonical = "comandante"
+variants = ["cmdt"]
+
+[[entry]]
+canonical = "comendador"
+variants = ["comend", "cmdr", "comor", "com.or"]
+
+[[entry]]
+canonical = "conde"
+variants = ["cde"]
+
+[[entry]]
+canonical = "condessa"
+variants = ["cdessa"]
+
+[[entry]]
+canonical = "conselheiro"
+variants = ["cons"]
+
+[[entry]]
+canonical = "coronel"
+variants = ["cor", "cel"]
+
+[[entry]]
+canonical = "contra almirante"
+variants = ["c alm"]
+
+[[entry]]
+canonical = "deputado"
+variants = ["dep"]
+ambiguous_with = [{ category = "place_names", canonical = "departamento" }]
+
+[[entry]]
+canonical = "desembargador"
+variants = ["des"]
+
+[[entry]]
+canonical = "desembargadora"
+variants = ["desa", "des.a"]
+
+[[entry]]
+canonical = "diacono"
+variants = ["diac"]
+
+[[entry]]
+canonical = "diacona"
+variants = ["diaca"]
+
+[[entry]]
+canonical = "dom"
+variants = ["d"]
+also_literal = ["d"]
+
+[[entry]]
+canonical = "dona"
+variants = ["dª", "da", "d.ª", "d.a"]
+ambiguous_with = [{ category = "stopwords", canonical = "da" }]
+
+[[entry]]
+canonical = "doutor"
+variants = ["dr"]
+
+[[entry]]
+canonical = "doutora"
+variants = ["drª", "dra", "d.rª", "d.ra"]
+
+[[entry]]
+canonical = "duque"
+variants = ["dq"]
+
+[[entry]]
+canonical = "duquesa"
+variants = ["dqsa", "dqa"]
+
+[[entry]]
+canonical = "embaixador"
+variants = ["emb"]
+
+[[entry]]
+canonical = "eminencia"
+variants = ["ema", "em.a"]
+
+[[entry]]
+canonical = "eminentissimo"
+variants = ["emmo", "em.mo"]
+
+[[entry]]
+canonical = "enfermeira"
+variants = ["enfª", "enfa", "enf.ª", "enf.a"]
+
+[[entry]]
+canonical = "enfermeiro"
+variants = ["enfº", "enf°", "enfo", "enf", "enf.º", "enf.°", "enf.o"]
+
+[[entry]]
+canonical = "engenheira"
+variants = ["engª", "enga", "eng.ª", "eng.a"]
+
+[[entry]]
+canonical = "engenheiro"
+variants = ["engº", "eng°", "eng.º", "eng.°", "eng", "engo", "eng.o"]
+
+[[entry]]
+canonical = "excelencia"
+variants = ["exª", "exa", "ex.ª", "ex.a"]
+
+[[entry]]
+canonical = "excelentissima"
+variants = ["exmª", "exma", "ex.mª", "ex.ma"]
+
+[[entry]]
+canonical = "excelentissimo"
+variants = ["exmº", "exm°", "exmo", "ex.mº", "ex.m°", "ex.mo"]
+
+[[entry]]
+canonical = "frei"
+variants = ["fr"]
+
+[[entry]]
+canonical = "general"
+variants = ["gen", "gal", "g.al"]
+ambiguous_with = [{ category = "place_names", canonical = "galeria" }]
+
+[[entry]]
+canonical = "governador"
+variants = ["gov", "govdor", "govd.or", "gov.dor"]
+
+[[entry]]
+canonical = "ilustrissima"
+variants = ["ilmª", "ilma", "il.mª", "il.ma"]
+
+[[entry]]
+canonical = "ilustrissimo"
+variants = ["ilmº", "ilm°", "ilmo", "il.mº", "il.m°", "il.mo"]
+
+[[entry]]
+canonical = "infante"
+variants = ["inf"]
+ambiguous_with = [{ category = "synonyms", canonical = "informacao" }]
+
+[[entry]]
+canonical = "irmã"
+variants = ["irma", "imª", "ima", "im"]
+ambiguous_with = [{ category = "personal_titles", canonical = "irmão" }]
+
+[[entry]]
+canonical = "irmão"
+variants = ["irmao", "imº", "im°", "imo", "im"]
+ambiguous_with = [{ category = "personal_titles", canonical = "irmã" }]
+
+[[entry]]
+canonical = "juiz"
+variants = ["jz"]
+
+[[entry]]
+canonical = "maestra"
+variants = ["mta", "mtra", "mstra"]
+
+[[entry]]
+canonical = "maestro"
+variants = ["mto", "mtro", "mstro"]
+
+[[entry]]
+canonical = "major"
+variants = ["maj"]
+
+[[entry]]
+canonical = "major brigadeiro"
+variants = ["maj brig"]
+
+[[entry]]
+canonical = "marechal"
+variants = ["mar", "mal", "m.al"]
+ambiguous_with = [{ category = "synonyms", canonical = "março" }]
+
+[[entry]]
+canonical = "marquês"
+variants = ["marques", "mq", "marq"]
+
+[[entry]]
+canonical = "marquesa"
+variants = ["mqsa", "marqa"]
+
+[[entry]]
+canonical = "madre"
+variants = ["me", "m.e"]
+ambiguous_with = [{ category = "personal_titles", canonical = "mestre" }]
+
+[[entry]]
+canonical = "medico"
+variants = ["med"]
+
+[[entry]]
+canonical = "mestra"
+variants = ["mª", "ma", "m.ª", "m.a"]
+ambiguous_with = [{ category = "toponyms", canonical = "maranhão" }]
+
+[[entry]]
+canonical = "mestre"
+variants = ["me", "m.e"]
+ambiguous_with = [{ category = "personal_titles", canonical = "madre" }]
+
+[[entry]]
+canonical = "ministério"
+variants = ["ministerio", "min"]
+
+[[entry]]
+canonical = "monsenhor"
+variants = ["mons"]
+
+[[entry]]
+canonical = "nossa senhora"
+variants = [
+  "nsa",
+  "nª sª",
+  "nªsª",
+  "n srª",
+  "nª srª",
+  "n sa",
+  "n sra",
+  "n.s.a.",
+  "n.s.a",
+]
+
+[[entry]]
+canonical = "nosso senhor"
+variants = ["ns", "n.s.", "n.s", "n s"]
+
+[[entry]]
+canonical = "padre"
+variants = ["pe", "p.e"]
+ambiguous_with = [{ category = "toponyms", canonical = "pernambuco" }]
+
+[[entry]]
+canonical = "pastor"
+variants = ["pr"]
+ambiguous_with = [
+  { category = "street_types", canonical = "praça" },
+  { category = "toponyms", canonical = "paraná" },
+]
+
+[[entry]]
+canonical = "prefeito"
+variants = ["pref"]
+
+[[entry]]
+canonical = "presidente"
+variants = ["presid", "pres"]
+
+[[entry]]
+canonical = "professor"
+variants = ["prof", "profº", "prof°"]
+
+[[entry]]
+canonical = "professora"
+variants = ["profa", "prof.a", "profª", "prof.ª"]
+
+[[entry]]
+canonical = "professoras"
+variants = ["profas"]
+
+[[entry]]
+canonical = "professores"
+variants = ["profs"]
+
+[[entry]]
+canonical = "reverenda"
+variants = ["revda", "rev.da"]
+
+[[entry]]
+canonical = "reverendo"
+variants = ["revdo", "rev.do"]
+
+[[entry]]
+canonical = "reverendissima"
+variants = ["revma", "rev.ma"]
+
+[[entry]]
+canonical = "reverendissimo"
+variants = ["revmo", "rev.mo"]
+
+[[entry]]
+canonical = "santa"
+variants = ["stª", "sta", "st.ª", "st.a"]
+
+[[entry]]
+canonical = "santo"
+variants = ["stº", "st°", "sto", "st", "st.º", "st.°", "st.o"]
+
+[[entry]]
+canonical = "são"
+variants = ["sao", "s"]
+also_literal = ["s"]
+ambiguous_with = [
+  { category = "directionals", canonical = "sul" },
+  { category = "personal_titles", canonical = "senhor" },
+]
+
+[[entry]]
+canonical = "sargento"
+variants = ["sarg", "sgto", "sargto"]
+
+[[entry]]
+canonical = "sargento ajudante"
+variants = ["sarg ajte", "sarg aj.te"]
+
+[[entry]]
+canonical = "secretaria"
+variants = ["sec.a", "secr.a", "secra"]
+
+[[entry]]
+canonical = "secretario"
+variants = ["sec", "secr"]
+ambiguous_with = [{ category = "qualifiers", canonical = "secao" }]
+
+[[entry]]
+canonical = "senador"
+variants = ["sen"]
+
+[[entry]]
+canonical = "senhor"
+variants = ["s", "sr", "s.r"]
+also_literal = ["s"]
+ambiguous_with = [
+  { category = "directionals", canonical = "sul" },
+  { category = "personal_titles", canonical = "são" },
+]
+
+[[entry]]
+canonical = "senhores"
+variants = ["srs", "s.rs"]
+
+[[entry]]
+canonical = "senhora"
+variants = ["sª", "sa", "srª", "sra", "sr.ª", "sr.a", "s.ra", "s.rª"]
+ambiguous_with = [
+  { category = "company_types", canonical = "sociedade aberta" },
+  { category = "company_types", canonical = "sociedade anónima" },
+  { category = "company_types", canonical = "sociedade por acoes" },
+]
+
+[[entry]]
+canonical = "senhoras"
+variants = ["sras", "s.ras"]
+
+[[entry]]
+canonical = "senhorita"
+variants = ["srta", "sr.ta"]
+
+[[entry]]
+canonical = "senhoritas"
+variants = ["srtas", "sr.tas"]
+
+[[entry]]
+canonical = "tenente"
+variants = ["ten", "tte", "t.te"]
+
+[[entry]]
+canonical = "tenente coronel"
+variants = ["ten c.el", "ten cel", "tte cel", "t.te c.el"]
+
+[[entry]]
+canonical = "tesoureiro"
+variants = ["tes"]
+
+[[entry]]
+canonical = "vereador"
+variants = ["ver"]
+
+[[entry]]
+canonical = "vice almirante"
+variants = ["v alm"]
+
+[[entry]]
+canonical = "vigario"
+variants = ["vig", "vigo", "vig.o"]
+
+[[entry]]
+canonical = "visconde"
+variants = ["visc", "vde", "v.de"]
+
+[[entry]]
+canonical = "viscondesa"
+variants = ["vdessa", "v.dessa"]

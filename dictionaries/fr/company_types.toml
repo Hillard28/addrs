@@ -1,0 +1,262 @@
+[meta]
+language = "fr"
+category = "company_types"
+sources = ["libpostal"]
+license = "MIT"
+upstream_commit = "25099c506612b34b23b1bfe286ca6321fcf06f35"
+upstream_files = ["resources/dictionaries/fr/company_types.txt"]
+
+[[entry]]
+canonical = "association"
+
+[[entry]]
+canonical = "association sans but lucratif"
+variants = ["asbl", "a.s.b.l.", "a.s.b.l", "a s b l"]
+
+[[entry]]
+canonical = "enterprise individuelle"
+variants = ["ei", "e.i.", "e.i", "e i"]
+
+[[entry]]
+canonical = "enterprise unipersonnelle a responsabilité limitée"
+variants = [
+  "enterprise unipersonnelle a responsabilite limitee",
+  "eurl",
+  "e.u.r.l.",
+  "e.u.r.l",
+  "e u r l",
+]
+
+[[entry]]
+canonical = "fondation"
+
+[[entry]]
+canonical = "fondation privee"
+
+[[entry]]
+canonical = "fondation d'utilite publique"
+
+[[entry]]
+canonical = "fond commun de placement"
+variants = ["fcp", "f.c.p.", "f.c.p", "f c p"]
+
+[[entry]]
+canonical = "fonds de placement"
+
+[[entry]]
+canonical = "group"
+variants = ["gp"]
+
+[[entry]]
+canonical = "groupe"
+variants = ["gpe"]
+
+[[entry]]
+canonical = "groupement"
+variants = ["gpt"]
+
+[[entry]]
+canonical = "groups"
+variants = ["gps"]
+
+[[entry]]
+canonical = "groupes"
+variants = ["gpes"]
+
+[[entry]]
+canonical = "groupement d'intérêt économique"
+variants = [
+  "groupement dintérêt économique",
+  "groupement d'interet economique",
+  "groupement dinteret economique",
+  "gie",
+  "g.i.e.",
+  "g.i.e",
+  "g i e",
+]
+
+[[entry]]
+canonical = "raison individuelle"
+variants = ["ri", "r.i.", "r.i", "r i"]
+
+[[entry]]
+canonical = "sociéte anonyme"
+variants = ["societe anonyme", "sa", "s.a.", "s.a", "s a"]
+ambiguous_with = [{ category = "personal_titles", canonical = "son altesse" }]
+
+[[entry]]
+canonical = "sociéte anonyme libanaise"
+variants = ["societe anonyme libanaise", "sal", "s.a.l.", "s.a.l", "s a l"]
+
+[[entry]]
+canonical = "sociéte anonyme omanaise generale"
+variants = [
+  "societe anonyme omanaise generale",
+  "saog",
+  "s.a.o.g.",
+  "s.a.o.g",
+  "s a o g",
+]
+
+[[entry]]
+canonical = "sociéte anonyme omanaise close"
+variants = [
+  "societe anonyme omanaise close",
+  "saoc",
+  "s.a.o.c.",
+  "s.a.o.c",
+  "s a o c",
+]
+
+[[entry]]
+canonical = "sociéte coopérative"
+variants = ["societe cooperative", "scoop", "s coop"]
+
+[[entry]]
+canonical = "sociéte coopérative a responsabilité limitée"
+variants = [
+  "societe cooperative a responsabilite limitee",
+  "scrl",
+  "s.c.r.l.",
+  "s.c.r.l",
+  "s c r l",
+]
+
+[[entry]]
+canonical = "sociéte coopérative a responsabilité illimitée"
+variants = [
+  "societe cooperative a responsabilite illimitee",
+  "scri",
+  "s.c.r.i.",
+  "s.c.r.i",
+  "s c r i",
+]
+
+[[entry]]
+canonical = "sociéte coopérative de production"
+variants = [
+  "societe cooperative de production",
+  "scop",
+  "s.c.o.p.",
+  "s.c.o.p",
+  "s c o p",
+]
+
+[[entry]]
+canonical = "sociéte d'économie mixte"
+variants = [
+  "societe d'economie mixte",
+  "sociéte d' économie mixte",
+  "societe d' economie mixte",
+  "sociéte déconomie mixte",
+  "societe deconomie mixte",
+  "sem",
+  "s.e.m.",
+  "s.e.m",
+  "s e m",
+]
+
+[[entry]]
+canonical = "sociéte d'investissement a capital fixé"
+variants = [
+  "societe d'investissement a capital fixe",
+  "sociéte dinvestissement a capital fixé",
+  "societe dinvestissement a capital fixe",
+  "sociéte d' investissement a capital fixé",
+  "societe d' investissement a capital fixe",
+  "sicaf",
+  "s.i.c.a.f.",
+  "s.i.c.a.f",
+  "s i c a f",
+]
+
+[[entry]]
+canonical = "sociéte d'investissement a capital variable"
+variants = [
+  "societe d'investissement a capital variable",
+  "sociéte dinvestissement a capital variable",
+  "societe dinvestissement a capital variable",
+  "sociéte d' investissement a capital variable",
+  "societe d' investissement a capital variable",
+  "sicav",
+  "s.i.c.a.v.",
+  "s.i.c.a.v",
+  "s i c a v",
+]
+
+[[entry]]
+canonical = "sociéte interne"
+variants = ["societe interne"]
+
+[[entry]]
+canonical = "sociéte momentanée"
+variants = ["societe momentanee"]
+
+[[entry]]
+canonical = "sociéte a responsabilité limitée"
+variants = [
+  "societe a responsabilite limitee",
+  "sarl",
+  "s.a.r.l.",
+  "s.a.r.l",
+  "s a r l",
+]
+
+[[entry]]
+canonical = "sociéte en participation"
+variants = ["societe en participation", "sep", "s.e.p.", "s.e.p", "s e p"]
+
+[[entry]]
+canonical = "sociéte de fait"
+variants = ["societe de fait"]
+
+[[entry]]
+canonical = "sociéte en nom collectif"
+variants = ["societe en nom collectif", "snc", "s.n.c.", "s.n.c", "s n c"]
+
+[[entry]]
+canonical = "sociéte en commandite"
+variants = ["societe en commandite", "sc", "s.c.", "s.c", "s c"]
+
+[[entry]]
+canonical = "sociéte en commandite simple"
+variants = ["societe en commandite simple", "scs", "s.c.s.", "s.c.s", "s c s"]
+
+[[entry]]
+canonical = "sociéte en commandite par actions"
+variants = [
+  "societe en commandite par actions",
+  "sca",
+  "s.c.a.",
+  "s.c.a",
+  "s c a",
+]
+
+[[entry]]
+canonical = "sociéte par actions simplifiée"
+variants = ["societe par actions simplifiee", "sas", "s.a.s.", "s.a.s", "s a s"]
+
+[[entry]]
+canonical = "sociéte privée a responsabilité limitée"
+variants = [
+  "societe privee a responsabilite limitee",
+  "sprl",
+  "s.p.r.l.",
+  "s.p.r.l",
+  "s p r l",
+]
+
+[[entry]]
+canonical = "sociéte privée a responsabilité limitée unipersonnelle"
+variants = [
+  "societe privee a responsabilite limitee unipersonnelle",
+  "sprlu",
+  "s.p.r.l.u.",
+  "s.p.r.l.u",
+  "s p r l u",
+]
+
+[[entry]]
+canonical = "sociéte simple"
+variants = ["societe simple", "ss", "s.s.", "s.s", "s s"]
+ambiguous_with = [{ category = "personal_titles", canonical = "sa saintete" }]

@@ -1,0 +1,12 @@
+[meta]
+language = "ca"
+category = "postcodes"
+sources = ["libpostal"]
+license = "MIT"
+upstream_commit = "25099c506612b34b23b1bfe286ca6321fcf06f35"
+upstream_files = ["resources/dictionaries/ca/postcodes.txt"]
+
+[[entry]]
+canonical = "codi postal"
+variants = ["cp"]
+ambiguous_with = [{ category = "place_names", canonical = "col·legi públic" }]

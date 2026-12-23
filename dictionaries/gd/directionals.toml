@@ -1,0 +1,25 @@
+[meta]
+language = "gd"
+category = "directionals"
+sources = ["libpostal"]
+license = "MIT"
+upstream_commit = "25099c506612b34b23b1bfe286ca6321fcf06f35"
+upstream_files = ["resources/dictionaries/gd/directionals.txt"]
+
+[[entry]]
+canonical = "deas"
+
+[[entry]]
+canonical = "ear"
+
+[[entry]]
+canonical = "iar"
+
+[[entry]]
+canonical = "meadhain"
+
+[[entry]]
+canonical = "meadhanach"
+
+[[entry]]
+canonical = "tuath"

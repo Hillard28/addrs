@@ -1,0 +1,882 @@
+[meta]
+language = "es"
+category = "place_names"
+sources = ["libpostal"]
+license = "MIT"
+upstream_commit = "25099c506612b34b23b1bfe286ca6321fcf06f35"
+upstream_files = ["resources/dictionaries/es/place_names.txt"]
+
+[[entry]]
+canonical = "aeropuerto"
+
+[[entry]]
+canonical = "agencia de viajes"
+
+[[entry]]
+canonical = "albergue"
+
+[[entry]]
+canonical = "almacén"
+variants = ["almacen"]
+
+[[entry]]
+canonical = "almacén general"
+variants = ["almacen general"]
+
+[[entry]]
+canonical = "alquileres de bicicletas"
+
+[[entry]]
+canonical = "alquileres de vehículos"
+variants = ["alquileres de vehiculos"]
+
+[[entry]]
+canonical = "aparcamiento"
+
+[[entry]]
+canonical = "aparcamiento de bicicletas"
+
+[[entry]]
+canonical = "apartamentos"
+variants = ["aptos"]
+
+[[entry]]
+canonical = "apostadero de caza"
+
+[[entry]]
+canonical = "área de juegos"
+variants = ["area de juegos"]
+
+[[entry]]
+canonical = "área de picnic"
+variants = ["area de picnic"]
+
+[[entry]]
+canonical = "área recreacional"
+variants = ["area recreacional"]
+
+[[entry]]
+canonical = "área recreativa"
+variants = ["area recreativa"]
+
+[[entry]]
+canonical = "arboleda"
+variants = ["arb"]
+
+[[entry]]
+canonical = "arrabal"
+variants = ["arral"]
+
+[[entry]]
+canonical = "arroyo"
+variants = ["arry"]
+
+[[entry]]
+canonical = "aseos"
+
+[[entry]]
+canonical = "asuntos exteriores"
+variants = ["aa ee"]
+
+[[entry]]
+canonical = "atlético"
+variants = ["atlo", "atletico"]
+
+[[entry]]
+canonical = "auditorio"
+
+[[entry]]
+canonical = "autoescuela"
+
+[[entry]]
+canonical = "autolavado"
+
+[[entry]]
+canonical = "ayuntamiento"
+
+[[entry]]
+canonical = "balneario"
+variants = ["balnr"]
+
+[[entry]]
+canonical = "baños"
+variants = ["banos"]
+
+[[entry]]
+canonical = "banco"
+
+[[entry]]
+canonical = "bar"
+ambiguous_with = [{ category = "personal_titles", canonical = "barón" }]
+
+[[entry]]
+canonical = "bazar"
+
+[[entry]]
+canonical = "biblioteca"
+variants = ["bibl"]
+
+[[entry]]
+canonical = "bodega"
+
+[[entry]]
+canonical = "borda"
+
+[[entry]]
+canonical = "burdel"
+
+[[entry]]
+canonical = "cabaña"
+variants = ["cabana"]
+
+[[entry]]
+canonical = "café"
+variants = ["cafe"]
+
+[[entry]]
+canonical = "cafetería"
+variants = ["cafeteria"]
+
+[[entry]]
+canonical = "campo"
+variants = ["cpo"]
+
+[[entry]]
+canonical = "campo de golf"
+variants = ["cpo de folf"]
+
+[[entry]]
+canonical = "cama y desayuno"
+
+[[entry]]
+canonical = "campamento"
+
+[[entry]]
+canonical = "cantera"
+variants = ["cantr"]
+
+[[entry]]
+canonical = "cantina"
+variants = ["canti"]
+
+[[entry]]
+canonical = "capilla"
+
+[[entry]]
+canonical = "carnicería"
+variants = ["carniceria"]
+
+[[entry]]
+canonical = "caserío"
+variants = ["caserio", "csrío", "csrio"]
+
+[[entry]]
+canonical = "casa"
+
+[[entry]]
+canonical = "casa de cambio"
+
+[[entry]]
+canonical = "casa señorial"
+variants = ["casa senorial"]
+
+[[entry]]
+canonical = "casas"
+
+[[entry]]
+canonical = "casino"
+
+[[entry]]
+canonical = "castillo"
+variants = ["cast"]
+
+[[entry]]
+canonical = "cementerio"
+
+[[entry]]
+canonical = "centro comercial"
+variants = [
+  "centro cial",
+  "centro.cial",
+  "centro com",
+  "centro.com",
+  "ctro comercial",
+  "ctro.cial",
+  "ctro cial",
+  "ctro com",
+  "ctro.com",
+  "ctr comercial",
+  "ctr.cial",
+  "ctr cial",
+  "ctr.com",
+  "ctr comm",
+  "cto comercial",
+  "cto.cial",
+  "cto cial",
+  "cto.com",
+  "cto com",
+  "cc",
+  "c.c.",
+  "c.c",
+  "c c",
+]
+ambiguous_with = [
+  { category = "post_office", canonical = "casilla de correos" },
+]
+
+[[entry]]
+canonical = "centro comunitario"
+variants = ["cto comun", "cto comunitario", "ctro comun", "ctro comunitaro"]
+
+[[entry]]
+canonical = "centro de arte"
+variants = ["cto de arte", "ctro de arte"]
+
+[[entry]]
+canonical = "centro de salud"
+variants = ["cto de salud", "ctro de salud"]
+
+[[entry]]
+canonical = "centro deportivo"
+variants = ["cto deportivo", "ctro deportivo"]
+
+[[entry]]
+canonical = "centro juvenil"
+variants = ["cto juvenil", "ctro juvenil"]
+
+[[entry]]
+canonical = "centro médico"
+variants = [
+  "centro medico",
+  "cto médico",
+  "cto medico",
+  "ctro médico",
+  "ctro medico",
+]
+
+[[entry]]
+canonical = "charcutería"
+variants = ["charcuteria"]
+
+[[entry]]
+canonical = "cine"
+
+[[entry]]
+canonical = "clínica"
+variants = ["clinica"]
+
+[[entry]]
+canonical = "clínica veterinaria"
+variants = ["clinica veterinaria"]
+
+[[entry]]
+canonical = "club"
+variants = ["clb"]
+
+[[entry]]
+canonical = "club social"
+variants = ["clb social"]
+
+[[entry]]
+canonical = "colegio"
+
+[[entry]]
+canonical = "colegio mayor"
+
+[[entry]]
+canonical = "comida rápida"
+variants = ["comida rapida"]
+
+[[entry]]
+canonical = "comisario de policía"
+variants = ["comisario de policia"]
+
+[[entry]]
+canonical = "complejo en la playa"
+
+[[entry]]
+canonical = "compras"
+
+[[entry]]
+canonical = "concesionario"
+
+[[entry]]
+canonical = "concesionario de automóviles"
+variants = ["concesionario de automoviles"]
+
+[[entry]]
+canonical = "consultorio médico"
+variants = ["consultorio medico"]
+
+[[entry]]
+canonical = "conjunto"
+variants = ["cjto", "conj", "cto"]
+ambiguous_with = [{ category = "street_types", canonical = "circuito" }]
+
+[[entry]]
+canonical = "cooperativa"
+variants = ["coop"]
+
+[[entry]]
+canonical = "copistería"
+variants = ["copisteria"]
+
+[[entry]]
+canonical = "corral"
+variants = ["crral"]
+
+[[entry]]
+canonical = "corralillo"
+variants = ["crrlo"]
+
+[[entry]]
+canonical = "correos"
+
+[[entry]]
+canonical = "corretaje"
+
+[[entry]]
+canonical = "convento"
+variants = ["cnvto"]
+
+[[entry]]
+canonical = "cortijo"
+variants = ["crtjo"]
+
+[[entry]]
+canonical = "crematorio"
+
+[[entry]]
+canonical = "dehesa"
+variants = ["dhsa"]
+
+[[entry]]
+canonical = "de capital variable"
+variants = ["de cv", "de c v"]
+
+[[entry]]
+canonical = "dentista"
+
+[[entry]]
+canonical = "dirección"
+variants = ["dir"]
+ambiguous_with = [{ category = "personal_titles", canonical = "director" }]
+
+[[entry]]
+canonical = "diseminado"
+variants = ["disem"]
+
+[[entry]]
+canonical = "discoteca"
+variants = ["disco"]
+
+[[entry]]
+canonical = "dormitorios"
+
+[[entry]]
+canonical = "droguería"
+variants = ["drogueria"]
+
+[[entry]]
+canonical = "dulcería"
+variants = ["dulceria"]
+
+[[entry]]
+canonical = "embajada"
+
+[[entry]]
+canonical = "enfermería"
+variants = ["enfermeria"]
+
+[[entry]]
+canonical = "escaleras"
+variants = ["escas"]
+
+[[entry]]
+canonical = "escuela"
+
+[[entry]]
+canonical = "escuelas"
+
+[[entry]]
+canonical = "estación"
+variants = ["estacion", "estcn"]
+
+[[entry]]
+canonical = "estación de autobuses"
+variants = ["estacion de autobuses", "estcn de autobuses"]
+
+[[entry]]
+canonical = "estación de tren"
+variants = ["estacion de tren", "estcn de tren"]
+
+[[entry]]
+canonical = "estacionamiento"
+variants = ["estto"]
+
+[[entry]]
+canonical = "estadio"
+
+[[entry]]
+canonical = "estancias"
+variants = ["estancs", "ests"]
+
+[[entry]]
+canonical = "estudio"
+
+[[entry]]
+canonical = "extensión"
+variants = ["ext", "extension"]
+ambiguous_with = [{ category = "house_numbers", canonical = "exterior" }]
+
+[[entry]]
+canonical = "fábrica"
+variants = ["fabrica", "fca", "fbrca"]
+
+[[entry]]
+canonical = "farmacia"
+
+[[entry]]
+canonical = "ferretería"
+variants = ["ferreteria"]
+
+[[entry]]
+canonical = "ferrocarril"
+variants = ["fc", "f.c.", "f.c", "f c"]
+ambiguous_with = [{ category = "company_types", canonical = "fútbol club" }]
+
+[[entry]]
+canonical = "ferrocarriles"
+variants = ["ff cc", "ffcc"]
+
+[[entry]]
+canonical = "finca"
+
+[[entry]]
+canonical = "floristería"
+variants = ["floristeria"]
+
+[[entry]]
+canonical = "frutería"
+variants = ["fruteria"]
+
+[[entry]]
+canonical = "fuente"
+
+[[entry]]
+canonical = "funeraria"
+
+[[entry]]
+canonical = "galería"
+variants = ["galeria"]
+
+[[entry]]
+canonical = "gasolinera"
+
+[[entry]]
+canonical = "gimnasio"
+
+[[entry]]
+canonical = "golfito"
+
+[[entry]]
+canonical = "grandes almacenes"
+
+[[entry]]
+canonical = "granja"
+variants = ["granj"]
+
+[[entry]]
+canonical = "habitación"
+variants = ["hab", "habitacion"]
+
+[[entry]]
+canonical = "hacienda"
+variants = ["hda"]
+
+[[entry]]
+canonical = "heladería"
+variants = ["heladeria"]
+
+[[entry]]
+canonical = "hipódromo"
+variants = ["hipodromo", "hipod"]
+
+[[entry]]
+canonical = "horno"
+
+[[entry]]
+canonical = "hospital"
+variants = ["hosp"]
+
+[[entry]]
+canonical = "hostal"
+
+[[entry]]
+canonical = "hotel"
+
+[[entry]]
+canonical = "iglesia"
+variants = ["igl", "igla"]
+
+[[entry]]
+canonical = "iglesias"
+variants = ["iglas"]
+
+[[entry]]
+canonical = "inmobiliaria"
+
+[[entry]]
+canonical = "instituto"
+variants = ["inst"]
+
+[[entry]]
+canonical = "jardín"
+variants = ["jdin", "jard", "jardin"]
+
+[[entry]]
+canonical = "jardín de infancia"
+variants = ["jardin de infancia"]
+
+[[entry]]
+canonical = "jardínes"
+variants = ["jdins", "jards", "jardines"]
+
+[[entry]]
+canonical = "joyería"
+variants = ["joyeria"]
+
+[[entry]]
+canonical = "juguetería"
+variants = ["jugueteria"]
+
+[[entry]]
+canonical = "juzgado"
+
+[[entry]]
+canonical = "kiosko"
+
+[[entry]]
+canonical = "kiosko de prensa"
+
+[[entry]]
+canonical = "lavandería"
+variants = ["lavanderia"]
+
+[[entry]]
+canonical = "librería"
+variants = ["libreria"]
+
+[[entry]]
+canonical = "licorería"
+variants = ["licoreria"]
+
+[[entry]]
+canonical = "mansión"
+variants = ["mans", "mansion"]
+
+[[entry]]
+canonical = "mansiónes"
+variants = ["manses", "mansiones"]
+
+[[entry]]
+canonical = "mercado"
+variants = ["merc"]
+
+[[entry]]
+canonical = "mercado público"
+variants = ["mercado publico", "merc público", "merc publico"]
+
+[[entry]]
+canonical = "minigolf"
+
+[[entry]]
+canonical = "mirador"
+variants = ["mrdor"]
+
+[[entry]]
+canonical = "monasterio"
+variants = ["mtrio"]
+
+[[entry]]
+canonical = "monumento"
+
+[[entry]]
+canonical = "motel"
+
+[[entry]]
+canonical = "muebles"
+
+[[entry]]
+canonical = "muelle"
+variants = ["meull"]
+
+[[entry]]
+canonical = "museo"
+
+[[entry]]
+canonical = "óptica"
+variants = ["optica"]
+
+[[entry]]
+canonical = "pabellón"
+variants = ["pabellon"]
+
+[[entry]]
+canonical = "palacio"
+variants = ["palac"]
+
+[[entry]]
+canonical = "palacios"
+variants = ["palacs"]
+
+[[entry]]
+canonical = "panadería"
+variants = ["panaderia"]
+
+[[entry]]
+canonical = "papelería"
+variants = ["papeleria"]
+
+[[entry]]
+canonical = "parafarmacia"
+
+[[entry]]
+canonical = "parque"
+variants = ["pque", "parq", "pq", "pqe"]
+
+[[entry]]
+canonical = "parque acuático"
+variants = ["parque acuatico"]
+
+[[entry]]
+canonical = "parque de bomberos"
+
+[[entry]]
+canonical = "parque infantil"
+
+[[entry]]
+canonical = "parque municipal"
+
+[[entry]]
+canonical = "parque temático"
+variants = ["parque tematico"]
+
+[[entry]]
+canonical = "parvulario"
+
+[[entry]]
+canonical = "pastelería"
+variants = ["pasteleria"]
+
+[[entry]]
+canonical = "pescadería"
+variants = ["pescaderia"]
+
+[[entry]]
+canonical = "peluquería"
+variants = ["peluqueria"]
+
+[[entry]]
+canonical = "pequeño supermercado"
+variants = ["pequeno supermercado"]
+
+[[entry]]
+canonical = "pilar"
+
+[[entry]]
+canonical = "piscina"
+
+[[entry]]
+canonical = "playa"
+
+[[entry]]
+canonical = "policía"
+variants = ["policia"]
+
+[[entry]]
+canonical = "polideportivo"
+
+[[entry]]
+canonical = "preescolar"
+
+[[entry]]
+canonical = "preescolar comunitario"
+
+[[entry]]
+canonical = "prisión"
+variants = ["prision"]
+
+[[entry]]
+canonical = "pub"
+
+[[entry]]
+canonical = "puebla"
+variants = ["pbla"]
+
+[[entry]]
+canonical = "pueblo"
+variants = ["pblo"]
+
+[[entry]]
+canonical = "puente"
+variants = ["pnte"]
+
+[[entry]]
+canonical = "puerta"
+variants = ["pta"]
+ambiguous_with = [{ category = "personal_titles", canonical = "presidenta" }]
+
+[[entry]]
+canonical = "puerto"
+variants = ["pto"]
+
+[[entry]]
+canonical = "puerto deportivo"
+variants = ["pto deportivo"]
+
+[[entry]]
+canonical = "punto de reciclaje"
+
+[[entry]]
+canonical = "rancho"
+variants = ["rch", "rcho"]
+
+[[entry]]
+canonical = "refugio"
+
+[[entry]]
+canonical = "repuestos automotrices"
+
+[[entry]]
+canonical = "rescate de montaña"
+variants = ["rescate de montana"]
+
+[[entry]]
+canonical = "residencia de estudiantes"
+
+[[entry]]
+canonical = "residencia de jubilados"
+
+[[entry]]
+canonical = "residencia de la tercera edad"
+
+[[entry]]
+canonical = "residencial"
+variants = ["resid", "res"]
+
+[[entry]]
+canonical = "restaurante"
+
+[[entry]]
+canonical = "ruinas"
+
+[[entry]]
+canonical = "salón de acto"
+variants = ["salon de acto"]
+
+[[entry]]
+canonical = "salón de belleza"
+variants = ["salon de belleza"]
+
+[[entry]]
+canonical = "salón municipal"
+variants = ["salon municipal"]
+
+[[entry]]
+canonical = "sanatorio"
+variants = ["sanat"]
+
+[[entry]]
+canonical = "santuario"
+variants = ["santu"]
+
+[[entry]]
+canonical = "sauna"
+
+[[entry]]
+canonical = "sociedad"
+variants = ["soc"]
+
+[[entry]]
+canonical = "supermercado"
+
+[[entry]]
+canonical = "taberna"
+
+[[entry]]
+canonical = "taller"
+
+[[entry]]
+canonical = "taller mecánico"
+variants = ["taller mecanico"]
+
+[[entry]]
+canonical = "talleres"
+
+[[entry]]
+canonical = "teatro"
+
+[[entry]]
+canonical = "templo"
+
+[[entry]]
+canonical = "terminal de ferry"
+
+[[entry]]
+canonical = "tienda"
+
+[[entry]]
+canonical = "tintorería"
+variants = ["tintoreria"]
+
+[[entry]]
+canonical = "torre"
+
+[[entry]]
+canonical = "transito"
+variants = ["trans"]
+ambiguous_with = [{ category = "street_types", canonical = "tránsito" }]
+
+[[entry]]
+canonical = "universidad"
+variants = ["univ", "uni", "univers"]
+
+[[entry]]
+canonical = "villa"
+variants = ["vla"]
+
+[[entry]]
+canonical = "villas"
+variants = ["vlas"]
+
+[[entry]]
+canonical = "videotienda"
+
+[[entry]]
+canonical = "vivero"
+
+[[entry]]
+canonical = "viñedo"
+variants = ["vinedo"]
+
+[[entry]]
+canonical = "viviendas"
+variants = ["vvdas"]
+
+[[entry]]
+canonical = "zapatería"
+variants = ["zapateria"]
+
+[[entry]]
+canonical = "zona comercial"
+
+[[entry]]
+canonical = "zona industrial"
+
+[[entry]]
+canonical = "zona militar"
+
+[[entry]]
+canonical = "zoológico"
+variants = ["zoologico"]

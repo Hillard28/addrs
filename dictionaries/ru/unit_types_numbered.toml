@@ -1,0 +1,56 @@
+[meta]
+language = "ru"
+category = "unit_types_numbered"
+sources = ["libpostal"]
+license = "MIT"
+upstream_commit = "25099c506612b34b23b1bfe286ca6321fcf06f35"
+upstream_files = [
+  "resources/dictionaries/ru/unit_types_numbered.txt",
+  "resources/dictionaries/ru/ambiguous_expansions.txt",
+]
+
+[[entry]]
+canonical = "квартира"
+variants = ["кв"]
+ambiguous_with = [{ category = "qualifiers", canonical = "квартал" }]
+
+[[entry]]
+canonical = "kvartira"
+variants = ["kv"]
+ambiguous_with = [{ category = "qualifiers", canonical = "kvartal" }]
+
+[[entry]]
+canonical = "кабинет"
+variants = ["каб", "к-т", "к"]
+also_literal = ["к"]
+ambiguous_with = [{ category = "building_types", canonical = "корпус" }]
+
+[[entry]]
+canonical = "kabinet"
+variants = ["kab", "k-t", "k"]
+also_literal = ["k"]
+ambiguous_with = [{ category = "building_types", canonical = "korpus" }]
+
+[[entry]]
+canonical = "литера"
+variants = ["лит"]
+
+[[entry]]
+canonical = "litera"
+variants = ["lit"]
+
+[[entry]]
+canonical = "офис"
+variants = ["оф"]
+
+[[entry]]
+canonical = "ofis"
+variants = ["of"]
+
+[[entry]]
+canonical = "помещение"
+variants = ["пом"]
+
+[[entry]]
+canonical = "pomeshhenie"
+variants = ["pom"]

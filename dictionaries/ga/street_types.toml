@@ -1,0 +1,340 @@
+[meta]
+language = "ga"
+category = "street_types"
+sources = ["libpostal"]
+license = "MIT"
+upstream_commit = "25099c506612b34b23b1bfe286ca6321fcf06f35"
+upstream_files = ["resources/dictionaries/ga/street_types.txt"]
+
+[[entry]]
+canonical = "áirse"
+variants = ["airse"]
+
+[[entry]]
+canonical = "ard"
+
+[[entry]]
+canonical = "arda"
+
+[[entry]]
+canonical = "ardán"
+variants = ["ardan"]
+
+[[entry]]
+canonical = "ascaill"
+
+[[entry]]
+canonical = "barra"
+
+[[entry]]
+canonical = "bealach"
+
+[[entry]]
+canonical = "bogha"
+
+[[entry]]
+canonical = "bruach"
+
+[[entry]]
+canonical = "brí"
+variants = ["bri"]
+
+[[entry]]
+canonical = "bóithrín"
+variants = ["boithrin"]
+
+[[entry]]
+canonical = "bóthar"
+variants = ["bothar"]
+
+[[entry]]
+canonical = "búlbhard"
+variants = ["bulbhard"]
+
+[[entry]]
+canonical = "calafort"
+
+[[entry]]
+canonical = "caolbhealach"
+
+[[entry]]
+canonical = "ceapach"
+
+[[entry]]
+canonical = "cearnóg"
+variants = ["cearnog"]
+
+[[entry]]
+canonical = "ceathrú"
+variants = ["ceathru"]
+
+[[entry]]
+canonical = "cluain"
+
+[[entry]]
+canonical = "clós"
+variants = ["clos"]
+
+[[entry]]
+canonical = "cnoc"
+
+[[entry]]
+canonical = "cnocán"
+variants = ["cnocan"]
+
+[[entry]]
+canonical = "coill"
+
+[[entry]]
+canonical = "coillte"
+
+[[entry]]
+canonical = "colúnra"
+variants = ["colunra"]
+
+[[entry]]
+canonical = "corrán"
+variants = ["corran"]
+
+[[entry]]
+canonical = "cosán"
+variants = ["cosan"]
+
+[[entry]]
+canonical = "croit"
+
+[[entry]]
+canonical = "crosaire"
+
+[[entry]]
+canonical = "cumairín"
+variants = ["cumairin"]
+
+[[entry]]
+canonical = "céide"
+variants = ["ceide"]
+
+[[entry]]
+canonical = "céimeanna"
+variants = ["ceimeanna"]
+
+[[entry]]
+canonical = "cé"
+variants = ["ce"]
+
+[[entry]]
+canonical = "cúirt"
+variants = ["cuirt"]
+
+[[entry]]
+canonical = "diamont"
+
+[[entry]]
+canonical = "diméin"
+variants = ["dimein"]
+
+[[entry]]
+canonical = "droichead"
+
+[[entry]]
+canonical = "duga"
+
+[[entry]]
+canonical = "dugaí"
+variants = ["dugai"]
+
+[[entry]]
+canonical = "dumhcha"
+
+[[entry]]
+canonical = "eachlann"
+
+[[entry]]
+canonical = "earann"
+
+[[entry]]
+canonical = "eastát"
+variants = ["eastat"]
+
+[[entry]]
+canonical = "faiche"
+
+[[entry]]
+canonical = "feirm"
+
+[[entry]]
+canonical = "fothair"
+
+[[entry]]
+canonical = "fraoch"
+
+[[entry]]
+canonical = "gabhal"
+
+[[entry]]
+canonical = "gairdíní"
+variants = ["gairdini"]
+
+[[entry]]
+canonical = "garda"
+
+[[entry]]
+canonical = "geata"
+
+[[entry]]
+canonical = "gleann"
+
+[[entry]]
+canonical = "gleanntán"
+variants = ["gleanntan"]
+
+[[entry]]
+canonical = "gleannán"
+variants = ["gleannan"]
+
+[[entry]]
+canonical = "gléib"
+variants = ["gleib"]
+
+[[entry]]
+canonical = "goirtín"
+variants = ["goirtin"]
+
+[[entry]]
+canonical = "gort"
+
+[[entry]]
+canonical = "gráig"
+variants = ["graig"]
+
+[[entry]]
+canonical = "gráinseach"
+variants = ["grainseach"]
+
+[[entry]]
+canonical = "iothlainn"
+
+[[entry]]
+canonical = "lána"
+variants = ["lana"]
+
+[[entry]]
+canonical = "mairdíog"
+variants = ["mairdiog"]
+
+[[entry]]
+canonical = "margadh"
+
+[[entry]]
+canonical = "marglann"
+
+[[entry]]
+canonical = "meal"
+
+[[entry]]
+canonical = "mulláin"
+variants = ["mullain"]
+
+[[entry]]
+canonical = "móinteán"
+variants = ["mointean"]
+
+[[entry]]
+canonical = "móinéar"
+variants = ["moinear"]
+
+[[entry]]
+canonical = "oileán"
+variants = ["oilean"]
+
+[[entry]]
+canonical = "óstaí"
+variants = ["ostai"]
+
+[[entry]]
+canonical = "paráid"
+variants = ["paraid"]
+
+[[entry]]
+canonical = "pasáiste"
+variants = ["pasaiste"]
+
+[[entry]]
+canonical = "plás"
+variants = ["plas"]
+
+[[entry]]
+canonical = "plásóg"
+variants = ["plasog"]
+
+[[entry]]
+canonical = "promanáid"
+variants = ["promanaid"]
+
+[[entry]]
+canonical = "páirc"
+variants = ["pairc"]
+
+[[entry]]
+canonical = "póna"
+variants = ["pona"]
+
+[[entry]]
+canonical = "radharc"
+
+[[entry]]
+canonical = "rae"
+
+[[entry]]
+canonical = "raon"
+
+[[entry]]
+canonical = "roschoill"
+
+[[entry]]
+canonical = "rosán"
+variants = ["rosan"]
+
+[[entry]]
+canonical = "scabhat"
+
+[[entry]]
+canonical = "scair"
+
+[[entry]]
+canonical = "scaireanna"
+
+[[entry]]
+canonical = "seamlas"
+
+[[entry]]
+canonical = "sráidbhaile"
+variants = ["sraidbhaile"]
+
+[[entry]]
+canonical = "sráid"
+variants = ["sraid"]
+
+[[entry]]
+canonical = "stuara"
+
+[[entry]]
+canonical = "síneadh"
+variants = ["sineadh"]
+
+[[entry]]
+canonical = "taobh"
+
+[[entry]]
+canonical = "trian"
+
+[[entry]]
+canonical = "trá"
+variants = ["tra"]
+
+[[entry]]
+canonical = "ubhchruth"
+
+[[entry]]
+canonical = "úllord"
+variants = ["ullord"]

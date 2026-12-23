@@ -1,0 +1,53 @@
+[meta]
+language = "nb"
+category = "concatenated_suffixes_separable"
+sources = ["libpostal"]
+license = "MIT"
+upstream_commit = "25099c506612b34b23b1bfe286ca6321fcf06f35"
+upstream_files = [
+  "resources/dictionaries/nb/concatenated_suffixes_separable.txt",
+]
+
+[[entry]]
+canonical = "allè"
+variants = ["alle"]
+
+[[entry]]
+canonical = "allèen"
+variants = ["alleen"]
+
+[[entry]]
+canonical = "veg"
+variants = ["v."]
+ambiguous_with = [
+  { category = "concatenated_suffixes_separable", canonical = "vegen" },
+  { category = "concatenated_suffixes_separable", canonical = "vei" },
+  { category = "concatenated_suffixes_separable", canonical = "veien" },
+]
+
+[[entry]]
+canonical = "vegen"
+variants = ["v.", "vn."]
+ambiguous_with = [
+  { category = "concatenated_suffixes_separable", canonical = "veg" },
+  { category = "concatenated_suffixes_separable", canonical = "vei" },
+  { category = "concatenated_suffixes_separable", canonical = "veien" },
+]
+
+[[entry]]
+canonical = "vei"
+variants = ["v."]
+ambiguous_with = [
+  { category = "concatenated_suffixes_separable", canonical = "veg" },
+  { category = "concatenated_suffixes_separable", canonical = "vegen" },
+  { category = "concatenated_suffixes_separable", canonical = "veien" },
+]
+
+[[entry]]
+canonical = "veien"
+variants = ["v.", "vn."]
+ambiguous_with = [
+  { category = "concatenated_suffixes_separable", canonical = "veg" },
+  { category = "concatenated_suffixes_separable", canonical = "vegen" },
+  { category = "concatenated_suffixes_separable", canonical = "vei" },
+]

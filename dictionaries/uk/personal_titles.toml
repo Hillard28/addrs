@@ -1,0 +1,34 @@
+[meta]
+language = "uk"
+category = "personal_titles"
+sources = ["libpostal"]
+license = "MIT"
+upstream_commit = "25099c506612b34b23b1bfe286ca6321fcf06f35"
+upstream_files = ["resources/dictionaries/uk/personal_titles.txt"]
+
+[[entry]]
+canonical = "академіка"
+
+[[entry]]
+canonical = "генерала"
+
+[[entry]]
+canonical = "маршала"
+
+[[entry]]
+canonical = "гетьмана"
+
+[[entry]]
+canonical = "архітектора"
+
+[[entry]]
+canonical = "братів"
+
+[[entry]]
+canonical = "сержанта"
+
+[[entry]]
+canonical = "лейтенанта"
+
+[[entry]]
+canonical = "професора"

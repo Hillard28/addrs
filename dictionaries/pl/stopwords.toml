@@ -1,0 +1,27 @@
+[meta]
+language = "pl"
+category = "stopwords"
+sources = ["libpostal"]
+license = "MIT"
+upstream_commit = "25099c506612b34b23b1bfe286ca6321fcf06f35"
+upstream_files = [
+  "resources/dictionaries/pl/stopwords.txt",
+  "resources/dictionaries/pl/ambiguous_expansions.txt",
+]
+
+[[entry]]
+canonical = "i"
+variants = ["&"]
+also_literal = ["&"]
+ambiguous_with = [{ category = "cross_streets", canonical = "&" }]
+
+[[entry]]
+canonical = "na"
+
+[[entry]]
+canonical = "w"
+also_literal = ["w"]
+ambiguous_with = [
+  { category = "directionals", canonical = "wschód" },
+  { category = "personal_titles", canonical = "wielebny" },
+]

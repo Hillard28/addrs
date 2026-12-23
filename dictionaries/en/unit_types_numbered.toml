@@ -1,0 +1,318 @@
+[meta]
+language = "en"
+category = "unit_types_numbered"
+sources = ["libpostal"]
+license = "MIT"
+upstream_commit = "25099c506612b34b23b1bfe286ca6321fcf06f35"
+upstream_files = [
+  "resources/dictionaries/en/unit_types_numbered.txt",
+  "resources/dictionaries/en/ambiguous_expansions.txt",
+]
+
+[[entry]]
+canonical = "allotment"
+
+[[entry]]
+canonical = "antenna"
+variants = ["ant"]
+also_literal = ["ant"]
+
+[[entry]]
+canonical = "apartment"
+variants = ["apt", "ap", "aprt", "aptmnt"]
+also_literal = ["apt"]
+ambiguous_with = [{ category = "place_names", canonical = "airport" }]
+
+[[entry]]
+canonical = "barbecue"
+variants = ["bbq", "barbeque"]
+
+[[entry]]
+canonical = "berth"
+variants = ["brth"]
+
+[[entry]]
+canonical = "boatshed"
+variants = ["btsd"]
+
+[[entry]]
+canonical = "building"
+variants = ["bdg", "bldg", "blg"]
+
+[[entry]]
+canonical = "block"
+variants = ["blk", "bl", "blck"]
+ambiguous_with = [
+  { category = "street_names", canonical = "bowl" },
+  { category = "street_types", canonical = "boulevard" },
+  { category = "street_types", canonical = "bowl" },
+]
+
+[[entry]]
+canonical = "bungalow"
+variants = ["bnglw", "bongalow", "bunglow", "bungalo", "bngw"]
+
+[[entry]]
+canonical = "cage"
+
+[[entry]]
+canonical = "caravan"
+variants = ["cvan"]
+
+[[entry]]
+canonical = "carpark"
+variants = ["carp"]
+also_literal = ["carp"]
+ambiguous_with = [{ category = "place_names", canonical = "car park" }]
+
+[[entry]]
+canonical = "carspace"
+variants = ["cars"]
+
+[[entry]]
+canonical = "club"
+
+[[entry]]
+canonical = "coolroom"
+
+[[entry]]
+canonical = "cottage"
+variants = ["cott", "cottg"]
+
+[[entry]]
+canonical = "door"
+
+[[entry]]
+canonical = "duplex"
+variants = ["dup", "dupl"]
+also_literal = ["dup"]
+
+[[entry]]
+canonical = "extension"
+variants = ["ext", "extn"]
+
+[[entry]]
+canonical = "factory"
+variants = ["fcty", "fty", "fy"]
+ambiguous_with = [
+  { category = "street_names", canonical = "fairway" },
+  { category = "street_names", canonical = "ferry" },
+  { category = "street_types", canonical = "fairway" },
+  { category = "street_types", canonical = "ferry" },
+]
+
+[[entry]]
+canonical = "farm"
+variants = ["frm"]
+
+[[entry]]
+canonical = "flat"
+variants = ["flt"]
+
+[[entry]]
+canonical = "garage"
+variants = ["grge"]
+
+[[entry]]
+canonical = "hall"
+
+[[entry]]
+canonical = "hangar"
+variants = ["hngr"]
+ambiguous_with = [
+  { category = "street_names", canonical = "hanger" },
+  { category = "street_types", canonical = "hanger" },
+]
+
+[[entry]]
+canonical = "house"
+variants = ["hse", "hous", "hs", "ho"]
+ambiguous_with = [{ category = "place_names", canonical = "high school" }]
+
+[[entry]]
+canonical = "kiosk"
+variants = ["ksk"]
+
+[[entry]]
+canonical = "lease"
+variants = ["lse"]
+
+[[entry]]
+canonical = "lobby"
+variants = ["lby", "lbby"]
+
+[[entry]]
+canonical = "location"
+variants = ["loc", "locn", "loctn"]
+
+[[entry]]
+canonical = "lot"
+
+[[entry]]
+canonical = "maisonette"
+variants = ["msnt"]
+
+[[entry]]
+canonical = "marine berth"
+variants = ["mb", "mbth"]
+also_literal = ["mb"]
+ambiguous_with = [{ category = "toponyms", canonical = "manitoba" }]
+
+[[entry]]
+canonical = "office"
+variants = ["ofc", "off", "o", "offc"]
+also_literal = ["o"]
+
+[[entry]]
+canonical = "parcel"
+
+[[entry]]
+canonical = "penthouse"
+variants = ["pths", "ph", "pent house"]
+
+[[entry]]
+canonical = "pier"
+
+[[entry]]
+canonical = "portion"
+variants = ["por"]
+
+[[entry]]
+canonical = "rear"
+
+[[entry]]
+canonical = "reserve"
+variants = ["rsve", "rsrv", "rsv", "resv"]
+ambiguous_with = [{ category = "place_names", canonical = "reservation" }]
+
+[[entry]]
+canonical = "room"
+variants = ["rm"]
+
+[[entry]]
+canonical = "section"
+variants = ["sec"]
+also_literal = ["sec"]
+ambiguous_with = [{ category = "personal_titles", canonical = "secretary" }]
+
+[[entry]]
+canonical = "shed"
+variants = ["shd"]
+
+[[entry]]
+canonical = "shop"
+variants = ["shp"]
+
+[[entry]]
+canonical = "showroom"
+variants = ["shrm"]
+
+[[entry]]
+canonical = "sign"
+
+[[entry]]
+canonical = "site"
+
+[[entry]]
+canonical = "slip"
+
+[[entry]]
+canonical = "space"
+variants = ["spc"]
+
+[[entry]]
+canonical = "stall"
+variants = ["stl", "stll", "sl"]
+
+[[entry]]
+canonical = "station"
+
+[[entry]]
+canonical = "stop"
+
+[[entry]]
+canonical = "store"
+variants = ["stor"]
+
+[[entry]]
+canonical = "strata unit"
+variants = ["su", "str"]
+ambiguous_with = [{ category = "street_types", canonical = "street" }]
+
+[[entry]]
+canonical = "studio"
+variants = ["stu"]
+
+[[entry]]
+canonical = "substation"
+variants = ["subs"]
+
+[[entry]]
+canonical = "suite"
+variants = ["ste", "se"]
+also_literal = ["se"]
+ambiguous_with = [
+  { category = "company_types", canonical = "european company" },
+  { category = "directionals", canonical = "southeast" },
+  { category = "personal_titles", canonical = "sainte" },
+  { category = "street_names", canonical = "sainte" },
+]
+
+[[entry]]
+canonical = "tenancy"
+variants = ["tncy"]
+
+[[entry]]
+canonical = "tower"
+variants = ["twr"]
+
+[[entry]]
+canonical = "townhouse"
+variants = ["tnhs", "twnhs", "tnhse", "twnhse"]
+
+[[entry]]
+canonical = "trailer"
+variants = ["trlr"]
+
+[[entry]]
+canonical = "trailer park lot"
+variants = ["trlr park lot", "trlr pk lot"]
+
+[[entry]]
+canonical = "unit"
+variants = ["un", "unt", "u"]
+also_literal = ["un", "u"]
+ambiguous_with = [
+  { category = "street_names", canonical = "union" },
+  { category = "street_types", canonical = "union" },
+]
+
+[[entry]]
+canonical = "van"
+
+[[entry]]
+canonical = "vault"
+variants = ["vlt"]
+
+[[entry]]
+canonical = "villa"
+variants = ["vlla", "vl"]
+ambiguous_with = [
+  { category = "qualifiers", canonical = "village" },
+  { category = "street_names", canonical = "vale" },
+  { category = "street_types", canonical = "vale" },
+  { category = "synonyms", canonical = "ville" },
+]
+
+[[entry]]
+canonical = "ward"
+variants = ["wrd", "wd"]
+ambiguous_with = [{ category = "synonyms", canonical = "wood" }]
+
+[[entry]]
+canonical = "warehouse"
+variants = ["we", "whs", "wrhs"]
+
+[[entry]]
+canonical = "workshop"
+variants = ["wshp", "wkshp", "wksp"]

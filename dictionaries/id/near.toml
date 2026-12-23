@@ -1,0 +1,19 @@
+[meta]
+language = "id"
+category = "near"
+sources = ["libpostal"]
+license = "MIT"
+upstream_commit = "25099c506612b34b23b1bfe286ca6321fcf06f35"
+upstream_files = ["resources/dictionaries/id/near.txt"]
+
+[[entry]]
+canonical = "sekitar"
+variants = ["sktr"]
+
+[[entry]]
+canonical = "dalam"
+variants = ["dalem", "dlm", "dlam"]
+
+[[entry]]
+canonical = "dekat"
+variants = ["dkt", "dkat"]

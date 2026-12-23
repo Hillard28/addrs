@@ -1,0 +1,12 @@
+[meta]
+language = "pt"
+category = "staircases"
+sources = ["libpostal"]
+license = "MIT"
+upstream_commit = "25099c506612b34b23b1bfe286ca6321fcf06f35"
+upstream_files = ["resources/dictionaries/pt/staircases.txt"]
+
+[[entry]]
+canonical = "escadaria"
+variants = ["esc", "esca"]
+ambiguous_with = [{ category = "place_names", canonical = "escadas" }]

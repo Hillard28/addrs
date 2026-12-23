@@ -1,0 +1,72 @@
+[meta]
+language = "eu"
+category = "street_types"
+sources = ["libpostal"]
+license = "MIT"
+upstream_commit = "25099c506612b34b23b1bfe286ca6321fcf06f35"
+upstream_files = [
+  "resources/dictionaries/eu/street_types.txt",
+  "resources/dictionaries/eu/ambiguous_expansions.txt",
+]
+
+[[entry]]
+canonical = "autobidea"
+
+[[entry]]
+canonical = "autopista"
+
+[[entry]]
+canonical = "bide"
+
+[[entry]]
+canonical = "bidea"
+
+[[entry]]
+canonical = "bidexka"
+
+[[entry]]
+canonical = "enparantza"
+
+[[entry]]
+canonical = "errepidea"
+variants = ["err"]
+
+[[entry]]
+canonical = "etorbidea"
+variants = ["etorb"]
+
+[[entry]]
+canonical = "hiribidea"
+
+[[entry]]
+canonical = "ibilbidea"
+
+[[entry]]
+canonical = "kalea"
+variants = ["k"]
+also_literal = ["k"]
+
+[[entry]]
+canonical = "kale"
+
+[[entry]]
+canonical = "karrika"
+
+[[entry]]
+canonical = "korridorea"
+
+[[entry]]
+canonical = "pasealekua"
+variants = ["pas"]
+
+[[entry]]
+canonical = "plaza"
+variants = ["pl"]
+
+[[entry]]
+canonical = "zeharbidea"
+variants = ["zehb"]
+
+[[entry]]
+canonical = "zumardia"
+variants = ["zum"]

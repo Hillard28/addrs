@@ -1,0 +1,768 @@
+[meta]
+language = "fr"
+category = "street_types"
+sources = ["libpostal"]
+license = "MIT"
+upstream_commit = "25099c506612b34b23b1bfe286ca6321fcf06f35"
+upstream_files = [
+  "resources/dictionaries/fr/street_types.txt",
+  "resources/dictionaries/fr/ambiguous_expansions.txt",
+]
+
+[[entry]]
+canonical = "allée"
+variants = ["allee", "all"]
+
+[[entry]]
+canonical = "allées"
+variants = ["alls", "allees"]
+
+[[entry]]
+canonical = "ancien chemin"
+variants = ["ach", "a ch"]
+
+[[entry]]
+canonical = "ancienne route"
+variants = ["art"]
+
+[[entry]]
+canonical = "anciennes routes"
+variants = ["arts"]
+
+[[entry]]
+canonical = "anse"
+
+[[entry]]
+canonical = "arcade"
+variants = ["arc"]
+
+[[entry]]
+canonical = "autoroute"
+variants = ["aut"]
+
+[[entry]]
+canonical = "avenue"
+variants = ["av", "ave", "aven", "avenu", "avn", "avnu", "avnue"]
+
+[[entry]]
+canonical = "avenues"
+variants = ["avs", "aves", "avens", "avenus", "avns", "avnus", "avnues"]
+
+[[entry]]
+canonical = "barriêre"
+variants = ["barriere", "bre"]
+
+[[entry]]
+canonical = "barriêres"
+variants = ["barrieres", "bres"]
+
+[[entry]]
+canonical = "bas chemin"
+variants = ["bch", "b ch"]
+
+[[entry]]
+canonical = "berge"
+variants = ["ber"]
+
+[[entry]]
+canonical = "berges"
+variants = ["bers"]
+
+[[entry]]
+canonical = "bois"
+
+[[entry]]
+canonical = "boucle"
+variants = ["bcle"]
+
+[[entry]]
+canonical = "boulevard"
+variants = [
+  "bd",
+  "bde",
+  "blv",
+  "blvd",
+  "blvde",
+  "blvrd",
+  "boulavard",
+  "boul",
+  "boulv",
+  "bvd",
+  "boulevarde",
+  "bld",
+]
+
+[[entry]]
+canonical = "butte"
+variants = ["but"]
+
+[[entry]]
+canonical = "côte"
+variants = ["cote"]
+
+[[entry]]
+canonical = "côteau"
+variants = ["coteau"]
+
+[[entry]]
+canonical = "cale"
+
+[[entry]]
+canonical = "camp"
+
+[[entry]]
+canonical = "campagne"
+variants = ["cgne"]
+
+[[entry]]
+canonical = "carreau"
+variants = ["cau", "carru"]
+
+[[entry]]
+canonical = "carrefour"
+variants = ["carf", "carref"]
+
+[[entry]]
+canonical = "carrière"
+variants = ["carriere", "care"]
+
+[[entry]]
+canonical = "carrières"
+variants = ["carrieres", "cares"]
+
+[[entry]]
+canonical = "carré"
+variants = ["carre", "carr", "car"]
+
+[[entry]]
+canonical = "cavée"
+variants = ["cavee", "cav"]
+
+[[entry]]
+canonical = "cercle"
+variants = ["cercl"]
+
+[[entry]]
+canonical = "chalet"
+variants = ["chl"]
+
+[[entry]]
+canonical = "champ"
+
+[[entry]]
+canonical = "chaussée"
+variants = ["chaussee", "chs", "chee"]
+
+[[entry]]
+canonical = "chaussées"
+variants = ["chaussees", "chss", "chees"]
+
+[[entry]]
+canonical = "chemin"
+variants = ["ch", "che"]
+
+[[entry]]
+canonical = "chemin vicinal"
+variants = ["chv", "chev", "ch v", "che v"]
+
+[[entry]]
+canonical = "cheminement"
+variants = ["chem"]
+
+[[entry]]
+canonical = "chemins"
+variants = ["ches"]
+
+[[entry]]
+canonical = "chemins vicinaux"
+variants = ["chsv", "chs v"]
+
+[[entry]]
+canonical = "château"
+variants = ["chateau", "cht"]
+
+[[entry]]
+canonical = "cloître"
+variants = ["cloitre", "cloi"]
+
+[[entry]]
+canonical = "clos"
+
+[[entry]]
+canonical = "col"
+ambiguous_with = [{ category = "personal_titles", canonical = "colonel" }]
+
+[[entry]]
+canonical = "contour"
+variants = ["ctr"]
+
+[[entry]]
+canonical = "corniche"
+variants = ["cor"]
+
+[[entry]]
+canonical = "corniches"
+variants = ["cors"]
+
+[[entry]]
+canonical = "cour"
+
+[[entry]]
+canonical = "cours"
+variants = ["crs"]
+
+[[entry]]
+canonical = "degré"
+variants = ["degre", "deg"]
+
+[[entry]]
+canonical = "degrés"
+variants = ["degres", "degs"]
+
+[[entry]]
+canonical = "descente"
+variants = ["dsg"]
+
+[[entry]]
+canonical = "descentes"
+variants = ["dsgs"]
+
+[[entry]]
+canonical = "digue"
+variants = ["dig"]
+
+[[entry]]
+canonical = "digues"
+variants = ["digs"]
+
+[[entry]]
+canonical = "échangeur"
+variants = ["éch"]
+
+[[entry]]
+canonical = "écluse"
+variants = ["ecluse", "ecl", "écl"]
+
+[[entry]]
+canonical = "écluses"
+variants = ["ecluses", "ecls", "écls"]
+
+[[entry]]
+canonical = "enclave"
+variants = ["env"]
+
+[[entry]]
+canonical = "enclos"
+variants = ["enc"]
+
+[[entry]]
+canonical = "espace"
+variants = ["espa"]
+
+[[entry]]
+canonical = "esplanade"
+variants = ["esp"]
+
+[[entry]]
+canonical = "esplanades"
+variants = ["esps"]
+
+[[entry]]
+canonical = "fosse"
+variants = ["fos"]
+ambiguous_with = [{ category = "street_types", canonical = "fosses" }]
+
+[[entry]]
+canonical = "fosses"
+variants = ["fos", "foss"]
+ambiguous_with = [{ category = "street_types", canonical = "fosse" }]
+
+[[entry]]
+canonical = "foyer"
+variants = ["foyr"]
+
+[[entry]]
+canonical = "galerie"
+variants = ["gal"]
+ambiguous_with = [{ category = "personal_titles", canonical = "général" }]
+
+[[entry]]
+canonical = "galeries"
+variants = ["gals"]
+
+[[entry]]
+canonical = "garenne"
+variants = ["garn"]
+
+[[entry]]
+canonical = "grand boulevard"
+variants = [
+  "gbd",
+  "grbd",
+  "grdbd",
+  "gdbd",
+  "g bd",
+  "gr bd",
+  "grd bd",
+  "gd bd",
+  "g blvd",
+  "gr blvd",
+  "grd blvd",
+  "gd blvd",
+  "g bde",
+  "gr bde",
+  "grd bde",
+  "gd bde",
+  "g blvrd",
+  "gr blvrd",
+  "grd blvrd",
+  "gd blvrd",
+  "g boul",
+  "gr boul",
+  "grd boul",
+  "gd boul",
+  "g bvd",
+  "gr bvd",
+  "grd bvd",
+  "gd bvd",
+  "g bld",
+  "gr bld",
+  "grd bld",
+  "gd bld",
+]
+
+[[entry]]
+canonical = "grand chemin"
+variants = [
+  "gch",
+  "grch",
+  "gdch",
+  "grdch",
+  "g ch",
+  "gr ch",
+  "grd ch",
+  "gd ch",
+  "g chemin",
+  "gr chemin",
+  "grd chemin",
+  "gd chemin",
+]
+
+[[entry]]
+canonical = "grand ensemble"
+variants = [
+  "gden",
+  "gd en",
+  "g en",
+  "gr en",
+  "gdens",
+  "gd ens",
+  "g ens",
+  "gr ens",
+]
+
+[[entry]]
+canonical = "grand rue"
+variants = [
+  "grand'rue",
+  "grandrue",
+  "gr",
+  "grdr",
+  "gdr",
+  "g r",
+  "gr r",
+  "grd r",
+  "gd r",
+  "g rue",
+  "gr rue",
+  "grd rue",
+  "gd rue",
+]
+ambiguous_with = [{ category = "synonyms", canonical = "grand" }]
+
+[[entry]]
+canonical = "grand rues"
+variants = [
+  "grs",
+  "g rs",
+  "gr rs",
+  "grd rs",
+  "gd rs",
+  "g rues",
+  "gr rues",
+  "grd rues",
+  "gd rues",
+]
+
+[[entry]]
+canonical = "grands ensembles"
+variants = ["gdsen", "gds ens", "gs ens", "grs ens", "grds ens", "gdsens"]
+
+[[entry]]
+canonical = "grille"
+variants = ["gri"]
+
+[[entry]]
+canonical = "grimpette"
+variants = ["grim"]
+
+[[entry]]
+canonical = "hameau"
+variants = ["ham"]
+
+[[entry]]
+canonical = "haut chemin"
+variants = ["hch", "h ch"]
+
+[[entry]]
+canonical = "hauts chemins"
+variants = ["hchs", "h chs", "hschs", "hs chs"]
+
+[[entry]]
+canonical = "impasse"
+variants = ["imp"]
+
+[[entry]]
+canonical = "impasses"
+variants = ["imps"]
+
+[[entry]]
+canonical = "jetée"
+variants = ["jetee", "jte"]
+
+[[entry]]
+canonical = "jetées"
+variants = ["jetees", "jtes"]
+
+[[entry]]
+canonical = "levée"
+variants = ["levee", "leve", "lve"]
+
+[[entry]]
+canonical = "montée"
+variants = ["montee", "mte"]
+
+[[entry]]
+canonical = "montées"
+variants = ["montees", "mtes"]
+
+[[entry]]
+canonical = "métro"
+variants = ["metro", "mét", "met"]
+
+[[entry]]
+canonical = "nouvelle route"
+variants = ["nte"]
+
+[[entry]]
+canonical = "parc"
+variants = ["prc"]
+
+[[entry]]
+canonical = "parcs"
+variants = ["prcs"]
+
+[[entry]]
+canonical = "parvis"
+variants = ["prv"]
+
+[[entry]]
+canonical = "passage"
+variants = ["pas", "psg"]
+
+[[entry]]
+canonical = "passage à niveau"
+variants = ["passage a niveau", "pn", "p.n.", "p.n", "p n"]
+
+[[entry]]
+canonical = "passe"
+variants = ["pass"]
+
+[[entry]]
+canonical = "passerelle"
+variants = ["ple"]
+
+[[entry]]
+canonical = "passerelles"
+variants = ["ples"]
+
+[[entry]]
+canonical = "passes"
+
+[[entry]]
+canonical = "patio"
+variants = ["pat"]
+
+[[entry]]
+canonical = "périphérique"
+variants = ["peripherique", "peri", "péri"]
+ambiguous_with = [{ category = "street_types", canonical = "peripherique" }]
+
+[[entry]]
+canonical = "petit chemin"
+variants = ["p ch", "p chemin", "pt ch", "pt chemin"]
+
+[[entry]]
+canonical = "petite allée"
+variants = ["petite allee", "pta", "pt a", "pt allee", "p a", "p allee"]
+ambiguous_with = [{ category = "street_types", canonical = "petite allées" }]
+
+[[entry]]
+canonical = "petite avenue"
+variants = ["pae", "pt ae", "pt ave", "p ave", "pt avn", "p avn"]
+
+[[entry]]
+canonical = "petite impasse"
+variants = ["pim", "p im", "pt im", "p impasse", "pt impasse"]
+
+[[entry]]
+canonical = "petite route"
+variants = ["prt", "p rt", "pt rt", "p route", "pt route", "p rte", "pt rte"]
+
+[[entry]]
+canonical = "petite rue"
+variants = ["ptr", "pt r", "p rue", "pt rue"]
+
+[[entry]]
+canonical = "petite allées"
+variants = ["petites allees", "ptas", "pt as", "pt allees", "p a", "p allees"]
+ambiguous_with = [{ category = "street_types", canonical = "petite allée" }]
+
+[[entry]]
+canonical = "place"
+variants = ["pl"]
+
+[[entry]]
+canonical = "placis"
+variants = ["plci"]
+
+[[entry]]
+canonical = "plage"
+variants = ["plag"]
+
+[[entry]]
+canonical = "plages"
+variants = ["plags"]
+
+[[entry]]
+canonical = "plaine"
+variants = ["pln"]
+
+[[entry]]
+canonical = "plan"
+
+[[entry]]
+canonical = "plateau"
+variants = ["plt", "plat"]
+
+[[entry]]
+canonical = "plateaux"
+variants = ["pltx", "platx"]
+
+[[entry]]
+canonical = "pointe"
+variants = ["pte", "pnte"]
+ambiguous_with = [{ category = "unit_types_numbered", canonical = "porte" }]
+
+[[entry]]
+canonical = "pont"
+
+[[entry]]
+canonical = "ponts"
+
+[[entry]]
+canonical = "portique"
+variants = ["porq", "portq"]
+
+[[entry]]
+canonical = "portiques"
+variants = ["porqs", "portqs"]
+
+[[entry]]
+canonical = "pourtour"
+variants = ["pour"]
+ambiguous_with = [{ category = "stopwords", canonical = "pour" }]
+
+[[entry]]
+canonical = "presqu’île"
+variants = ["presquîle", "presqu'ile", "presquile", "prq", "prql"]
+
+[[entry]]
+canonical = "promenade"
+variants = ["prom"]
+
+[[entry]]
+canonical = "peripherique"
+variants = ["peri"]
+ambiguous_with = [{ category = "street_types", canonical = "périphérique" }]
+
+[[entry]]
+canonical = "quai"
+variants = ["au"]
+ambiguous_with = [
+  { category = "cross_streets", canonical = "au" },
+  { category = "stopwords", canonical = "au" },
+]
+
+[[entry]]
+canonical = "raccourci"
+variants = ["rac", "racc"]
+
+[[entry]]
+canonical = "raidillon"
+variants = ["raid"]
+
+[[entry]]
+canonical = "rampe"
+variants = ["rpe", "rmpe", "rmp"]
+
+[[entry]]
+canonical = "rang"
+
+[[entry]]
+canonical = "rempart"
+variants = ["rem", "remp"]
+
+[[entry]]
+canonical = "rocade"
+variants = ["rocd"]
+
+[[entry]]
+canonical = "ronde"
+variants = ["rnde"]
+
+[[entry]]
+canonical = "rond point"
+variants = ["rondpoint", "rdpt", "rd pt", "rpt"]
+
+[[entry]]
+canonical = "roquet"
+variants = ["roqt"]
+
+[[entry]]
+canonical = "rotonde"
+variants = ["rtd", "rtnd", "rtde", "rtnde"]
+
+[[entry]]
+canonical = "route"
+variants = ["rt", "rte"]
+
+[[entry]]
+canonical = "routes"
+variants = ["rts", "rtes"]
+
+[[entry]]
+canonical = "route nationale"
+variants = ["rn", "r.n.", "r.n", "r n"]
+
+[[entry]]
+canonical = "rue"
+variants = ["r"]
+also_literal = ["r"]
+
+[[entry]]
+canonical = "ruelle"
+variants = ["rle"]
+
+[[entry]]
+canonical = "ruelles"
+variants = ["rles"]
+
+[[entry]]
+canonical = "rues"
+variants = ["rs"]
+
+[[entry]]
+canonical = "residence"
+variants = ["res"]
+ambiguous_with = [{ category = "place_names", canonical = "résidence" }]
+
+[[entry]]
+canonical = "residences"
+variants = ["ress"]
+ambiguous_with = [{ category = "place_names", canonical = "résidences" }]
+
+[[entry]]
+canonical = "sente"
+variants = ["sen"]
+
+[[entry]]
+canonical = "sentes"
+variants = ["sens"]
+
+[[entry]]
+canonical = "sentier"
+variants = ["sent"]
+
+[[entry]]
+canonical = "sentiers"
+variants = ["sents"]
+
+[[entry]]
+canonical = "square"
+variants = ["sq"]
+
+[[entry]]
+canonical = "terrain"
+variants = ["terr", "trn"]
+
+[[entry]]
+canonical = "terrasse"
+variants = ["tsse"]
+
+[[entry]]
+canonical = "terrasses"
+variants = ["tsses"]
+
+[[entry]]
+canonical = "terre plein"
+variants = ["tpl", "t pl", "trpl", "tr pl"]
+
+[[entry]]
+canonical = "terte"
+variants = ["trt"]
+
+[[entry]]
+canonical = "tertes"
+variants = ["trts"]
+
+[[entry]]
+canonical = "traverse"
+variants = ["tra", "trvs", "trvrs"]
+
+[[entry]]
+canonical = "vallon"
+variants = ["val"]
+ambiguous_with = [{ category = "street_types", canonical = "valée" }]
+
+[[entry]]
+canonical = "valée"
+variants = ["vallee", "val"]
+ambiguous_with = [{ category = "street_types", canonical = "vallon" }]
+
+[[entry]]
+canonical = "venelle"
+variants = ["ven"]
+
+[[entry]]
+canonical = "venelles"
+variants = ["vens"]
+
+[[entry]]
+canonical = "via"
+
+[[entry]]
+canonical = "vieille route"
+variants = ["vte", "v rt", "vrt", "v rte", "vrte", "v route", "vroute"]
+
+[[entry]]
+canonical = "vieux chemin"
+variants = ["vche", "v che", "vch", "v ch", "v chemin"]
+
+[[entry]]
+canonical = "voie"
+variants = ["voi"]
+
+[[entry]]
+canonical = "voies"
+variants = ["vois"]

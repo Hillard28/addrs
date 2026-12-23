@@ -1,0 +1,32 @@
+[meta]
+language = "cs"
+category = "street_types"
+sources = ["libpostal"]
+license = "MIT"
+upstream_commit = "25099c506612b34b23b1bfe286ca6321fcf06f35"
+upstream_files = ["resources/dictionaries/cs/street_types.txt"]
+
+[[entry]]
+canonical = "nábřeží"
+variants = ["nabrezi", "nábř", "nabr"]
+
+[[entry]]
+canonical = "náměstí"
+variants = ["nám", "namesti", "nam"]
+
+[[entry]]
+canonical = "příčná"
+variants = ["pricna"]
+
+[[entry]]
+canonical = "třída"
+variants = ["tř", "trida", "tr"]
+
+[[entry]]
+canonical = "ulice"
+variants = ["ul", "u"]
+ambiguous_with = [{ category = "near", canonical = "u" }]
+
+[[entry]]
+canonical = "ulička"
+variants = ["ulicka"]

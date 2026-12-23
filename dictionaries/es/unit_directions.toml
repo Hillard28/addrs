@@ -1,0 +1,32 @@
+[meta]
+language = "es"
+category = "unit_directions"
+sources = ["libpostal"]
+license = "MIT"
+upstream_commit = "25099c506612b34b23b1bfe286ca6321fcf06f35"
+upstream_files = [
+  "resources/dictionaries/es/unit_directions.txt",
+  "resources/dictionaries/es/ambiguous_expansions.txt",
+]
+
+[[entry]]
+canonical = "derecha"
+variants = ["dcha", "d"]
+also_literal = ["d"]
+ambiguous_with = [{ category = "personal_titles", canonical = "don" }]
+
+[[entry]]
+canonical = "frente"
+variants = ["fren"]
+ambiguous_with = [
+  { category = "unit_types_standalone", canonical = "cobertizo" },
+]
+
+[[entry]]
+canonical = "izquierda"
+variants = ["izq", "izda", "izqa", "izqda", "i"]
+also_literal = ["i"]
+
+[[entry]]
+canonical = "trasera"
+variants = ["trs", "tras"]

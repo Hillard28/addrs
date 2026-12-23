@@ -1,0 +1,271 @@
+[meta]
+language = "en"
+category = "synonyms"
+sources = ["libpostal"]
+license = "MIT"
+upstream_commit = "25099c506612b34b23b1bfe286ca6321fcf06f35"
+upstream_files = [
+  "resources/dictionaries/en/synonyms.txt",
+  "resources/dictionaries/en/ambiguous_expansions.txt",
+]
+
+[[entry]]
+canonical = "brothers"
+variants = ["bros"]
+
+[[entry]]
+canonical = "cape"
+variants = ["cpe", "cp"]
+ambiguous_with = [{ category = "street_types", canonical = "camp" }]
+
+[[entry]]
+canonical = "city"
+variants = ["cty"]
+ambiguous_with = [{ category = "synonyms", canonical = "county" }]
+
+[[entry]]
+canonical = "creek"
+variants = ["cr", "crk"]
+ambiguous_with = [
+  { category = "street_names", canonical = "crescent" },
+  { category = "street_types", canonical = "county road" },
+  { category = "street_types", canonical = "county route" },
+  { category = "street_types", canonical = "crescent" },
+]
+
+[[entry]]
+canonical = "county"
+variants = ["co", "cty"]
+also_literal = ["co"]
+ambiguous_with = [
+  { category = "company_types", canonical = "company" },
+  { category = "synonyms", canonical = "city" },
+  { category = "toponyms", canonical = "colorado" },
+]
+
+[[entry]]
+canonical = "downs"
+variants = ["downes", "dwns"]
+
+[[entry]]
+canonical = "flats"
+variants = ["flts"]
+
+[[entry]]
+canonical = "forest"
+variants = ["frst", "fst"]
+
+[[entry]]
+canonical = "fort"
+variants = ["ft"]
+
+[[entry]]
+canonical = "fords"
+variants = ["frds"]
+
+[[entry]]
+canonical = "fork"
+variants = ["frk"]
+
+[[entry]]
+canonical = "forks"
+variants = ["frks"]
+
+[[entry]]
+canonical = "forge"
+variants = ["frg"]
+
+[[entry]]
+canonical = "forges"
+variants = ["frgs"]
+
+[[entry]]
+canonical = "glens"
+variants = ["glns"]
+
+[[entry]]
+canonical = "great"
+variants = ["grt", "gt"]
+
+[[entry]]
+canonical = "greater"
+variants = ["grtr", "gtr"]
+
+[[entry]]
+canonical = "greens"
+variants = ["grns"]
+
+[[entry]]
+canonical = "groves"
+variants = ["grvs"]
+
+[[entry]]
+canonical = "heights"
+variants = ["hghts", "hgts", "hieghts", "ht", "hts", "hgths"]
+
+[[entry]]
+canonical = "international"
+variants = ["intl", "int'l"]
+
+[[entry]]
+canonical = "lake"
+variants = ["lk"]
+ambiguous_with = [
+  { category = "street_names", canonical = "link" },
+  { category = "street_types", canonical = "link" },
+]
+
+[[entry]]
+canonical = "lakes"
+variants = ["lks"]
+
+[[entry]]
+canonical = "little"
+variants = ["ltl", "lttl", "littl", "litl"]
+
+[[entry]]
+canonical = "lock"
+variants = ["lck"]
+
+[[entry]]
+canonical = "locks"
+variants = ["lcks"]
+
+[[entry]]
+canonical = "lower"
+variants = ["low", "lwr", "lr"]
+also_literal = ["low"]
+
+[[entry]]
+canonical = "medical"
+variants = ["med"]
+
+[[entry]]
+canonical = "memorial"
+variants = ["mem"]
+also_literal = ["mem"]
+
+[[entry]]
+canonical = "middle"
+variants = ["mid", "midl"]
+also_literal = ["mid"]
+
+[[entry]]
+canonical = "military"
+variants = ["mil"]
+also_literal = ["mil"]
+
+[[entry]]
+canonical = "mount"
+variants = ["mt", "mnt"]
+also_literal = ["mt"]
+ambiguous_with = [{ category = "toponyms", canonical = "montana" }]
+
+[[entry]]
+canonical = "mountain"
+variants = ["mtn"]
+
+[[entry]]
+canonical = "mountains"
+variants = ["mtns"]
+
+[[entry]]
+canonical = "municipal"
+variants = ["mun", "mpal"]
+also_literal = ["mun"]
+
+[[entry]]
+canonical = "national"
+variants = ["natl", "nat'l"]
+
+[[entry]]
+canonical = "neck"
+variants = ["nck"]
+
+[[entry]]
+canonical = "orchard"
+variants = ["orch"]
+
+[[entry]]
+canonical = "paradise"
+variants = ["pde", "pdse"]
+ambiguous_with = [
+  { category = "street_names", canonical = "parade" },
+  { category = "street_types", canonical = "parade" },
+]
+
+[[entry]]
+canonical = "port"
+variants = ["pt", "prt"]
+ambiguous_with = [
+  { category = "street_names", canonical = "part" },
+  { category = "street_names", canonical = "point" },
+  { category = "street_types", canonical = "part" },
+  { category = "street_types", canonical = "point" },
+]
+
+[[entry]]
+canonical = "park"
+variants = ["pk", "prk"]
+ambiguous_with = [
+  { category = "street_names", canonical = "pike" },
+  { category = "street_types", canonical = "pike" },
+]
+
+[[entry]]
+canonical = "rear of"
+variants = ["r / o", "r o"]
+
+[[entry]]
+canonical = "river"
+variants = ["riv", "rvr", "rivr"]
+
+[[entry]]
+canonical = "slope"
+variants = ["slpe", "slp"]
+
+[[entry]]
+canonical = "springs"
+variants = ["spgs", "sprngs"]
+
+[[entry]]
+canonical = "stream"
+variants = ["strm", "stm"]
+
+[[entry]]
+canonical = "triangle"
+variants = ["tri"]
+also_literal = ["tri"]
+
+[[entry]]
+canonical = "upper"
+variants = ["up", "upr", "uppr"]
+also_literal = ["up"]
+
+[[entry]]
+canonical = "village"
+variants = ["vlg", "vlge", "vilg", "vilge"]
+
+[[entry]]
+canonical = "ville"
+variants = ["vl"]
+ambiguous_with = [
+  { category = "building_types", canonical = "villa" },
+  { category = "qualifiers", canonical = "village" },
+  { category = "street_names", canonical = "vale" },
+  { category = "street_types", canonical = "vale" },
+  { category = "unit_types_numbered", canonical = "villa" },
+]
+
+[[entry]]
+canonical = "villages"
+variants = ["vlgs"]
+
+[[entry]]
+canonical = "wood"
+variants = ["wd"]
+ambiguous_with = [{ category = "unit_types_numbered", canonical = "ward" }]
+
+[[entry]]
+canonical = "woods"
+variants = ["wds"]

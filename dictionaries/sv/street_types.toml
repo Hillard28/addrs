@@ -1,0 +1,64 @@
+[meta]
+language = "sv"
+category = "street_types"
+sources = ["libpostal"]
+license = "MIT"
+upstream_commit = "25099c506612b34b23b1bfe286ca6321fcf06f35"
+upstream_files = [
+  "resources/dictionaries/sv/street_types.txt",
+  "resources/dictionaries/sv/ambiguous_expansions.txt",
+]
+
+[[entry]]
+canonical = "allé"
+variants = ["alle"]
+
+[[entry]]
+canonical = "gata"
+variants = ["g"]
+also_literal = ["g"]
+
+[[entry]]
+canonical = "gatan"
+
+[[entry]]
+canonical = "gränd"
+variants = ["graend"]
+
+[[entry]]
+canonical = "liden"
+
+[[entry]]
+canonical = "plan"
+
+[[entry]]
+canonical = "plats"
+variants = ["pl"]
+ambiguous_with = [{ category = "post_office", canonical = "postlåda" }]
+
+[[entry]]
+canonical = "platsen"
+
+[[entry]]
+canonical = "stig"
+variants = ["st"]
+ambiguous_with = [
+  { category = "personal_titles", canonical = "sankt" },
+  { category = "synonyms", canonical = "stora" },
+]
+
+[[entry]]
+canonical = "stigen"
+
+[[entry]]
+canonical = "torg"
+
+[[entry]]
+canonical = "väg"
+variants = ["vag", "vaeg", "v"]
+also_literal = ["v"]
+ambiguous_with = [{ category = "directionals", canonical = "väst" }]
+
+[[entry]]
+canonical = "vägen"
+variants = ["vagen", "vaegen"]

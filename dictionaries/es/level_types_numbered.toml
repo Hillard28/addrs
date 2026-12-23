@@ -1,0 +1,31 @@
+[meta]
+language = "es"
+category = "level_types_numbered"
+sources = ["libpostal"]
+license = "MIT"
+upstream_commit = "25099c506612b34b23b1bfe286ca6321fcf06f35"
+upstream_files = [
+  "resources/dictionaries/es/level_types_numbered.txt",
+  "resources/dictionaries/es/ambiguous_expansions.txt",
+]
+
+[[entry]]
+canonical = "piso"
+variants = ["pi", "p"]
+also_literal = ["p"]
+ambiguous_with = [
+  { category = "level_types_numbered", canonical = "planta" },
+  { category = "qualifiers", canonical = "polígono industrial" },
+  { category = "street_types", canonical = "paseo" },
+  { category = "street_types", canonical = "polígono industrial" },
+]
+
+[[entry]]
+canonical = "planta"
+variants = ["pl", "p"]
+also_literal = ["p"]
+ambiguous_with = [
+  { category = "level_types_numbered", canonical = "piso" },
+  { category = "street_types", canonical = "paseo" },
+  { category = "street_types", canonical = "plaza" },
+]

@@ -1,0 +1,109 @@
+[meta]
+language = "sk"
+category = "stopwords"
+sources = ["libpostal"]
+license = "MIT"
+upstream_commit = "25099c506612b34b23b1bfe286ca6321fcf06f35"
+upstream_files = [
+  "resources/dictionaries/sk/stopwords.txt",
+  "resources/dictionaries/sk/ambiguous_expansions.txt",
+]
+
+[[entry]]
+canonical = "a"
+variants = ["&"]
+also_literal = ["&"]
+ambiguous_with = [{ category = "cross_streets", canonical = "&" }]
+
+[[entry]]
+canonical = "bližko"
+variants = ["blizko"]
+ambiguous_with = [{ category = "near", canonical = "blízko" }]
+
+[[entry]]
+canonical = "cez"
+
+[[entry]]
+canonical = "do"
+
+[[entry]]
+canonical = "ku"
+
+[[entry]]
+canonical = "k"
+
+[[entry]]
+canonical = "medzi"
+
+[[entry]]
+canonical = "mimo"
+
+[[entry]]
+canonical = "na"
+
+[[entry]]
+canonical = "naproti"
+
+[[entry]]
+canonical = "o"
+
+[[entry]]
+canonical = "okolo"
+
+[[entry]]
+canonical = "oproti"
+
+[[entry]]
+canonical = "pod"
+
+[[entry]]
+canonical = "ponad"
+
+[[entry]]
+canonical = "popri"
+
+[[entry]]
+canonical = "pre"
+
+[[entry]]
+canonical = "pred"
+
+[[entry]]
+canonical = "pri"
+
+[[entry]]
+canonical = "s"
+also_literal = ["s"]
+ambiguous_with = [{ category = "directionals", canonical = "sever" }]
+
+[[entry]]
+canonical = "smerom"
+
+[[entry]]
+canonical = "so"
+
+[[entry]]
+canonical = "u"
+
+[[entry]]
+canonical = "v"
+also_literal = ["v"]
+ambiguous_with = [{ category = "directionals", canonical = "východ" }]
+
+[[entry]]
+canonical = "vedĺa"
+variants = ["vedla"]
+
+[[entry]]
+canonical = "vo"
+
+[[entry]]
+canonical = "zod"
+
+[[entry]]
+canonical = "z"
+also_literal = ["z"]
+ambiguous_with = [{ category = "directionals", canonical = "západ" }]
+
+[[entry]]
+canonical = "za"

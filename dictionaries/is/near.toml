@@ -1,0 +1,31 @@
+[meta]
+language = "is"
+category = "near"
+sources = ["libpostal"]
+license = "MIT"
+upstream_commit = "25099c506612b34b23b1bfe286ca6321fcf06f35"
+upstream_files = ["resources/dictionaries/is/near.txt"]
+
+[[entry]]
+canonical = "hér"
+variants = ["her"]
+
+[[entry]]
+canonical = "hérna"
+variants = ["herna"]
+
+[[entry]]
+canonical = "í"
+variants = ["i"]
+
+[[entry]]
+canonical = "nálægt"
+variants = ["nalaegt"]
+
+[[entry]]
+canonical = "nálægt hér"
+variants = ["nalaegt her"]
+
+[[entry]]
+canonical = "nálægt mér"
+variants = ["nalaegt mer"]

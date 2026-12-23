@@ -1,0 +1,65 @@
+[meta]
+language = "hr"
+category = "place_names"
+sources = ["libpostal"]
+license = "MIT"
+upstream_commit = "25099c506612b34b23b1bfe286ca6321fcf06f35"
+upstream_files = ["resources/dictionaries/hr/place_names.txt"]
+
+[[entry]]
+canonical = "ambulanta"
+
+[[entry]]
+canonical = "banka"
+
+[[entry]]
+canonical = "crkva"
+
+[[entry]]
+canonical = "dom"
+
+[[entry]]
+canonical = "dječji vrtić"
+variants = ["djecji vrtic"]
+
+[[entry]]
+canonical = "fakultet"
+
+[[entry]]
+canonical = "gimnazija"
+
+[[entry]]
+canonical = "kapelica"
+
+[[entry]]
+canonical = "kavana"
+
+[[entry]]
+canonical = "kolodvor"
+
+[[entry]]
+canonical = "konoba"
+
+[[entry]]
+canonical = "ljekarna"
+
+[[entry]]
+canonical = "luka"
+
+[[entry]]
+canonical = "most"
+
+[[entry]]
+canonical = "osnovna škola"
+variants = ["osnovna skola"]
+
+[[entry]]
+canonical = "restoran"
+
+[[entry]]
+canonical = "škola"
+variants = ["skola"]
+
+[[entry]]
+canonical = "tržnica"
+variants = ["trznica"]

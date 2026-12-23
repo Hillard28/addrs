@@ -1,0 +1,11 @@
+[meta]
+language = "de"
+category = "house_numbers"
+sources = ["libpostal"]
+license = "MIT"
+upstream_commit = "25099c506612b34b23b1bfe286ca6321fcf06f35"
+upstream_files = ["resources/dictionaries/de/house_numbers.txt"]
+
+[[entry]]
+canonical = "konskriptionsnummer"
+variants = ["konskr. nr", "konskr nr", "konskr.nr"]

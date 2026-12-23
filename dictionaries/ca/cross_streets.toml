@@ -1,0 +1,37 @@
+[meta]
+language = "ca"
+category = "cross_streets"
+sources = ["libpostal"]
+license = "MIT"
+upstream_commit = "25099c506612b34b23b1bfe286ca6321fcf06f35"
+upstream_files = [
+  "resources/dictionaries/ca/cross_streets.txt",
+  "resources/dictionaries/ca/ambiguous_expansions.txt",
+]
+
+[[entry]]
+canonical = "&"
+also_literal = ["&"]
+ambiguous_with = [{ category = "stopwords", canonical = "i" }]
+
+[[entry]]
+canonical = "a"
+
+[[entry]]
+canonical = "i"
+
+[[entry]]
+canonical = "amb"
+
+[[entry]]
+canonical = "cantonada"
+
+[[entry]]
+canonical = "cantonada de"
+
+[[entry]]
+canonical = "a la cantonada de"
+
+[[entry]]
+canonical = "entre"
+variants = ["entre /", "e /"]

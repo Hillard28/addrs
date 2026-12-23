@@ -1,0 +1,21 @@
+[meta]
+language = "ru"
+category = "level_types_basement"
+sources = ["libpostal"]
+license = "MIT"
+upstream_commit = "25099c506612b34b23b1bfe286ca6321fcf06f35"
+upstream_files = ["resources/dictionaries/ru/level_types_basement.txt"]
+
+[[entry]]
+canonical = "подвал"
+
+[[entry]]
+canonical = "podval"
+
+[[entry]]
+canonical = "цокольный этаж"
+variants = ["цок эт"]
+
+[[entry]]
+canonical = "tsokol'nyy etazh"
+variants = ["tsokolnyy etazh", "tsok et"]

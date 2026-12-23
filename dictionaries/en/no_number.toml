@@ -1,0 +1,11 @@
+[meta]
+language = "en"
+category = "no_number"
+sources = ["libpostal"]
+license = "MIT"
+upstream_commit = "25099c506612b34b23b1bfe286ca6321fcf06f35"
+upstream_files = ["resources/dictionaries/en/no_number.txt"]
+
+[[entry]]
+canonical = "no fixed address"
+variants = ["nfa", "n f a", "n / f / a"]

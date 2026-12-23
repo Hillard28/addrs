@@ -1,0 +1,19 @@
+[meta]
+language = "pl"
+category = "unit_types_numbered"
+sources = ["libpostal"]
+license = "MIT"
+upstream_commit = "25099c506612b34b23b1bfe286ca6321fcf06f35"
+upstream_files = [
+  "resources/dictionaries/pl/unit_types_numbered.txt",
+  "resources/dictionaries/pl/ambiguous_expansions.txt",
+]
+
+[[entry]]
+canonical = "mieszkanie"
+variants = ["m"]
+also_literal = ["m"]
+
+[[entry]]
+canonical = "pokój"
+variants = ["pok"]

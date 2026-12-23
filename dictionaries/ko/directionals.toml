@@ -1,0 +1,100 @@
+[meta]
+language = "ko"
+category = "directionals"
+sources = ["libpostal"]
+license = "MIT"
+upstream_commit = "25099c506612b34b23b1bfe286ca6321fcf06f35"
+upstream_files = ["resources/dictionaries/ko/directionals.txt"]
+
+[[entry]]
+canonical = "북"
+
+[[entry]]
+canonical = "book"
+
+[[entry]]
+canonical = "bug"
+
+[[entry]]
+canonical = "남"
+
+[[entry]]
+canonical = "nahm"
+
+[[entry]]
+canonical = "nam"
+
+[[entry]]
+canonical = "동"
+
+[[entry]]
+canonical = "dohng"
+
+[[entry]]
+canonical = "dong"
+
+[[entry]]
+canonical = "서"
+
+[[entry]]
+canonical = "seo"
+
+[[entry]]
+canonical = "북동"
+
+[[entry]]
+canonical = "book dohng"
+
+[[entry]]
+canonical = "bookdohng"
+
+[[entry]]
+canonical = "bug dong"
+
+[[entry]]
+canonical = "bugdong"
+
+[[entry]]
+canonical = "북서"
+
+[[entry]]
+canonical = "book seo"
+
+[[entry]]
+canonical = "bookseo"
+
+[[entry]]
+canonical = "bug seo"
+
+[[entry]]
+canonical = "bugseo"
+
+[[entry]]
+canonical = "남동"
+
+[[entry]]
+canonical = "nahm dohng"
+
+[[entry]]
+canonical = "nahndohng"
+
+[[entry]]
+canonical = "nam dong"
+
+[[entry]]
+canonical = "namdong"
+
+[[entry]]
+canonical = "남서"
+
+[[entry]]
+canonical = "nahm seo"
+
+[[entry]]
+canonical = "nahmseo"
+
+[[entry]]
+canonical = "nam seo"
+
+[[entry]]
+canonical = "namseo"

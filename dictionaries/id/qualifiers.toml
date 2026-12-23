@@ -1,0 +1,67 @@
+[meta]
+language = "id"
+category = "qualifiers"
+sources = ["libpostal"]
+license = "MIT"
+upstream_commit = "25099c506612b34b23b1bfe286ca6321fcf06f35"
+upstream_files = [
+  "resources/dictionaries/id/qualifiers.txt",
+  "resources/dictionaries/id/ambiguous_expansions.txt",
+]
+
+[[entry]]
+canonical = "banjar"
+variants = ["bjr"]
+
+[[entry]]
+canonical = "blok"
+variants = ["blk"]
+
+[[entry]]
+canonical = "desa"
+variants = ["ds", "dsa"]
+also_literal = ["ds"]
+
+[[entry]]
+canonical = "dusun"
+variants = ["dsn", "dsun"]
+
+[[entry]]
+canonical = "gampong"
+variants = ["gmpg", "gpg", "gp"]
+also_literal = ["gp"]
+
+[[entry]]
+canonical = "gedung"
+variants = ["gdg", "gd"]
+also_literal = ["gd"]
+
+[[entry]]
+canonical = "kabupaten"
+variants = ["kab", "kbptn", "kbp"]
+
+[[entry]]
+canonical = "kampung"
+variants = ["kmpg", "kpg", "kp", "kampong"]
+also_literal = ["kp"]
+
+[[entry]]
+canonical = "kecamatan"
+variants = ["kec", "kcmntn", "kcm"]
+
+[[entry]]
+canonical = "kelurahan"
+variants = ["kel", "klrhn", "klh"]
+
+[[entry]]
+canonical = "kompleks"
+variants = ["komp", "kmplk"]
+
+[[entry]]
+canonical = "kota"
+variants = ["kta"]
+
+[[entry]]
+canonical = "pulau"
+variants = ["plau", "pl"]
+also_literal = ["pl"]

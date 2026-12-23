@@ -1,0 +1,34 @@
+[meta]
+language = "cs"
+category = "directionals"
+sources = ["libpostal"]
+license = "MIT"
+upstream_commit = "25099c506612b34b23b1bfe286ca6321fcf06f35"
+upstream_files = [
+  "resources/dictionaries/cs/directionals.txt",
+  "resources/dictionaries/cs/ambiguous_expansions.txt",
+]
+
+[[entry]]
+canonical = "jih"
+variants = ["j"]
+also_literal = ["j"]
+
+[[entry]]
+canonical = "sever"
+variants = ["s"]
+also_literal = ["s"]
+
+[[entry]]
+canonical = "východ"
+variants = ["vychod", "v"]
+also_literal = ["v"]
+ambiguous_with = [
+  { category = "cross_streets", canonical = "v" },
+  { category = "near", canonical = "v" },
+]
+
+[[entry]]
+canonical = "západ"
+variants = ["zapad", "z"]
+also_literal = ["z"]

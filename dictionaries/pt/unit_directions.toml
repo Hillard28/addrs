@@ -1,0 +1,25 @@
+[meta]
+language = "pt"
+category = "unit_directions"
+sources = ["libpostal"]
+license = "MIT"
+upstream_commit = "25099c506612b34b23b1bfe286ca6321fcf06f35"
+upstream_files = ["resources/dictionaries/pt/unit_directions.txt"]
+
+[[entry]]
+canonical = "direito"
+variants = ["dir", "dto", "drt"]
+
+[[entry]]
+canonical = "esquerdo"
+variants = ["esq"]
+ambiguous_with = [{ category = "cross_streets", canonical = "esquina" }]
+
+[[entry]]
+canonical = "frente"
+variants = ["fte", "frt", "fren"]
+ambiguous_with = [{ category = "place_names", canonical = "fonte" }]
+
+[[entry]]
+canonical = "traseiro"
+variants = ["tras"]

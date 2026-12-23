@@ -1,0 +1,35 @@
+[meta]
+language = "de"
+category = "concatenated_suffixes_inseparable"
+sources = ["libpostal"]
+license = "MIT"
+upstream_commit = "25099c506612b34b23b1bfe286ca6321fcf06f35"
+upstream_files = [
+  "resources/dictionaries/de/concatenated_suffixes_inseparable.txt",
+]
+
+[[entry]]
+canonical = "berg"
+variants = ["bg."]
+ambiguous_with = [
+  { category = "concatenated_suffixes_inseparable", canonical = "burg" },
+]
+
+[[entry]]
+canonical = "burg"
+variants = ["bg."]
+ambiguous_with = [
+  { category = "concatenated_suffixes_inseparable", canonical = "berg" },
+]
+
+[[entry]]
+canonical = "dorf"
+variants = ["df."]
+
+[[entry]]
+canonical = "kogel"
+variants = ["kg."]
+
+[[entry]]
+canonical = "universität"
+variants = ["uni.", "universitat", "universitaet"]

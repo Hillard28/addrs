@@ -1,0 +1,34 @@
+[meta]
+language = "ms"
+category = "directionals"
+sources = ["libpostal"]
+license = "MIT"
+upstream_commit = "25099c506612b34b23b1bfe286ca6321fcf06f35"
+upstream_files = ["resources/dictionaries/ms/directionals.txt"]
+
+[[entry]]
+canonical = "barat"
+
+[[entry]]
+canonical = "barat daya"
+
+[[entry]]
+canonical = "barat laut"
+
+[[entry]]
+canonical = "selatan"
+
+[[entry]]
+canonical = "tengah"
+
+[[entry]]
+canonical = "tenggara"
+
+[[entry]]
+canonical = "timur"
+
+[[entry]]
+canonical = "timur laut"
+
+[[entry]]
+canonical = "utara"

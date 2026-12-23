@@ -1,0 +1,155 @@
+[meta]
+language = "id"
+category = "personal_titles"
+sources = ["libpostal"]
+license = "MIT"
+upstream_commit = "25099c506612b34b23b1bfe286ca6321fcf06f35"
+upstream_files = [
+  "resources/dictionaries/id/personal_titles.txt",
+  "resources/dictionaries/id/ambiguous_expansions.txt",
+]
+
+[[entry]]
+canonical = "abang"
+variants = ["bang", "bg"]
+also_literal = ["bg"]
+
+[[entry]]
+canonical = "brigadir jendral"
+variants = ["brig jen", "brigjen"]
+
+[[entry]]
+canonical = "bapak"
+variants = ["pak"]
+
+[[entry]]
+canonical = "doktor"
+variants = ["dr", "dok"]
+also_literal = ["dr"]
+ambiguous_with = [{ category = "stopwords", canonical = "dari" }]
+
+[[entry]]
+canonical = "doktorandus"
+variants = ["drs"]
+
+[[entry]]
+canonical = "ibu"
+variants = ["bu", "ibuk", "buk"]
+also_literal = ["bu"]
+
+[[entry]]
+canonical = "jenderal"
+variants = ["jend", "jnd", "jen", "jendral"]
+
+[[entry]]
+canonical = "kapten"
+variants = ["kpt", "kapt"]
+
+[[entry]]
+canonical = "kolonel"
+variants = ["kol"]
+
+[[entry]]
+canonical = "komandan"
+variants = ["kmndn", "kmd"]
+
+[[entry]]
+canonical = "kopral"
+variants = ["koprl", "kpl"]
+
+[[entry]]
+canonical = "komandan letnan"
+variants = ["kmndn let", "kmd lt"]
+
+[[entry]]
+canonical = "letnan"
+variants = ["letn", "lt"]
+also_literal = ["lt"]
+ambiguous_with = [{ category = "level_types_numbered", canonical = "lantai" }]
+
+[[entry]]
+canonical = "letnan kolonel"
+variants = ["letkol", "lt kol", "lt kl"]
+
+[[entry]]
+canonical = "letnan jenderal"
+variants = ["let jen", "letjen", "lt jn"]
+
+[[entry]]
+canonical = "mas"
+variants = ["ms"]
+also_literal = ["ms"]
+
+[[entry]]
+canonical = "mayor"
+variants = ["may", "myr"]
+
+[[entry]]
+canonical = "mayor jenderal"
+variants = ["may jen", "mayjen"]
+
+[[entry]]
+canonical = "mbak"
+
+[[entry]]
+canonical = "menteri"
+variants = ["mentri", "mntr"]
+
+[[entry]]
+canonical = "pangeran"
+variants = ["pngrn"]
+
+[[entry]]
+canonical = "pastor"
+
+[[entry]]
+canonical = "pendeta"
+variants = ["pdt"]
+
+[[entry]]
+canonical = "ustadz"
+variants = ["ust"]
+
+[[entry]]
+canonical = "prajurit"
+variants = ["prjrt"]
+
+[[entry]]
+canonical = "presiden"
+variants = ["pres"]
+
+[[entry]]
+canonical = "profesor"
+variants = ["prof"]
+
+[[entry]]
+canonical = "raden"
+variants = ["rdn", "r"]
+also_literal = ["r"]
+
+[[entry]]
+canonical = "raden mas"
+variants = ["rm", "r m"]
+also_literal = ["rm", "r m"]
+ambiguous_with = [{ category = "place_names", canonical = "rumah makan" }]
+
+[[entry]]
+canonical = "raden rara"
+variants = ["rdn rara", "rr"]
+also_literal = ["rr"]
+
+[[entry]]
+canonical = "raja"
+variants = ["rja"]
+
+[[entry]]
+canonical = "ratu"
+
+[[entry]]
+canonical = "sersan"
+variants = ["sers", "sersn"]
+
+[[entry]]
+canonical = "sultan"
+variants = ["sltn"]
+ambiguous_with = [{ category = "directionals", canonical = "selatan" }]

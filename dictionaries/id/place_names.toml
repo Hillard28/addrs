@@ -1,0 +1,503 @@
+[meta]
+language = "id"
+category = "place_names"
+sources = ["libpostal"]
+license = "MIT"
+upstream_commit = "25099c506612b34b23b1bfe286ca6321fcf06f35"
+upstream_files = [
+  "resources/dictionaries/id/place_names.txt",
+  "resources/dictionaries/id/ambiguous_expansions.txt",
+]
+
+[[entry]]
+canonical = "air mancur"
+
+[[entry]]
+canonical = "akademi"
+variants = ["akdm"]
+
+[[entry]]
+canonical = "akuarium"
+variants = ["akrium"]
+
+[[entry]]
+canonical = "amfiteater"
+
+[[entry]]
+canonical = "apartmen"
+variants = ["apt"]
+
+[[entry]]
+canonical = "arkade"
+
+[[entry]]
+canonical = "auditorium"
+
+[[entry]]
+canonical = "balai kota"
+
+[[entry]]
+canonical = "bandar udara"
+variants = ["bandara"]
+
+[[entry]]
+canonical = "banjar"
+variants = ["bjr"]
+
+[[entry]]
+canonical = "bank perkreditan rakyat"
+variants = ["bpr"]
+
+[[entry]]
+canonical = "bar"
+ambiguous_with = [{ category = "directionals", canonical = "barat" }]
+
+[[entry]]
+canonical = "barak"
+
+[[entry]]
+canonical = "bendungan"
+
+[[entry]]
+canonical = "benteng"
+
+[[entry]]
+canonical = "biara"
+
+[[entry]]
+canonical = "bioskop"
+
+[[entry]]
+canonical = "cagar alam"
+
+[[entry]]
+canonical = "cuci mobil"
+
+[[entry]]
+canonical = "daerah"
+
+[[entry]]
+canonical = "danau"
+
+[[entry]]
+canonical = "departmen"
+variants = ["dep"]
+
+[[entry]]
+canonical = "dermaga"
+
+[[entry]]
+canonical = "desa"
+variants = ["ds"]
+also_literal = ["ds"]
+
+[[entry]]
+canonical = "distributor"
+variants = ["dstr", "distrib", "dstrb"]
+
+[[entry]]
+canonical = "dokter hewan"
+
+[[entry]]
+canonical = "dusun"
+variants = ["dsn"]
+
+[[entry]]
+canonical = "farmasi"
+
+[[entry]]
+canonical = "galeri"
+
+[[entry]]
+canonical = "galeri seni"
+
+[[entry]]
+canonical = "gampong"
+variants = ["gp", "gpg", "gmpg"]
+also_literal = ["gp"]
+
+[[entry]]
+canonical = "garasi"
+
+[[entry]]
+canonical = "gedung rekreasi"
+
+[[entry]]
+canonical = "gerbang"
+
+[[entry]]
+canonical = "gereja"
+
+[[entry]]
+canonical = "institut"
+variants = ["inst"]
+
+[[entry]]
+canonical = "istana"
+
+[[entry]]
+canonical = "jembatan"
+
+[[entry]]
+canonical = "kabupaten"
+variants = ["kab"]
+
+[[entry]]
+canonical = "kali"
+
+[[entry]]
+canonical = "kampus"
+
+[[entry]]
+canonical = "kandang"
+
+[[entry]]
+canonical = "kantor bupati"
+
+[[entry]]
+canonical = "kantor"
+variants = ["kntr"]
+
+[[entry]]
+canonical = "kantor pos"
+
+[[entry]]
+canonical = "kantor pusat"
+
+[[entry]]
+canonical = "kapel"
+
+[[entry]]
+canonical = "karang taruna"
+
+[[entry]]
+canonical = "kawasan industri"
+
+[[entry]]
+canonical = "kebun binatang"
+variants = ["bonbin"]
+
+[[entry]]
+canonical = "kecamatan"
+variants = ["kec"]
+
+[[entry]]
+canonical = "kedai"
+
+[[entry]]
+canonical = "kedutaan"
+
+[[entry]]
+canonical = "kelompok bermain"
+variants = ["kb"]
+also_literal = ["kb"]
+
+[[entry]]
+canonical = "kelurahan"
+variants = ["kel"]
+
+[[entry]]
+canonical = "kepolisian daerah"
+variants = ["polda"]
+
+[[entry]]
+canonical = "kepolisian resor"
+variants = ["polres"]
+
+[[entry]]
+canonical = "kepolisian sektor"
+variants = ["polsek"]
+
+[[entry]]
+canonical = "kios"
+
+[[entry]]
+canonical = "klinik"
+
+[[entry]]
+canonical = "kolam renang"
+
+[[entry]]
+canonical = "komite"
+
+[[entry]]
+canonical = "kompleks"
+
+[[entry]]
+canonical = "komunitas"
+
+[[entry]]
+canonical = "konservatori"
+
+[[entry]]
+canonical = "kopi"
+
+[[entry]]
+canonical = "kos"
+variants = ["kosan"]
+
+[[entry]]
+canonical = "kota"
+
+[[entry]]
+canonical = "krematorium"
+
+[[entry]]
+canonical = "kuburan"
+
+[[entry]]
+canonical = "laboratorium"
+variants = ["lab"]
+
+[[entry]]
+canonical = "lapangan"
+
+[[entry]]
+canonical = "lapangan golf"
+
+[[entry]]
+canonical = "lembaga pemasyarakatan"
+
+[[entry]]
+canonical = "marina"
+
+[[entry]]
+canonical = "markas besar"
+variants = ["mabes"]
+
+[[entry]]
+canonical = "medik"
+variants = ["med"]
+ambiguous_with = [{ category = "synonyms", canonical = "medikal" }]
+
+[[entry]]
+canonical = "mesjid"
+variants = ["masjid", "msjd"]
+
+[[entry]]
+canonical = "monumen"
+
+[[entry]]
+canonical = "pabrik"
+variants = ["pbrk"]
+
+[[entry]]
+canonical = "pandai besi"
+
+[[entry]]
+canonical = "pangkalan udara"
+variants = ["lanud"]
+
+[[entry]]
+canonical = "pantai"
+variants = ["pante"]
+
+[[entry]]
+canonical = "panti jompo"
+variants = ["pnt jmp", "pnti jmpo"]
+
+[[entry]]
+canonical = "parkiran"
+
+[[entry]]
+canonical = "paroki"
+
+[[entry]]
+canonical = "pasar"
+
+[[entry]]
+canonical = "paviliun"
+variants = ["pav"]
+
+[[entry]]
+canonical = "pelabuhan"
+
+[[entry]]
+canonical = "pemadam kebakaran"
+
+[[entry]]
+canonical = "pemakaman"
+
+[[entry]]
+canonical = "penampungan"
+
+[[entry]]
+canonical = "penampungan hewan"
+
+[[entry]]
+canonical = "pengadilan"
+
+[[entry]]
+canonical = "penginapan"
+
+[[entry]]
+canonical = "penitipan anak"
+
+[[entry]]
+canonical = "penjara"
+
+[[entry]]
+canonical = "perkebunan"
+variants = ["kebun", "kbn", "kebon"]
+ambiguous_with = [
+  { category = "building_types", canonical = "kebun" },
+  { category = "unit_types_numbered", canonical = "kebun" },
+]
+
+[[entry]]
+canonical = "perpustakaan"
+
+[[entry]]
+canonical = "perserikatan"
+
+[[entry]]
+canonical = "politeknik"
+
+[[entry]]
+canonical = "pom bensin"
+
+[[entry]]
+canonical = "pondok"
+variants = ["pndok"]
+
+[[entry]]
+canonical = "pos polisi"
+
+[[entry]]
+canonical = "provinsi"
+variants = ["prov"]
+
+[[entry]]
+canonical = "puri"
+
+[[entry]]
+canonical = "pusat kebudayaan"
+
+[[entry]]
+canonical = "pusat kesehatan"
+
+[[entry]]
+canonical = "pusat pemulihan"
+
+[[entry]]
+canonical = "pusat perawatan"
+
+[[entry]]
+canonical = "pusat seni"
+
+[[entry]]
+canonical = "restoran"
+
+[[entry]]
+canonical = "ruangan"
+
+[[entry]]
+canonical = "rumah makan"
+variants = ["rm"]
+also_literal = ["rm"]
+ambiguous_with = [{ category = "personal_titles", canonical = "raden mas" }]
+
+[[entry]]
+canonical = "rumah"
+variants = ["rmh", "rmah", "rumh"]
+
+[[entry]]
+canonical = "rumah sakit hewan"
+variants = ["rs hewan"]
+
+[[entry]]
+canonical = "rumah sakit"
+variants = ["rs", "r s"]
+also_literal = ["rs", "r s"]
+
+[[entry]]
+canonical = "rumah sakit wanita"
+variants = ["rs wanita", "r s wanita"]
+
+[[entry]]
+canonical = "sekolah dasar neger"
+variants = ["sdn", "sd n"]
+
+[[entry]]
+canonical = "sekolah menengah atas negeri"
+variants = ["sma n", "sma"]
+
+[[entry]]
+canonical = "sekolah menengah pertama negeri"
+variants = ["smp n", "smpn"]
+
+[[entry]]
+canonical = "sirkuit"
+
+[[entry]]
+canonical = "sirkus"
+
+[[entry]]
+canonical = "situ"
+
+[[entry]]
+canonical = "stasiun"
+
+[[entry]]
+canonical = "suaka margasatwa nasional"
+
+[[entry]]
+canonical = "sungai"
+
+[[entry]]
+canonical = "tahanan"
+
+[[entry]]
+canonical = "taman"
+
+[[entry]]
+canonical = "taman kanak"
+variants = ["tk"]
+
+[[entry]]
+canonical = "taman nasional"
+
+[[entry]]
+canonical = "teater"
+
+[[entry]]
+canonical = "tempat pembuangan umum"
+variants = ["tpu"]
+
+[[entry]]
+canonical = "tempat pertunjukan"
+
+[[entry]]
+canonical = "tepi pantai"
+
+[[entry]]
+canonical = "terminal"
+variants = ["term"]
+
+[[entry]]
+canonical = "toko"
+
+[[entry]]
+canonical = "toko buku"
+
+[[entry]]
+canonical = "unit gawat darurat"
+variants = ["ugd"]
+
+[[entry]]
+canonical = "unit geriatrik"
+
+[[entry]]
+canonical = "universitas"
+variants = ["univ", "uni"]
+
+[[entry]]
+canonical = "vila"
+variants = ["vl", "vla"]
+also_literal = ["vl"]
+
+[[entry]]
+canonical = "warung"
+
+[[entry]]
+canonical = "yoga"

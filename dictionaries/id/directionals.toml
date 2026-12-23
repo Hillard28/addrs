@@ -1,0 +1,47 @@
+[meta]
+language = "id"
+category = "directionals"
+sources = ["libpostal"]
+license = "MIT"
+upstream_commit = "25099c506612b34b23b1bfe286ca6321fcf06f35"
+upstream_files = ["resources/dictionaries/id/directionals.txt"]
+
+[[entry]]
+canonical = "barat"
+variants = ["bar", "brt", "brat", "kulon", "kln", "klon"]
+ambiguous_with = [{ category = "place_names", canonical = "bar" }]
+
+[[entry]]
+canonical = "barat daya"
+variants = ["brt dy", "bar day", "brat dya"]
+
+[[entry]]
+canonical = "barat laut"
+variants = ["brt lt", "bar laut"]
+
+[[entry]]
+canonical = "selatan"
+variants = ["sel", "sltn", "slatan", "kidul", "kdl", "kdul"]
+ambiguous_with = [{ category = "personal_titles", canonical = "sultan" }]
+
+[[entry]]
+canonical = "tengah"
+variants = ["teng", "tngh"]
+ambiguous_with = [{ category = "directionals", canonical = "tenggara" }]
+
+[[entry]]
+canonical = "tenggara"
+variants = ["teng", "tnggra"]
+ambiguous_with = [{ category = "directionals", canonical = "tengah" }]
+
+[[entry]]
+canonical = "timur"
+variants = ["tim", "tmur", "wetan", "wtan"]
+
+[[entry]]
+canonical = "timur laut"
+variants = ["tim laut", "tmur laut"]
+
+[[entry]]
+canonical = "utara"
+variants = ["ut", "utra", "utr", "lor"]

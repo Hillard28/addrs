@@ -1,0 +1,19 @@
+[meta]
+language = "it"
+category = "elisions"
+sources = ["libpostal"]
+license = "MIT"
+upstream_commit = "25099c506612b34b23b1bfe286ca6321fcf06f35"
+upstream_files = ["resources/dictionaries/it/elisions.txt"]
+
+[[entry]]
+canonical = "d'"
+
+[[entry]]
+canonical = "dall'"
+
+[[entry]]
+canonical = "dell'"
+
+[[entry]]
+canonical = "sant'"

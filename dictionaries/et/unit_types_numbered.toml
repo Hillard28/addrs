@@ -1,0 +1,21 @@
+[meta]
+language = "et"
+category = "unit_types_numbered"
+sources = ["libpostal"]
+license = "MIT"
+upstream_commit = "25099c506612b34b23b1bfe286ca6321fcf06f35"
+upstream_files = [
+  "resources/dictionaries/et/unit_types_numbered.txt",
+  "resources/dictionaries/et/ambiguous_expansions.txt",
+]
+
+[[entry]]
+canonical = "korter"
+variants = ["k"]
+also_literal = ["k"]
+
+[[entry]]
+canonical = "ruumi"
+
+[[entry]]
+canonical = "uks"

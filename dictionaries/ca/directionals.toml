@@ -1,0 +1,58 @@
+[meta]
+language = "ca"
+category = "directionals"
+sources = ["libpostal"]
+license = "MIT"
+upstream_commit = "25099c506612b34b23b1bfe286ca6321fcf06f35"
+upstream_files = [
+  "resources/dictionaries/ca/directionals.txt",
+  "resources/dictionaries/ca/ambiguous_expansions.txt",
+]
+
+[[entry]]
+canonical = "est"
+variants = ["e"]
+also_literal = ["e"]
+ambiguous_with = [
+  { category = "place_names", canonical = "estació" },
+  { category = "unit_directions", canonical = "esquerra" },
+]
+
+[[entry]]
+canonical = "nord"
+variants = ["nort", "n"]
+also_literal = ["n"]
+ambiguous_with = [{ category = "number", canonical = "número" }]
+
+[[entry]]
+canonical = "nordest"
+variants = ["nord est", "ne", "n e"]
+
+[[entry]]
+canonical = "nordoest"
+variants = ["nord oest", "no", "n o"]
+
+[[entry]]
+canonical = "occident"
+
+[[entry]]
+canonical = "oest"
+variants = ["o"]
+also_literal = ["o"]
+
+[[entry]]
+canonical = "sud"
+variants = ["s"]
+also_literal = ["s"]
+
+[[entry]]
+canonical = "sudest"
+variants = ["sud est", "se", "s e"]
+ambiguous_with = [{ category = "stopwords", canonical = "se" }]
+
+[[entry]]
+canonical = "sudoest"
+variants = ["sud oest", "so", "s o"]
+ambiguous_with = [
+  { category = "level_types_basement", canonical = "soterrani" },
+]

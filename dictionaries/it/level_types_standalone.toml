@@ -1,0 +1,15 @@
+[meta]
+language = "it"
+category = "level_types_standalone"
+sources = ["libpostal"]
+license = "MIT"
+upstream_commit = "25099c506612b34b23b1bfe286ca6321fcf06f35"
+upstream_files = ["resources/dictionaries/it/level_types_standalone.txt"]
+
+[[entry]]
+canonical = "piano nobile"
+
+[[entry]]
+canonical = "piano terra"
+variants = ["pt", "p.t", "p t"]
+ambiguous_with = [{ category = "toponyms", canonical = "pistoia" }]

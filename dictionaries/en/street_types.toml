@@ -1,0 +1,2402 @@
+[meta]
+language = "en"
+category = "street_types"
+sources = ["libpostal"]
+license = "MIT"
+upstream_commit = "25099c506612b34b23b1bfe286ca6321fcf06f35"
+upstream_files = [
+  "resources/dictionaries/en/street_types.txt",
+  "resources/dictionaries/en/ambiguous_expansions.txt",
+]
+
+[[entry]]
+canonical = "abbey"
+variants = ["abby"]
+also_literal = ["abby"]
+
+[[entry]]
+canonical = "access"
+variants = ["accs", "acc"]
+
+[[entry]]
+canonical = "acres"
+variants = ["acrs"]
+
+[[entry]]
+canonical = "alley"
+variants = ["aly", "ally", "alee", "al"]
+also_literal = ["aly", "ally", "alee", "al"]
+ambiguous_with = [{ category = "toponyms", canonical = "alabama" }]
+
+[[entry]]
+canonical = "alleyway"
+variants = ["alwy", "allyway", "allwy"]
+
+[[entry]]
+canonical = "amble"
+variants = ["ambl"]
+
+[[entry]]
+canonical = "anchorage"
+variants = ["ancg"]
+
+[[entry]]
+canonical = "annex"
+variants = ["anx"]
+
+[[entry]]
+canonical = "apartments"
+variants = ["apts", "appartments"]
+
+[[entry]]
+canonical = "approach"
+variants = ["app", "apch", "appr"]
+also_literal = ["app"]
+
+[[entry]]
+canonical = "arcade"
+variants = ["arc"]
+also_literal = ["arc"]
+
+[[entry]]
+canonical = "arterial"
+variants = ["artl"]
+
+[[entry]]
+canonical = "artery"
+variants = ["art", "arty"]
+also_literal = ["art", "arty"]
+
+[[entry]]
+canonical = "avenue"
+variants = ["av", "ave", "aven", "avenu", "avn", "avnu", "avnue"]
+
+[[entry]]
+canonical = "avenues"
+variants = ["avs", "aves", "avens", "avenus", "avns", "avnus", "avnues"]
+
+[[entry]]
+canonical = "autoroute"
+variants = ["aut"]
+
+[[entry]]
+canonical = "back"
+variants = ["bk"]
+
+[[entry]]
+canonical = "bank"
+variants = ["bnk"]
+
+[[entry]]
+canonical = "basin"
+variants = ["basn", "bsn"]
+
+[[entry]]
+canonical = "bay"
+variants = ["by"]
+ambiguous_with = [{ category = "stopwords", canonical = "by" }]
+
+[[entry]]
+canonical = "bayou"
+variants = ["byu", "bayoo"]
+also_literal = ["byu"]
+
+[[entry]]
+canonical = "beach"
+variants = ["baech", "bch", "beech"]
+
+[[entry]]
+canonical = "belt"
+variants = ["blt"]
+
+[[entry]]
+canonical = "bend"
+variants = ["bnd"]
+
+[[entry]]
+canonical = "block"
+variants = ["blk", "blck"]
+
+[[entry]]
+canonical = "bluff"
+variants = ["blf", "bluf", "bluffs", "blfs"]
+
+[[entry]]
+canonical = "boardwalk"
+variants = ["bwk", "bwlk", "board walk"]
+
+[[entry]]
+canonical = "boulevard"
+variants = [
+  "blvd",
+  "bd",
+  "bde",
+  "blv",
+  "bl",
+  "blvde",
+  "blvrd",
+  "boulavard",
+  "boul",
+  "boulv",
+  "bvd",
+  "boulevarde",
+]
+ambiguous_with = [
+  { category = "qualifiers", canonical = "block" },
+  { category = "street_names", canonical = "bowl" },
+  { category = "street_types", canonical = "bowl" },
+  { category = "unit_types_numbered", canonical = "block" },
+]
+
+[[entry]]
+canonical = "bottom"
+variants = ["bot", "bottm", "btm", "bttm"]
+also_literal = ["bot"]
+
+[[entry]]
+canonical = "bottoms"
+variants = ["bttms", "btms", "bottms"]
+
+[[entry]]
+canonical = "boundary"
+variants = ["bdy"]
+
+[[entry]]
+canonical = "bowl"
+variants = ["bl"]
+ambiguous_with = [
+  { category = "qualifiers", canonical = "block" },
+  { category = "street_types", canonical = "boulevard" },
+  { category = "unit_types_numbered", canonical = "block" },
+]
+
+[[entry]]
+canonical = "brace"
+variants = ["br", "brce"]
+ambiguous_with = [
+  { category = "personal_titles", canonical = "brother" },
+  { category = "street_names", canonical = "brae" },
+  { category = "street_names", canonical = "branch" },
+  { category = "street_names", canonical = "bridge" },
+  { category = "street_types", canonical = "brae" },
+  { category = "street_types", canonical = "branch" },
+  { category = "street_types", canonical = "bridge" },
+]
+
+[[entry]]
+canonical = "branch"
+variants = ["br", "brnch", "brch"]
+ambiguous_with = [
+  { category = "personal_titles", canonical = "brother" },
+  { category = "street_names", canonical = "brace" },
+  { category = "street_names", canonical = "brae" },
+  { category = "street_names", canonical = "bridge" },
+  { category = "street_types", canonical = "brace" },
+  { category = "street_types", canonical = "brae" },
+  { category = "street_types", canonical = "bridge" },
+]
+
+[[entry]]
+canonical = "brae"
+variants = ["br"]
+ambiguous_with = [
+  { category = "personal_titles", canonical = "brother" },
+  { category = "street_names", canonical = "brace" },
+  { category = "street_names", canonical = "branch" },
+  { category = "street_names", canonical = "bridge" },
+  { category = "street_types", canonical = "brace" },
+  { category = "street_types", canonical = "branch" },
+  { category = "street_types", canonical = "bridge" },
+]
+
+[[entry]]
+canonical = "break"
+variants = ["brk"]
+ambiguous_with = [
+  { category = "street_names", canonical = "brook" },
+  { category = "street_types", canonical = "brook" },
+]
+
+[[entry]]
+canonical = "bridge"
+variants = ["bdge", "br", "brdg", "bri", "brg"]
+ambiguous_with = [
+  { category = "personal_titles", canonical = "brother" },
+  { category = "street_names", canonical = "brace" },
+  { category = "street_names", canonical = "brae" },
+  { category = "street_names", canonical = "branch" },
+  { category = "street_types", canonical = "brace" },
+  { category = "street_types", canonical = "brae" },
+  { category = "street_types", canonical = "branch" },
+]
+
+[[entry]]
+canonical = "broadway"
+variants = ["bdwy", "bway", "bwy", "brdway"]
+
+[[entry]]
+canonical = "brook"
+variants = ["brk"]
+ambiguous_with = [
+  { category = "street_names", canonical = "break" },
+  { category = "street_types", canonical = "break" },
+]
+
+[[entry]]
+canonical = "brooks"
+variants = ["brks"]
+
+[[entry]]
+canonical = "brow"
+variants = ["brw"]
+
+[[entry]]
+canonical = "burg"
+variants = ["bg"]
+
+[[entry]]
+canonical = "burgs"
+variants = ["brgs"]
+
+[[entry]]
+canonical = "burrow"
+variants = ["burw"]
+
+[[entry]]
+canonical = "butte"
+variants = ["btte", "bte"]
+
+[[entry]]
+canonical = "bypass"
+variants = ["bypa", "byps", "bps", "byp"]
+also_literal = ["byp"]
+
+[[entry]]
+canonical = "byway"
+variants = ["bywy"]
+
+[[entry]]
+canonical = "camp"
+variants = ["cp"]
+ambiguous_with = [
+  { category = "street_types", canonical = "cape" },
+  { category = "synonyms", canonical = "cape" },
+]
+
+[[entry]]
+canonical = "cape"
+variants = ["cpe", "cp"]
+ambiguous_with = [{ category = "street_types", canonical = "camp" }]
+
+[[entry]]
+canonical = "canyon"
+variants = ["cyn", "cnyn"]
+
+[[entry]]
+canonical = "caravan"
+variants = ["cvan", "cvn", "c van"]
+
+[[entry]]
+canonical = "causeway"
+variants = ["csway", "cswy", "causewy", "caus", "cause", "cway"]
+also_literal = ["cause"]
+
+[[entry]]
+canonical = "center"
+variants = ["centre", "cetr", "cntr", "ctr", "c", "cen"]
+also_literal = ["c"]
+ambiguous_with = [
+  { category = "directionals", canonical = "central" },
+  { category = "directionals", canonical = "centre" },
+  { category = "street_names", canonical = "connector" },
+  { category = "street_types", canonical = "connector" },
+]
+
+[[entry]]
+canonical = "centers"
+variants = ["ctrs"]
+
+[[entry]]
+canonical = "centreway"
+variants = ["cnwy"]
+
+[[entry]]
+canonical = "chase"
+variants = ["ch", "chas"]
+ambiguous_with = [{ category = "street_types", canonical = "county highway" }]
+
+[[entry]]
+canonical = "circle"
+variants = ["cir", "circel", "cirlce"]
+
+[[entry]]
+canonical = "circles"
+variants = ["cirs"]
+
+[[entry]]
+canonical = "circlet"
+variants = ["clt"]
+
+[[entry]]
+canonical = "circuit"
+variants = ["crct", "circ", "cct", "cirt", "ci", "circt"]
+
+[[entry]]
+canonical = "circus"
+variants = ["crcs", "crc"]
+
+[[entry]]
+canonical = "claim"
+variants = ["clm"]
+
+[[entry]]
+canonical = "cliff"
+variants = ["clf"]
+
+[[entry]]
+canonical = "cliffs"
+variants = ["clfs"]
+
+[[entry]]
+canonical = "close"
+variants = ["cl", "cls", "clse"]
+
+[[entry]]
+canonical = "cluster"
+variants = ["clr", "clstr"]
+
+[[entry]]
+canonical = "colonnade"
+variants = ["clde", "clnde"]
+
+[[entry]]
+canonical = "common"
+variants = ["cmmn", "comm", "cmn", "com", "cm"]
+
+[[entry]]
+canonical = "commons"
+variants = ["cmmns", "cmns", "comms"]
+
+[[entry]]
+canonical = "concord"
+variants = ["cncd", "cncrd"]
+
+[[entry]]
+canonical = "concession"
+variants = ["conc"]
+
+[[entry]]
+canonical = "concourse"
+variants = ["con", "concs", "concse", "cnc"]
+also_literal = ["con"]
+
+[[entry]]
+canonical = "connection"
+variants = ["cntn", "cxn"]
+
+[[entry]]
+canonical = "connector"
+variants = ["conr", "cnctr", "cntr"]
+ambiguous_with = [
+  { category = "street_names", canonical = "center" },
+  { category = "street_types", canonical = "center" },
+]
+
+[[entry]]
+canonical = "copse"
+variants = ["cps"]
+
+[[entry]]
+canonical = "corner"
+variants = ["cnr", "crn", "cor"]
+also_literal = ["cor"]
+
+[[entry]]
+canonical = "corners"
+variants = ["cnrs", "crns", "cors"]
+
+[[entry]]
+canonical = "corseo"
+variants = ["cseo"]
+
+[[entry]]
+canonical = "corso"
+variants = ["cso"]
+
+[[entry]]
+canonical = "county highway"
+variants = [
+  "ch",
+  "c.h.",
+  "c.h",
+  "c h",
+  "c.hw",
+  "c hw",
+  "co.hw",
+  "co hw",
+  "cty.hw",
+  "cty hw",
+  "c.hgwy",
+  "c hgwy",
+  "co.hgwy",
+  "co hgwy",
+  "cty.hgwy",
+  "cty hgwy",
+  "c.hway",
+  "c hway",
+  "co.hway",
+  "co hway",
+  "cty.hway",
+  "cty hway",
+  "c.hwy",
+  "c hwy",
+  "co.hwy",
+  "co hwy",
+  "cty.hwy",
+  "cty hwy",
+  "c.hi",
+  "c hi",
+  "co.hi",
+  "co hi",
+  "cty.hi",
+  "cty hi",
+]
+ambiguous_with = [
+  { category = "street_names", canonical = "chase" },
+  { category = "street_types", canonical = "chase" },
+]
+
+[[entry]]
+canonical = "county road"
+variants = [
+  "cr",
+  "c.r.",
+  "c.r",
+  "c r",
+  "co.r",
+  "co r",
+  "c.rd",
+  "c rd",
+  "co.rd",
+  "co rd",
+  "cty.r",
+  "cty r",
+  "cty.rd",
+  "cty rd",
+]
+ambiguous_with = [
+  { category = "street_names", canonical = "creek" },
+  { category = "street_names", canonical = "crescent" },
+  { category = "street_types", canonical = "county route" },
+  { category = "street_types", canonical = "creek" },
+  { category = "street_types", canonical = "crescent" },
+  { category = "synonyms", canonical = "creek" },
+]
+
+[[entry]]
+canonical = "county route"
+variants = [
+  "cr",
+  "c.r.",
+  "c.r",
+  "c r",
+  "co.r",
+  "co r",
+  "c.rt",
+  "c rt",
+  "co.rt",
+  "co rt",
+  "cty.r",
+  "cty r",
+  "cty.rt",
+  "cty rt",
+  "c.rte",
+  "c rte",
+  "co.rte",
+  "co rte",
+  "cty.rte",
+  "cty rte",
+  "county touring route",
+]
+ambiguous_with = [
+  { category = "street_names", canonical = "creek" },
+  { category = "street_names", canonical = "crescent" },
+  { category = "street_types", canonical = "county road" },
+  { category = "street_types", canonical = "creek" },
+  { category = "street_types", canonical = "crescent" },
+  { category = "synonyms", canonical = "creek" },
+]
+
+[[entry]]
+canonical = "course"
+variants = ["crse"]
+
+[[entry]]
+canonical = "court"
+variants = ["ct", "crt"]
+also_literal = ["ct"]
+ambiguous_with = [{ category = "toponyms", canonical = "connecticut" }]
+
+[[entry]]
+canonical = "courts"
+variants = ["crts", "cts"]
+
+[[entry]]
+canonical = "courtyard"
+variants = ["cyd", "ctyd"]
+
+[[entry]]
+canonical = "cove"
+variants = ["cov", "ce", "cv"]
+also_literal = ["ce"]
+
+[[entry]]
+canonical = "creek"
+variants = ["cr", "crk"]
+ambiguous_with = [
+  { category = "street_names", canonical = "crescent" },
+  { category = "street_types", canonical = "county road" },
+  { category = "street_types", canonical = "county route" },
+  { category = "street_types", canonical = "crescent" },
+]
+
+[[entry]]
+canonical = "crescent"
+variants = ["cr", "cres", "crs", "crecent"]
+ambiguous_with = [
+  { category = "street_names", canonical = "creek" },
+  { category = "street_types", canonical = "county road" },
+  { category = "street_types", canonical = "county route" },
+  { category = "street_types", canonical = "creek" },
+  { category = "synonyms", canonical = "creek" },
+]
+
+[[entry]]
+canonical = "crest"
+variants = ["crst", "cst"]
+ambiguous_with = [{ category = "place_names", canonical = "castle" }]
+
+[[entry]]
+canonical = "crief"
+variants = ["crf"]
+
+[[entry]]
+canonical = "croft"
+variants = ["cft"]
+
+[[entry]]
+canonical = "cross"
+variants = ["cs", "crss"]
+
+[[entry]]
+canonical = "crossing"
+variants = ["crsg", "xing", "csg", "x ing", "x-ing"]
+
+[[entry]]
+canonical = "crossroad"
+variants = [
+  "crd",
+  "cross road",
+  "xroad",
+  "x-road",
+  "x road",
+  "xrd",
+  "x-rd",
+  "x rd",
+]
+
+[[entry]]
+canonical = "crossroads"
+variants = ["cross roads", "xrds"]
+
+[[entry]]
+canonical = "crossway"
+variants = ["cowy", "crwy", "xway", "xwy", "x-way", "x way", "x-wy"]
+also_literal = ["cowy"]
+ambiguous_with = [
+  { category = "street_names", canonical = "cruiseway" },
+  { category = "street_types", canonical = "cruiseway" },
+]
+
+[[entry]]
+canonical = "cruiseway"
+variants = ["cuwy", "crwy"]
+ambiguous_with = [
+  { category = "street_names", canonical = "crossway" },
+  { category = "street_types", canonical = "crossway" },
+]
+
+[[entry]]
+canonical = "cul"
+
+[[entry]]
+canonical = "cul de sac"
+variants = ["cul-de-sac", "culdesac", "cds", "cusac", "csac"]
+
+[[entry]]
+canonical = "curve"
+variants = ["cve", "crv", "crve", "curv"]
+
+[[entry]]
+canonical = "cutting"
+variants = ["cttg", "ctg", "cutt"]
+ambiguous_with = [{ category = "building_types", canonical = "cottage" }]
+
+[[entry]]
+canonical = "dale"
+variants = ["dle"]
+
+[[entry]]
+canonical = "dell"
+
+[[entry]]
+canonical = "dene"
+
+[[entry]]
+canonical = "deviation"
+variants = ["devn"]
+
+[[entry]]
+canonical = "dip"
+
+[[entry]]
+canonical = "distributor"
+variants = ["dstr"]
+
+[[entry]]
+canonical = "divide"
+variants = ["div"]
+also_literal = ["div"]
+
+[[entry]]
+canonical = "diversion"
+variants = ["divers"]
+also_literal = ["divers"]
+
+[[entry]]
+canonical = "down"
+variants = ["dn"]
+
+[[entry]]
+canonical = "downs"
+variants = ["dns", "dwns"]
+
+[[entry]]
+canonical = "drive"
+variants = ["dr", "drv", "dv", "dve", "d"]
+also_literal = ["d"]
+ambiguous_with = [{ category = "personal_titles", canonical = "doctor" }]
+
+[[entry]]
+canonical = "driveway"
+variants = ["drwy", "dvwy", "dwy", "dway", "drvwy"]
+
+[[entry]]
+canonical = "drove"
+variants = ["drov"]
+
+[[entry]]
+canonical = "easement"
+variants = ["esmt"]
+
+[[entry]]
+canonical = "edge"
+variants = ["edg"]
+
+[[entry]]
+canonical = "elbow"
+variants = ["elb"]
+also_literal = ["elb"]
+
+[[entry]]
+canonical = "elm"
+
+[[entry]]
+canonical = "end"
+
+[[entry]]
+canonical = "entrance"
+variants = ["ent", "entr"]
+ambiguous_with = [{ category = "company_types", canonical = "enterprise" }]
+
+[[entry]]
+canonical = "esplanade"
+variants = ["esp", "espl"]
+
+[[entry]]
+canonical = "estate"
+variants = ["est"]
+
+[[entry]]
+canonical = "estates"
+variants = ["ests"]
+
+[[entry]]
+canonical = "exit"
+
+[[entry]]
+canonical = "expressway"
+variants = ["exp", "expwy", "expway", "expy", "exwy"]
+
+[[entry]]
+canonical = "extension"
+variants = ["ex", "ext", "extn", "exten"]
+also_literal = ["ex"]
+
+[[entry]]
+canonical = "extensions"
+variants = ["exts"]
+
+[[entry]]
+canonical = "fairway"
+variants = ["fawy", "fy"]
+ambiguous_with = [
+  { category = "building_types", canonical = "factory" },
+  { category = "place_names", canonical = "factory" },
+  { category = "street_names", canonical = "ferry" },
+  { category = "street_types", canonical = "ferry" },
+  { category = "unit_types_numbered", canonical = "factory" },
+]
+
+[[entry]]
+canonical = "fall"
+variants = ["fl"]
+also_literal = ["fl"]
+ambiguous_with = [
+  { category = "level_types_numbered", canonical = "floor" },
+  { category = "street_names", canonical = "flat" },
+  { category = "street_types", canonical = "flat" },
+  { category = "toponyms", canonical = "florida" },
+]
+
+[[entry]]
+canonical = "falls"
+variants = ["fls"]
+
+[[entry]]
+canonical = "fare"
+
+[[entry]]
+canonical = "farm"
+variants = ["frm"]
+
+[[entry]]
+canonical = "farms"
+variants = ["frms"]
+
+[[entry]]
+canonical = "farm to market"
+variants = ["fm", "farm-to-market"]
+
+[[entry]]
+canonical = "fern"
+
+[[entry]]
+canonical = "ferry"
+variants = ["fry", "fy"]
+also_literal = ["fry"]
+ambiguous_with = [
+  { category = "building_types", canonical = "factory" },
+  { category = "place_names", canonical = "factory" },
+  { category = "street_names", canonical = "fairway" },
+  { category = "street_types", canonical = "fairway" },
+  { category = "unit_types_numbered", canonical = "factory" },
+]
+
+[[entry]]
+canonical = "field"
+variants = ["fld", "fd"]
+ambiguous_with = [{ category = "place_names", canonical = "fire department" }]
+
+[[entry]]
+canonical = "fields"
+variants = ["flds", "fds"]
+
+[[entry]]
+canonical = "fireline"
+variants = ["fline", "fire line", "flne"]
+
+[[entry]]
+canonical = "firetrack"
+variants = ["ftrk", "fire track"]
+
+[[entry]]
+canonical = "firetrail"
+variants = ["fit", "fitr", "fire trail"]
+also_literal = ["fit"]
+
+[[entry]]
+canonical = "flat"
+variants = ["fl", "flt"]
+also_literal = ["fl"]
+ambiguous_with = [
+  { category = "level_types_numbered", canonical = "floor" },
+  { category = "street_names", canonical = "fall" },
+  { category = "street_types", canonical = "fall" },
+  { category = "toponyms", canonical = "florida" },
+]
+
+[[entry]]
+canonical = "flats"
+variants = ["flts"]
+
+[[entry]]
+canonical = "follow"
+variants = ["folw"]
+
+[[entry]]
+canonical = "footway"
+variants = ["ftwy", "foot way"]
+
+[[entry]]
+canonical = "ford"
+variants = ["frd"]
+
+[[entry]]
+canonical = "foreshore"
+variants = ["fshr", "fore shore"]
+
+[[entry]]
+canonical = "formation"
+variants = ["form", "fmtn"]
+also_literal = ["form"]
+
+[[entry]]
+canonical = "freeway"
+variants = ["frwy", "fw", "fwy", "fway"]
+
+[[entry]]
+canonical = "front"
+variants = ["frnt"]
+
+[[entry]]
+canonical = "frontage"
+variants = ["frtg", "fr"]
+ambiguous_with = [{ category = "personal_titles", canonical = "father" }]
+
+[[entry]]
+canonical = "gap"
+variants = ["gp"]
+ambiguous_with = [
+  { category = "company_types", canonical = "general patnership" },
+]
+
+[[entry]]
+canonical = "garden"
+variants = ["gdn", "grd", "grdn"]
+
+[[entry]]
+canonical = "gardens"
+variants = ["gdns", "grds", "grdns"]
+
+[[entry]]
+canonical = "gate"
+variants = ["ga", "gte"]
+also_literal = ["ga"]
+ambiguous_with = [{ category = "toponyms", canonical = "georgia" }]
+
+[[entry]]
+canonical = "gates"
+variants = ["gtes"]
+
+[[entry]]
+canonical = "gateway"
+variants = ["gwy", "gway", "gtwy", "gtway"]
+
+[[entry]]
+canonical = "glade"
+variants = ["gl", "gld", "glde"]
+ambiguous_with = [
+  { category = "level_types_standalone", canonical = "ground level" },
+]
+
+[[entry]]
+canonical = "glen"
+variants = ["gln"]
+
+[[entry]]
+canonical = "grand boulevard"
+variants = [
+  "gbd",
+  "grbd",
+  "grdbd",
+  "gdbd",
+  "g bd",
+  "gr bd",
+  "grd bd",
+  "gd bd",
+  "g blvd",
+  "gr blvd",
+  "grd blvd",
+  "gd blvd",
+  "g bde",
+  "gr bde",
+  "grd bde",
+  "gd bde",
+  "g blvrd",
+  "gr blvrd",
+  "grd blvrd",
+  "gd blvrd",
+  "g boul",
+  "gr boul",
+  "grd boul",
+  "gd boul",
+  "g bvd",
+  "gr bvd",
+  "grd bvd",
+  "gd bvd",
+  "g bld",
+  "gr bld",
+  "grd bld",
+  "gd bld",
+]
+
+[[entry]]
+canonical = "grange"
+variants = ["gra"]
+also_literal = ["gra"]
+
+[[entry]]
+canonical = "green"
+variants = ["grn", "gn", "gren"]
+
+[[entry]]
+canonical = "greenway"
+variants = ["grwy"]
+
+[[entry]]
+canonical = "ground"
+variants = ["grnd"]
+
+[[entry]]
+canonical = "grounds"
+variants = ["grnds"]
+
+[[entry]]
+canonical = "grove"
+variants = ["gr", "grv", "grve", "gro"]
+
+[[entry]]
+canonical = "gulch"
+variants = ["glch"]
+
+[[entry]]
+canonical = "gully"
+variants = ["gly"]
+
+[[entry]]
+canonical = "hanger"
+variants = ["hngr"]
+ambiguous_with = [{ category = "unit_types_numbered", canonical = "hangar" }]
+
+[[entry]]
+canonical = "harbor"
+variants = ["harbour", "hbr", "hrbr"]
+ambiguous_with = [{ category = "place_names", canonical = "harbour" }]
+
+[[entry]]
+canonical = "harbors"
+variants = ["hbrs"]
+
+[[entry]]
+canonical = "haven"
+variants = ["hvn", "havn"]
+
+[[entry]]
+canonical = "head"
+variants = ["hd"]
+
+[[entry]]
+canonical = "heads"
+variants = ["hds"]
+
+[[entry]]
+canonical = "heath"
+variants = ["hth", "heth"]
+
+[[entry]]
+canonical = "heights"
+variants = ["hghts", "hgts", "hieghts", "ht", "hts", "hgths"]
+
+[[entry]]
+canonical = "highlands"
+variants = ["hghlds", "hlds", "hglds"]
+
+[[entry]]
+canonical = "highroad"
+variants = ["hrd", "high road", "hird", "hi.rd", "hi rd"]
+
+[[entry]]
+canonical = "highway"
+variants = ["hgwy", "hw", "hway", "hwy", "hi", "hwye", "hywy"]
+also_literal = ["hi"]
+ambiguous_with = [{ category = "toponyms", canonical = "hawaii" }]
+
+[[entry]]
+canonical = "hill"
+variants = ["hl"]
+
+[[entry]]
+canonical = "hills"
+variants = ["hls", "hils"]
+
+[[entry]]
+canonical = "hollow"
+variants = ["hllw", "holw"]
+
+[[entry]]
+canonical = "hub"
+
+[[entry]]
+canonical = "impasse"
+variants = ["imp"]
+also_literal = ["imp"]
+
+[[entry]]
+canonical = "inlet"
+variants = ["inlt"]
+
+[[entry]]
+canonical = "interchange"
+variants = ["intg", "intchg", "inter change"]
+
+[[entry]]
+canonical = "intersection"
+variants = ["intn", "inter section", "intsctn"]
+
+[[entry]]
+canonical = "interstate"
+variants = ["inter state", "i", "ih", "i h"]
+also_literal = ["i"]
+ambiguous_with = [
+  { category = "street_names", canonical = "island" },
+  { category = "street_types", canonical = "island" },
+]
+
+[[entry]]
+canonical = "island"
+variants = ["is", "id", "i", "isl", "isld"]
+also_literal = ["is", "id", "i"]
+ambiguous_with = [
+  { category = "street_types", canonical = "interstate" },
+  { category = "toponyms", canonical = "idaho" },
+]
+
+[[entry]]
+canonical = "islands"
+variants = ["iss", "ids", "islds"]
+
+[[entry]]
+canonical = "isle"
+
+[[entry]]
+canonical = "junction"
+variants = ["jct", "jnc", "jnct", "jctn", "jtn", "junct", "j"]
+also_literal = ["j"]
+
+[[entry]]
+canonical = "junctions"
+variants = ["jcts"]
+
+[[entry]]
+canonical = "key"
+variants = ["ky"]
+also_literal = ["ky"]
+ambiguous_with = [{ category = "toponyms", canonical = "kentucky" }]
+
+[[entry]]
+canonical = "keys"
+variants = ["kys"]
+
+[[entry]]
+canonical = "knob"
+
+[[entry]]
+canonical = "knoll"
+variants = ["knol", "knl"]
+
+[[entry]]
+canonical = "knolls"
+variants = ["knls"]
+
+[[entry]]
+canonical = "ladder"
+variants = ["ladr"]
+
+[[entry]]
+canonical = "lagoon"
+variants = ["lagn", "lgn", "lagon"]
+
+[[entry]]
+canonical = "land"
+
+[[entry]]
+canonical = "landing"
+variants = ["ldg", "lndg", "landng"]
+ambiguous_with = [{ category = "place_names", canonical = "lodge" }]
+
+[[entry]]
+canonical = "lane"
+variants = ["l", "ln", "la"]
+also_literal = ["l", "la"]
+ambiguous_with = [
+  { category = "level_types_numbered", canonical = "level" },
+  { category = "street_names", canonical = "line" },
+  { category = "street_types", canonical = "line" },
+  { category = "toponyms", canonical = "louisiana" },
+  { category = "unit_directions", canonical = "left" },
+]
+
+[[entry]]
+canonical = "laneway"
+variants = ["lnwy"]
+
+[[entry]]
+canonical = "lees"
+
+[[entry]]
+canonical = "light"
+variants = ["lgt", "lt"]
+ambiguous_with = [
+  { category = "personal_titles", canonical = "lieutenant" },
+  { category = "street_names", canonical = "little" },
+  { category = "street_names", canonical = "lot" },
+  { category = "street_types", canonical = "little" },
+  { category = "street_types", canonical = "lot" },
+]
+
+[[entry]]
+canonical = "limits"
+variants = ["lmts"]
+
+[[entry]]
+canonical = "line"
+variants = ["ln"]
+ambiguous_with = [{ category = "street_types", canonical = "lane" }]
+
+[[entry]]
+canonical = "link"
+variants = ["lnk", "lk"]
+ambiguous_with = [{ category = "synonyms", canonical = "lake" }]
+
+[[entry]]
+canonical = "little"
+variants = ["ltl", "lttl", "littl", "litl", "lit", "lt"]
+also_literal = ["lit"]
+ambiguous_with = [
+  { category = "personal_titles", canonical = "lieutenant" },
+  { category = "street_names", canonical = "light" },
+  { category = "street_names", canonical = "lot" },
+  { category = "street_types", canonical = "light" },
+  { category = "street_types", canonical = "lot" },
+]
+
+[[entry]]
+canonical = "loaf"
+variants = ["lf"]
+
+[[entry]]
+canonical = "lookout"
+variants = ["lkt", "look out"]
+
+[[entry]]
+canonical = "loop"
+variants = ["lp"]
+ambiguous_with = [
+  { category = "company_types", canonical = "limited partnership" },
+]
+
+[[entry]]
+canonical = "loops"
+variants = ["lps"]
+
+[[entry]]
+canonical = "lot"
+variants = ["lt"]
+ambiguous_with = [
+  { category = "personal_titles", canonical = "lieutenant" },
+  { category = "street_names", canonical = "light" },
+  { category = "street_names", canonical = "little" },
+  { category = "street_types", canonical = "light" },
+  { category = "street_types", canonical = "little" },
+]
+
+[[entry]]
+canonical = "lynne"
+variants = ["lynn"]
+also_literal = ["lynn"]
+
+[[entry]]
+canonical = "mall"
+variants = ["ml"]
+ambiguous_with = [
+  { category = "street_names", canonical = "mill" },
+  { category = "street_types", canonical = "mill" },
+]
+
+[[entry]]
+canonical = "manor"
+variants = ["mnr"]
+
+[[entry]]
+canonical = "maze"
+
+[[entry]]
+canonical = "meadow"
+variants = ["mdw"]
+
+[[entry]]
+canonical = "meadows"
+variants = ["mdws", "mead"]
+ambiguous_with = [
+  { category = "street_names", canonical = "mead" },
+  { category = "street_types", canonical = "mead" },
+]
+
+[[entry]]
+canonical = "mead"
+variants = ["md"]
+also_literal = ["md"]
+ambiguous_with = [
+  { category = "academic_degrees", canonical = "medical doctor" },
+  { category = "street_types", canonical = "meadows" },
+  { category = "toponyms", canonical = "maryland" },
+]
+
+[[entry]]
+canonical = "meander"
+variants = ["mndr", "mdr", "mr"]
+also_literal = ["mr"]
+ambiguous_with = [{ category = "personal_titles", canonical = "mr" }]
+
+[[entry]]
+canonical = "mew"
+variants = ["mw"]
+
+[[entry]]
+canonical = "mews"
+variants = ["mws"]
+
+[[entry]]
+canonical = "mile"
+variants = ["mi"]
+also_literal = ["mi"]
+ambiguous_with = [{ category = "toponyms", canonical = "michigan" }]
+
+[[entry]]
+canonical = "mill"
+variants = ["ml"]
+ambiguous_with = [
+  { category = "street_names", canonical = "mall" },
+  { category = "street_types", canonical = "mall" },
+]
+
+[[entry]]
+canonical = "mills"
+variants = ["mls"]
+
+[[entry]]
+canonical = "moor"
+
+[[entry]]
+canonical = "motorway"
+variants = ["mway", "mwy", "mtwy"]
+
+[[entry]]
+canonical = "mount"
+variants = ["mt"]
+also_literal = ["mt"]
+ambiguous_with = [{ category = "toponyms", canonical = "montana" }]
+
+[[entry]]
+canonical = "neaves"
+variants = ["nvs"]
+
+[[entry]]
+canonical = "nook"
+variants = ["nk"]
+
+[[entry]]
+canonical = "number"
+variants = ["#", "nbr", "num", "no", "nmbr", "nr"]
+also_literal = ["no"]
+ambiguous_with = [{ category = "directionals", canonical = "north" }]
+
+[[entry]]
+canonical = "oaks"
+
+[[entry]]
+canonical = "outlet"
+variants = ["otlt"]
+
+[[entry]]
+canonical = "outlook"
+variants = ["out", "otlk"]
+also_literal = ["out"]
+
+[[entry]]
+canonical = "oval"
+
+[[entry]]
+canonical = "overbridge"
+variants = ["ovrb", "over bridge"]
+
+[[entry]]
+canonical = "overlook"
+variants = ["over look", "ovlk"]
+
+[[entry]]
+canonical = "overpass"
+variants = ["over pass", "opas"]
+
+[[entry]]
+canonical = "paddock"
+variants = ["padk"]
+
+[[entry]]
+canonical = "palms"
+variants = ["plms"]
+
+[[entry]]
+canonical = "parade"
+variants = ["pde", "prd", "prde", "pard"]
+ambiguous_with = [{ category = "synonyms", canonical = "paradise" }]
+
+[[entry]]
+canonical = "park"
+variants = ["pk", "prk"]
+ambiguous_with = [
+  { category = "street_names", canonical = "pike" },
+  { category = "street_types", canonical = "pike" },
+]
+
+[[entry]]
+canonical = "parklands"
+variants = ["pkld", "pklds", "parkland", "park lands", "park land"]
+
+[[entry]]
+canonical = "parkway"
+variants = [
+  "pkwy",
+  "parkwy",
+  "pky",
+  "pkway",
+  "prkwy",
+  "prkway",
+  "pkw",
+  "pwy",
+  "prkw",
+]
+
+[[entry]]
+canonical = "parkways"
+variants = ["pkwys"]
+
+[[entry]]
+canonical = "part"
+variants = ["prt"]
+ambiguous_with = [
+  { category = "place_names", canonical = "port" },
+  { category = "street_names", canonical = "port" },
+  { category = "street_types", canonical = "port" },
+  { category = "synonyms", canonical = "port" },
+]
+
+[[entry]]
+canonical = "pass"
+variants = ["ps"]
+also_literal = ["pass"]
+ambiguous_with = [
+  { category = "place_names", canonical = "elementary school" },
+  { category = "place_names", canonical = "public school" },
+  { category = "street_names", canonical = "passage" },
+  { category = "street_types", canonical = "passage" },
+]
+
+[[entry]]
+canonical = "passage"
+variants = ["psge", "pass", "pasg"]
+also_literal = ["pass"]
+ambiguous_with = [
+  { category = "street_names", canonical = "pass" },
+  { category = "street_types", canonical = "pass" },
+]
+
+[[entry]]
+canonical = "path"
+variants = ["pth"]
+
+[[entry]]
+canonical = "pathway"
+variants = ["phwy", "pway", "pthway", "pthwy", "ptway", "ptwy"]
+
+[[entry]]
+canonical = "peninsula"
+variants = ["psla"]
+
+[[entry]]
+canonical = "piazza"
+variants = ["piaz", "pzza"]
+
+[[entry]]
+canonical = "pier"
+
+[[entry]]
+canonical = "pike"
+variants = ["pk", "pke"]
+ambiguous_with = [
+  { category = "place_names", canonical = "park" },
+  { category = "street_types", canonical = "park" },
+  { category = "synonyms", canonical = "park" },
+]
+
+[[entry]]
+canonical = "pine"
+variants = ["pne", "pn"]
+
+[[entry]]
+canonical = "pines"
+variants = ["pns", "pnes"]
+
+[[entry]]
+canonical = "pond"
+
+[[entry]]
+canonical = "place"
+variants = ["pl", "pla", "plc", "plac"]
+ambiguous_with = [
+  { category = "company_types", canonical = "public limited company" },
+  { category = "street_names", canonical = "plain" },
+  { category = "street_types", canonical = "plain" },
+]
+
+[[entry]]
+canonical = "plain"
+variants = ["pln", "pl"]
+ambiguous_with = [{ category = "street_types", canonical = "place" }]
+
+[[entry]]
+canonical = "plains"
+variants = ["plns", "pls"]
+
+[[entry]]
+canonical = "plateau"
+variants = ["plat", "plt"]
+also_literal = ["plat"]
+
+[[entry]]
+canonical = "plaza"
+variants = ["plz", "plza", "pz"]
+
+[[entry]]
+canonical = "prarie"
+variants = ["pr"]
+ambiguous_with = [
+  { category = "street_names", canonical = "prairie" },
+  { category = "street_types", canonical = "prairie" },
+]
+
+[[entry]]
+canonical = "pocket"
+variants = ["pkt", "pokt", "pckt"]
+
+[[entry]]
+canonical = "point"
+variants = ["piont", "pnt", "pt"]
+ambiguous_with = [
+  { category = "place_names", canonical = "port" },
+  { category = "street_names", canonical = "port" },
+  { category = "synonyms", canonical = "port" },
+]
+
+[[entry]]
+canonical = "pointe"
+variants = ["pte", "pnte"]
+
+[[entry]]
+canonical = "port"
+variants = ["prt"]
+ambiguous_with = [
+  { category = "street_names", canonical = "part" },
+  { category = "street_types", canonical = "part" },
+]
+
+[[entry]]
+canonical = "ports"
+variants = ["prts"]
+
+[[entry]]
+canonical = "prairie"
+variants = ["pr"]
+ambiguous_with = [
+  { category = "street_names", canonical = "prarie" },
+  { category = "street_types", canonical = "prarie" },
+]
+
+[[entry]]
+canonical = "priors"
+variants = ["prrs"]
+
+[[entry]]
+canonical = "private"
+variants = ["pvt"]
+
+[[entry]]
+canonical = "promenade"
+variants = ["prom", "prm"]
+
+[[entry]]
+canonical = "pursuit"
+variants = ["pur"]
+also_literal = ["pur"]
+
+[[entry]]
+canonical = "quad"
+variants = ["qd"]
+also_literal = ["quad"]
+ambiguous_with = [
+  { category = "qualifiers", canonical = "quadrant" },
+  { category = "street_names", canonical = "quadrant" },
+  { category = "street_types", canonical = "quadrant" },
+]
+
+[[entry]]
+canonical = "quadrangle"
+variants = ["qdgl"]
+
+[[entry]]
+canonical = "quadrant"
+variants = ["qdrt", "qd"]
+ambiguous_with = [
+  { category = "street_names", canonical = "quad" },
+  { category = "street_types", canonical = "quad" },
+]
+
+[[entry]]
+canonical = "quay"
+variants = ["quy", "qy"]
+
+[[entry]]
+canonical = "quays"
+variants = ["quys", "qys"]
+
+[[entry]]
+canonical = "radial"
+variants = ["radl"]
+
+[[entry]]
+canonical = "ramble"
+variants = ["ra", "rmbl"]
+also_literal = ["ra"]
+
+[[entry]]
+canonical = "ramp"
+variants = ["rmp"]
+
+[[entry]]
+canonical = "ranae"
+variants = ["ran"]
+also_literal = ["ran"]
+
+[[entry]]
+canonical = "ranch"
+variants = ["rnch"]
+
+[[entry]]
+canonical = "rapid"
+variants = ["rpd"]
+
+[[entry]]
+canonical = "rapids"
+variants = ["rpds"]
+
+[[entry]]
+canonical = "range"
+variants = ["rng", "rnge", "rang"]
+
+[[entry]]
+canonical = "range road"
+variants = ["rge rd", "range rd", "rr"]
+ambiguous_with = [{ category = "street_types", canonical = "rural route" }]
+
+[[entry]]
+canonical = "reach"
+variants = ["rch"]
+
+[[entry]]
+canonical = "reef"
+
+[[entry]]
+canonical = "reserve"
+variants = ["res", "resrv", "resv", "rsrv", "rserv", "rserve", "rsrve"]
+ambiguous_with = [
+  { category = "place_names", canonical = "reservation" },
+  { category = "place_names", canonical = "reservoir" },
+]
+
+[[entry]]
+canonical = "rest"
+variants = ["rst"]
+
+[[entry]]
+canonical = "retreat"
+variants = ["rt", "rtt"]
+ambiguous_with = [
+  { category = "level_types_standalone", canonical = "rooftop" },
+  { category = "street_names", canonical = "route" },
+  { category = "street_types", canonical = "route" },
+]
+
+[[entry]]
+canonical = "return"
+variants = ["rtn"]
+
+[[entry]]
+canonical = "ride"
+
+[[entry]]
+canonical = "ridge"
+variants = ["rdge", "rdg"]
+
+[[entry]]
+canonical = "ridges"
+variants = ["rdgs"]
+
+[[entry]]
+canonical = "ridgeway"
+variants = ["rgwy", "rdgwy", "ridge way"]
+
+[[entry]]
+canonical = "right of way"
+variants = ["rowy", "rightofway", "rofw", "row", "r o w", "r of w"]
+also_literal = ["rowy", "row"]
+ambiguous_with = [
+  { category = "street_names", canonical = "row" },
+  { category = "street_types", canonical = "row" },
+]
+
+[[entry]]
+canonical = "ring"
+
+[[entry]]
+canonical = "rise"
+variants = ["ri"]
+also_literal = ["ri"]
+ambiguous_with = [{ category = "toponyms", canonical = "rhode island" }]
+
+[[entry]]
+canonical = "riverway"
+variants = ["rvwy"]
+
+[[entry]]
+canonical = "riviera"
+variants = ["rvra"]
+
+[[entry]]
+canonical = "road"
+variants = ["rd", "ro", "r", "roa", "raod"]
+also_literal = ["ro", "r"]
+ambiguous_with = [
+  { category = "unit_directions", canonical = "rear" },
+  { category = "unit_directions", canonical = "right" },
+]
+
+[[entry]]
+canonical = "roads"
+variants = ["raods", "rds"]
+
+[[entry]]
+canonical = "roadside"
+variants = ["rdsd", "road side"]
+
+[[entry]]
+canonical = "roadway"
+variants = ["rdwy", "rdw", "rdy"]
+
+[[entry]]
+canonical = "rocks"
+variants = ["rks"]
+
+[[entry]]
+canonical = "ronde"
+variants = ["rnde"]
+
+[[entry]]
+canonical = "rosebowl"
+variants = ["rsbl", "rose bowl"]
+
+[[entry]]
+canonical = "rotary"
+variants = ["rty"]
+
+[[entry]]
+canonical = "round"
+variants = ["rnd"]
+
+[[entry]]
+canonical = "roundabout"
+
+[[entry]]
+canonical = "route"
+variants = ["rt", "rte"]
+ambiguous_with = [
+  { category = "level_types_standalone", canonical = "rooftop" },
+  { category = "street_names", canonical = "retreat" },
+  { category = "street_types", canonical = "retreat" },
+]
+
+[[entry]]
+canonical = "row"
+variants = ["rw"]
+also_literal = ["row"]
+ambiguous_with = [
+  { category = "street_names", canonical = "right of way" },
+  { category = "street_types", canonical = "right of way" },
+]
+
+[[entry]]
+canonical = "run"
+variants = ["rn"]
+ambiguous_with = [
+  { category = "academic_degrees", canonical = "registered nurse" },
+]
+
+[[entry]]
+canonical = "rural route"
+variants = ["rr", "r.r", "r r"]
+ambiguous_with = [{ category = "street_types", canonical = "range road" }]
+
+[[entry]]
+canonical = "service road"
+variants = ["svc rd", "svc road", "service rd", "sv rd", "svrd"]
+
+[[entry]]
+canonical = "serviceway"
+variants = ["swy", "svwy", "svcwy"]
+
+[[entry]]
+canonical = "shoal"
+variants = ["shl"]
+
+[[entry]]
+canonical = "shoals"
+variants = ["shls"]
+
+[[entry]]
+canonical = "shore"
+variants = ["shor", "shr"]
+
+[[entry]]
+canonical = "shores"
+variants = ["shors", "shrs"]
+
+[[entry]]
+canonical = "shunt"
+variants = ["shun", "shnt"]
+also_literal = ["shun"]
+
+[[entry]]
+canonical = "siding"
+variants = ["sdng", "sdg"]
+
+[[entry]]
+canonical = "skyway"
+variants = ["skwy"]
+
+[[entry]]
+canonical = "slip"
+
+[[entry]]
+canonical = "slope"
+variants = ["slpe", "slp"]
+
+[[entry]]
+canonical = "sound"
+variants = ["snd"]
+
+[[entry]]
+canonical = "space"
+variants = ["spc"]
+
+[[entry]]
+canonical = "spring"
+variants = ["spg", "sprng", "sprn"]
+
+[[entry]]
+canonical = "springs"
+variants = ["spgs", "sprngs", "spns"]
+
+[[entry]]
+canonical = "spur"
+variants = ["spr"]
+
+[[entry]]
+canonical = "square"
+variants = ["sq", "sqr"]
+
+[[entry]]
+canonical = "squares"
+variants = ["sqs"]
+
+[[entry]]
+canonical = "stairs"
+variants = ["strs"]
+
+[[entry]]
+canonical = "stairway"
+variants = [
+  "stwy",
+  "strwy",
+  "stair way",
+  "st.wy",
+  "st wy",
+  "str.way",
+  "str way",
+]
+
+[[entry]]
+canonical = "state highway"
+variants = [
+  "s.highway",
+  "s highway",
+  "st.highway",
+  "st highway",
+  "sh",
+  "s.h.",
+  "s.h",
+  "s h",
+  "st.h",
+  "st h",
+  "s.hw",
+  "s hw",
+  "st.hw",
+  "st hw",
+  "s.hwy",
+  "s hwy",
+  "shwy",
+  "s.hgwy",
+  "s hgwy",
+  "st.hgwy",
+  "st hgwy",
+  "s.hway",
+  "s hway",
+  "st.hway",
+  "st hway",
+  "st.hwy",
+  "st hwy",
+  "s.hi",
+  "s hi",
+  "st.hi",
+  "st hi",
+  "statehighway",
+]
+also_literal = ["sh"]
+
+[[entry]]
+canonical = "state road"
+variants = [
+  "sr",
+  "stateroad",
+  "s.r.",
+  "s.r",
+  "s r",
+  "s.road",
+  "s road",
+  "st.road",
+  "st road",
+  "staterd",
+  "srd",
+  "s.rd",
+  "s rd",
+  "state rd",
+  "strd",
+  "st.rd",
+  "st rd",
+]
+ambiguous_with = [
+  { category = "personal_suffixes", canonical = "senior" },
+  { category = "personal_titles", canonical = "sister" },
+  { category = "street_names", canonical = "strand" },
+  { category = "street_types", canonical = "state route" },
+  { category = "street_types", canonical = "strand" },
+]
+
+[[entry]]
+canonical = "state route"
+variants = [
+  "sr",
+  "stateroute",
+  "s.r.",
+  "s.r",
+  "s r",
+  "s.route",
+  "s route",
+  "st.route",
+  "st route",
+  "statert",
+  "srt",
+  "s.rt",
+  "s rt",
+  "srte",
+  "s.rte",
+  "s rte",
+  "state rt",
+  "state rte",
+  "strt",
+  "strte",
+  "st.rt",
+  "st rt",
+  "st.rte",
+  "st rte",
+]
+ambiguous_with = [
+  { category = "personal_suffixes", canonical = "senior" },
+  { category = "personal_titles", canonical = "sister" },
+  { category = "street_types", canonical = "state road" },
+  { category = "street_types", canonical = "street" },
+]
+
+[[entry]]
+canonical = "steps"
+variants = ["stps"]
+
+[[entry]]
+canonical = "strand"
+variants = ["stra", "strnd", "strd"]
+ambiguous_with = [
+  { category = "street_types", canonical = "state road" },
+  { category = "street_types", canonical = "stravenue" },
+]
+
+[[entry]]
+canonical = "strands"
+variants = ["strnds", "strds"]
+
+[[entry]]
+canonical = "stravenue"
+variants = ["stra", "strav"]
+ambiguous_with = [
+  { category = "street_names", canonical = "strand" },
+  { category = "street_types", canonical = "strand" },
+]
+
+[[entry]]
+canonical = "street"
+variants = ["st", "str", "stre", "stree", "strt"]
+ambiguous_with = [
+  { category = "personal_titles", canonical = "saint" },
+  { category = "street_names", canonical = "saint" },
+  { category = "street_types", canonical = "state route" },
+  { category = "unit_types_numbered", canonical = "strata unit" },
+]
+
+[[entry]]
+canonical = "streets"
+variants = ["sts"]
+
+[[entry]]
+canonical = "strip"
+variants = ["strp"]
+
+[[entry]]
+canonical = "subdivision"
+variants = ["subdiv"]
+
+[[entry]]
+canonical = "subway"
+variants = ["sbwy"]
+
+[[entry]]
+canonical = "summit"
+variants = ["smt", "sumt"]
+
+[[entry]]
+canonical = "tarn"
+variants = ["tn"]
+also_literal = ["tn"]
+ambiguous_with = [
+  { category = "street_names", canonical = "turn" },
+  { category = "street_types", canonical = "turn" },
+  { category = "toponyms", canonical = "tennessee" },
+]
+
+[[entry]]
+canonical = "terrace"
+variants = ["tce", "ter", "tr", "terr", "terace", "terrac", "terrasse", "tsse"]
+ambiguous_with = [
+  { category = "street_names", canonical = "track" },
+  { category = "street_names", canonical = "trail" },
+  { category = "street_types", canonical = "township road" },
+  { category = "street_types", canonical = "township route" },
+  { category = "street_types", canonical = "track" },
+  { category = "street_types", canonical = "trail" },
+  { category = "unit_types_standalone", canonical = "top right" },
+]
+
+[[entry]]
+canonical = "thicket"
+variants = ["thick"]
+also_literal = ["thick"]
+
+[[entry]]
+canonical = "thoroughfare"
+variants = ["thor", "throughfare", "thorough fare", "thfr"]
+
+[[entry]]
+canonical = "thoroughway"
+variants = ["thwy"]
+ambiguous_with = [{ category = "street_types", canonical = "throughway" }]
+
+[[entry]]
+canonical = "throughway"
+variants = ["thru", "thro", "thruway", "trwy", "thwy"]
+also_literal = ["thro"]
+ambiguous_with = [
+  { category = "street_names", canonical = "thoroughway" },
+  { category = "street_types", canonical = "thoroughway" },
+]
+
+[[entry]]
+canonical = "tollway"
+variants = ["tlwy", "twy"]
+
+[[entry]]
+canonical = "top"
+
+[[entry]]
+canonical = "tor"
+
+[[entry]]
+canonical = "township highway"
+variants = [
+  "th",
+  "t.h.",
+  "t.h",
+  "t h",
+  "twp.h",
+  "twp h",
+  "tshp.h",
+  "tshp h",
+  "t.hw",
+  "t hw",
+  "twp.hw",
+  "twp hw",
+  "tshp.hw",
+  "tshp hw",
+  "t.hgwy",
+  "t hgwy",
+  "twp.hgwy",
+  "twp hgwy",
+  "tshp.hgwy",
+  "tshp hgwy",
+  "t.hway",
+  "t hway",
+  "twp.hway",
+  "twp hway",
+  "tshp.hway",
+  "tshp hway",
+  "t.hwy",
+  "t hwy",
+  "twp.hwy",
+  "twp hwy",
+  "tshp.hwy",
+  "tshp hwy",
+  "t.hi",
+  "t hi",
+  "twp.hi",
+  "twp hi",
+  "tshp.hi",
+  "tshp hi",
+]
+
+[[entry]]
+canonical = "township road"
+variants = [
+  "tr",
+  "t.r.",
+  "t.r",
+  "t r",
+  "t rd",
+  "t.rd",
+  "trd",
+  "twpr",
+  "twp.r",
+  "twp r",
+  "twp.rd",
+  "twp rd",
+  "tshp.r",
+  "tshp r",
+  "tshp.rd",
+  "tshp rd",
+  "township rd",
+  "tp rd",
+]
+ambiguous_with = [
+  { category = "street_names", canonical = "terrace" },
+  { category = "street_names", canonical = "track" },
+  { category = "street_names", canonical = "trail" },
+  { category = "street_types", canonical = "terrace" },
+  { category = "street_types", canonical = "township route" },
+  { category = "street_types", canonical = "track" },
+  { category = "street_types", canonical = "trail" },
+  { category = "unit_types_standalone", canonical = "top right" },
+]
+
+[[entry]]
+canonical = "township route"
+variants = [
+  "tr",
+  "t.r.",
+  "t.r",
+  "t r",
+  "t rt",
+  "t.rt",
+  "trt",
+  "t.rte",
+  "t rte",
+  "twpr",
+  "twp.r",
+  "twp r",
+  "twp.rt",
+  "twp rt",
+  "twp.rte",
+  "twp rte",
+  "tshp.r",
+  "tshp r",
+  "tshp.rt",
+  "tshp rt",
+  "tshp.rte",
+  "tshp rte",
+]
+ambiguous_with = [
+  { category = "street_names", canonical = "terrace" },
+  { category = "street_names", canonical = "track" },
+  { category = "street_names", canonical = "trail" },
+  { category = "street_types", canonical = "terrace" },
+  { category = "street_types", canonical = "township road" },
+  { category = "street_types", canonical = "track" },
+  { category = "street_types", canonical = "trail" },
+  { category = "unit_types_standalone", canonical = "top right" },
+]
+
+[[entry]]
+canonical = "tower"
+variants = ["twr"]
+
+[[entry]]
+canonical = "towers"
+variants = ["twrs"]
+
+[[entry]]
+canonical = "townline"
+variants = ["tline"]
+
+[[entry]]
+canonical = "trace"
+variants = ["trce", "trc"]
+
+[[entry]]
+canonical = "track"
+variants = ["tr", "trk", "trak"]
+ambiguous_with = [
+  { category = "street_names", canonical = "terrace" },
+  { category = "street_names", canonical = "trail" },
+  { category = "street_types", canonical = "terrace" },
+  { category = "street_types", canonical = "township road" },
+  { category = "street_types", canonical = "township route" },
+  { category = "street_types", canonical = "trail" },
+  { category = "unit_types_standalone", canonical = "top right" },
+]
+
+[[entry]]
+canonical = "trafficway"
+variants = ["trfy"]
+
+[[entry]]
+canonical = "trail"
+variants = ["tr", "trl"]
+ambiguous_with = [
+  { category = "street_names", canonical = "terrace" },
+  { category = "street_names", canonical = "track" },
+  { category = "street_types", canonical = "terrace" },
+  { category = "street_types", canonical = "township road" },
+  { category = "street_types", canonical = "township route" },
+  { category = "street_types", canonical = "track" },
+  { category = "unit_types_standalone", canonical = "top right" },
+]
+
+[[entry]]
+canonical = "trailer"
+variants = ["trlr"]
+
+[[entry]]
+canonical = "tram"
+
+[[entry]]
+canonical = "tramway"
+variants = ["tmwy"]
+
+[[entry]]
+canonical = "trees"
+variants = ["trs"]
+
+[[entry]]
+canonical = "triangle"
+variants = ["tri"]
+also_literal = ["tri"]
+
+[[entry]]
+canonical = "truck trail"
+variants = ["trktrl"]
+
+[[entry]]
+canonical = "trunkway"
+variants = ["tkwy"]
+
+[[entry]]
+canonical = "tunnel"
+variants = ["tun", "tunl"]
+also_literal = ["tun"]
+
+[[entry]]
+canonical = "turnabout"
+variants = ["trnabt"]
+
+[[entry]]
+canonical = "turn"
+variants = ["tn", "trn"]
+also_literal = ["tn"]
+ambiguous_with = [
+  { category = "street_names", canonical = "tarn" },
+  { category = "street_types", canonical = "tarn" },
+  { category = "toponyms", canonical = "tennessee" },
+]
+
+[[entry]]
+canonical = "turnpike"
+variants = ["tpk", "tpke"]
+
+[[entry]]
+canonical = "underpass"
+variants = ["upas", "upass", "ups", "under pass"]
+
+[[entry]]
+canonical = "union"
+variants = ["un"]
+also_literal = ["un"]
+ambiguous_with = [{ category = "unit_types_numbered", canonical = "unit" }]
+
+[[entry]]
+canonical = "unions"
+variants = ["uns"]
+
+[[entry]]
+canonical = "us highway"
+variants = ["us hwy", "u s hwy"]
+
+[[entry]]
+canonical = "us route"
+variants = ["us rte", "u s rte"]
+
+[[entry]]
+canonical = "vale"
+variants = ["va", "vl"]
+also_literal = ["va"]
+ambiguous_with = [
+  { category = "building_types", canonical = "villa" },
+  { category = "qualifiers", canonical = "village" },
+  { category = "synonyms", canonical = "ville" },
+  { category = "toponyms", canonical = "virginia" },
+  { category = "unit_types_numbered", canonical = "villa" },
+]
+
+[[entry]]
+canonical = "valley"
+variants = ["vlly", "vly", "vy"]
+
+[[entry]]
+canonical = "valleys"
+variants = ["vlys", "vllys"]
+
+[[entry]]
+canonical = "vennel"
+
+[[entry]]
+canonical = "viaduct"
+variants = ["via", "viad", "vdct", "viadct"]
+also_literal = ["via"]
+ambiguous_with = [{ category = "stopwords", canonical = "via" }]
+
+[[entry]]
+canonical = "view"
+variants = ["vw"]
+
+[[entry]]
+canonical = "views"
+variants = ["vws"]
+
+[[entry]]
+canonical = "villa"
+variants = ["vla"]
+
+[[entry]]
+canonical = "village"
+variants = ["vlge"]
+
+[[entry]]
+canonical = "villas"
+variants = ["vlas"]
+
+[[entry]]
+canonical = "vista"
+variants = ["vst", "vsta", "vis"]
+also_literal = ["vis"]
+
+[[entry]]
+canonical = "vue"
+
+[[entry]]
+canonical = "wade"
+
+[[entry]]
+canonical = "walk"
+variants = ["wlk", "wk"]
+
+[[entry]]
+canonical = "walkway"
+variants = ["wkwy", "wky", "wlkwy"]
+
+[[entry]]
+canonical = "waters"
+variants = ["wtrs"]
+
+[[entry]]
+canonical = "way"
+variants = ["wy"]
+also_literal = ["wy"]
+ambiguous_with = [{ category = "toponyms", canonical = "wyoming" }]
+
+[[entry]]
+canonical = "ways"
+variants = ["wys"]
+
+[[entry]]
+canonical = "well"
+variants = ["wl"]
+
+[[entry]]
+canonical = "wells"
+variants = ["wls"]
+
+[[entry]]
+canonical = "wharf"
+variants = ["whrf", "whf"]
+
+[[entry]]
+canonical = "wynd"
+variants = ["wyn"]
+also_literal = ["wyn"]
+
+[[entry]]
+canonical = "yard"
+variants = ["yd", "yrd"]

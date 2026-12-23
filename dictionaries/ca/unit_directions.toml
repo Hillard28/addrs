@@ -1,0 +1,22 @@
+[meta]
+language = "ca"
+category = "unit_directions"
+sources = ["libpostal"]
+license = "MIT"
+upstream_commit = "25099c506612b34b23b1bfe286ca6321fcf06f35"
+upstream_files = [
+  "resources/dictionaries/ca/unit_directions.txt",
+  "resources/dictionaries/ca/ambiguous_expansions.txt",
+]
+
+[[entry]]
+canonical = "dreta"
+variants = ["d", "dta"]
+also_literal = ["d"]
+ambiguous_with = [{ category = "personal_titles", canonical = "don" }]
+
+[[entry]]
+canonical = "esquerra"
+variants = ["e", "esq"]
+also_literal = ["e"]
+ambiguous_with = [{ category = "directionals", canonical = "est" }]

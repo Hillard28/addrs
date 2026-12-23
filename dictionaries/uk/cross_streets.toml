@@ -1,0 +1,37 @@
+[meta]
+language = "uk"
+category = "cross_streets"
+sources = ["libpostal"]
+license = "MIT"
+upstream_commit = "25099c506612b34b23b1bfe286ca6321fcf06f35"
+upstream_files = ["resources/dictionaries/uk/cross_streets.txt"]
+
+[[entry]]
+canonical = "і"
+
+[[entry]]
+canonical = "i"
+
+[[entry]]
+canonical = "кут"
+
+[[entry]]
+canonical = "kut"
+
+[[entry]]
+canonical = "між"
+
+[[entry]]
+canonical = "mizh"
+
+[[entry]]
+canonical = "на розі"
+
+[[entry]]
+canonical = "na rozi"
+
+[[entry]]
+canonical = "розі"
+
+[[entry]]
+canonical = "rozi"

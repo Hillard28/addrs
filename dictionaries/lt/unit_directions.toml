@@ -1,0 +1,15 @@
+[meta]
+language = "lt"
+category = "unit_directions"
+sources = ["libpostal"]
+license = "MIT"
+upstream_commit = "25099c506612b34b23b1bfe286ca6321fcf06f35"
+upstream_files = ["resources/dictionaries/lt/unit_directions.txt"]
+
+[[entry]]
+canonical = "dešinėje"
+variants = ["desineje"]
+
+[[entry]]
+canonical = "kairėje"
+variants = ["kaireje"]

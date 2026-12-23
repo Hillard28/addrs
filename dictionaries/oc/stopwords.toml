@@ -1,0 +1,49 @@
+[meta]
+language = "oc"
+category = "stopwords"
+sources = ["libpostal"]
+license = "MIT"
+upstream_commit = "25099c506612b34b23b1bfe286ca6321fcf06f35"
+upstream_files = ["resources/dictionaries/oc/stopwords.txt"]
+
+[[entry]]
+canonical = "a"
+
+[[entry]]
+canonical = "al"
+
+[[entry]]
+canonical = "dal"
+
+[[entry]]
+canonical = "de"
+
+[[entry]]
+canonical = "del"
+
+[[entry]]
+canonical = "dei"
+
+[[entry]]
+canonical = "dera"
+
+[[entry]]
+canonical = "deu"
+
+[[entry]]
+canonical = "deus"
+
+[[entry]]
+canonical = "e"
+
+[[entry]]
+canonical = "et"
+
+[[entry]]
+canonical = "la"
+
+[[entry]]
+canonical = "las"
+
+[[entry]]
+canonical = "lo"

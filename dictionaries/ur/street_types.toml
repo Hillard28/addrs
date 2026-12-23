@@ -1,0 +1,28 @@
+[meta]
+language = "ur"
+category = "street_types"
+sources = ["libpostal"]
+license = "MIT"
+upstream_commit = "25099c506612b34b23b1bfe286ca6321fcf06f35"
+upstream_files = ["resources/dictionaries/ur/street_types.txt"]
+
+[[entry]]
+canonical = "گلی"
+
+[[entry]]
+canonical = "روڈ"
+
+[[entry]]
+canonical = "لین"
+
+[[entry]]
+canonical = "سڑک"
+
+[[entry]]
+canonical = "شاہراہ"
+
+[[entry]]
+canonical = "ایکسپریس وے"
+
+[[entry]]
+canonical = "ہائی وے"

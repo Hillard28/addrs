@@ -1,0 +1,68 @@
+[meta]
+language = "es"
+category = "directionals"
+sources = ["libpostal"]
+license = "MIT"
+upstream_commit = "25099c506612b34b23b1bfe286ca6321fcf06f35"
+upstream_files = [
+  "resources/dictionaries/es/directionals.txt",
+  "resources/dictionaries/es/ambiguous_expansions.txt",
+]
+
+[[entry]]
+canonical = "este"
+variants = ["e"]
+also_literal = ["e"]
+
+[[entry]]
+canonical = "norte"
+variants = ["n"]
+also_literal = ["n"]
+
+[[entry]]
+canonical = "noreste"
+variants = ["nordeste", "ne", "n.e.", "n.e", "n e"]
+
+[[entry]]
+canonical = "noroeste"
+variants = ["nw", "n.w.", "n.w", "n w"]
+
+[[entry]]
+canonical = "occidente"
+
+[[entry]]
+canonical = "occidental"
+
+[[entry]]
+canonical = "oeste"
+variants = ["w"]
+also_literal = ["w"]
+
+[[entry]]
+canonical = "oriente"
+variants = ["ote"]
+
+[[entry]]
+canonical = "oriental"
+
+[[entry]]
+canonical = "poniente"
+variants = ["pte"]
+ambiguous_with = [{ category = "personal_titles", canonical = "presidente" }]
+
+[[entry]]
+canonical = "sur"
+variants = ["s"]
+also_literal = ["s"]
+ambiguous_with = [{ category = "personal_titles", canonical = "san" }]
+
+[[entry]]
+canonical = "sureste"
+variants = ["se", "s.e.", "s.e", "s e"]
+ambiguous_with = [
+  { category = "company_types", canonical = "sociedad del estado" },
+]
+
+[[entry]]
+canonical = "suroeste"
+variants = ["sw", "s.w.", "s.w", "s w"]

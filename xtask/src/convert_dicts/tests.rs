@@ -307,12 +307,43 @@ fn strings_are_escaped() {
     assert_eq!(table["entry"][0]["canonical"].as_str(), Some("a \"b\" \\c"));
 }
 
+fn repository() -> (PathBuf, Exclusions) {
+    let root = workspace_root();
+    let list = Exclusions::load(&root.join(EXCLUSIONS)).expect("loads");
+    (root.join("dictionaries"), list)
+}
+
+/// Everything read from libpostal is in the repository's dictionaries, or was
+/// dropped for a stated reason. Prints the files edited by hand since the
+/// conversion (`cargo nextest run -p xtask --no-capture coverage`).
+#[test]
+fn repository_dictionaries_coverage() {
+    let (dictionaries, list) = repository();
+    let edited = coverage::check(&dictionaries, &list).expect("everything is covered");
+    println!("{} files edited since the conversion", edited.len());
+    for file in edited {
+        println!("  {file}");
+    }
+}
+
+/// Converts a libpostal checkout again and compares. Needs the checkout, so
+/// CI does not run it.
+#[test]
+#[ignore = "needs a libpostal checkout: set ADDRS_LIBPOSTAL_SRC"]
+fn repository_dictionaries_match_libpostal() {
+    let libpostal = std::env::var_os("ADDRS_LIBPOSTAL_SRC").expect("ADDRS_LIBPOSTAL_SRC is set");
+    let libpostal = PathBuf::from(libpostal);
+    let (dictionaries, list) = repository();
+    check_checkout(&libpostal, &list.libpostal_commit).expect("is the converted commit");
+    coverage::check_source(&dictionaries, &list, &libpostal).expect("matches");
+}
+
 /// Text under a share-alike license must not get into this repository
 /// through the list either, so it has nothing but line numbers and the
 /// phrases that are kept.
 #[test]
 fn repository_exclusion_list_is_valid() {
-    let list = Exclusions::load(&workspace_root().join(EXCLUSIONS)).expect("loads");
+    let (_, list) = repository();
     let (mut whole, mut dropped, mut trimmed) = (Vec::new(), 0, 0);
     for (upstream, exclusion) in &list.files {
         let is_chains = upstream.ends_with("/chains.txt");

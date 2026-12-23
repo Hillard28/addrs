@@ -1,0 +1,62 @@
+[meta]
+language = "pt"
+category = "directionals"
+sources = ["libpostal"]
+license = "MIT"
+upstream_commit = "25099c506612b34b23b1bfe286ca6321fcf06f35"
+upstream_files = [
+  "resources/dictionaries/pt/directionals.txt",
+  "resources/dictionaries/pt/ambiguous_expansions.txt",
+]
+
+[[entry]]
+canonical = "este"
+variants = ["e"]
+also_literal = ["e"]
+ambiguous_with = [
+  { category = "cross_streets", canonical = "e" },
+  { category = "stopwords", canonical = "e" },
+]
+
+[[entry]]
+canonical = "norte"
+variants = ["n"]
+also_literal = ["n"]
+ambiguous_with = [{ category = "stopwords", canonical = "nosso" }]
+
+[[entry]]
+canonical = "noredeste"
+variants = ["ne", "n.e.", "n.e", "n e"]
+
+[[entry]]
+canonical = "noroeste"
+variants = ["no", "n.o.", "n.o", "n o"]
+ambiguous_with = [
+  { category = "near", canonical = "no" },
+  { category = "number", canonical = "número" },
+  { category = "stopwords", canonical = "no" },
+]
+
+[[entry]]
+canonical = "oeste"
+variants = ["o"]
+also_literal = ["o"]
+ambiguous_with = [{ category = "stopwords", canonical = "o" }]
+
+[[entry]]
+canonical = "sudeste"
+variants = ["se", "s.e.", "s.e", "s e"]
+ambiguous_with = [{ category = "toponyms", canonical = "sergipe" }]
+
+[[entry]]
+canonical = "sudoeste"
+variants = ["so", "s.o.", "s.o", "s o"]
+
+[[entry]]
+canonical = "sul"
+variants = ["s"]
+also_literal = ["s"]
+ambiguous_with = [
+  { category = "personal_titles", canonical = "senhor" },
+  { category = "personal_titles", canonical = "são" },
+]

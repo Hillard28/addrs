@@ -1,0 +1,38 @@
+[meta]
+language = "en"
+category = "level_types_numbered"
+sources = ["libpostal"]
+license = "MIT"
+upstream_commit = "25099c506612b34b23b1bfe286ca6321fcf06f35"
+upstream_files = [
+  "resources/dictionaries/en/level_types_numbered.txt",
+  "resources/dictionaries/en/ambiguous_expansions.txt",
+]
+
+[[entry]]
+canonical = "floor"
+variants = ["fl", "flr", "/ f"]
+also_literal = ["fl"]
+ambiguous_with = [
+  { category = "street_names", canonical = "fall" },
+  { category = "street_names", canonical = "flat" },
+  { category = "street_types", canonical = "fall" },
+  { category = "street_types", canonical = "flat" },
+  { category = "toponyms", canonical = "florida" },
+]
+
+[[entry]]
+canonical = "level"
+variants = ["lev", "levl", "lvel", "lvl", "l", "/ l"]
+also_literal = ["l"]
+ambiguous_with = [
+  { category = "street_types", canonical = "lane" },
+  { category = "unit_directions", canonical = "left" },
+]
+
+[[entry]]
+canonical = "platform"
+variants = ["pf"]
+
+[[entry]]
+canonical = "storey"

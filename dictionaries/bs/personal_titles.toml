@@ -1,0 +1,34 @@
+[meta]
+language = "bs"
+category = "personal_titles"
+sources = ["libpostal"]
+license = "MIT"
+upstream_commit = "25099c506612b34b23b1bfe286ca6321fcf06f35"
+upstream_files = ["resources/dictionaries/bs/personal_titles.txt"]
+
+[[entry]]
+canonical = "cara"
+
+[[entry]]
+canonical = "doktor"
+variants = ["dr"]
+
+[[entry]]
+canonical = "knez"
+
+[[entry]]
+canonical = "kralja"
+
+[[entry]]
+canonical = "kraljice"
+
+[[entry]]
+canonical = "maršala"
+variants = ["marsala"]
+
+[[entry]]
+canonical = "svetog"
+variants = ["sv"]
+
+[[entry]]
+canonical = "vojvode"

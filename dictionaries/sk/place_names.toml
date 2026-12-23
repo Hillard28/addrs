@@ -1,0 +1,109 @@
+[meta]
+language = "sk"
+category = "place_names"
+sources = ["libpostal"]
+license = "MIT"
+upstream_commit = "25099c506612b34b23b1bfe286ca6321fcf06f35"
+upstream_files = ["resources/dictionaries/sk/place_names.txt"]
+
+[[entry]]
+canonical = "banka"
+
+[[entry]]
+canonical = "divadlo"
+
+[[entry]]
+canonical = "dom"
+
+[[entry]]
+canonical = "dom kultúry"
+variants = ["dom kultury"]
+
+[[entry]]
+canonical = "domov"
+
+[[entry]]
+canonical = "gymnázium"
+variants = ["gymnazium"]
+
+[[entry]]
+canonical = "hradná"
+variants = ["hradna"]
+
+[[entry]]
+canonical = "kaplnka"
+
+[[entry]]
+canonical = "kaviareň"
+variants = ["kaviaren"]
+
+[[entry]]
+canonical = "kino"
+
+[[entry]]
+canonical = "knižnica"
+variants = ["kniznica"]
+
+[[entry]]
+canonical = "kostol"
+
+[[entry]]
+canonical = "krčma"
+variants = ["krcma"]
+
+[[entry]]
+canonical = "kultúrny dom"
+variants = ["kulturny dom"]
+
+[[entry]]
+canonical = "lekáreň"
+variants = ["lekaren"]
+
+[[entry]]
+canonical = "materská škola"
+variants = ["materska skola"]
+
+[[entry]]
+canonical = "nemocnica"
+
+[[entry]]
+canonical = "obecný úrad"
+variants = ["obecny urad"]
+
+[[entry]]
+canonical = "reštaurácia"
+variants = ["restauracia"]
+
+[[entry]]
+canonical = "školská"
+variants = ["skolska"]
+
+[[entry]]
+canonical = "štadión"
+variants = ["stadion"]
+
+[[entry]]
+canonical = "stanica"
+
+[[entry]]
+canonical = "stredná odborná škola"
+variants = ["stredna odborna skola"]
+
+[[entry]]
+canonical = "továrenská"
+variants = ["tovarenska"]
+
+[[entry]]
+canonical = "trh"
+
+[[entry]]
+canonical = "umelecká škola"
+variants = ["umelecka skola"]
+
+[[entry]]
+canonical = "úrad"
+variants = ["urad"]
+
+[[entry]]
+canonical = "základná škola"
+variants = ["sakladna skola"]

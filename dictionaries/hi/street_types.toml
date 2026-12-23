@@ -1,0 +1,20 @@
+[meta]
+language = "hi"
+category = "street_types"
+sources = ["libpostal"]
+license = "MIT"
+upstream_commit = "25099c506612b34b23b1bfe286ca6321fcf06f35"
+upstream_files = ["resources/dictionaries/hi/street_types.txt"]
+
+[[entry]]
+canonical = "bazaar"
+variants = ["bazar"]
+
+[[entry]]
+canonical = "marg"
+
+[[entry]]
+canonical = "flyover"
+
+[[entry]]
+canonical = "रोड"

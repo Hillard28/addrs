@@ -1,0 +1,80 @@
+[meta]
+language = "zh"
+category = "directionals"
+sources = ["libpostal"]
+license = "MIT"
+upstream_commit = "25099c506612b34b23b1bfe286ca6321fcf06f35"
+upstream_files = ["resources/dictionaries/zh/directionals.txt"]
+
+[[entry]]
+canonical = "北"
+
+[[entry]]
+canonical = "běi"
+variants = ["bei"]
+
+[[entry]]
+canonical = "东"
+
+[[entry]]
+canonical = "dōng"
+variants = ["dong"]
+ambiguous_with = [{ category = "building_types", canonical = "dòng" }]
+
+[[entry]]
+canonical = "南"
+
+[[entry]]
+canonical = "nán"
+variants = ["nan"]
+
+[[entry]]
+canonical = "西"
+
+[[entry]]
+canonical = "xī"
+variants = ["xi"]
+
+[[entry]]
+canonical = "西北"
+
+[[entry]]
+canonical = "xīběi"
+variants = ["xibei"]
+
+[[entry]]
+canonical = "xī běi"
+variants = ["xi bei"]
+
+[[entry]]
+canonical = "西南"
+
+[[entry]]
+canonical = "xīnán"
+variants = ["xinan"]
+
+[[entry]]
+canonical = "xī nán"
+variants = ["xi nan"]
+
+[[entry]]
+canonical = "东北"
+
+[[entry]]
+canonical = "dōngběi"
+variants = ["dongbei"]
+
+[[entry]]
+canonical = "dōng běi"
+variants = ["dong bei"]
+
+[[entry]]
+canonical = "东南"
+
+[[entry]]
+canonical = "dōngnán"
+variants = ["dongnan"]
+
+[[entry]]
+canonical = "dōng nán"
+variants = ["dong nan"]

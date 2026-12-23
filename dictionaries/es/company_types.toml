@@ -1,0 +1,281 @@
+[meta]
+language = "es"
+category = "company_types"
+sources = ["libpostal"]
+license = "MIT"
+upstream_commit = "25099c506612b34b23b1bfe286ca6321fcf06f35"
+upstream_files = [
+  "resources/dictionaries/es/company_types.txt",
+  "resources/dictionaries/es/ambiguous_expansions.txt",
+]
+
+[[entry]]
+canonical = "asociación en participación"
+variants = ["asociacion en participacion", "a en p"]
+
+[[entry]]
+canonical = "asociación civil"
+variants = ["asociacion civil", "ac", "a c"]
+ambiguous_with = [{ category = "street_types", canonical = "avenida calle" }]
+
+[[entry]]
+canonical = "banco"
+variants = ["bco", "b.co"]
+
+[[entry]]
+canonical = "club atlético"
+variants = ["club atletico"]
+
+[[entry]]
+canonical = "club de fútbol"
+variants = ["club de futbol", "cf", "c f", "c.f.", "c.f"]
+
+[[entry]]
+canonical = "compañía"
+variants = ["compania", "cía", "cia", "c.ía", "c.ia", "ca", "c.a", "comp"]
+also_literal = ["ca"]
+ambiguous_with = [
+  { category = "company_types", canonical = "compañía anónima" },
+  { category = "company_types", canonical = "sociedad en nombre colectivo" },
+  { category = "street_types", canonical = "calle" },
+  { category = "toponyms", canonical = "coahuila" },
+]
+
+[[entry]]
+canonical = "compañía anónima"
+variants = ["compania anonima", "ca", "c a"]
+also_literal = ["ca"]
+ambiguous_with = [
+  { category = "company_types", canonical = "compañía" },
+  { category = "street_types", canonical = "calle" },
+  { category = "toponyms", canonical = "coahuila" },
+]
+
+[[entry]]
+canonical = "compañía por acciónes"
+variants = ["compania por acciones", "c por a", "cxa", "c x a"]
+
+[[entry]]
+canonical = "empresa"
+variants = ["empr", "emp"]
+
+[[entry]]
+canonical = "empresa individual de responsabilidad limitada"
+variants = ["eirl", "e i r l"]
+
+[[entry]]
+canonical = "empresa publica"
+variants = ["ep", "e.p.", "e.p", "e p"]
+
+[[entry]]
+canonical = "empresa unipersonal"
+variants = ["e.u.", "e.u", "e u"]
+
+[[entry]]
+canonical = "fútbol club"
+variants = ["futbol club", "fc", "f.c.", "f.c", "f c", "football club"]
+ambiguous_with = [{ category = "place_names", canonical = "ferrocarril" }]
+
+[[entry]]
+canonical = "sociedad"
+variants = ["sdad", "s.dad", "soc"]
+
+[[entry]]
+canonical = "sociedad anónima"
+variants = ["sociedad anonima", "sa", "s.a.", "s.a", "s a", "sdad anon"]
+ambiguous_with = [{ category = "personal_titles", canonical = "señora" }]
+
+[[entry]]
+canonical = "sociedad anónima abierta"
+variants = ["sociedad anonima abierta", "saa", "s.a.a.", "s.a.a", "s a a"]
+
+[[entry]]
+canonical = "sociedad anónima bursatil"
+variants = ["sociedad anonima bursatil", "sab", "s.a.b.", "s.a.b", "s a b"]
+
+[[entry]]
+canonical = "sociedad anónima deportiva"
+variants = ["sociedad anonima deportiva", "sad", "s.a.d.", "s.a.d", "s a d"]
+
+[[entry]]
+canonical = "sociedad anónima de capital variable"
+variants = ["sociedad anonima de capital variable", "sa de cv", "s a de c v"]
+
+[[entry]]
+canonical = "sociedad anónima cooperativa catalana limitada"
+variants = [
+  "sociedad anonima cooperativa catalana limitada",
+  "sccl",
+  "s.c.c.l.",
+  "s.c.c.l",
+  "s c c l",
+]
+
+[[entry]]
+canonical = "sociedad anónima española"
+variants = ["sociedad anonima espanola", "sae", "s.a.e.", "s.a.e", "s a e"]
+
+[[entry]]
+canonical = "sociedad anónima finciera de inversión"
+variants = [
+  "sociedad anonima financiera de inversion",
+  "safi",
+  "s.a.f.i.",
+  "s.a.f.i",
+  "s a f i",
+]
+
+[[entry]]
+canonical = "sociedad anónima inscrita de capital abierto"
+variants = [
+  "sociedad anonima inscrita de capital abierto",
+  "saica",
+  "s.a.i.c.a.",
+  "s.a.i.c.a",
+  "s a i c a",
+]
+
+[[entry]]
+canonical = "sociedad anónima laboral"
+variants = ["sociedad anonima laboral", "sal", "s.a.l.", "s.a.l", "s a l"]
+
+[[entry]]
+canonical = "sociedad anónima promotora de inversión"
+variants = [
+  "sociedad anonima promotora de inversion",
+  "sapi",
+  "s.a.p.i.",
+  "s.a.p.i",
+  "s a p i",
+]
+
+[[entry]]
+canonical = "sociedad anónima simplificada"
+variants = ["sociedad anonima simplificada", "sas", "s.a.s.", "s.a.s", "s a s"]
+
+[[entry]]
+canonical = "sociedad civil"
+variants = ["sc", "s.c.", "s.c", "s c"]
+ambiguous_with = [
+  { category = "company_types", canonical = "sociedad en comandita" },
+]
+
+[[entry]]
+canonical = "sociedad colectiva"
+variants = [
+  "snc",
+  "s n c",
+  "soc cal",
+  "y cia sc",
+  "y cia s c",
+  "& cia sc",
+  "& cia s c",
+]
+
+[[entry]]
+canonical = "sociedad comanditaria"
+variants = ["scra", "s cra"]
+
+[[entry]]
+canonical = "sociedad cooperativa"
+variants = ["scoop", "s coop"]
+
+[[entry]]
+canonical = "sociedad cooperativa limitada"
+variants = ["scl", "s.c.l.", "s.c.l", "s c l"]
+
+[[entry]]
+canonical = "sociedad de capital e industria"
+variants = ["scel", "s.c.e.l.", "s.c.e.l", "s c e l"]
+
+[[entry]]
+canonical = "sociedad de garantia reciproca"
+variants = ["sgr", "s.g.r.", "s.g.r", "s g r"]
+
+[[entry]]
+canonical = "sociedad de responsabilidad limitada"
+variants = ["srl", "s.r.l.", "s.r.l", "s r l", "s de rl", "s de r l"]
+
+[[entry]]
+canonical = "sociedad del estado"
+variants = ["se", "s.e.", "s.e", "s e"]
+ambiguous_with = [{ category = "directionals", canonical = "sureste" }]
+
+[[entry]]
+canonical = "sociedad en comandita"
+variants = ["s en c", "sc", "y cia s en c", "& cia s en c"]
+ambiguous_with = [{ category = "company_types", canonical = "sociedad civil" }]
+
+[[entry]]
+canonical = "sociedad en comandita port acciónes"
+variants = [
+  "sociedad en comandita por acciones",
+  "s en c por a",
+  "sca",
+  "s c a",
+  "cia sca",
+  "cia s c a",
+]
+
+[[entry]]
+canonical = "sociedad en nombre colectivo"
+variants = ["cia", "s en nc", "s en n c"]
+ambiguous_with = [{ category = "company_types", canonical = "compañía" }]
+
+[[entry]]
+canonical = "sociedad en nombre colectivo de responsabilidad limitada"
+variants = ["cia ltda", "ltda"]
+
+[[entry]]
+canonical = "sociedad gestora de instituciones de inversión colectiva"
+variants = [
+  "sociedad gestora de instituciones de inversion colectiva",
+  "sgiic",
+  "s g i i c",
+]
+
+[[entry]]
+canonical = "sociedad limitada"
+variants = ["sl", "s l", "s.l.", "s.l", "sdad ltda"]
+also_literal = ["sl"]
+ambiguous_with = [{ category = "toponyms", canonical = "san luis potosí" }]
+
+[[entry]]
+canonical = "sociedad limitada laboral"
+variants = ["sll", "s.l.l.", "s.l.l", "s l l"]
+
+[[entry]]
+canonical = "sociedad limitada nueva empresa"
+variants = ["slne", "s.l.n.e.", "s.l.n.e", "s l n e"]
+
+[[entry]]
+canonical = "sociedad limitada unipersonal"
+variants = ["slu", "s.l.u.", "s.l.u", "s l u"]
+
+[[entry]]
+canonical = "sociedad port acciónes"
+variants = ["sociedad por acciones", "spa", "s.p.a.", "s.p.a", "s p a"]
+
+[[entry]]
+canonical = "unión deportiva"
+variants = ["union deportiva", "ud", "u.d.", "u.d", "u d"]
+
+[[entry]]
+canonical = "unión"
+variants = ["union"]
+
+[[entry]]
+canonical = "y compañía"
+variants = [
+  "y compania",
+  "& compania",
+  "& compañía",
+  "y cía",
+  "y cia",
+  "& cía",
+  "& cia",
+]
+
+[[entry]]
+canonical = "y sucesores"
+variants = ["& sucesores"]

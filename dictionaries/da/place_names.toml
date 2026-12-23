@@ -1,0 +1,34 @@
+[meta]
+language = "da"
+category = "place_names"
+sources = ["libpostal"]
+license = "MIT"
+upstream_commit = "25099c506612b34b23b1bfe286ca6321fcf06f35"
+upstream_files = ["resources/dictionaries/da/place_names.txt"]
+
+[[entry]]
+canonical = "akademi"
+variants = ["akad"]
+
+[[entry]]
+canonical = "bro"
+
+[[entry]]
+canonical = "broen"
+
+[[entry]]
+canonical = "centralpark"
+
+[[entry]]
+canonical = "departement"
+variants = ["dep"]
+
+[[entry]]
+canonical = "gaard"
+variants = ["gård"]
+ambiguous_with = [
+  { category = "concatenated_suffixes_inseparable", canonical = "gård" },
+]
+
+[[entry]]
+canonical = "park"

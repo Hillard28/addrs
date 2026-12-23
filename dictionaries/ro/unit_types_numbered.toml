@@ -1,0 +1,38 @@
+[meta]
+language = "ro"
+category = "unit_types_numbered"
+sources = ["libpostal"]
+license = "MIT"
+upstream_commit = "25099c506612b34b23b1bfe286ca6321fcf06f35"
+upstream_files = ["resources/dictionaries/ro/unit_types_numbered.txt"]
+
+[[entry]]
+canonical = "apartamentul"
+variants = ["apartament", "ap", "apt", "apart"]
+
+[[entry]]
+canonical = "birou"
+
+[[entry]]
+canonical = "cladire"
+variants = ["cladirea", "clădire", "clădirea"]
+ambiguous_with = [{ category = "building_types", canonical = "cladirea" }]
+
+[[entry]]
+canonical = "corp"
+variants = ["corpul"]
+
+[[entry]]
+canonical = "complex"
+
+[[entry]]
+canonical = "interior"
+variants = ["int"]
+ambiguous_with = [{ category = "street_types", canonical = "intrarea" }]
+
+[[entry]]
+canonical = "lotul"
+
+[[entry]]
+canonical = "sală"
+variants = ["sala"]

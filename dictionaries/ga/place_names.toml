@@ -1,0 +1,39 @@
+[meta]
+language = "ga"
+category = "place_names"
+sources = ["libpostal"]
+license = "MIT"
+upstream_commit = "25099c506612b34b23b1bfe286ca6321fcf06f35"
+upstream_files = ["resources/dictionaries/ga/place_names.txt"]
+
+[[entry]]
+canonical = "ambasáid"
+variants = ["ambasaid"]
+
+[[entry]]
+canonical = "banc"
+
+[[entry]]
+canonical = "bialann"
+
+[[entry]]
+canonical = "eaglais"
+
+[[entry]]
+canonical = "gaelscoil"
+
+[[entry]]
+canonical = "leabharlann"
+
+[[entry]]
+canonical = "páirc"
+variants = ["pairc"]
+
+[[entry]]
+canonical = "scoil"
+
+[[entry]]
+canonical = "scoile"
+
+[[entry]]
+canonical = "teach"

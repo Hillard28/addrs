@@ -1,0 +1,79 @@
+[meta]
+language = "da"
+category = "concatenated_suffixes_inseparable"
+sources = ["libpostal"]
+license = "MIT"
+upstream_commit = "25099c506612b34b23b1bfe286ca6321fcf06f35"
+upstream_files = [
+  "resources/dictionaries/da/concatenated_suffixes_inseparable.txt",
+]
+
+[[entry]]
+canonical = "bakken"
+
+[[entry]]
+canonical = "buen"
+
+[[entry]]
+canonical = "gård"
+variants = ["gaard"]
+ambiguous_with = [{ category = "place_names", canonical = "gaard" }]
+
+[[entry]]
+canonical = "get"
+
+[[entry]]
+canonical = "haven"
+
+[[entry]]
+canonical = "høj"
+variants = ["hoj"]
+
+[[entry]]
+canonical = "højen"
+variants = ["hojen"]
+
+[[entry]]
+canonical = "holmen"
+
+[[entry]]
+canonical = "kær"
+variants = ["kaer"]
+
+[[entry]]
+canonical = "krænten"
+variants = ["kraenten"]
+
+[[entry]]
+canonical = "længen"
+variants = ["laengen"]
+
+[[entry]]
+canonical = "marken"
+
+[[entry]]
+canonical = "parken"
+
+[[entry]]
+canonical = "park"
+
+[[entry]]
+canonical = "passagen"
+
+[[entry]]
+canonical = "siden"
+
+[[entry]]
+canonical = "stien"
+
+[[entry]]
+canonical = "svinget"
+
+[[entry]]
+canonical = "toften"
+
+[[entry]]
+canonical = "vangen"
+
+[[entry]]
+canonical = "varden"

@@ -1,0 +1,28 @@
+[meta]
+language = "ka"
+category = "place_names"
+sources = ["libpostal"]
+license = "MIT"
+upstream_commit = "25099c506612b34b23b1bfe286ca6321fcf06f35"
+upstream_files = ["resources/dictionaries/ka/place_names.txt"]
+
+[[entry]]
+canonical = "სადგურის"
+
+[[entry]]
+canonical = "თეატრი"
+
+[[entry]]
+canonical = "რესტორანი"
+
+[[entry]]
+canonical = "ბარი"
+
+[[entry]]
+canonical = "ხიდი"
+
+[[entry]]
+canonical = "უნივერსიტეტის"
+
+[[entry]]
+canonical = "universiteti"

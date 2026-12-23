@@ -1,0 +1,23 @@
+[meta]
+language = "cy"
+category = "building_types"
+sources = ["libpostal"]
+license = "MIT"
+upstream_commit = "25099c506612b34b23b1bfe286ca6321fcf06f35"
+upstream_files = ["resources/dictionaries/cy/building_types.txt"]
+
+[[entry]]
+canonical = "bythynnod"
+
+[[entry]]
+canonical = "fferm"
+
+[[entry]]
+canonical = "fflat"
+
+[[entry]]
+canonical = "tŷ"
+variants = ["ty"]
+
+[[entry]]
+canonical = "tyddyn"

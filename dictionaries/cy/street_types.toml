@@ -1,0 +1,76 @@
+[meta]
+language = "cy"
+category = "street_types"
+sources = ["libpostal"]
+license = "MIT"
+upstream_commit = "25099c506612b34b23b1bfe286ca6321fcf06f35"
+upstream_files = ["resources/dictionaries/cy/street_types.txt"]
+
+[[entry]]
+canonical = "cae"
+
+[[entry]]
+canonical = "cae'r"
+
+[[entry]]
+canonical = "cilgant"
+
+[[entry]]
+canonical = "clos"
+
+[[entry]]
+canonical = "coedlan"
+
+[[entry]]
+canonical = "cwrt"
+
+[[entry]]
+canonical = "ffordd"
+
+[[entry]]
+canonical = "gerddi"
+
+[[entry]]
+canonical = "heol"
+
+[[entry]]
+canonical = "llys"
+
+[[entry]]
+canonical = "llwyn"
+
+[[entry]]
+canonical = "lôn"
+variants = ["lon"]
+
+[[entry]]
+canonical = "maes"
+
+[[entry]]
+canonical = "plas"
+
+[[entry]]
+canonical = "porth"
+
+[[entry]]
+canonical = "rhes"
+
+[[entry]]
+canonical = "rhodfa"
+
+[[entry]]
+canonical = "rhodfa'r"
+variants = ["rhodfar"]
+
+[[entry]]
+canonical = "sgwâr"
+variants = ["sgwar"]
+
+[[entry]]
+canonical = "stryd"
+
+[[entry]]
+canonical = "strydoedd"
+
+[[entry]]
+canonical = "stryt"

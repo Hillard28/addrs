@@ -1,0 +1,121 @@
+[meta]
+language = "ru"
+category = "street_types"
+sources = ["libpostal"]
+license = "MIT"
+upstream_commit = "25099c506612b34b23b1bfe286ca6321fcf06f35"
+upstream_files = [
+  "resources/dictionaries/ru/street_types.txt",
+  "resources/dictionaries/ru/ambiguous_expansions.txt",
+]
+
+[[entry]]
+canonical = "аллея"
+variants = ["ал"]
+
+[[entry]]
+canonical = "alleya"
+variants = ["al"]
+
+[[entry]]
+canonical = "бульвар"
+variants = ["бул"]
+
+[[entry]]
+canonical = "bulvar"
+variants = ["bul"]
+
+[[entry]]
+canonical = "дорога"
+variants = ["дор"]
+
+[[entry]]
+canonical = "doroga"
+variants = ["dor"]
+
+[[entry]]
+canonical = "кольцевая"
+
+[[entry]]
+canonical = "kol'tsevaya"
+variants = ["koltsevaya"]
+
+[[entry]]
+canonical = "набережная"
+variants = ["наб"]
+
+[[entry]]
+canonical = "naberezhnaya"
+variants = ["nab"]
+
+[[entry]]
+canonical = "переулок"
+variants = ["пер"]
+
+[[entry]]
+canonical = "pereulok"
+variants = ["per"]
+
+[[entry]]
+canonical = "площадь"
+variants = ["пл"]
+
+[[entry]]
+canonical = "ploshchad"
+variants = ["pl"]
+
+[[entry]]
+canonical = "проезд"
+variants = ["пр"]
+ambiguous_with = [{ category = "street_types", canonical = "проспект" }]
+
+[[entry]]
+canonical = "proyezd"
+
+[[entry]]
+canonical = "проспект"
+variants = ["просп", "пр"]
+ambiguous_with = [{ category = "street_types", canonical = "проезд" }]
+
+[[entry]]
+canonical = "prospekt"
+variants = ["pr"]
+
+[[entry]]
+canonical = "линия"
+variants = ["лин"]
+
+[[entry]]
+canonical = "linya"
+variants = ["lin"]
+
+[[entry]]
+canonical = "шоссе"
+variants = ["ш"]
+also_literal = ["ш"]
+
+[[entry]]
+canonical = "shosse"
+variants = ["sh"]
+
+[[entry]]
+canonical = "шоссейная"
+
+[[entry]]
+canonical = "shosseynaya"
+
+[[entry]]
+canonical = "тупик"
+variants = ["туп"]
+
+[[entry]]
+canonical = "tupik"
+variants = ["tup"]
+
+[[entry]]
+canonical = "улица"
+variants = ["ул"]
+
+[[entry]]
+canonical = "ulitsa"
+variants = ["ulica", "ul"]

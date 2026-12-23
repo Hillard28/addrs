@@ -1,0 +1,14 @@
+[meta]
+language = "ro"
+category = "staircases"
+sources = ["libpostal"]
+license = "MIT"
+upstream_commit = "25099c506612b34b23b1bfe286ca6321fcf06f35"
+upstream_files = ["resources/dictionaries/ro/staircases.txt"]
+
+[[entry]]
+canonical = "scara"
+variants = ["sc"]
+ambiguous_with = [
+  { category = "company_types", canonical = "societate comerciala" },
+]

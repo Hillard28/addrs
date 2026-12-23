@@ -1,0 +1,49 @@
+[meta]
+language = "ca"
+category = "personal_titles"
+sources = ["libpostal"]
+license = "MIT"
+upstream_commit = "25099c506612b34b23b1bfe286ca6321fcf06f35"
+upstream_files = [
+  "resources/dictionaries/ca/personal_titles.txt",
+  "resources/dictionaries/ca/ambiguous_expansions.txt",
+]
+
+[[entry]]
+canonical = "doctor"
+variants = ["dr"]
+
+[[entry]]
+canonical = "doctora"
+variants = ["dra"]
+
+[[entry]]
+canonical = "don"
+variants = ["d"]
+also_literal = ["d"]
+ambiguous_with = [{ category = "unit_directions", canonical = "dreta" }]
+
+[[entry]]
+canonical = "dona"
+variants = ["dª", "dna", "d.a", "d.ª"]
+
+[[entry]]
+canonical = "mestre"
+
+[[entry]]
+canonical = "mossèn"
+variants = ["mn", "mossen"]
+
+[[entry]]
+canonical = "pintor"
+
+[[entry]]
+canonical = "poeta"
+
+[[entry]]
+canonical = "sant"
+variants = ["st"]
+
+[[entry]]
+canonical = "santa"
+variants = ["stª", "st.ª", "sta", "st.a"]

@@ -1,0 +1,49 @@
+[meta]
+language = "gl"
+category = "directionals"
+sources = ["libpostal"]
+license = "MIT"
+upstream_commit = "25099c506612b34b23b1bfe286ca6321fcf06f35"
+upstream_files = [
+  "resources/dictionaries/gl/directionals.txt",
+  "resources/dictionaries/gl/ambiguous_expansions.txt",
+]
+
+[[entry]]
+canonical = "leste"
+variants = ["este", "e"]
+also_literal = ["e"]
+ambiguous_with = [{ category = "stopwords", canonical = "e" }]
+
+[[entry]]
+canonical = "norte"
+variants = ["n"]
+also_literal = ["n"]
+
+[[entry]]
+canonical = "nordeste"
+variants = ["ne"]
+
+[[entry]]
+canonical = "noroeste"
+variants = ["no"]
+
+[[entry]]
+canonical = "oeste"
+variants = ["o"]
+also_literal = ["o"]
+ambiguous_with = [{ category = "stopwords", canonical = "o" }]
+
+[[entry]]
+canonical = "sur"
+variants = ["s"]
+also_literal = ["s"]
+ambiguous_with = [{ category = "personal_titles", canonical = "san" }]
+
+[[entry]]
+canonical = "sueste"
+variants = ["se"]
+
+[[entry]]
+canonical = "suroeste"
+variants = ["so"]

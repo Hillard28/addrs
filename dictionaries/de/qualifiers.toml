@@ -1,0 +1,19 @@
+[meta]
+language = "de"
+category = "qualifiers"
+sources = ["libpostal"]
+license = "MIT"
+upstream_commit = "25099c506612b34b23b1bfe286ca6321fcf06f35"
+upstream_files = ["resources/dictionaries/de/qualifiers.txt"]
+
+[[entry]]
+canonical = "bezirk"
+variants = ["bez"]
+
+[[entry]]
+canonical = "gemeinde"
+variants = ["gde"]
+
+[[entry]]
+canonical = "hauptstadt"
+variants = ["hptst"]

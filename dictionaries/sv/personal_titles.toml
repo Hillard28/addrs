@@ -1,0 +1,23 @@
+[meta]
+language = "sv"
+category = "personal_titles"
+sources = ["libpostal"]
+license = "MIT"
+upstream_commit = "25099c506612b34b23b1bfe286ca6321fcf06f35"
+upstream_files = ["resources/dictionaries/sv/personal_titles.txt"]
+
+[[entry]]
+canonical = "doktor"
+variants = ["dr"]
+
+[[entry]]
+canonical = "sankt"
+variants = ["s:t", "st", "skt"]
+ambiguous_with = [
+  { category = "street_types", canonical = "stig" },
+  { category = "synonyms", canonical = "stora" },
+]
+
+[[entry]]
+canonical = "sankta"
+variants = ["s:ta", "sta", "skta"]

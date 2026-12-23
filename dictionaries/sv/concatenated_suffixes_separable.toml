@@ -1,0 +1,38 @@
+[meta]
+language = "sv"
+category = "concatenated_suffixes_separable"
+sources = ["libpostal"]
+license = "MIT"
+upstream_commit = "25099c506612b34b23b1bfe286ca6321fcf06f35"
+upstream_files = [
+  "resources/dictionaries/sv/concatenated_suffixes_separable.txt",
+]
+
+[[entry]]
+canonical = "gata"
+variants = ["g."]
+
+[[entry]]
+canonical = "gatan"
+
+[[entry]]
+canonical = "plats"
+variants = ["pl."]
+
+[[entry]]
+canonical = "platsen"
+
+[[entry]]
+canonical = "stig"
+variants = ["st."]
+
+[[entry]]
+canonical = "stigen"
+
+[[entry]]
+canonical = "väg"
+variants = ["vag", "vaeg", "v."]
+
+[[entry]]
+canonical = "vägen"
+variants = ["vaegen"]

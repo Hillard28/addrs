@@ -1,0 +1,23 @@
+[meta]
+language = "cy"
+category = "directionals"
+sources = ["libpostal"]
+license = "MIT"
+upstream_commit = "25099c506612b34b23b1bfe286ca6321fcf06f35"
+upstream_files = ["resources/dictionaries/cy/directionals.txt"]
+
+[[entry]]
+canonical = "gogledd"
+variants = ["ogledd"]
+
+[[entry]]
+canonical = "dwyrain"
+variants = ["ddwyrain"]
+
+[[entry]]
+canonical = "de"
+variants = ["dde"]
+
+[[entry]]
+canonical = "gorllewin"
+variants = ["orllewin"]

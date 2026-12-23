@@ -1,0 +1,138 @@
+[meta]
+language = "af"
+category = "stopwords"
+sources = ["libpostal"]
+license = "MIT"
+upstream_commit = "25099c506612b34b23b1bfe286ca6321fcf06f35"
+upstream_files = [
+  "resources/dictionaries/af/stopwords.txt",
+  "resources/dictionaries/af/ambiguous_expansions.txt",
+]
+
+[[entry]]
+canonical = "aan"
+
+[[entry]]
+canonical = "af"
+
+[[entry]]
+canonical = "al"
+
+[[entry]]
+canonical = "as"
+
+[[entry]]
+canonical = "by"
+
+[[entry]]
+canonical = "die"
+
+[[entry]]
+canonical = "den"
+
+[[entry]]
+canonical = "der"
+
+[[entry]]
+canonical = "wat"
+
+[[entry]]
+canonical = "dit"
+
+[[entry]]
+canonical = "'n"
+
+[[entry]]
+canonical = "en"
+
+[[entry]]
+canonical = "hom"
+
+[[entry]]
+canonical = "hoe"
+
+[[entry]]
+canonical = "hulle"
+
+[[entry]]
+canonical = "in"
+
+[[entry]]
+canonical = "kan"
+
+[[entry]]
+canonical = "me"
+
+[[entry]]
+canonical = "met"
+
+[[entry]]
+canonical = "my"
+
+[[entry]]
+canonical = "nog"
+
+[[entry]]
+canonical = "nou"
+
+[[entry]]
+canonical = "of"
+
+[[entry]]
+canonical = "ons"
+
+[[entry]]
+canonical = "sou"
+
+[[entry]]
+canonical = "'t"
+
+[[entry]]
+canonical = "te"
+
+[[entry]]
+canonical = "tot"
+
+[[entry]]
+canonical = "uit"
+
+[[entry]]
+canonical = "van"
+variants = ["v"]
+also_literal = ["v"]
+
+[[entry]]
+canonical = "van 't"
+
+[[entry]]
+canonical = "van die"
+variants = ["vd", "v d"]
+ambiguous_with = [
+  { category = "stopwords", canonical = "van den" },
+  { category = "stopwords", canonical = "van der" },
+]
+
+[[entry]]
+canonical = "van den"
+variants = ["vd", "v d"]
+ambiguous_with = [
+  { category = "stopwords", canonical = "van der" },
+  { category = "stopwords", canonical = "van die" },
+]
+
+[[entry]]
+canonical = "van der"
+variants = ["vd", "v d"]
+ambiguous_with = [
+  { category = "stopwords", canonical = "van den" },
+  { category = "stopwords", canonical = "van die" },
+]
+
+[[entry]]
+canonical = "ver"
+
+[[entry]]
+canonical = "was"
+
+[[entry]]
+canonical = "wel"

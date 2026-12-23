@@ -1,0 +1,45 @@
+[meta]
+language = "ms"
+category = "building_types"
+sources = ["libpostal"]
+license = "MIT"
+upstream_commit = "25099c506612b34b23b1bfe286ca6321fcf06f35"
+upstream_files = ["resources/dictionaries/ms/building_types.txt"]
+
+[[entry]]
+canonical = "apartment"
+variants = ["aparment", "apartmen", "apt"]
+
+[[entry]]
+canonical = "bangunan"
+variants = ["bgn"]
+
+[[entry]]
+canonical = "dewan"
+
+[[entry]]
+canonical = "kondominium"
+variants = ["kondo"]
+
+[[entry]]
+canonical = "pangsapuri"
+variants = ["p/puri"]
+ambiguous_with = [{ category = "place_names", canonical = "rumah pangsa" }]
+
+[[entry]]
+canonical = "residensi"
+variants = ["residen"]
+ambiguous_with = [{ category = "place_names", canonical = "residen" }]
+
+[[entry]]
+canonical = "rumah"
+variants = ["rmh"]
+
+[[entry]]
+canonical = "rumah kediaman"
+
+[[entry]]
+canonical = "rumah pangsa"
+
+[[entry]]
+canonical = "menara"

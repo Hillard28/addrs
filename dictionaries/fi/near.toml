@@ -1,0 +1,27 @@
+[meta]
+language = "fi"
+category = "near"
+sources = ["libpostal"]
+license = "MIT"
+upstream_commit = "25099c506612b34b23b1bfe286ca6321fcf06f35"
+upstream_files = ["resources/dictionaries/fi/near.txt"]
+
+[[entry]]
+canonical = "lähellä"
+variants = ["lahella"]
+
+[[entry]]
+canonical = "lähellä minua"
+variants = ["lahella minua"]
+
+[[entry]]
+canonical = "lähistöllä"
+variants = ["lahistolla"]
+
+[[entry]]
+canonical = "täällä"
+variants = ["taalla"]
+
+[[entry]]
+canonical = "tässä lähellä"
+variants = ["tassa lahella"]

@@ -1,0 +1,43 @@
+[meta]
+language = "id"
+category = "unit_types_standalone"
+sources = ["libpostal"]
+license = "MIT"
+upstream_commit = "25099c506612b34b23b1bfe286ca6321fcf06f35"
+upstream_files = ["resources/dictionaries/id/unit_types_standalone.txt"]
+
+[[entry]]
+canonical = "belakang bawah"
+variants = ["belakang bwh", "blkg bwh"]
+
+[[entry]]
+canonical = "belakang"
+variants = ["blkg"]
+
+[[entry]]
+canonical = "depan"
+variants = ["dpn"]
+
+[[entry]]
+canonical = "garasi"
+variants = ["grsi"]
+
+[[entry]]
+canonical = "kanan bawah"
+variants = ["kanan bwh", "knan bwh"]
+
+[[entry]]
+canonical = "kiri bawah"
+variants = ["kiri bwh", "kri bwh"]
+
+[[entry]]
+canonical = "lobi"
+variants = ["lbi", "lbbi"]
+
+[[entry]]
+canonical = "sisi"
+variants = ["ssi"]
+ambiguous_with = [
+  { category = "academic_degrees", canonical = "sarjana sains" },
+  { category = "academic_degrees", canonical = "sarjana sistem informasi" },
+]

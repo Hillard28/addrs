@@ -1,0 +1,67 @@
+[meta]
+language = "es"
+category = "building_types"
+sources = ["libpostal"]
+license = "MIT"
+upstream_commit = "25099c506612b34b23b1bfe286ca6321fcf06f35"
+upstream_files = ["resources/dictionaries/es/building_types.txt"]
+
+[[entry]]
+canonical = "caserío"
+variants = ["caserio", "csrio"]
+
+[[entry]]
+canonical = "casa"
+
+[[entry]]
+canonical = "casita"
+
+[[entry]]
+canonical = "chalet"
+variants = ["chlet"]
+
+[[entry]]
+canonical = "complejo"
+variants = ["compj", "compl", "complj"]
+
+[[entry]]
+canonical = "condominio"
+variants = ["cond"]
+
+[[entry]]
+canonical = "conjunto"
+variants = ["cjto", "conj", "cto"]
+ambiguous_with = [{ category = "street_types", canonical = "circuito" }]
+
+[[entry]]
+canonical = "cooperativa"
+variants = ["coop"]
+
+[[entry]]
+canonical = "cortijo"
+variants = ["crtjo"]
+
+[[entry]]
+canonical = "edificio"
+variants = ["edifc", "edfc", "edif"]
+
+[[entry]]
+canonical = "estancia"
+variants = ["estanc", "est"]
+
+[[entry]]
+canonical = "local"
+variants = ["loc", "lc"]
+ambiguous_with = [{ category = "personal_titles", canonical = "locutor" }]
+
+[[entry]]
+canonical = "residencial"
+variants = ["resid", "res"]
+
+[[entry]]
+canonical = "torre"
+variants = ["to"]
+
+[[entry]]
+canonical = "vivienda"
+variants = ["vvda"]

@@ -1,0 +1,22 @@
+[meta]
+language = "fr"
+category = "building_types"
+sources = ["libpostal"]
+license = "MIT"
+upstream_commit = "25099c506612b34b23b1bfe286ca6321fcf06f35"
+upstream_files = ["resources/dictionaries/fr/building_types.txt"]
+
+[[entry]]
+canonical = "bâtiment"
+variants = ["batiment", "bat", "bât", "bt"]
+
+[[entry]]
+canonical = "immeuble"
+variants = ["imm"]
+
+[[entry]]
+canonical = "maison"
+
+[[entry]]
+canonical = "villa"
+variants = ["vla"]

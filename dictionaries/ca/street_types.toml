@@ -1,0 +1,129 @@
+[meta]
+language = "ca"
+category = "street_types"
+sources = ["libpostal"]
+license = "MIT"
+upstream_commit = "25099c506612b34b23b1bfe286ca6321fcf06f35"
+upstream_files = [
+  "resources/dictionaries/ca/street_types.txt",
+  "resources/dictionaries/ca/ambiguous_expansions.txt",
+]
+
+[[entry]]
+canonical = "autopista"
+variants = ["auto", "autop"]
+
+[[entry]]
+canonical = "autovia"
+variants = ["autov"]
+
+[[entry]]
+canonical = "avinguda"
+variants = ["av", "avd", "avda", "avgda"]
+
+[[entry]]
+canonical = "camí"
+variants = ["cami"]
+
+[[entry]]
+canonical = "carrer"
+variants = ["carr", "c /"]
+ambiguous_with = [{ category = "street_types", canonical = "carreró" }]
+
+[[entry]]
+canonical = "carrera"
+variants = ["cra", "carra"]
+
+[[entry]]
+canonical = "carreró"
+variants = ["cró", "carrero", "cro", "carro", "carr"]
+ambiguous_with = [{ category = "street_types", canonical = "carrer" }]
+
+[[entry]]
+canonical = "carretera"
+variants = ["ctra"]
+
+[[entry]]
+canonical = "cinturó"
+variants = ["cint", "cinturo"]
+
+[[entry]]
+canonical = "diagonal"
+variants = ["diag"]
+
+[[entry]]
+canonical = "drecera"
+variants = ["drec"]
+
+[[entry]]
+canonical = "eix"
+
+[[entry]]
+canonical = "eix diagonal"
+
+[[entry]]
+canonical = "entrada"
+variants = ["entr"]
+
+[[entry]]
+canonical = "gran vía"
+variants = ["gran via", "gv", "g v"]
+
+[[entry]]
+canonical = "passadís"
+variants = ["pdís", "passadis", "pdis"]
+
+[[entry]]
+canonical = "passatge"
+variants = ["ptge"]
+
+[[entry]]
+canonical = "passeig"
+variants = ["pg"]
+
+[[entry]]
+canonical = "plaça"
+variants = ["pl", "placa", "pça", "pca", "plç", "plc"]
+ambiguous_with = [
+  { category = "level_types_numbered", canonical = "planta" },
+  { category = "place_names", canonical = "planta" },
+]
+
+[[entry]]
+canonical = "portal"
+variants = ["ptal"]
+
+[[entry]]
+canonical = "rambla"
+variants = ["rbla"]
+
+[[entry]]
+canonical = "ronda"
+variants = ["rda"]
+
+[[entry]]
+canonical = "rotonda"
+variants = ["rtda"]
+
+[[entry]]
+canonical = "sortida"
+variants = ["sort"]
+
+[[entry]]
+canonical = "transversal"
+variants = ["trval", "trvsal"]
+
+[[entry]]
+canonical = "travessera"
+variants = ["trav"]
+ambiguous_with = [{ category = "street_types", canonical = "travessia" }]
+
+[[entry]]
+canonical = "travessia"
+variants = ["trv", "trav"]
+ambiguous_with = [{ category = "street_types", canonical = "travessera" }]
+
+[[entry]]
+canonical = "via"
+variants = ["v"]
+also_literal = ["v"]

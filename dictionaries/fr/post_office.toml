@@ -1,0 +1,18 @@
+[meta]
+language = "fr"
+category = "post_office"
+sources = ["libpostal"]
+license = "MIT"
+upstream_commit = "25099c506612b34b23b1bfe286ca6321fcf06f35"
+upstream_files = ["resources/dictionaries/fr/post_office.txt"]
+
+[[entry]]
+canonical = "boîte postale"
+variants = ["boite postale", "bp", "b.p.", "b.p", "b p", "bte postale"]
+
+[[entry]]
+canonical = "case postale"
+variants = ["cp", "c.p.", "c.p", "c p"]
+
+[[entry]]
+canonical = "cedex"

@@ -1,0 +1,23 @@
+[meta]
+language = "hi"
+category = "building_types"
+sources = ["libpostal"]
+license = "MIT"
+upstream_commit = "25099c506612b34b23b1bfe286ca6321fcf06f35"
+upstream_files = ["resources/dictionaries/hi/building_types.txt"]
+
+[[entry]]
+canonical = "mandir"
+variants = ["मन्दिर", "मंदिर"]
+
+[[entry]]
+canonical = "station"
+
+[[entry]]
+canonical = "police station"
+
+[[entry]]
+canonical = "post office"
+
+[[entry]]
+canonical = "office"
