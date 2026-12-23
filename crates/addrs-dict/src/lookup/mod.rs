@@ -79,15 +79,21 @@ pub enum OpenError {
     Damaged(String),
 }
 
-/// Whether [`Lookup::open`] compares the FST with its checksum, which reads
-/// all of it.
+/// How much of a lookup file [`Lookup::open`] checks. The prefix, the header
+/// and its versions, and the size of the tables are always checked.
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
-pub enum Checksum {
-    Verify,
+pub enum Checks {
+    /// Everything: the FST's checksum, every position in the tables, and
+    /// every key. Reads the whole file, so it takes longer the more keys
+    /// there are.
+    Full,
+    /// Nothing more, so opening takes the same time for a file of any size.
+    ///
     /// Only for bytes that were already checked, against the SHA-256 in a
-    /// model's manifest for example. On a damaged FST, opening and lookups
-    /// can panic.
-    Skip,
+    /// trusted manifest for example. A lookup never reads outside the tables
+    /// either way, but in a damaged file it can find the wrong readings or
+    /// none, and a damaged FST can make it panic.
+    Trusted,
 }
 
 /// What a lookup file says about itself.
@@ -163,17 +169,18 @@ impl<D: AsRef<[u8]>> AsRef<[u8]> for FstPart<D> {
 impl<D: AsRef<[u8]>> Lookup<D> {
     /// Opens the bytes of a lookup file.
     ///
-    /// Refuses a file that is not one, that was built for another version of
-    /// the format or of the match form, or that is damaged. Every position
-    /// stored in the file is checked here, so no lookup points outside it.
+    /// Refuses a file that is not one, or that was built for another version
+    /// of the format or of the match form. With [`Checks::Full`], also one
+    /// that is damaged.
     ///
     /// # Known limit
     ///
     /// The checksum finds damage, not intent. A file made to deceive can have
-    /// a correct checksum over an FST that makes the `fst` crate panic or
-    /// never finish, here or in a lookup. So open only files from a source
-    /// that is trusted, and catch panics where one must not get through.
-    pub fn open(file: D, checksum: Checksum) -> Result<Self, OpenError> {
+    /// a correct checksum over an FST that makes the `fst` crate panic, here
+    /// or in a lookup, or that keeps [`Checks::Full`] from finishing. So open
+    /// only files from a source that is trusted, and catch panics where one
+    /// must not get through.
+    pub fn open(file: D, checks: Checks) -> Result<Self, OpenError> {
         let bytes = file.as_ref();
         let (header, body) = read_header(bytes)?;
         let tables = Tables::locate(bytes, body)?;
@@ -187,13 +194,12 @@ impl<D: AsRef<[u8]>> Lookup<D> {
             tables,
             map,
         };
-        // The FST can't be walked safely before its checksum is known to be
-        // right.
-        if checksum == Checksum::Verify {
+        if checks == Checks::Full {
+            // First, because walking a damaged FST can panic.
             lookup.verify_checksum()?;
+            lookup.check_tables()?;
+            lookup.check_values()?;
         }
-        lookup.check_tables()?;
-        lookup.check_values()?;
         Ok(lookup)
     }
 
@@ -249,11 +255,15 @@ impl<D: AsRef<[u8]>> Lookup<D> {
     }
 
     /// Checks that the FST's values are the positions of its keys, so that
-    /// none is outside the tables. Visits every key.
+    /// none is outside the tables. Visits every key, and stops at the first
+    /// one more than the header has: a crafted FST can return keys forever.
     fn check_values(&self) -> Result<(), OpenError> {
         let mut stream = self.map.stream();
         let mut expected = 0;
         while let Some((_, value)) = stream.next() {
+            if expected == self.header.keys {
+                return Err(damaged("the FST has more keys than the header says"));
+            }
             if value != expected {
                 return Err(damaged("a key's value is not its position"));
             }
@@ -266,6 +276,8 @@ impl<D: AsRef<[u8]>> Lookup<D> {
     }
 
     /// Where the readings of the key at `key` are in the list of readings.
+    /// `None` if that is past its end, so that a wrong position does not make
+    /// a lookup go through billions of readings that are not there.
     fn readings_of(&self, key: usize) -> Option<Range<usize>> {
         let ends = self.bytes().get(self.tables.ends.clone())?;
         let end = |key: usize| read_u32(ends, key.checked_mul(END_LEN)?);
@@ -273,7 +285,8 @@ impl<D: AsRef<[u8]>> Lookup<D> {
             Some(before) => end(before)?,
             None => 0,
         };
-        Some(start..end(key)?)
+        let end = end(key)?;
+        (end <= self.tables.reading_count()).then_some(start..end)
     }
 
     fn reading(&self, index: usize) -> Option<Reading<'_>> {

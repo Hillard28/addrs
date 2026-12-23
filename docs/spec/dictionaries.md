@@ -385,16 +385,22 @@ end of the file, a header that is not valid TOML, or a header missing any
 field above. It checks the versions in the header before the other fields,
 since another version may have other fields.
 
-It also refuses a damaged body. When it opens a file, it checks every
-position stored in the body, the values in the FST included, so that no
-lookup points outside the tables. Before that it compares the FST with the
-checksum inside it. The checksum is a step of its own, because it reads the
-whole FST: a caller that has already checked the file's SHA-256 can leave it
-out.
+How much of the body it checks is the caller's choice:
+
+- **Full checks** refuse a damaged body. They compare the FST with the
+  checksum inside it, then check every position stored in the body, the
+  values in the FST included. This visits every key, and stops at the first
+  one more than `keys`.
+- **A trusted file** skips all of that, so opening takes the same time at any
+  size. It is for bytes already checked against a SHA-256 from a trusted
+  manifest, on which the full checks would find nothing.
+
+Every lookup checks the positions it uses either way, so none reads outside
+the tables.
 
 **Known limit.** The checksum finds damage, not intent. A file made to
 deceive can have a correct checksum over an FST that makes the `fst` crate
-panic or never finish. A bundle's SHA-256 helps only if its manifest is
+panic, or that keeps the full checks from finishing. A bundle's SHA-256 helps only if its manifest is
 trusted. So a program in which a panic must not get through, the DuckDB
 extension above all, has to catch panics where it opens files and looks
 things up.

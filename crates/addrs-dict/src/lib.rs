@@ -39,7 +39,7 @@ pub use compile::{CompileError, Compiled, LookupFile, PARQUET_FILE, compile};
 pub use dictionary::{Dictionaries, DictionaryFile, Entry, Meta, Reference, Source, Upstream};
 #[cfg(feature = "build")]
 pub use load::load;
-pub use lookup::{Checksum, Header, HeaderSource, Lookup, MAGIC, OpenError, Reading};
+pub use lookup::{Checks, Header, HeaderSource, Lookup, MAGIC, OpenError, Reading};
 #[cfg(feature = "build")]
 pub use problem::{EntryName, Invalid, LoadError, Problem, Rule, Skipped};
 

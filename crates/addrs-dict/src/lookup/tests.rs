@@ -82,7 +82,7 @@ impl Parts {
     }
 
     fn error(&self) -> OpenError {
-        Lookup::open(self.bytes(), Checksum::Verify).expect_err("is refused")
+        Lookup::open(self.bytes(), Checks::Full).expect_err("is refused")
     }
 }
 
@@ -96,9 +96,9 @@ fn refused(change: impl FnOnce(&mut Parts)) -> OpenError {
 #[test]
 fn reads_a_file_written_by_hand() {
     let bytes = parts().bytes();
-    for checksum in [Checksum::Verify, Checksum::Skip] {
+    for checks in [Checks::Full, Checks::Trusted] {
         // Borrowed bytes, as from a memory map.
-        let lookup = Lookup::open(bytes.as_slice(), checksum).expect("opens");
+        let lookup = Lookup::open(bytes.as_slice(), checks).expect("opens");
         let header = lookup.header();
         assert_eq!(
             (header.language.as_str(), header.license.as_str()),
@@ -141,7 +141,7 @@ fn reads_a_file_written_by_hand() {
 
 #[test]
 fn debug_does_not_print_the_keys() {
-    let lookup = Lookup::open(parts().bytes(), Checksum::Verify).expect("opens");
+    let lookup = Lookup::open(parts().bytes(), Checks::Full).expect("opens");
     let printed = format!("{lookup:?}");
     assert!(
         printed.contains("language") && !printed.contains("saint"),
@@ -155,7 +155,7 @@ fn refuses_another_kind_of_file() {
         refused(|p| p.magic = b"ADDRSGAZ".to_vec()),
         OpenError::Magic
     );
-    let open = |bytes: &'static [u8]| Lookup::open(bytes, Checksum::Verify).expect_err("refused");
+    let open = |bytes: &'static [u8]| Lookup::open(bytes, Checks::Full).expect_err("refused");
     assert_eq!(open(b""), OpenError::Magic);
     assert_eq!(open(b"ADDRS"), OpenError::Magic);
 }
@@ -223,12 +223,12 @@ fn refuses_a_header_that_is_cut_short() {
     let bytes = parts().bytes();
     let header_len = parts().header.join("\n").len();
     for len in MAGIC.len()..PREFIX_LEN + header_len {
-        let error = Lookup::open(&bytes[..len], Checksum::Verify).expect_err("is refused");
+        let error = Lookup::open(&bytes[..len], Checks::Full).expect_err("is refused");
         assert_eq!(error, OpenError::HeaderLength, "{len} bytes");
     }
     let mut bytes = bytes;
     bytes[10..14].copy_from_slice(&u32::MAX.to_le_bytes());
-    let error = Lookup::open(bytes, Checksum::Verify).expect_err("is refused");
+    let error = Lookup::open(bytes, Checks::Full).expect_err("is refused");
     assert_eq!(error, OpenError::HeaderLength);
 }
 
@@ -238,7 +238,7 @@ fn refuses_a_header_that_is_not_toml() {
     assert!(matches!(error, OpenError::HeaderToml(_)), "{error:?}");
     let mut bytes = parts().bytes();
     bytes[PREFIX_LEN] = 0xFF;
-    let error = Lookup::open(bytes, Checksum::Verify).expect_err("is refused");
+    let error = Lookup::open(bytes, Checks::Full).expect_err("is refused");
     assert!(matches!(error, OpenError::HeaderToml(_)), "{error:?}");
 }
 
@@ -288,9 +288,10 @@ fn refuses_a_header_without_one_of_its_fields() {
 
 type Change = fn(&mut Parts);
 
-/// Every position in the file, the FST's values included.
+/// Every position in the file, the FST's values included. The full checks
+/// refuse the file. Trusted, it opens, and lookups stay inside the tables.
 #[test]
-fn refuses_positions_outside_the_tables() {
+fn positions_outside_the_tables() {
     let changes: &[(&str, Change)] = &[
         ("value past the keys", |p| p.values[2].1 = 3),
         ("value past the keys, far", |p| p.values[2].1 = u64::MAX),
@@ -302,6 +303,8 @@ fn refuses_positions_outside_the_tables() {
             *p.line("keys") = "keys = 2".into()
         }),
         ("end past the readings", |p| p.ends[2] = 5),
+        // Going through this many readings would take minutes.
+        ("end past the readings, far", |p| p.ends[2] = u32::MAX),
         ("last end before the last reading", |p| {
             p.readings.push((5, 6, 1, 0))
         }),
@@ -318,14 +321,34 @@ fn refuses_positions_outside_the_tables() {
     for (name, change) in changes {
         let mut parts = parts();
         change(&mut parts);
-        for checksum in [Checksum::Verify, Checksum::Skip] {
-            let result = Lookup::open(parts.bytes(), checksum);
-            assert!(
-                matches!(result, Err(OpenError::Damaged(_))),
-                "{name}: {result:?}"
-            );
+        let result = Lookup::open(parts.bytes(), Checks::Full);
+        assert!(
+            matches!(result, Err(OpenError::Damaged(_))),
+            "{name}: {result:?}"
+        );
+        let lookup = Lookup::open(parts.bytes(), Checks::Trusted).expect(name);
+        for key in ["saint", "st", "street"] {
+            let count = lookup.get(key).count();
+            assert!(count <= parts.readings.len(), "{name}: {count} for {key:?}");
         }
     }
+}
+
+/// The number of keys that the FST gives for itself is caught before the walk
+/// (`check_tables`), but a crafted file can have it wrong. So this calls the
+/// walk on its own.
+#[test]
+fn walk_stops_after_the_header_s_number_of_keys() {
+    let mut parts = parts();
+    parts.values = vec![("a", 0), ("b", 1), ("c", 2), ("d", 3), ("e", 4)];
+    let lookup = Lookup::open(parts.bytes(), Checks::Trusted).expect("opens");
+    assert_eq!(lookup.header().keys, 3);
+    // Only the walk itself gives this error, at the fourth key.
+    assert_eq!(
+        lookup.check_values(),
+        Err(damaged("the FST has more keys than the header says"))
+    );
+    assert!(matches!(parts.error(), OpenError::Damaged(_)));
 }
 
 #[test]
@@ -339,7 +362,7 @@ fn checksum_finds_a_changed_fst() {
     for at in bytes.len() - fst_len..bytes.len() {
         let mut bytes = bytes.clone();
         bytes[at] ^= 1;
-        let result = Lookup::open(bytes, Checksum::Verify);
+        let result = Lookup::open(bytes, Checks::Full);
         assert!(
             matches!(result, Err(OpenError::Damaged(_))),
             "byte {at}: {result:?}"
@@ -349,7 +372,7 @@ fn checksum_finds_a_changed_fst() {
 
 /// Opens the bytes and, if that works, looks up a few phrases.
 fn open_and_use(bytes: &[u8]) {
-    if let Ok(lookup) = Lookup::open(bytes, Checksum::Verify) {
+    if let Ok(lookup) = Lookup::open(bytes, Checks::Full) {
         for key in ["saint", "st", "street", "other", ""] {
             lookup.get(key).for_each(drop);
         }

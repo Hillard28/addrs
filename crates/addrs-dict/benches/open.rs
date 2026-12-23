@@ -1,7 +1,7 @@
-//! Opening a lookup file, with and without comparing its checksum.
+//! Opening a lookup file, with every check and as a trusted file.
 //!
-//! The difference between the two is what the checksum costs. It reads the
-//! whole FST, so it grows with the file. The smaller size is that of a large
+//! The checks visit every key, so their cost grows with the file. A trusted
+//! file should take the same time at any size. The smaller size is that of a large
 //! language's dictionaries, the larger one that of a gazetteer.
 //!
 //! `cargo bench -p addrs-dict --features build --bench open`
@@ -9,7 +9,7 @@
 use std::hint::black_box;
 
 use addrs_dict::{
-    Category, Checksum, Dictionaries, DictionaryFile, Entry, Lookup, Meta, Source, compile,
+    Category, Checks, Dictionaries, DictionaryFile, Entry, Lookup, Meta, Source, compile,
 };
 use criterion::{BenchmarkId, Criterion, Throughput, criterion_group, criterion_main};
 
@@ -72,9 +72,9 @@ fn open(c: &mut Criterion) {
         let file = lookup_file(phrases);
         println!("{phrases} phrases: {} bytes", file.len());
         group.throughput(Throughput::Bytes(file.len() as u64));
-        for (name, checksum) in [("verify", Checksum::Verify), ("skip", Checksum::Skip)] {
+        for (name, checks) in [("full", Checks::Full), ("trusted", Checks::Trusted)] {
             group.bench_with_input(BenchmarkId::new(name, phrases), &file, |b, file| {
-                b.iter(|| Lookup::open(black_box(file.as_slice()), checksum).expect("opens"));
+                b.iter(|| Lookup::open(black_box(file.as_slice()), checks).expect("opens"));
             });
         }
     }

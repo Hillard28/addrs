@@ -6,7 +6,7 @@ use std::path::{Path, PathBuf};
 
 use addrs_core::normalize;
 use addrs_dict::{
-    Checksum, CompileError, Compiled, Dictionaries, Lookup, PARQUET_FILE, Upstream, compile, load,
+    Checks, CompileError, Compiled, Dictionaries, Lookup, PARQUET_FILE, Upstream, compile, load,
 };
 use arrow::array::{Array as _, AsArray as _, RecordBatch};
 use parquet::arrow::arrow_reader::ParquetRecordBatchReaderBuilder;
@@ -27,7 +27,7 @@ fn compiled() -> Compiled {
 fn open<'a>(compiled: &'a Compiled, directory: &str) -> Lookup<&'a [u8]> {
     let mut files = compiled.lookups.iter();
     let file = files.find(|f| f.directory == directory).expect("is there");
-    Lookup::open(file.bytes.as_slice(), Checksum::Verify).expect("opens")
+    Lookup::open(file.bytes.as_slice(), Checks::Full).expect("opens")
 }
 
 fn match_form(phrase: &str) -> String {
