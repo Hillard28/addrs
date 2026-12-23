@@ -1,12 +1,15 @@
 # Manifests and source licenses
 
-Four formats: the **raw manifest** (`_manifest.json`) that describes a raw
+Six formats: the **raw manifest** (`_manifest.json`) that describes a raw
 version folder; the **source registry** (`configs/sources.toml`) that gives
 each dataset its license and attribution; the **upstream address sources**
 (`configs/upstream-sources.toml`) that license the many sources inside the
-aggregated address datasets; and the **adopted-source manifest**
+aggregated address datasets; the **adopted-source manifest**
 (`manifest.toml`) that `datagen adopt` writes after checking a raw folder
-against the first two. Folder layout is in [data-layout.md](data-layout.md).
+against the first two; the **stage manifest** (`stage.toml`) that every
+later stage writes beside its output; and the **run manifest** (`run.toml`)
+that describes a whole build. Folder layout is in
+[data-layout.md](data-layout.md).
 
 ```mermaid
 flowchart LR
@@ -561,8 +564,8 @@ per adopted dataset version. It records that every file listed in the raw
 manifest was present and matched its size and hash, together with the
 source's license. Later stages read their inputs through these files, after
 the [cheap checks](data-layout.md#checks-before-a-later-stage-reads-a-dataset)
-in the layout spec, and a run's manifest (licensing rule 4) will refer to them; that run manifest is
-specified when the first stage that writes it is built.
+in the layout spec, and the [run manifest](#run-manifest-runtoml) refers to
+them by hash.
 
 **Change from issue #5.** The issue described one `manifest.toml` under
 `$ADDRS_WORK_DIR`. This spec uses one file per dataset version instead:
@@ -670,3 +673,345 @@ Warnings, named one by one in the report:
 
 The report gives, for each dataset and in total: files, bytes, hashes
 verified, warnings, time taken and read speed.
+
+## Stage outputs: `stage.toml`
+
+Every `datagen` stage after adopt (ingest, normalize, enrich, generate and
+the ones built later) runs under the rules of this section: how it knows its
+inputs are unchanged, how it writes its output, and what it records.
+
+```mermaid
+flowchart LR
+  adopted["sources/…/manifest.toml<br/>adopted dataset"] --> a["ingest/&lt;dataset&gt;/<br/>tables + stage.toml"]
+  cfg["configs/, templates/, …<br/>hashed files"] --> a
+  a -->|outputs_sha256| b["next stage's folder<br/>tables + stage.toml"]
+  cfg --> b
+  b --> run["runs/&lt;profile&gt;/run.toml"]
+```
+
+A stage writes one **output folder** under `$ADDRS_WORK_DIR`, for example
+`ingest/geonames/postal_codes/2026-12-16`. The folder's path relative to
+`ADDRS_WORK_DIR`, written with `/`, is the output's name everywhere below.
+The spec of each stage's data says which folders it writes. The folder
+holds the stage's files and one `stage.toml`:
+
+```toml
+format = 1
+stage = "ingest geonames/postal_codes"
+folder = "ingest/geonames/postal_codes/2026-12-16"
+revision = 1
+tool = "datagen 0.1.0"
+commit = "cfc87b061b361cabfd01dfb54fb297a876d01812"
+dirty = false
+outputs_sha256 = "…"
+
+[[input.dataset]]
+id = "geonames/postal_codes/2026-12-16"
+files_sha256 = "…"
+license = "CC-BY-4.0"
+
+[[output]]
+path = "postcodes/part-00000.zstd.parquet"
+size = 41234567
+rows = 1845321
+sha256 = "…"
+
+[[output]]
+path = "rejections.toml"
+size = 312
+sha256 = "…"
+```
+
+A later stage's inputs look like this:
+
+```toml
+[seeds]
+generate = 1
+
+[parameters]
+profile = "full"
+
+[[input.stage]]
+folder = "normalize/openaddresses/global/2026-12-14"
+outputs_sha256 = "…"
+
+[[input.file]]
+root = "repository"
+path = "configs/variations.toml"
+sha256 = "…"
+
+[[input.folder]]
+root = "repository"
+path = "templates"
+sha256 = "…"
+```
+
+(Both are illustrations: later stages' names, folders and parameters are
+set when they are built.)
+
+| Field | Meaning |
+| --- | --- |
+| `format` | This format's version, `1`. Readers refuse any other |
+| `stage` | The stage's name. Ingest is one stage per `pipeline/product`, since each has its own code |
+| `folder` | The output folder |
+| `revision` | The stage's [revision](#stage-revisions) |
+| `tool` | `datagen` and its crate version |
+| `commit`, `dirty` | The [commit](#commit) the stage ran from |
+| `outputs_sha256` | [Digest](#digest-of-several-files) of every `output` |
+| `seeds` | Each [seed](#seeds-and-randomness) the stage used, by name. Left out when it uses none |
+| `parameters` | Every flag or setting that can change the output and isn't in a hashed file. Left out when there are none |
+| `input.dataset` | One per adopted dataset read, sorted by `id`: the [dataset ID](records.md#terms), `files_sha256`, and `license` or `per_record = true` |
+| `input.dataset.files_sha256` | [Digest](#digest-of-several-files) of the adopted manifest's `file` entries |
+| `input.stage` | One per upstream output folder read, sorted by `folder`, with the `outputs_sha256` in its `stage.toml` |
+| `input.file` | One per other file read, sorted by `root` then `path`: its [hash](#hashing-rule), and its path relative to `root` |
+| `input.folder` | The same for a folder read as a whole, with the [digest](#digest-of-several-files) of every file in it |
+| `root` | `repository`, `work` (`ADDRS_WORK_DIR`) or `eval` (`ADDRS_EVAL_DIR`) |
+| `output` | One per file in the folder except `stage.toml`, sorted by `path`: path relative to the folder, size, [hash](#hashing-rule), and `rows` for Parquet files |
+
+Keys are written in this order and sorting is by UTF-8 bytes. The file holds
+no times, thread counts, memory settings, absolute paths or host names;
+those go in the stage's printed report, with the output size, row count and
+time taken. The same inputs, revision and commit give the same bytes.
+
+Readers of a stage's output, later stages included, read the files its
+`stage.toml` lists and no others.
+
+### Digest of several files
+
+One hash stands for a set of files: the SHA-256 of a text with one line per
+file, sorted by path, each line being the file's hash, two spaces, its path
+and a newline (`\n`). That is `sha256sum`'s own output, so a digest can be
+checked without `datagen`. For an output folder:
+
+```sh
+find . -type f ! -path ./stage.toml -printf '%P\n' | LC_ALL=C sort \
+  | xargs -d '\n' sha256sum | sha256sum
+```
+
+Paths are relative to the folder, or, for an adopted dataset, exactly the
+`file.path` of its manifest. They follow the
+[path rules](data-layout.md#paths-inside-a-version-folder), so no path
+needs `sha256sum`'s escaping.
+
+### When a stage is skipped
+
+A stage is skipped when all of these hold, and otherwise runs:
+
+1. Its output folder has a `stage.toml` with a known `format`.
+2. `stage`, `folder`, `revision`, `seeds`, `parameters` and every `input`
+   entry in it equal, field by field, what the stage would record now.
+3. Every `output` it lists exists as a regular file of the recorded size.
+
+`tool`, `commit` and `dirty` are for tracing and are never compared. When a
+stage runs, its report names what differed. Outputs are not hashed again to
+decide a skip; `--force` runs a stage whatever the check says, and on
+`datagen run` it runs every stage.
+
+What the inputs cover:
+
+- **Adopted datasets** count by their raw files' hashes and their license
+  ID, not by the hash of `manifest.toml`. That file also holds the
+  attribution text and the `datagen` version, and correcting a typo there
+  must not repeat hours of ingest. A stage that writes any other field of
+  the license entry into its output adds that field to `parameters`.
+- **`configs/sources.toml` is not an input.** A stage takes the license from
+  the adopted manifest, and the
+  [license check](data-layout.md#checks-before-a-later-stage-reads-a-dataset)
+  stops it when the two disagree. That check runs before the skip check, so
+  an out-of-date license entry is an error even when the stage would be
+  skipped.
+- **Everything else a stage reads is hashed whole:** its config files, the
+  templates, the dictionaries' export, evaluation data read by the leakage
+  check. A changed comment counts as a change.
+- **Upstream stages** count by `outputs_sha256`. A stage that runs again and
+  writes the same files does not make later stages run.
+- **Code** counts through the [revision](#stage-revisions).
+
+Before reading an upstream folder, a stage applies rules 1 and 3 to it. If
+either fails, the error names the stage to run. A stage run by itself does
+not check that the upstream stage is up to date with its own inputs;
+`datagen run` does, by going through the stages in order.
+
+### Stage revisions
+
+Each stage has a revision, a whole number starting at 1 and kept in the
+code. It is raised by hand in the pull request that changes what the stage
+writes for the same inputs.
+
+- **Shared code counts.** A change in `addrs-core`, `addrs-render`, ICU4X,
+  DuckDB or anything else the stage uses needs a new revision for every
+  stage whose output it alters.
+- **A test per stage catches a missed one.** It runs the stage on fixtures
+  and compares the rows and schema of every table, and its reports, with
+  the expected output committed for the current revision. It does not
+  compare Parquet bytes: an update of the `parquet` crate can change those
+  without changing any data, and needs no new revision.
+- **Expected output belongs to a revision.** It is stored under the
+  revision number. Under one revision, fixtures may be added, but the
+  expected output of an existing fixture does not change; a change to it
+  comes with a new revision.
+- **Fixtures cover every rule the stage applies,** because a change the
+  fixtures don't show is not caught. A [clean run](#clean-runs) is the
+  remaining safeguard.
+
+### Byte-identical outputs
+
+The same inputs, seeds, parameters and commit give byte-identical files, on
+any number of threads. Every stage follows these rules:
+
+1. **One Parquet writer.** Every stage writes Parquet through one shared
+   Rust writer. DuckDB never writes a stage's output; its results pass
+   through that writer.
+2. **Fixed settings.** Every setting that affects the bytes is set
+   explicitly in that writer, not left to the crate's defaults:
+   compression (ZSTD 3), format version, encodings, dictionary and data
+   page limits, statistics, and `created_by`, which is `datagen` with no
+   version.
+3. **Fixed batches.** The writer cuts its input into batches of 8,192 rows,
+   counted from the start of each row group, before encoding. Page
+   boundaries otherwise depend on how the rows arrived: with parquet
+   60.2.0, the same rows written 777 at a time and 8,192 at a time give
+   different files.
+4. **Fixed sizes.** A row group holds 1,048,576 rows and a file 8 row
+   groups (8,388,608 rows). Only a table's last row group and last file are
+   smaller. A table with no rows is one file with no rows. A table whose
+   rows are large, such as polygons, may set other numbers in its own spec.
+   Files are never cut by bytes, by thread or by input file.
+5. **A stated row order.** Ingest writes rows in source order: raw files by
+   path, members of a zip by path, then position in the file. Paths sort by
+   bytes. A later stage reads its input folders in order of name and keeps
+   their row order, and rows made from one input row stay together, in a
+   fixed order. A stage that needs another order states it in its spec. A
+   DuckDB query has no order of its own, so its rows carry their position
+   and are sorted back.
+6. **Nothing from the surroundings.** No times, host names, absolute paths
+   or thread numbers go into any output, and nothing written depends on the
+   order of a hash map or on which thread finishes first.
+
+### Seeds and randomness
+
+- A seed is a whole number from 0 to 2^63 − 1 (the range of a TOML integer).
+  Each stage that uses randomness has a seed of its own, recorded in
+  `seeds`. Changing the seed of the variations therefore never moves the
+  hold-outs.
+- **Every random choice starts from the record, not from a shared stream.**
+  The generator for one purpose on one record is seeded with the 32 bytes
+  of SHA-256 over five lines, each ended by `\n`: the stage's name, the
+  seed in decimal, the purpose (for example the variation's name), and the
+  record's `dataset` and `record_id`. Neither the number of threads nor a
+  new variation then changes any other choice. A choice that isn't about
+  one record uses its own key in place of the last two lines, given in the
+  stage's spec.
+- The generator is a named algorithm whose output is fixed, never a
+  library's "standard" one, which may change between versions.
+
+### Writing an output folder
+
+1. One `datagen` works in a work folder at a time: stages and
+   `datagen run` hold a lock on `$ADDRS_WORK_DIR/.datagen.lock` while they
+   run, and a second one stops with an error. The operating system releases
+   the lock if the process dies.
+2. Leftovers of an earlier failure, `.<name>.staging` and `.<name>.old`
+   beside the output folder (`<name>` is its last component), are deleted.
+3. The stage writes everything into a new `.<name>.staging`. On btrfs,
+   `compression none` is set on it while it is empty, and new folders inside
+   it inherit the setting.
+4. Every file is flushed to disk. `stage.toml` is written last.
+5. The existing output folder, if there is one, is renamed to `.<name>.old`,
+   the staging folder is renamed into place, and `.<name>.old` is deleted.
+
+A stage that fails deletes its staging folder and leaves the earlier output
+as it was; that output still records its own inputs, so it can't pass for a
+new one. A crash between the two renames leaves no output folder, and the
+stage runs again. The old and new output are both on disk until step 5, so
+a rerun needs space for both.
+
+### Commit
+
+`commit` is the commit checked out in the repository `datagen` is run from,
+in full, and `dirty` is true if the working tree had any uncommitted change,
+untracked files included (ignored files are not). `datagen` is run through
+`cargo run`, so this is also the code it was built from. Outside a git
+repository `commit` is left out and `dirty` is true.
+
+## Run manifest: `run.toml`
+
+`datagen run` builds one or more profiles and writes one run manifest per
+profile, at `$ADDRS_WORK_DIR/runs/<profile>/run.toml`. It is the per-build
+manifest of licensing rule 4 under
+[Licensing and data provenance](../design/plan.md#licensing-and-data-provenance):
+what is needed to build the same data again.
+
+```toml
+format = 1
+profile = "permissive"
+label_set = 1
+tool = "datagen 0.1.0"
+commit = "cfc87b061b361cabfd01dfb54fb297a876d01812"
+dirty = false
+clean = true
+templates_commit = "…"
+
+[[dataset]]
+id = "geonames/postal_codes/2026-12-16"
+manifest_sha256 = "…"
+
+[[file]]
+root = "repository"
+path = "configs/sources.toml"
+sha256 = "…"
+
+[[folder]]
+root = "repository"
+path = "templates"
+sha256 = "…"
+
+[[stage]]
+stage = "ingest geonames/postal_codes"
+folder = "ingest/geonames/postal_codes/2026-12-16"
+revision = 1
+outputs_sha256 = "…"
+```
+
+| Field | Meaning |
+| --- | --- |
+| `format` | This format's version, `1`. Readers refuse any other |
+| `profile` | The build profile |
+| `label_set` | Version of the label set the data uses |
+| `tool`, `commit`, `dirty` | As in [`stage.toml`](#stage-outputs-stagetoml), for this run. For tracing only |
+| `clean` | True only if this run [skipped none](#clean-runs) of the stages listed |
+| `templates_commit` | The OpenCage commit the vendored templates come from |
+| `dataset` | One per adopted dataset the build used, sorted by `id`, with the [hash](#hashing-rule) of its adopted-source manifest. That file gives the source, its version, its license and attribution, and every raw file's hash |
+| `file`, `folder` | Every `input.file` and `input.folder` of the stages listed, each once, plus `configs/sources.toml`; sorted by `root` then `path` |
+| `stage` | One per output folder the build used, directly or through a later stage, in the order they were built (every stage after its inputs; otherwise by `folder`): `stage`, `folder`, `revision`, `seeds` and `parameters` where the stage has them, and `outputs_sha256` |
+
+A stage's own `commit` stays in its `stage.toml`: a skipped stage may come
+from an earlier commit, and its revision says that this makes no difference.
+
+- **Written last, and only if it is true.** When every stage has finished,
+  `datagen run` repeats the skip check on all of them and writes `run.toml`
+  only if every one would now be skipped. A config edited during the run is
+  an error, not a manifest that mixes two states.
+- **Never out of date after a failure.** `datagen run` deletes the
+  `run.toml` of each profile it builds before its first stage, and writes
+  the new one atomically (a temporary file, then a rename).
+- **A shared stage runs once.** Stages whose output doesn't depend on the
+  profile run once for all the profiles of one run.
+
+### Clean runs
+
+A run is clean if it ran every stage it lists and skipped none. That is the
+case with `--force`, and in a work folder that holds only adopted-source
+manifests. A run that is restarted after a failure and skips the stages
+already done is not clean.
+
+- **A published build comes from a clean run:** `clean` is true and `dirty`
+  is false.
+- **The Phase 2 gate** compares two clean runs from the same commit, with
+  `dirty` false in both, and passes when their `run.toml` files are
+  byte-identical for every profile. Since `outputs_sha256` covers every file
+  of every stage, that compares all of the pipeline's output. A second run
+  that skipped its stages would match without showing anything, so it
+  doesn't count. The second run uses an empty work folder, into which the
+  same datasets are adopted first, so the first run's files stay available
+  if the two differ.

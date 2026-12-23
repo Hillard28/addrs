@@ -17,6 +17,62 @@ Affects: plan sections, specs, crates or issues it touches.
 
 <!-- Entries go below this line. -->
 
+## 2026-12-22 — Stage outputs: revisions for code, digests for data, clean runs for the gate
+
+Context: #62 asked how a `datagen` stage knows its inputs are unchanged,
+what the run manifest records, and which hashes the Phase 2 gate compares,
+before the first stage is built. The crate version is `0.0.0` until release,
+so it can't say whether the code changed.
+
+Decision (full text in
+[the manifest spec](../spec/manifest.md#stage-outputs-stagetoml)):
+
+- **Code counts through a revision number per stage,** raised by hand when
+  the stage's output changes, whether the cause is its own code or shared
+  code (`addrs-core`, `addrs-render`, ICU4X, DuckDB). A test per stage
+  compares fixture rows, schema and reports, not Parquet bytes, with the
+  expected output of the current revision. The git commit is recorded for
+  tracing and never decides a skip.
+- **Adopted datasets count by raw file hashes and license ID,** not by the
+  hash of the adopted manifest. Config files, templates and other files are
+  hashed whole.
+- **Later stages depend on a digest of the upstream output,** not on the
+  hash of its `stage.toml`, which #62 suggested. A stage that runs again and
+  writes the same files doesn't make later stages run.
+- **A third check before a dataset is used:** the adopted license entry must
+  equal the current one in `configs/sources.toml`, compared by value. The
+  error names the fields that differ. Built in #31.
+- **Byte-identical Parquet:** one shared Rust writer with every setting
+  fixed, batches of 8,192 rows, row groups of 1,048,576 rows, 8 row groups
+  per file, source order. DuckDB never writes a stage's output.
+- **Randomness per record:** each generator is seeded from the stage, its
+  seed, the purpose and the record's ID. Each stage has its own seed.
+- **Atomic folders:** a staging folder, `stage.toml` last, then a rename.
+  The earlier output stays until the new one is complete.
+- **The gate compares `run.toml`,** byte for byte, from two clean runs of
+  one commit with no uncommitted changes. Published builds also come from
+  clean runs. A run restarted after a failure is not clean.
+- `rejections.toml` loses its `tool` field; `stage.toml` has it.
+
+Reason: using the commit, or a hash of the source files, would repeat hours
+of ingest after a change to a comment or to another crate. A revision can be
+forgotten, which the fixture test catches where fixtures cover the change
+and a clean run catches otherwise. Parquet bytes are left out of that test
+because a `parquet` update can change them without changing data. The
+commit and version in `stage.toml`, and the attribution text in the adopted
+manifest, would each have caused needless reruns if those files were hashed
+as inputs; the version in `rejections.toml` would have done the same through
+the output digest. Batches are fixed because page boundaries depend on them:
+in a test with parquet 60.2.0, 300,000 rows written 777 or 1,000 at a time
+gave different files from the same rows written 8,192 at a time. A second
+run that skips every stage would match the first without testing anything.
+
+Affects: [manifest.md](../spec/manifest.md) (two new sections),
+[data-layout.md](../spec/data-layout.md) (third check),
+[records.md](../spec/records.md) (`rejections.toml`, pointers),
+[plan.md](plan.md) ("Data pipeline" → Stages); #31, #64, #66, #74, #77,
+#80, #84, #94, #96, #97, #106.
+
 ## 2026-12-22 — taplo 0.10.0 in the `fmt` job; ambiguity checks wait for readable files
 
 Context: the dictionary spec left two things to #63: how CI installs taplo
