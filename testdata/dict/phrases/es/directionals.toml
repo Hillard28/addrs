@@ -1,0 +1,13 @@
+[meta]
+language = "es"
+category = "directionals"
+sources = ["addrs"]
+license = "MIT OR Apache-2.0"
+
+[[entry]]
+canonical = "norte"
+variants = ["n"]
+
+[[entry]]
+canonical = "sur"
+variants = ["s"]

@@ -66,13 +66,15 @@ pub fn fold(text: &str) -> String {
 mod tests {
     use super::*;
 
-    /// They differ in two ways by design, since the scoring rules are frozen:
+    /// They differ in three ways by design, since the scoring rules are frozen:
     ///
     /// 1. `addrs_core::normalize` writes `İ`, `I`, `i` and `ı` all as `i`.
     /// 2. It drops invisible characters, such as the soft hyphen
     ///    (`addrs_core::normalize::is_ignored`).
+    /// 3. It writes the characters typed for an apostrophe or a hyphen as `'`
+    ///    and `-`.
     ///
-    /// Scoring does neither. (`normalize` also turns whitespace into a space,
+    /// Scoring does none of these. (`normalize` also turns whitespace into a space,
     /// which this test leaves out.)
     #[test]
     fn fold_agrees_with_normalization_in_addrs_core() {
@@ -95,7 +97,39 @@ mod tests {
         let invisible = "\u{AD}\u{61C}\u{200B}\u{200E}\u{200F}\u{202A}\u{202B}\u{202C}\u{202D}\
                          \u{202E}\u{2060}\u{2066}\u{2067}\u{2068}\u{2069}\u{FEFF}";
         let dropped = invisible.chars().map(|c| (c, c.to_string(), String::new()));
-        let mut expected: Vec<_> = letters_i.into_iter().chain(dropped).collect();
+        let punctuation = [
+            ('`', "`", "'"),
+            // Scoring keeps the space and the accent that NFKC gives.
+            ('\u{B4}', " \u{301}", "'"),
+            ('\u{1FFD}', " \u{301}", "'"),
+            ('ŉ', "\u{2BC}n", "'n"),
+            ('\u{2B9}', "\u{2B9}", "'"),
+            ('\u{2BB}', "\u{2BB}", "'"),
+            ('\u{2BC}', "\u{2BC}", "'"),
+            ('\u{2BD}', "\u{2BD}", "'"),
+            ('\u{2C8}', "\u{2C8}", "'"),
+            // These two are canonically equivalent to U+02B9 and the backtick.
+            ('\u{374}', "\u{2B9}", "'"),
+            ('\u{1FEF}', "`", "'"),
+            ('\u{5F3}', "\u{5F3}", "'"),
+            ('\u{2018}', "\u{2018}", "'"),
+            ('\u{2019}', "\u{2019}", "'"),
+            ('\u{201B}', "\u{201B}", "'"),
+            ('\u{2032}', "\u{2032}", "'"),
+            ('\u{2033}', "\u{2032}\u{2032}", "''"),
+            ('\u{2034}', "\u{2032}\u{2032}\u{2032}", "'''"),
+            ('\u{2057}', "\u{2032}\u{2032}\u{2032}\u{2032}", "''''"),
+            ('\u{FF40}', "`", "'"),
+            ('\u{5BE}', "\u{5BE}", "-"),
+            ('\u{2010}', "\u{2010}", "-"),
+            ('\u{2011}', "\u{2010}", "-"),
+        ]
+        .map(|(c, scoring, normalized)| (c, scoring.to_owned(), normalized.to_owned()));
+        let mut expected: Vec<_> = letters_i
+            .into_iter()
+            .chain(dropped)
+            .chain(punctuation)
+            .collect();
         expected.sort();
         assert_eq!(differing, expected);
     }

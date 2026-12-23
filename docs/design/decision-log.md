@@ -17,6 +17,59 @@ Affects: plan sections, specs, crates or issues it touches.
 
 <!-- Entries go below this line. -->
 
+## 2026-12-23 — One apostrophe and one hyphen in the match form; phrase lookups read slashes loosely
+
+Context: the converted dictionaries store slashes with spaces (`s / n`, `c /`),
+apostrophes as `'` and hyphens as `-`, so #127 found that `s/n`, `C/` and
+`Int’l` were missed as people type them. #135 is a rare mistake in the order of
+combining marks. Both change the match form, so they share one new version.
+
+Decision (full text in [the dictionary spec](../spec/dictionaries.md), Terms
+and Phrase lookups):
+
+- **Apostrophes.** The match form writes these as `'`: the backtick, `´`
+  (U+00B4, and U+1FFD, its canonical equivalent), `ʹ ʻ ʼ ʽ ˈ ‘ ’ ‛ ′` and the
+  Hebrew geresh. `´` is replaced before NFKC, which would make a space and an
+  accent of it, and the others after it, because NFKC gives some of them.
+- **Hyphens.** U+2010, U+2011 and the Hebrew maqaf become `-`.
+- **What stays:** dashes and the minus sign, which are not hyphens to the
+  tokenizer either; the quotation marks `‚ ‹ ›`; and `ꞌ ʾ ʿ`, which are letters.
+- **The plain-ASCII form** gets `´` as `'`, so that both forms agree. A test
+  compares them for every code point. ICU4X's transform leaves `´` as it is,
+  so this is one more difference from it. The geresh and the maqaf stay as they are
+  there, because the ASCII form leaves other scripts alone.
+- **Marks around U+0345** are sorted as in the whole string (#135). Case folding
+  turns this mark into the letter `ι`, and the marks after it were taken for
+  those of a new letter.
+- **`MATCH_FORM_VERSION` is 3.** Scoring is unchanged: `fold` in `addrs-eval` is
+  frozen, and the test that compares the two lists the apostrophes and hyphens
+  as their third intended difference.
+- **Spaces next to a slash** do not count in phrase lookups, whether the text or
+  the phrase has them. What was found never ends with such a space. The
+  dictionaries stay as they are.
+- **Single letters joined by slashes** (`s/n`, `c/o`) are found all together or
+  not at all. When a period follows the last letter, it is an initial, and the
+  rule does not apply: `C/J. Costa` is still a "calle".
+
+Known limits: `C/A Coruña` without a space is not found as "calle", though
+`C/ A Coruña` is, and `N/W` no longer gives "north" and "west".
+
+Reason: without the rule for single letters, Spanish `c/o` would be a "calle",
+from `c /` or from `c` alone. The tokenizer already treats `N.W.` the same way.
+In the first 300,000 rows of each of five Spanish files of OpenAddresses, `C/`
+with a single letter after it occurs twice, and with a longer word 60 times.
+Official registers mostly write the street type in another way, so people may
+type it more often than that. Storing the phrases without spaces was rejected: the text may have
+them too, so the lookup would need the same rule. Dashes were left out because
+they often stand between two parts of an address. The backtick and `´` split a
+word into three tokens, but phrases are compared across tokens, so all of them
+are found. Keeping such words in one token is #136.
+
+Affects: [docs/spec/dictionaries.md](../spec/dictionaries.md) (Terms, Phrase
+lookups), [plan.md](plan.md#normalization-expansion-and-language-detection)
+(Unicode normalization row); `addrs-core`, `addrs-dict`, `addrs-eval` (test
+only); #75, #87, #122, #125, #129, #131, #136, #137.
+
 ## 2026-12-23 — Transliteration tables: TOML compiled into the crate; one routing interface
 
 Context: #68 builds what the six table issues (#19, #20, #45, #46, #47, #48)
@@ -144,7 +197,8 @@ Differences from ICU4X's transform:
   two number tokens that touch.
 
 Known limits: `°`, `´` and `·` elsewhere have no ASCII form, so `N° 5` and
-`O´Connell` keep them.
+`O´Connell` keep them. (`´` has one since "One apostrophe and one hyphen in the
+match form; phrase lookups read slashes loosely".)
 
 Reason: removing marks from every script breaks words (`が` would become `か`,
 and Hindi, Thai and Hebrew lose vowels). Greek is often typed without accents:

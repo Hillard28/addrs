@@ -1,0 +1,9 @@
+[meta]
+language = "en"
+category = "level_types_numbered"
+sources = ["addrs"]
+license = "MIT OR Apache-2.0"
+
+[[entry]]
+canonical = "floor"
+variants = ["fl", "/ f"]

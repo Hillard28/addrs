@@ -181,6 +181,92 @@ fn several_languages() {
     insta::assert_snapshot!(out);
 }
 
+#[test]
+fn slashes() {
+    let mut out = String::new();
+    for (language, texts) in [
+        (
+            "es",
+            &[
+                "Calle Mayor s/n",
+                "Calle Mayor S / N, 3",
+                "s/ n",
+                "s /n",
+                // The period does not keep the letters from being found.
+                "s/n.",
+                "C/ Ocho",
+                "C / Ocho",
+                "C/Ocho",
+                // Letters that belong together, but no phrase has them.
+                "c/o Pérez",
+                "C/D",
+                // An initial.
+                "C/J. Costa",
+                "C/J.M. Costa",
+                // Known limit: only found with the space.
+                "C/A Coruña",
+                "C/ A Coruña",
+                "c/s/n",
+                "C\u{200B}/\u{200B}D",
+            ][..],
+        ),
+        ("it", &["c/o Rossi", "c / o", "C/D"]),
+        (
+            "en",
+            &[
+                "N/A",
+                "1/F",
+                "1 / F",
+                "12/F Main St",
+                "N/W",
+                "12 1/2",
+                "a/f",
+            ],
+        ),
+        ("de", &["5/W", "5//W", "5 / / W"]),
+        ("ms", &["L/Raya", "L / Raya"]),
+        ("hu", &["1/2 em", "1 / 2 em", "12 1/2 em"]),
+    ] {
+        writeln!(out, "# {language}\n{}", render(language, texts)).expect("writes");
+    }
+    insta::assert_snapshot!(out);
+}
+
+/// A space next to a slash that the phrase does not have is never the end of
+/// what was found, nor its start.
+#[test]
+fn skipped_spaces_are_not_in_the_stored_range() {
+    for (language, text, expected) in [
+        ("es", "C/ Ocho", "C/"),
+        ("es", "C / \u{200B} Ocho", "C /"),
+        ("es", "C/  ", "C/"),
+        ("es", "C/\n5", "C/"),
+        ("en", "1 /F", "/F"),
+        ("en", "1  / F ", "/ F"),
+        ("es", "3 s/ n /", "s/ n"),
+    ] {
+        let tokens = tokenize(text);
+        let normalized = normalize_tokens(text, &tokens);
+        let found: Vec<_> = find_phrases(of_language(language), &tokens, &normalized)
+            .map(|phrase| &text[phrase.stored().bytes])
+            .collect();
+        assert_eq!(found, [expected], "{text:?}");
+    }
+}
+
+#[test]
+fn apostrophes_and_hyphens() {
+    let mut out = String::new();
+    for (language, texts) in [
+        ("en", &["Int’l", "Intʼl", "Int`l", "Int´l"][..]),
+        ("fr", &["presqu’île", "Rond‐Point", "rd\u{2011}pt", "rd–pt"]),
+        ("he", &["רח׳ הרצל", "רח’ הרצל"]),
+    ] {
+        writeln!(out, "# {language}\n{}", render(language, texts)).expect("writes");
+    }
+    insta::assert_snapshot!(out);
+}
+
 /// Dropped characters inside a phrase and around it.
 #[test]
 fn invisible_characters() {
@@ -256,7 +342,8 @@ fn one_entry(phrases: &[&str]) -> Dictionaries {
 }
 
 /// Every phrase of the repository's dictionaries is found as a whole, also
-/// when its periods and spaces are written in the other ways that match. This
+/// when its periods, spaces, slashes, apostrophes and hyphens are written in
+/// the other ways that match. This
 /// includes that no phrase needs more ways to be followed at once than there
 /// is room for.
 #[test]
@@ -265,10 +352,14 @@ fn repository_dictionaries_are_found() {
     let lookups = open(&dictionaries);
     let mut missing = Vec::new();
     let mut count = 0;
+    let (mut slashes, mut apostrophes, mut hyphens) = (0, 0, 0);
     for file in &dictionaries.files {
         let searched = [&lookups[&file.directory], &lookups[ALL]];
         for entry in &file.entries {
             for phrase in entry.phrases() {
+                slashes += usize::from(phrase.contains('/'));
+                apostrophes += usize::from(phrase.contains('\''));
+                hyphens += usize::from(phrase.contains('-'));
                 for text in other_spellings(phrase) {
                     count += 1;
                     let tokens = tokenize(&text);
@@ -290,6 +381,8 @@ fn repository_dictionaries_are_found() {
         }
     }
     assert!(count > 20_000, "only {count} phrases");
+    println!("with a slash {slashes}, an apostrophe {apostrophes}, a hyphen {hyphens}");
+    assert!(slashes > 70 && apostrophes > 90 && hyphens > 150);
     assert!(missing.is_empty(), "not found:\n{}", missing.join("\n"));
 }
 
@@ -323,6 +416,41 @@ fn initials_in_the_repository_dictionaries() {
             .collect::<Vec<(_, BTreeSet<_>)>>();
         let expected = expected.into_iter().collect();
         assert_eq!(found, [(0..tokens.len(), expected)], "{text}");
+    }
+}
+
+/// Slashes with the dictionaries that ship.
+#[test]
+fn slashes_in_the_repository_dictionaries() {
+    let mut dictionaries = dictionaries("dictionaries");
+    dictionaries
+        .files
+        .retain(|file| ["en", "es", "it", ALL].contains(&file.directory.as_str()));
+    let lookups = open(&dictionaries);
+    for (language, text, expected) in [
+        ("es", "s/n", vec![("s/n", "sin número")]),
+        ("es", "s/n.", vec![("s/n.", "sin número")]),
+        ("es", "C/ Ocho", vec![("C/", "calle")]),
+        ("es", "C/J. Costa", vec![("C/", "calle")]),
+        ("es", "c/o", vec![]),
+        ("it", "c/o", vec![("c/o", "presso")]),
+        ("en", "N/A", vec![("N/A", "not applicable")]),
+        ("en", "1/F", vec![("/F", "floor")]),
+        ("en", "12 1/2", vec![]),
+    ] {
+        let tokens = tokenize(text);
+        let normalized = normalize_tokens(text, &tokens);
+        let searched = [&lookups[language], &lookups[ALL]];
+        let found: Vec<_> = find_phrases(searched, &tokens, &normalized)
+            .flat_map(|phrase| {
+                let stored = &text[phrase.stored().bytes];
+                phrase
+                    .readings()
+                    .map(|reading| (stored, reading.canonical))
+                    .collect::<Vec<_>>()
+            })
+            .collect();
+        assert_eq!(found, expected, "{language}: {text}");
     }
 }
 
@@ -428,8 +556,9 @@ fn dotted_spellings(initials: &str) -> Vec<String> {
     out
 }
 
-/// The phrase as it is, without the spaces after periods, and with a period
-/// after every word that has none.
+/// The phrase as it is, without the spaces after periods, with a period after
+/// every word that has none, with and without spaces around its slashes, and
+/// with every other apostrophe and hyphen.
 fn other_spellings(phrase: &str) -> BTreeSet<String> {
     let tokens = tokenize(phrase);
     let mut periods = String::new();
@@ -444,7 +573,22 @@ fn other_spellings(phrase: &str) -> BTreeSet<String> {
             periods.push('.');
         }
     }
-    [phrase.to_owned(), phrase.replace(". ", "."), periods].into()
+    let mut out = BTreeSet::from([phrase.to_owned(), phrase.replace(". ", "."), periods]);
+    if phrase.contains('/') {
+        let parts: Vec<&str> = phrase.split('/').map(str::trim).collect();
+        for slash in ["/", " / ", "/ ", " /"] {
+            out.insert(parts.join(slash).trim().to_owned());
+        }
+    }
+    if phrase.contains('\'') {
+        let typed = "`´\u{1FFD}ʹʻʼʽˈ‘’‛′׳＇";
+        out.extend(typed.chars().map(|c| phrase.replace('\'', &c.to_string())));
+    }
+    if phrase.contains('-') {
+        let typed = "\u{2010}\u{2011}\u{5BE}－";
+        out.extend(typed.chars().map(|c| phrase.replace('-', &c.to_string())));
+    }
+    out
 }
 
 /// What a phrase says about itself: its tokens and readings.
@@ -492,8 +636,12 @@ fn ways(
     range: Range<usize>,
 ) -> Vec<(String, bool)> {
     let mut ways = vec![(String::new(), false)];
-    // The text so far, and the kind of its last token.
-    let (mut before, mut last_kind) = (String::new(), None);
+    // The text so far, and the kind and text of its last token.
+    let (mut before, mut last_kind, mut last) = (String::new(), None, "");
+    let is_before_slash = |index: usize| {
+        let mut rest = (index..tokens.len()).filter_map(|at| normalized.get(at));
+        rest.find(|text| !matches!(*text, "" | " ")) == Some("/")
+    };
     for index in range {
         let (kind, text) = (tokens[index].kind, normalized.get(index).expect("is there"));
         if text.is_empty() || (text == " " && before.ends_with(' ')) {
@@ -504,13 +652,17 @@ fn ways(
         }
         let is_after_word = matches!(last_kind, Some(TokenKind::Word | TokenKind::Alphanumeric))
             && !before.ends_with('.');
+        // Next to a slash, a space in the text or in the phrase does not count.
+        let is_space_optional =
+            text == " " && last_kind.is_some() && (last == "/" || is_before_slash(index));
+        let is_at_slash = last == "/" || (text == "/" && !matches!(last, "" | " "));
         let count = text.chars().count();
         let letters = text.replace('.', "");
         let mut joined = Vec::new();
         if kind == TokenKind::Word && letters != text {
             for (way, _) in &ways {
                 joined.push((format!("{way}{letters}"), true));
-                if before.ends_with('.') {
+                if before.ends_with('.') || is_at_slash {
                     joined.push((format!("{way} {letters}"), true));
                 }
             }
@@ -524,14 +676,15 @@ fn ways(
                 } else {
                     is_in_word
                 };
-            let can_follow_space = before.ends_with('.') && c != ' ' && (at == 0 || is_in_word);
+            let is_after_period = before.ends_with('.') && (at == 0 || is_in_word);
+            let can_follow_space = c != ' ' && (is_after_period || (at == 0 && is_at_slash));
             let mut next = BTreeSet::new();
             for (way, is_joined) in ways {
                 next.insert((format!("{way}{c}"), is_joined));
                 if can_follow_space {
                     next.insert((format!("{way} {c}"), is_joined));
                 }
-                if is_optional {
+                if is_optional || is_space_optional {
                     next.insert((way, is_joined));
                 }
             }
@@ -544,9 +697,45 @@ fn ways(
         }
         joined.retain(|(way, _)| STARTS.contains(way));
         ways.extend(joined);
-        last_kind = Some(kind);
+        (last_kind, last) = (Some(kind), text);
     }
     ways
+}
+
+/// The tokens before which no phrase starts or ends: all but the first of each
+/// row of single letters with slashes between them, unless a period follows.
+fn between_letters(tokens: &[Token], normalized: &NormalizedTokens) -> BTreeSet<usize> {
+    let visible: Vec<(usize, char)> = (0..tokens.len())
+        .filter_map(|index| {
+            let text = normalized.get(index).expect("is there");
+            let mut chars = text.chars();
+            let class = match (chars.next()?, chars.next()) {
+                (c @ ('/' | '.'), None) => c,
+                ('가'..='힣', None) => 'x',
+                (_, None) if tokens[index].kind == TokenKind::Word => 'a',
+                _ => 'x',
+            };
+            Some((index, class))
+        })
+        .collect();
+    let class = |at: usize| visible.get(at).map(|(_, class)| *class);
+    let mut out = BTreeSet::new();
+    let mut at = 0;
+    while at < visible.len() {
+        let mut last = at;
+        while class(last) == Some('a')
+            && class(last + 1) == Some('/')
+            && class(last + 2) == Some('a')
+        {
+            last += 2;
+        }
+        if class(last + 1) != Some('.') {
+            // Also before the dropped characters between two of them.
+            out.extend(visible[at].0 + 1..=visible[last].0);
+        }
+        at = last + 1;
+    }
+    out
 }
 
 /// The search, done the slow way: from each token, every range from the
@@ -554,12 +743,16 @@ fn ways(
 /// periods count only if nothing else is found for the range.
 fn slow_search(language: &str, tokens: &[Token], normalized: &NormalizedTokens) -> Vec<Summary> {
     let is_visible = |index: usize| normalized.get(index) != Some("");
+    let between_letters = between_letters(tokens, normalized);
     let mut out = Vec::new();
     let mut start = 0;
     while start < tokens.len() {
         let ends = (start + 1..=tokens.len()).rev();
         let found = ends
             .filter(|end| is_visible(start) && is_visible(end - 1))
+            // A space next to a slash can be skipped, but not at the end.
+            .filter(|end| tokens[end - 1].kind != TokenKind::Whitespace)
+            .filter(|end| !between_letters.contains(&start) && !between_letters.contains(end))
             .flat_map(|end| [(end, false), (end, true)])
             .find_map(|(end, joined)| {
                 let mut readings: BTreeMap<(Category, String), (bool, bool)> = BTreeMap::new();
@@ -590,7 +783,8 @@ fn addresses() -> impl Strategy<Value = String> {
         "north", "east", "end", "post", "general", "office", "C.R.", "cr", "U.S.", "u.s", "hwy",
         "M.L.K.", "mlk", "N.W", "P.O.B.", "Paul", "ing", "Martin", "Luther", "King", "h", "nr",
         "z", "5", "½", "1/2", "5a", "番", "地", "丁", "目", "ת", "ד", "רח'", ",", "-", "\n",
-        "\u{200F}", "\u{AD}", "\u{200B}", "\u{200D}", "．",
+        "\u{200F}", "\u{AD}", "\u{200B}", "\u{200D}", "．", "s", "c", "C/", "/", "/", " / ", "s/n",
+        "c/o", "／", "f", "/F", "l", "raya", "em", "1", "2", "a", "가", "Int", "'", "’", "`", "´",
     ];
     let part = prop_oneof![
         3 => proptest::sample::select(PARTS),
@@ -603,6 +797,7 @@ fn addresses() -> impl Strategy<Value = String> {
 fn any_text() -> impl Strategy<Value = String> {
     prop_oneof![
         4 => addresses(),
+        2 => "[scnofw12. /]{0,16}",
         1 => "[aponwbst. ]{0,40}",
         1 => any::<String>(),
     ]
@@ -616,7 +811,9 @@ proptest! {
     #[test]
     fn equals_a_slow_search(
         text in any_text(),
-        language in proptest::sample::select(&["en", "de", "it", "he", "ja"][..]),
+        language in proptest::sample::select(
+            &["en", "de", "it", "he", "ja", "es", "ms", "hu", "fr"][..]
+        ),
     ) {
         let tokens = tokenize(&text);
         let normalized = normalize_tokens(&text, &tokens);
