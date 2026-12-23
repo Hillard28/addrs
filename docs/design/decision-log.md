@@ -17,6 +17,37 @@ Affects: plan sections, specs, crates or issues it touches.
 
 <!-- Entries go below this line. -->
 
+## 2026-12-22 — Stages open only the inputs they name; expected output on main is final
+
+Context: building the stage runner (#66) raised questions that the stage spec
+leaves open: what stops a stage from reading something its `stage.toml` doesn't
+record, and what stops expected output from being edited without a new revision.
+
+Decision:
+
+- **A stage gets its inputs from the runner,** by the names it gave before it
+  started. Opening anything else is an error. This includes DuckDB, which opens
+  files by path in SQL: its paths come from the runner too. #64 has to make
+  sure that SQL can't open any other.
+- **Config files and templates are read once.** The stage gets the bytes that
+  were hashed. A file that has to be opened by path (large, or read by DuckDB)
+  is hashed again after the stage, which fails if it changed.
+- **One fixture test for every stage,** `check_stage` in
+  `addrs_datagen::stage::testing`. Expected output is stored as text under
+  `testdata/stages/<stage>/r<revision>/<fixture>/`. The test also fails if
+  expected output that is already on `main` was changed, added to or deleted
+  under its revision, so CI's test jobs check out the full history.
+- **`configs/` has LF line endings on every platform; `templates/` is `-text`,**
+  because it is a vendored copy whose bytes must match the upstream commit.
+
+Reason: an input that isn't recorded makes a later run skip wrongly, and
+nothing would show it. A file edited between hashing and reading would leave an
+output that records the wrong input. Comparing with `main` was preferred to
+hashes stored beside the expected output, which can be edited along with it.
+
+Affects: #64, #69 and every later stage; `.gitattributes`; `ci.yml` and
+`macos.yml`.
+
 ## 2026-12-22 — ICU4X upgrades are deliberate, together with a model release
 
 Context: the match form depends on the Unicode data in ICU4X, and lookup files

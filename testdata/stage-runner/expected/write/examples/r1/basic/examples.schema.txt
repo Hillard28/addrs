@@ -1,0 +1,4 @@
+license: Utf8
+text: Utf8
+addrs:table = examples
+addrs:format = 1
