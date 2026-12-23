@@ -1,9 +1,14 @@
 # Fixtures whose bytes are checked by size and SHA-256: never convert line
 # endings on checkout.
 testdata/adopt/raw/** -text
-# Rewritten by `cargo xtask fetch-eval-data --pin` with LF line endings; a
-# test checks it round-trips byte-for-byte.
-configs/eval-data.toml text eol=lf
+# Configs are inputs of datagen stages, which hash their bytes, so those must
+# be the same on every platform. eval-data.toml is also rewritten by
+# `cargo xtask fetch-eval-data --pin` with LF line endings; a test checks it
+# round-trips byte-for-byte.
+configs/** text eol=lf
+# A vendored copy, hashed as a stage input: its bytes match the upstream commit
+# exactly, whatever line endings it has.
+templates/** -text
 # addrs-eval fixtures: test_data.csv is checked against the size and SHA-256
 # in eval-data.toml, and snapshots record both.
 testdata/eval/** -text
@@ -12,3 +17,6 @@ testdata/eval/** -text
 dictionaries/** text eol=lf
 # Dictionary fixtures: some hold a byte order mark or invalid UTF-8 on purpose.
 testdata/dict/** -text
+# Inputs and expected output of datagen stages: hashed and compared by bytes.
+testdata/stage-runner/** -text
+testdata/stages/** -text

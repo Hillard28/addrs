@@ -39,6 +39,12 @@ pub fn sha256_file(
     if !opened.is_file() || !same_file(checked, &opened) {
         return Err(HashError::Replaced);
     }
+    sha256_open(&mut file, progress).map_err(HashError::Io)
+}
+
+/// Hashes an open file from its current position to its end, adding the bytes
+/// read to `progress` as it goes.
+pub fn sha256_open(file: &mut File, progress: &AtomicU64) -> io::Result<Hashed> {
     let mut hasher = Sha256::new();
     let mut buf = vec![0_u8; CHUNK];
     let mut bytes = 0_u64;
@@ -47,7 +53,7 @@ pub fn sha256_file(
             Ok(0) => break,
             Ok(n) => n,
             Err(err) if err.kind() == io::ErrorKind::Interrupted => continue,
-            Err(err) => return Err(HashError::Io(err)),
+            Err(err) => return Err(err),
         };
         hasher.update(&buf[..n]);
         // usize to u64 never truncates on supported platforms.

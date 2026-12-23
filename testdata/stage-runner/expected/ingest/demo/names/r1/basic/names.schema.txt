@@ -1,0 +1,7 @@
+dataset: Utf8
+license: Utf8
+line: Int64
+name: Utf8 or null
+country: Utf8
+addrs:table = names
+addrs:format = 1

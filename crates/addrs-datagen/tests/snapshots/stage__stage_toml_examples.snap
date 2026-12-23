@@ -1,0 +1,58 @@
+---
+source: crates/addrs-datagen/tests/stage.rs
+expression: without_bytes(&text)
+---
+format = 1
+stage = "write examples"
+folder = "write/examples"
+revision = 1
+tool = "datagen 0.0.0"
+dirty = true
+outputs_sha256 = ...
+
+[seeds]
+order = 1
+
+[parameters]
+separator = ", "
+
+[[input.stage]]
+folder = "ingest/demo/names/2026-01-01"
+outputs_sha256 = ...
+
+[[input.file]]
+root = "eval"
+path = "held-out.txt"
+sha256 = ...
+
+[[input.file]]
+root = "repository"
+path = "configs/toy.toml"
+sha256 = ...
+
+[[input.folder]]
+root = "repository"
+path = "templates"
+sha256 = ...
+
+[[input.values]]
+root = "repository"
+path = "configs/toy-values.toml"
+sha256 = ...
+
+[[output]]
+path = "examples/part-00000.zstd.parquet"
+size = ...
+rows = 2
+sha256 = ...
+
+[[output]]
+path = "examples/part-00001.zstd.parquet"
+size = ...
+rows = 2
+sha256 = ...
+
+[[output]]
+path = "report.toml"
+size = ...
+sha256 = ...

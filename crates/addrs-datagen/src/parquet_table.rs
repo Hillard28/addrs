@@ -6,6 +6,7 @@ use std::collections::HashMap;
 use std::fs::{self, File};
 use std::path::{Path, PathBuf};
 use std::sync::Arc;
+use std::sync::atomic::{AtomicUsize, Ordering};
 
 use arrow::array::RecordBatch;
 use arrow::compute::concat_batches;
@@ -90,6 +91,8 @@ pub struct TableWriter {
     files: usize,
     rows: u64,
     writer: Option<(PathBuf, ArrowWriter<File>)>,
+    /// Counts the tables that are not finished, if someone wants to know.
+    unfinished: Option<Arc<AtomicUsize>>,
 }
 
 impl TableWriter {
@@ -121,7 +124,16 @@ impl TableWriter {
             files: 0,
             rows: 0,
             writer: None,
+            unfinished: None,
         })
+    }
+
+    /// Adds one to `unfinished` until [`finish`](Self::finish) succeeds. A
+    /// writer dropped before that can lose rows without leaving a broken file.
+    pub(crate) fn count_in(mut self, unfinished: &Arc<AtomicUsize>) -> Self {
+        unfinished.fetch_add(1, Ordering::Relaxed);
+        self.unfinished = Some(unfinished.clone());
+        self
     }
 
     /// Adds rows. Their number doesn't matter to the bytes written.
@@ -153,6 +165,9 @@ impl TableWriter {
             self.open_file()?;
         }
         self.close_file()?;
+        if let Some(unfinished) = &self.unfinished {
+            unfinished.fetch_sub(1, Ordering::Relaxed);
+        }
         Ok(self.rows)
     }
 

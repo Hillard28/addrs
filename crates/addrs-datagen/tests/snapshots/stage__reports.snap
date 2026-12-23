@@ -1,0 +1,12 @@
+---
+source: crates/addrs-datagen/tests/stage.rs
+expression: "format!(\"{ran}\\n{skipped}\")"
+---
+write examples: ran
+  because: there is no earlier output
+  write/examples: 3 files, 1.2 kB, 4 rows, 1.5 s
+  examples: 4 rows
+
+write examples: skipped, nothing changed
+  write/examples: 3 files, 1.2 kB, 4 rows, 1.5 s
+  examples: 4 rows

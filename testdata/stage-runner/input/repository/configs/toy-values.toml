@@ -1,0 +1,5 @@
+[note]
+text = "Only the skip list counts for the hash."
+
+[skip]
+countries = ["FR"]

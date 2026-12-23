@@ -7,3 +7,4 @@ mod files;
 mod hash;
 pub mod parquet_table;
 mod relpath;
+pub mod stage;
