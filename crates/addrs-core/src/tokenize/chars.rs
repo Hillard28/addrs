@@ -62,11 +62,7 @@ impl Class {
         }
         let by_category = Class::by_category(c);
         let script = CodePointMapData::<Script>::new().get(c);
-        if matches!(
-            script,
-            Script::Thai | Script::Lao | Script::Khmer | Script::Myanmar
-        ) && by_category == Class::Other
-        {
+        if is_southeast_asian(script) && by_category == Class::Other {
             return Class::Unspaced;
         }
         if c.is_alphabetic() {
@@ -120,6 +116,21 @@ pub fn is_han_or_kana(c: char) -> bool {
     scripts.has_script(c, Script::Han)
         || scripts.has_script(c, Script::Hiragana)
         || scripts.has_script(c, Script::Katakana)
+}
+
+/// Whether `c` is of a script written without spaces between words:
+/// [Han or kana](is_han_or_kana), Thai, Lao, Khmer or Burmese. Hangul is not
+/// among them.
+pub fn is_unspaced(c: char) -> bool {
+    !c.is_ascii()
+        && (is_han_or_kana(c) || is_southeast_asian(CodePointMapData::<Script>::new().get(c)))
+}
+
+fn is_southeast_asian(script: Script) -> bool {
+    matches!(
+        script,
+        Script::Thai | Script::Lao | Script::Khmer | Script::Myanmar
+    )
 }
 
 /// A full stop, in each form UAX #29 joins words and numbers with.

@@ -57,7 +57,7 @@ use icu_segmenter::options::WordBreakInvariantOptions;
 use icu_segmenter::{GraphemeClusterSegmenter, WordSegmenter};
 
 use chars::Class;
-pub use chars::is_han_or_kana;
+pub use chars::{is_han_or_kana, is_unspaced};
 
 /// What a token is made of.
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Hash)]
