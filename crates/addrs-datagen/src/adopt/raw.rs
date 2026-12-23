@@ -6,9 +6,10 @@ use std::collections::HashSet;
 use serde::Deserialize;
 use serde_json::{Map, Value};
 
-use super::hash::is_sha256_hex;
 use super::paths;
 use super::problem::Problem;
+use crate::hash::is_sha256_hex;
+use crate::relpath;
 
 /// The only raw manifest format this datagen reads.
 pub const FORMAT: u64 = 1;
@@ -124,7 +125,7 @@ pub fn check(manifest: &RawManifest) -> Vec<Problem> {
 
     let mut seen = HashSet::new();
     for file in &manifest.files {
-        if let Err(reason) = paths::validate(&file.path) {
+        if let Err(reason) = relpath::validate(&file.path) {
             problems.push(Problem::BadPath {
                 path: file.path.clone(),
                 reason,

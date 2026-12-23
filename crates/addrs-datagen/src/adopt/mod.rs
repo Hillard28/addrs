@@ -9,7 +9,6 @@
 //! its files are read in parallel, largest first. A dataset that passes
 //! both gets its `manifest.toml`; one that fails writes nothing.
 
-mod hash;
 mod output;
 mod paths;
 mod problem;
@@ -30,6 +29,8 @@ use rayon::prelude::*;
 pub use problem::{Problem, Warning};
 use raw::RawManifest;
 use registry::{Entry, Registry};
+
+use crate::{files, hash, relpath};
 
 /// What to adopt and where.
 #[derive(Debug, Clone)]
@@ -294,7 +295,7 @@ fn prepare(
     // its exact name. Only paths that passed the path rules are touched.
     let mut checked = Vec::with_capacity(manifest.files.len());
     for file in &manifest.files {
-        if paths::validate(&file.path).is_err() {
+        if relpath::validate(&file.path).is_err() {
             continue;
         }
         match paths::check_listed(&folder, &file.path) {
@@ -348,7 +349,7 @@ fn hash_dataset(prepared: &Prepared, progress: bool, report: &mut DatasetReport)
             .par_iter()
             .map(|&i| {
                 let file = &prepared.manifest.files[i];
-                let path = folder_join(&prepared.folder, &file.path);
+                let path = relpath::join(&prepared.folder, &file.path);
                 let hashed = hash::sha256_file(&path, &prepared.checked[i], &done).map_err(
                     |err| match err {
                         hash::HashError::Io(err) => Problem::Io {
@@ -389,7 +390,7 @@ fn hash_dataset(prepared: &Prepared, progress: bool, report: &mut DatasetReport)
 }
 
 fn write_output(prepared: &Prepared, work_dir: &Path, report: &mut DatasetReport) {
-    let path = folder_join(&work_dir.join("sources"), &prepared.dir).join(output::FILE_NAME);
+    let path = relpath::join(&work_dir.join("sources"), &prepared.dir).join(output::FILE_NAME);
     let rendered = output::render(
         &prepared.manifest,
         &prepared.dir,
@@ -402,7 +403,7 @@ fn write_output(prepared: &Prepared, work_dir: &Path, report: &mut DatasetReport
             message,
         })
         .and_then(|text| {
-            output::write_atomic(&path, &text).map_err(|err| Problem::Write {
+            files::write_atomic(&path, &text).map_err(|err| Problem::Write {
                 path: path.clone(),
                 message: err.to_string(),
             })
@@ -411,14 +412,6 @@ fn write_output(prepared: &Prepared, work_dir: &Path, report: &mut DatasetReport
         Ok(()) => report.output = Some(path),
         Err(problem) => report.problems.push(problem),
     }
-}
-
-/// Joins a `/`-separated relative path onto a folder, one component at a
-/// time, so the platform's own separator is used.
-fn folder_join(folder: &Path, rel: &str) -> PathBuf {
-    let mut path = folder.to_path_buf();
-    path.extend(rel.split('/'));
-    path
 }
 
 fn show_progress(name: &str, total: u64, done: &AtomicU64, stop: &AtomicBool) {

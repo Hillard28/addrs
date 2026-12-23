@@ -1,10 +1,6 @@
 //! The adopted-source manifest, `manifest.toml` (docs/spec/manifest.md,
 //! "Adopted-source manifest").
 
-use std::fs::{self, File};
-use std::io::Write as _;
-use std::path::Path;
-
 use serde::Serialize;
 use serde_json::{Map, Value};
 
@@ -103,26 +99,6 @@ pub fn render(
     toml::to_string(&adopted).map_err(|e| e.to_string())
 }
 
-/// Writes `contents` to `path` atomically: a temporary file in the same
-/// folder, flushed to disk, then renamed over the target.
-pub fn write_atomic(path: &Path, contents: &str) -> std::io::Result<()> {
-    let dir = path
-        .parent()
-        .ok_or_else(|| std::io::Error::other("output path has no parent folder"))?;
-    fs::create_dir_all(dir)?;
-    let tmp = dir.join(format!(".{FILE_NAME}.tmp"));
-    let result = (|| {
-        let mut file = File::create(&tmp)?;
-        file.write_all(contents.as_bytes())?;
-        file.sync_all()?;
-        fs::rename(&tmp, path)
-    })();
-    if result.is_err() {
-        let _ = fs::remove_file(&tmp);
-    }
-    result
-}
-
 /// Converts a JSON object to a TOML table. TOML has no null, so null values
 /// (and nulls inside arrays) are left out.
 fn json_table(object: &Map<String, Value>) -> Result<toml::Table, String> {
@@ -192,19 +168,5 @@ mod tests {
             unreachable!()
         };
         assert!(json_table(&object).is_err());
-    }
-
-    #[test]
-    fn write_atomic_replaces_and_leaves_no_temp() {
-        let dir = tempfile::tempdir().expect("tempdir");
-        let path = dir.path().join("a/b").join(FILE_NAME);
-        write_atomic(&path, "one\n").expect("write");
-        write_atomic(&path, "two\n").expect("rewrite");
-        assert_eq!(fs::read_to_string(&path).expect("read"), "two\n");
-        let names: Vec<_> = fs::read_dir(path.parent().expect("parent"))
-            .expect("list")
-            .map(|e| e.expect("entry").file_name())
-            .collect();
-        assert_eq!(names, vec![FILE_NAME]);
     }
 }
