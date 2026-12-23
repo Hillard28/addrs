@@ -18,4 +18,4 @@ variants = ["ne", "north east"]
 
 [[entry]]
 canonical = "northwest"
-variants = ["nw", "n.w.", "n w"]
+variants = ["nw", "n w"]

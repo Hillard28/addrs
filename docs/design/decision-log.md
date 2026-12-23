@@ -43,13 +43,17 @@ T4 and Phrase lookups):
   token or the last of initials, and what was found includes it. After a
   period, a space of the phrase may be missing in the text. At most 8 ways to
   read them are followed at a time.
+- **Initials without their periods.** A token of initials may also be read with
+  none of its periods (`N.W.` as `nw`), but only when no phrase matches the
+  same tokens otherwise.
 - **Results have the canonical form, not the variants.** Expansion produces
   the canonical form, as libpostal does.
 - **Phrases inside a token** (`straße` in `Hauptstraße`, `l'`, `#5`) are a
   lookup of their own: #125.
 
-Known limit: a period that only the phrase has does not match (`P.O Box` and
-`p.o. box`), and the periods inside initials always count (`N.W.` and `nw`).
+Known limit: a period that only the phrase has does not match (`PO Box` and
+`p.o. box`), and letters with spaces between them are not joined (`N W` and
+`N. W.` do not match `nw`).
 
 Reason: skipping the characters only in lookups was rejected, because
 expansion, the parser's features and the duplicate check in #95 need the same.
@@ -57,7 +61,13 @@ Of the converted dictionaries' 303 phrases that are initials without a last
 period (`p.o`), 90 have no form with it, and would never match `P.O.`. When a
 language has a phrase both with and without its last period, the two can mean
 different things (23 of 266 pairs, such as `c.p.` and `c.p` in Spanish), so a
-result has the readings of both. The converted dictionaries need at most 3 ways
+result has the readings of both. libpostal drops the periods of initials by
+default (`delete_acronym_periods`), and its lists rely on it: `en` has `nw` but
+not `n.w.`. All phrases of 2 to 4 letters in the converted dictionaries, typed
+as initials with and without the last period, give 13,636 spellings, and 12,932 of them match only without
+their periods. The other 704 also match a phrase that has them. Those keep only
+that phrase, or `C.R.` would be a creek and a crescent on top of a county road.
+The converted dictionaries need at most 4 ways
 at a time, and a test finds every one of their phrases. Storing variants was
 rejected: nothing needs them at run time, and they would add at least 62 KB to
 513 KB of lookup files and need a new `body_version`.

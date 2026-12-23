@@ -7,3 +7,7 @@ license = "MIT OR Apache-2.0"
 [[entry]]
 canonical = "palazzo"
 variants = ["p.o."]
+
+[[entry]]
+canonical = "mercato"
+variants = ["m.l.k."]

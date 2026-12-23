@@ -471,7 +471,15 @@ is tokenized, and each token is normalized on its own
 - **Leaving out a period.** A period in the text may be left out if it comes
   right after a word, as a token of its own (`St.`) or as the last character
   of initials (`P.O.`). A word here is a token with a letter in it. So `St.`
-  matches both `st` and `st.`. The other periods of initials always count.
+  matches both `st` and `st.`.
+- **Joining initials.** A token of initials may also be read with none of its
+  periods: `N.W.` matches `nw`, and `P.O Box` matches `po box`. Either
+  all of the token's periods are left out, or none of those inside it. This
+  reading counts only
+  when no phrase matches the same tokens without it, in either lookup file.
+  So where a dictionary has `c.r.` and `cr`, `C.R.` matches only `c.r.`.
+  The longest phrase still comes first: `U.S. Hwy.` matches `us hwy`, not
+  `hwy`.
 - **Leaving out a space.** After a period in the text, a space in the phrase
   may be missing in the text: `P.O.Box` matches `p.o. box`, and `z.B.`
   matches `z. b.`.
@@ -488,11 +496,11 @@ that differ only in the period (`p.o` and `p.o.`), which the
 
 **Limits.** At most 8 ways to read the periods are followed at a time, in each
 lookup file, and the one closest to the text is always among them. The
-converted dictionaries need 3. A period or space that is in the text but not
+converted dictionaries need 4. A period or space that is in the text but not
 in the phrase matches only as above, and one that is in the phrase but not in
-the text never does, except for a space after a period: `P.O Box` does not
-match `p.o. box`, and `N.W.` does not match `nw`. Such spellings need a
-variant.
+the text never does, except for a space after a period: `PO Box` does not
+match `p.o. box`, and neither `N W` nor `N. W.` matches `nw`. Such spellings
+need a variant.
 
 ### Parquet export: `dictionaries.zstd.parquet`
 

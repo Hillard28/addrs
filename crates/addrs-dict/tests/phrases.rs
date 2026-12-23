@@ -8,6 +8,7 @@ use std::path::{Path, PathBuf};
 use std::sync::LazyLock;
 
 use addrs_core::normalize::NormalizedTokens;
+use addrs_core::tokenize::is_han_or_kana;
 use addrs_core::{Token, TokenKind, normalize, normalize_tokens, tokenize};
 use addrs_dict::{
     ALL, Category, Checks, Dictionaries, DictionaryFile, Entry, Lookup, Meta, Phrase, Reading,
@@ -140,6 +141,13 @@ fn periods() {
             "N.W. Main",
             "N W",
             "N.W",
+            // Read without any of their periods.
+            "P.O.B. 5",
+            "U.S. Hwy. 1",
+            "U.S.Hwy 1",
+            // Only where nothing keeps the periods: "cr" is a creek.
+            "C.R. 5",
+            "CR 5",
             // Only one period, and only right after a word.
             "Main St..",
             "Main St .",
@@ -162,8 +170,9 @@ fn several_languages() {
                 "Str.B",
             ][..],
         ),
-        // Two entries, one with the last period and one without.
-        ("it", &["P.O. 3", "P.O 3"]),
+        // Two entries, one with the last period and one without. The periods
+        // of "m.l.k." in it/ rule out "mlk" in all/.
+        ("it", &["P.O. 3", "P.O 3", "M.L.K.", "MLK"]),
         ("he", &["\u{200F}רח' הרצל 5, ת.ד. 12", "ר\u{200F}ח\u{AD}וב"]),
         ("ja", &["1丁目2番地3", "1丁2番3号"]),
     ] {
@@ -284,6 +293,141 @@ fn repository_dictionaries_are_found() {
     assert!(missing.is_empty(), "not found:\n{}", missing.join("\n"));
 }
 
+/// Ordinary initials with the English dictionaries that ship, which list many of
+/// them only without periods.
+#[test]
+fn initials_in_the_repository_dictionaries() {
+    let dictionaries = dictionaries("dictionaries");
+    let files = dictionaries.files.into_iter();
+    let files = files.filter(|file| file.directory == "en" || file.directory == ALL);
+    let lookups = open(&Dictionaries {
+        files: files.collect(),
+    });
+    for (text, expected) in [
+        ("N.W.", vec!["northwest"]),
+        ("S.W.", vec!["southwest"]),
+        ("U.S. Hwy.", vec!["us highway"]),
+        ("P.O.B.", vec!["post office box"]),
+        ("P.O Box", vec!["post office box"]),
+        ("L.L.C.", vec!["limited liability company"]),
+        // Not also "creek" and "crescent", which are "cr".
+        ("C.R.", vec!["county road", "county route"]),
+    ] {
+        let tokens = tokenize(text);
+        let normalized = normalize_tokens(text, &tokens);
+        let found = find_phrases([&lookups["en"], &lookups[ALL]], &tokens, &normalized)
+            .map(|phrase| {
+                let canonicals = phrase.readings().map(|reading| reading.canonical);
+                (phrase.tokens(), canonicals.collect())
+            })
+            .collect::<Vec<(_, BTreeSet<_>)>>();
+        let expected = expected.into_iter().collect();
+        assert_eq!(found, [(0..tokens.len(), expected)], "{text}");
+    }
+}
+
+/// Every phrase of 2 to 4 letters is found when typed as initials, `nw` as
+/// `N.W.` and as `N.W`. If its entry is not among the readings, that is because
+/// a phrase that has the periods is (`c.r.`).
+#[test]
+fn repository_phrases_are_found_as_initials() {
+    let dictionaries = dictionaries("dictionaries");
+    let lookups = open(&dictionaries);
+    let (mut missing, mut count, mut ruled_out) = (Vec::new(), 0, 0);
+    for file in &dictionaries.files {
+        let searched = [&lookups[&file.directory], &lookups[ALL]];
+        for entry in &file.entries {
+            for phrase in entry.phrases() {
+                let Some(letters) = initials(phrase) else {
+                    continue;
+                };
+                let without_last = letters.join(".");
+                for text in [format!("{without_last}."), without_last] {
+                    count += 1;
+                    let tokens = tokenize(&text);
+                    let normalized = normalize_tokens(&text, &tokens);
+                    let found = find_phrases(searched, &tokens, &normalized)
+                        .next()
+                        .filter(|found| found.tokens() == (0..tokens.len()));
+                    let is_reading = found.is_some_and(|found| {
+                        found.readings().any(|reading| {
+                            (reading.category, reading.canonical)
+                                == (file.category, entry.canonical.as_str())
+                        })
+                    });
+                    let dotted = dotted_spellings(&text);
+                    let is_ruled_out = searched
+                        .iter()
+                        .any(|lookup| dotted.iter().any(|form| lookup.get(form).next().is_some()));
+                    if is_ruled_out {
+                        ruled_out += 1;
+                    } else if !is_reading {
+                        missing.push(format!("{}: {phrase:?} as {text:?}", file.path));
+                    }
+                }
+            }
+        }
+    }
+    println!("{count} spellings, {ruled_out} with a phrase that has the periods");
+    assert!(count > 1_000, "only {count} spellings");
+    assert!(ruled_out < count / 2, "{ruled_out} of {count} ruled out");
+    assert!(missing.is_empty(), "not found:\n{}", missing.join("\n"));
+}
+
+/// The phrase's letters, each with its marks (`रो`, `ड`), if there are 2 to 4 of
+/// them, nothing else, and the script has initials: the tokenizer joins no
+/// Hangul syllables, and Han, kana, Thai, Lao, Khmer and Burmese are tokens of
+/// other kinds.
+fn initials(phrase: &str) -> Option<Vec<String>> {
+    let has_no_initials = |c: char| {
+        is_han_or_kana(c)
+            || matches!(c, '\u{E00}'..='\u{EFF}' | '\u{1000}'..='\u{109F}' | '\u{1780}'..='\u{17FF}')
+            || matches!(c, '가'..='힣')
+    };
+    let mut letters: Vec<String> = Vec::new();
+    for c in phrase.chars() {
+        // A mark is one token with whatever is before it.
+        let is_mark = tokenize(&format!(".{c}")).len() == 1;
+        match letters.last_mut() {
+            Some(letter) if is_mark => letter.push(c),
+            _ if c.is_alphabetic() && !has_no_initials(c) => letters.push(uppercase(c)),
+            _ => return None,
+        }
+    }
+    (2..=4).contains(&letters.len()).then_some(letters)
+}
+
+/// The capital, or the letter itself if it has none of one character (`ß`).
+fn uppercase(letter: char) -> String {
+    let upper: String = letter.to_uppercase().collect();
+    if upper.chars().count() == 1 {
+        upper
+    } else {
+        letter.to_string()
+    }
+}
+
+/// The match forms that keep the periods inside `initials`: with or without
+/// the last one, and with or without a space after each of the others.
+fn dotted_spellings(initials: &str) -> Vec<String> {
+    let form = normalize(initials).text().to_owned();
+    let letters: Vec<&str> = form.split_terminator('.').collect();
+    let mut out = vec![String::new()];
+    for (at, letter) in letters.iter().enumerate() {
+        let is_last = at + 1 == letters.len();
+        let ends: &[&str] = match (is_last, form.ends_with('.')) {
+            (false, _) => &[".", ". "],
+            (true, true) => &["", "."],
+            (true, false) => &[""],
+        };
+        out = out
+            .iter()
+            .flat_map(|start| ends.iter().map(move |end| format!("{start}{letter}{end}")))
+            .collect();
+    }
+    out
+}
+
 /// The phrase as it is, without the spaces after periods, and with a period
 /// after every word that has none.
 fn other_spellings(phrase: &str) -> BTreeSet<String> {
@@ -339,10 +483,15 @@ static STARTS: LazyLock<BTreeSet<String>> = LazyLock::new(|| {
 });
 
 /// All the ways to read the tokens of `range` as a phrase, one string each,
-/// without a limit. Written from the rules in the spec, one character at a
+/// without a limit, and whether some initials were read without their periods
+/// for it. Written from the rules in the spec, one character at a
 /// time, and without the lookup file.
-fn ways(tokens: &[Token], normalized: &NormalizedTokens, range: Range<usize>) -> Vec<String> {
-    let mut ways = vec![String::new()];
+fn ways(
+    tokens: &[Token],
+    normalized: &NormalizedTokens,
+    range: Range<usize>,
+) -> Vec<(String, bool)> {
+    let mut ways = vec![(String::new(), false)];
     // The text so far, and the kind of its last token.
     let (mut before, mut last_kind) = (String::new(), None);
     for index in range {
@@ -356,6 +505,16 @@ fn ways(tokens: &[Token], normalized: &NormalizedTokens, range: Range<usize>) ->
         let is_after_word = matches!(last_kind, Some(TokenKind::Word | TokenKind::Alphanumeric))
             && !before.ends_with('.');
         let count = text.chars().count();
+        let letters = text.replace('.', "");
+        let mut joined = Vec::new();
+        if kind == TokenKind::Word && letters != text {
+            for (way, _) in &ways {
+                joined.push((format!("{way}{letters}"), true));
+                if before.ends_with('.') {
+                    joined.push((format!("{way} {letters}"), true));
+                }
+            }
+        }
         for (at, c) in text.chars().enumerate() {
             let is_in_word = kind == TokenKind::Word;
             let is_optional = c == '.'
@@ -367,26 +526,32 @@ fn ways(tokens: &[Token], normalized: &NormalizedTokens, range: Range<usize>) ->
                 };
             let can_follow_space = before.ends_with('.') && c != ' ' && (at == 0 || is_in_word);
             let mut next = BTreeSet::new();
-            for way in ways {
-                next.insert(format!("{way}{c}"));
+            for (way, is_joined) in ways {
+                next.insert((format!("{way}{c}"), is_joined));
                 if can_follow_space {
-                    next.insert(format!("{way} {c}"));
+                    next.insert((format!("{way} {c}"), is_joined));
                 }
                 if is_optional {
-                    next.insert(way);
+                    next.insert((way, is_joined));
                 }
             }
             // The ones that no phrase starts with only take time.
-            ways = next.into_iter().filter(|w| STARTS.contains(w)).collect();
+            ways = next
+                .into_iter()
+                .filter(|(way, _)| STARTS.contains(way))
+                .collect();
             before.push(c);
         }
+        joined.retain(|(way, _)| STARTS.contains(way));
+        ways.extend(joined);
         last_kind = Some(kind);
     }
     ways
 }
 
 /// The search, done the slow way: from each token, every range from the
-/// longest to the shortest, looked up as a whole.
+/// longest to the shortest, looked up as a whole. Initials without their
+/// periods count only if nothing else is found for the range.
 fn slow_search(language: &str, tokens: &[Token], normalized: &NormalizedTokens) -> Vec<Summary> {
     let is_visible = |index: usize| normalized.get(index) != Some("");
     let mut out = Vec::new();
@@ -395,9 +560,11 @@ fn slow_search(language: &str, tokens: &[Token], normalized: &NormalizedTokens) 
         let ends = (start + 1..=tokens.len()).rev();
         let found = ends
             .filter(|end| is_visible(start) && is_visible(end - 1))
-            .find_map(|end| {
+            .flat_map(|end| [(end, false), (end, true)])
+            .find_map(|(end, joined)| {
                 let mut readings: BTreeMap<(Category, String), (bool, bool)> = BTreeMap::new();
-                for way in ways(tokens, normalized, start..end) {
+                let ways = ways(tokens, normalized, start..end).into_iter();
+                for (way, _) in ways.filter(|(_, is_joined)| *is_joined == joined) {
                     for reading in of_language(language).iter().flat_map(|l| l.get(&way)) {
                         let (category, canonical, is_canonical, also_literal) = parts(reading);
                         let flags = readings.entry((category, canonical)).or_default();
@@ -420,9 +587,10 @@ fn slow_search(language: &str, tokens: &[Token], normalized: &NormalizedTokens) 
 fn addresses() -> impl Strategy<Value = String> {
     const PARTS: &[&str] = &[
         "P.O.", "P.O", "p", "o", "PO", "Box", "St", "str", "Str.", "b", "n", "w", "N.W.", "nw",
-        "north", "east", "end", "post", "general", "office", "Paul", "ing", "Martin", "Luther",
-        "King", "h", "nr", "z", "5", "½", "1/2", "5a", "番", "地", "丁", "目", "ת", "ד", "רח'",
-        ",", "-", "\n", "\u{200F}", "\u{AD}", "\u{200B}", "\u{200D}", "．",
+        "north", "east", "end", "post", "general", "office", "C.R.", "cr", "U.S.", "u.s", "hwy",
+        "M.L.K.", "mlk", "N.W", "P.O.B.", "Paul", "ing", "Martin", "Luther", "King", "h", "nr",
+        "z", "5", "½", "1/2", "5a", "番", "地", "丁", "目", "ת", "ד", "רח'", ",", "-", "\n",
+        "\u{200F}", "\u{AD}", "\u{200B}", "\u{200D}", "．",
     ];
     let part = prop_oneof![
         3 => proptest::sample::select(PARTS),

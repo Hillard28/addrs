@@ -31,6 +31,12 @@ P.O. 3
 P.O 3
     [P.O] tokens 0..1, characters 0..3
         level_types_numbered: piano
+M.L.K.
+    [M.L.K.] tokens 0..1, characters 0..6
+        place_names: mercato
+MLK
+    [MLK] tokens 0..1, characters 0..3
+        people: martin luther king junior
 
 # he
 \u{200f}רח' הרצל 5, ת.ד. 12

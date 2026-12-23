@@ -6,7 +6,7 @@ license = "MIT OR Apache-2.0"
 
 [[entry]]
 canonical = "post office box"
-variants = ["p.o. box", "po box", "p o box"]
+variants = ["p.o. box", "po box", "p o box", "pob"]
 
 [[entry]]
 canonical = "general post office"

@@ -31,8 +31,10 @@ const MAX_PATHS: usize = 8;
 ///
 /// - A period right after a word may be left out of the phrase, whether it is
 ///   a token of its own (`St.`) or the last one of initials (`P.O.`). So `St.`
-///   is found both as `st` and as `st.`, and the periods inside initials
-///   always count.
+///   is found both as `st` and as `st.`.
+/// - Initials may also be read with none of their periods: `N.W.` is found as
+///   `nw`, and `P.O Box` as `po box`. This counts only when no phrase matches
+///   the same tokens without it, so that `C.R.` is `c.r.` and not also `cr`.
 /// - After a period, a space of the phrase may be missing in the text:
 ///   `P.O.Box` is found as `p.o. box`.
 /// - A period right after the last word is part of what was found, so that
@@ -94,6 +96,12 @@ impl<'a, D: AsRef<[u8]>, const N: usize> Iterator for Phrases<'a, D, N> {
                 .lookups
                 .map(|lookup| longest(lookup, self.text, start).unwrap_or_default());
             let end = found.iter().map(|found| found.end).max().unwrap_or(0);
+            // The files are one dictionary, so a phrase in one of them that
+            // keeps the periods rules out those without them in all.
+            let is_joined = found
+                .iter()
+                .filter(|found| found.end == end)
+                .all(|found| found.is_joined);
             let Some(stored) = self.text.stored(start..end) else {
                 continue;
             };
@@ -101,7 +109,7 @@ impl<'a, D: AsRef<[u8]>, const N: usize> Iterator for Phrases<'a, D, N> {
             return Some(Phrase {
                 lookups: self.lookups,
                 keys: found.map(|found| {
-                    if found.end == end {
+                    if found.end == end && found.is_joined == is_joined {
                         found.keys
                     } else {
                         Keys::default()
@@ -211,6 +219,8 @@ struct Found {
     /// The token after its last one.
     end: usize,
     keys: Keys,
+    /// Whether the keys match only with [joined](Path::is_joined) initials.
+    is_joined: bool,
 }
 
 /// The values of the FST keys that a stretch of text matches, the closest to
@@ -286,8 +296,15 @@ fn longest<D: AsRef<[u8]>>(lookup: &Lookup<D>, text: Text<'_>, start: usize) -> 
         if paths.is_empty() {
             break;
         }
-        if let Some(keys) = paths.keys(lookup) {
-            found = Some(Found { end: at + 1, keys });
+        for is_joined in [false, true] {
+            if let Some(keys) = paths.keys(lookup, is_joined) {
+                found = Some(Found {
+                    end: at + 1,
+                    keys,
+                    is_joined,
+                });
+                break;
+            }
         }
         before = Before::of(kind, token);
     }
@@ -299,6 +316,8 @@ fn longest<D: AsRef<[u8]>>(lookup: &Lookup<D>, text: Text<'_>, start: usize) -> 
 struct Path {
     node: CompiledAddr,
     value: u64,
+    /// Whether some initials on the way were read without their periods.
+    is_joined: bool,
 }
 
 /// The ways to read the text so far that some phrase starts with, the closest
@@ -318,6 +337,7 @@ impl Paths {
         paths.push(Path {
             node: lookup.map.as_fst().root().addr(),
             value: 0,
+            is_joined: false,
         });
         paths
     }
@@ -349,6 +369,7 @@ impl Paths {
                     node: transition.addr,
                     // Can't wrap in a file that is not damaged.
                     value: path.value.wrapping_add(transition.out.value()),
+                    ..path
                 };
                 kept += 1;
             }
@@ -365,9 +386,25 @@ impl Paths {
         }
     }
 
-    /// Letters with periods between them (`p.o.`): the last period may be
-    /// left out, and a space may follow each of the others.
+    /// Letters with periods between them (`p.o.`): with the periods, or as if
+    /// there were none.
     fn walk_initials<D: AsRef<[u8]>>(&mut self, lookup: &Lookup<D>, text: &str) {
+        let mut joined = *self;
+        for letters in text.split('.') {
+            joined.walk(lookup, letters);
+        }
+        self.walk_dotted(lookup, text);
+        joined.iter().for_each(|path| {
+            self.push(Path {
+                is_joined: true,
+                ..path
+            });
+        });
+    }
+
+    /// Initials with their periods: the last one may be left out, and a space
+    /// may follow each of the others.
+    fn walk_dotted<D: AsRef<[u8]>>(&mut self, lookup: &Lookup<D>, text: &str) {
         for (at, byte) in text.bytes().enumerate() {
             if byte != b'.' {
                 self.step(lookup, byte);
@@ -397,10 +434,11 @@ impl Paths {
         spaced.iter().for_each(|path| self.push(path));
     }
 
-    /// The keys that end here.
-    fn keys<D: AsRef<[u8]>>(&self, lookup: &Lookup<D>) -> Option<Keys> {
+    /// The keys that end here, on paths with or without joined initials.
+    fn keys<D: AsRef<[u8]>>(&self, lookup: &Lookup<D>, is_joined: bool) -> Option<Keys> {
         let mut keys = Keys::default();
-        for (key, path) in keys.values.iter_mut().zip(self.iter()) {
+        let paths = self.iter().filter(|path| path.is_joined == is_joined);
+        for (key, path) in keys.values.iter_mut().zip(paths) {
             let node = lookup.map.as_fst().node(path.node);
             *key = node
                 .is_final()
