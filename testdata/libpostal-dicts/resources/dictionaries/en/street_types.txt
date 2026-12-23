@@ -1,0 +1,5 @@
+avenue|ave|av
+
+street|st|str|ST 
+square|sq
+Avenue|aven|ave

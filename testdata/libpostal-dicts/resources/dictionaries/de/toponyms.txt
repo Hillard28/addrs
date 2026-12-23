@@ -1,0 +1,3 @@
+erste|e
+zweite|z
+dritte|d

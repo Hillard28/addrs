@@ -1,0 +1,55 @@
+# See README.md. The format is that of configs/libpostal-exclusions.toml.
+
+format = 1
+libpostal_commit = "0123456789abcdef0123456789abcdef01234567"
+
+[[exclusion]]
+upstream = "resources/dictionaries/all/chains.txt"
+reason = "osm_derived"
+source = "made up"
+commit = "0000000000000000000000000000000000000000"
+whole_file = true
+sha256 = "e3f61f887d25544923eb20377725985d019425c82158186ae333c13b9b53d009"
+
+[[exclusion]]
+upstream = "resources/dictionaries/all/surnames.txt"
+reason = "share_alike_source"
+source = "made up"
+commit = "0000000000000000000000000000000000000000"
+whole_file = true
+sha256 = "a8f8440b89ee37917bae0ea2a68dc9f6dc56fec47823e4cc412ae168c0568526"
+
+[[exclusion]]
+upstream = "resources/dictionaries/de/toponyms.txt"
+reason = "share_alike_source"
+source = "made up"
+commit = "0000000000000000000000000000000000000000"
+lines = ["1", "3"]
+sha256 = "f1ff382f787510399ca4e29fa206e454743f5c447dc1aefabcb5102032cbad10"
+
+[[exclusion]]
+upstream = "resources/dictionaries/el/ambiguous_expansions.txt"
+reason = "share_alike_source"
+source = "made up"
+commit = "0000000000000000000000000000000000000000"
+lines = ["1"]
+sha256 = "77460d4650e26352887aab7600d8a16cc1b700f257be85b43989f336307766a1"
+
+[[exclusion]]
+upstream = "resources/dictionaries/el/street_types.txt"
+reason = "share_alike_source"
+source = "made up"
+commit = "0000000000000000000000000000000000000000"
+sha256 = "eea6198f4152cf629dbaaeaca5cea233029c7ddf0c44f54cdc0e8f401e7feb13"
+
+[[exclusion.trimmed]]
+line = 1
+keep = ["πλατεία", "πλατεια"]
+
+[[exclusion]]
+upstream = "resources/dictionaries/el/synonyms.txt"
+reason = "share_alike_source"
+source = "made up"
+commit = "0000000000000000000000000000000000000000"
+lines = ["1-2"]
+sha256 = "845de5ed75137422bf0dd4e6c61c835fb75abcde5e555e763040a776ec3d4f22"

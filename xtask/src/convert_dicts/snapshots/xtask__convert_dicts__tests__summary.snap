@@ -1,0 +1,207 @@
+---
+source: xtask/src/convert_dicts/tests.rs
+expression: summary
+---
+libpostal_commit = "0123456789abcdef0123456789abcdef01234567"
+
+[[file]]
+upstream = "resources/dictionaries/all/ambiguous_expansions.txt"
+lines_read = 1
+phrases_read = 1
+lines_dropped = 0
+lines_merged = 0
+entries_written = 0
+phrases_written = 0
+
+[[file.dropped]]
+reason = "no_entry"
+count = 1
+
+[[file]]
+upstream = "resources/dictionaries/all/chains.txt"
+lines_read = 2
+phrases_read = 3
+lines_dropped = 2
+lines_merged = 0
+entries_written = 0
+phrases_written = 0
+
+[[file.dropped]]
+reason = "osm_derived"
+count = 3
+
+[[file]]
+upstream = "resources/dictionaries/all/people.txt"
+output = "all/people.toml"
+output_sha256 = "7634789965ad7ae2e2807d7f71d8933c304e5efb672b3e165e223e2937e384cf"
+lines_read = 1
+phrases_read = 3
+lines_dropped = 0
+lines_merged = 0
+entries_written = 1
+phrases_written = 3
+
+[[file]]
+upstream = "resources/dictionaries/all/surnames.txt"
+lines_read = 3
+phrases_read = 3
+lines_dropped = 3
+lines_merged = 0
+entries_written = 0
+phrases_written = 0
+
+[[file.dropped]]
+reason = "share_alike_source"
+count = 3
+
+[[file]]
+upstream = "resources/dictionaries/de/near.txt"
+output = "de/near.toml"
+output_sha256 = "dfd7ead506afa1d0e844e6ef0e511509190967b17b61f51c3b2bf97641bf61f5"
+lines_read = 2
+phrases_read = 3
+lines_dropped = 0
+lines_merged = 0
+entries_written = 2
+phrases_written = 3
+
+[[file.changed]]
+from = "nahe ​bei"
+to = "nahe bei"
+
+[[file.changed]]
+from = "nähe bei"
+to = "nähe bei"
+
+[[file]]
+upstream = "resources/dictionaries/de/toponyms.txt"
+output = "de/toponyms.toml"
+output_sha256 = "3116465642e213edcbb3f98457345049ae8c9bd11a533a567817550235e4293e"
+lines_read = 3
+phrases_read = 6
+lines_dropped = 2
+lines_merged = 0
+entries_written = 1
+phrases_written = 2
+
+[[file.dropped]]
+reason = "share_alike_source"
+count = 4
+
+[[file]]
+upstream = "resources/dictionaries/el/ambiguous_expansions.txt"
+lines_read = 1
+phrases_read = 1
+lines_dropped = 1
+lines_merged = 0
+entries_written = 0
+phrases_written = 0
+
+[[file.dropped]]
+reason = "share_alike_source"
+count = 1
+
+[[file]]
+upstream = "resources/dictionaries/el/street_types.txt"
+output = "el/street_types.toml"
+output_sha256 = "077109a4c92c51e0099a47fd9c904db687b777fd6fcaa8b7f4eb8ddaf413a1b9"
+lines_read = 2
+phrases_read = 5
+lines_dropped = 0
+lines_merged = 0
+entries_written = 2
+phrases_written = 4
+
+[[file.dropped]]
+reason = "share_alike_source"
+count = 1
+
+[[file]]
+upstream = "resources/dictionaries/el/synonyms.txt"
+lines_read = 2
+phrases_read = 4
+lines_dropped = 2
+lines_merged = 0
+entries_written = 0
+phrases_written = 0
+
+[[file.dropped]]
+reason = "share_alike_source"
+count = 4
+
+[[file]]
+upstream = "resources/dictionaries/en/ambiguous_expansions.txt"
+lines_read = 3
+phrases_read = 3
+lines_dropped = 0
+lines_merged = 0
+entries_written = 0
+phrases_written = 2
+
+[[file.dropped]]
+reason = "no_entry"
+count = 1
+
+[[file.changed]]
+from = "St"
+to = "st"
+
+[[file]]
+upstream = "resources/dictionaries/en/directionals.txt"
+output = "en/directionals.toml"
+output_sha256 = "63561f9feb7d89d9713ce5e1ece8bb42dcefc9b530637b6896f6c40b5f756cda"
+lines_read = 2
+phrases_read = 4
+lines_dropped = 0
+lines_merged = 0
+entries_written = 2
+phrases_written = 4
+
+[[file]]
+upstream = "resources/dictionaries/en/personal_titles.txt"
+output = "en/personal_titles.toml"
+output_sha256 = "6e49f3841d279aee30f8bc81f8cbfdbc999bf3ce417525b66986be499ad4744f"
+lines_read = 2
+phrases_read = 4
+lines_dropped = 0
+lines_merged = 0
+entries_written = 2
+phrases_written = 4
+
+[[file]]
+upstream = "resources/dictionaries/en/place_names.txt"
+output = "en/place_names.toml"
+output_sha256 = "8cfc03897be5de3adbb94bc1f378f221535d9129ea8cdeff04bb228985c6b5b6"
+lines_read = 1
+phrases_read = 1
+lines_dropped = 0
+lines_merged = 0
+entries_written = 1
+phrases_written = 1
+
+[[file]]
+upstream = "resources/dictionaries/en/street_types.txt"
+output = "en/street_types.toml"
+output_sha256 = "c36871741318c2d7a9b28bb0ac627e93850dbbedfa973370a491139dae14c477"
+lines_read = 4
+phrases_read = 12
+lines_dropped = 0
+lines_merged = 1
+entries_written = 3
+phrases_written = 9
+
+[[file.dropped]]
+reason = "repeated_phrase"
+count = 3
+
+[[file.merged]]
+canonical = "avenue"
+lines = 2
+
+[[file.changed]]
+from = "ST "
+to = "st"
+
+[[file.changed]]
+from = "Avenue"
+to = "avenue"

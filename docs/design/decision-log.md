@@ -17,6 +17,56 @@ Affects: plan sections, specs, crates or issues it touches.
 
 <!-- Entries go below this line. -->
 
+## 2026-12-22 — libpostal dictionary lines from the OSM wiki and its chain lists are not converted
+
+Context: libpostal's dictionaries are MIT, but its git history (#65) names
+outside sources for some of them, besides the two Wikipedia name lists already
+left out.
+
+- Five commits took lines from the OpenStreetMap wiki, whose text is
+  CC BY-SA 2.0: e23951a9 (`uk/place_names`), 0bcaf816 (`ru/place_names`),
+  cc89b768 (`ja/place_names`, `ja/street_types`), ecfdbc3e (`de/toponyms`) and
+  8d33b62d (9 Greek files). The Greek one says "Nominatim NameFinder wiki",
+  which is the page `Name finder/Abbreviations` of the same wiki.
+- 6ec14f11 says the chain lists were derived from frequent OSM venue names.
+- libpostal's README says that most of the dictionaries started from counts of
+  the most common words in OSM street and venue names.
+
+Decision (full text in
+[the dictionary spec](../spec/dictionaries.md#lines-left-out)):
+
+- **OSM wiki lines** are left out: 431 lines in 13 files, for the reason
+  `share_alike_source`, like the Wikipedia lists.
+- **Lines the Greek commit only extended** (10) are converted with the phrases
+  they had before it.
+- **Every `chains.txt`** is left out (18 files, 629 lines), for the new reason
+  `osm_derived`. The category stays, for a list of our own from Overture
+  places (#121).
+- **The word-count dictionaries are kept.** The license review before release
+  has to confirm this.
+- **`configs/libpostal-exclusions.toml`** lists what is left out, and the
+  converter reads it. It gives line numbers with a SHA-256 of the lines, not
+  the text.
+- **Coverage.** The summary counts `lines_dropped`, and the new check C6
+  compares it with the list. The conversion now gives 763 files, 9,142 entries
+  and 20,599 phrases.
+
+Reason: a share-alike license cannot be replaced by libpostal's MIT license,
+the same argument as for the name lists. Russian, Ukrainian and Greek lose
+most of their place names; #122 writes our own. The dictionaries go into every
+profile, and `permissive` holds no OSM data, so a list made from OSM names
+cannot be in them. Word counts are different: they only showed which ordinary
+words to translate and sort by hand. Quoting the lines in the list was
+rejected, because the repository would then hold the text that is being left
+out. `git blame` alone was rejected for finding the lines: it also names lines
+of which only the final line break changed.
+
+Affects: [docs/spec/dictionaries.md](../spec/dictionaries.md) (Categories,
+Converting libpostal's dictionaries),
+[plan.md](plan.md#licensing-and-data-provenance) (Code license and Before
+release rows), [plan.md](plan.md#normalization-expansion-and-language-detection)
+(Dictionaries row); `configs/libpostal-exclusions.toml`; `xtask`; #65, #121, #122.
+
 ## 2026-12-22 — Stages open only the inputs they name; expected output on main is final
 
 Context: building the stage runner (#66) raised questions that the stage spec

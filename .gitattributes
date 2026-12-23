@@ -20,3 +20,5 @@ testdata/dict/** -text
 # Inputs and expected output of datagen stages: hashed and compared by bytes.
 testdata/stage-runner/** -text
 testdata/stages/** -text
+# libpostal files to convert: their lines are hashed, and stray spaces matter.
+testdata/libpostal-dicts/** -text
