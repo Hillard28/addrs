@@ -1,0 +1,126 @@
+[meta]
+language = "ja"
+category = "qualifiers"
+sources = ["libpostal"]
+license = "MIT"
+upstream_commit = "25099c506612b34b23b1bfe286ca6321fcf06f35"
+upstream_files = ["resources/dictionaries/ja/qualifiers.txt"]
+
+[[entry]]
+canonical = "県"
+
+[[entry]]
+canonical = "ken"
+
+[[entry]]
+canonical = "都"
+
+[[entry]]
+canonical = "to"
+
+[[entry]]
+canonical = "道"
+
+[[entry]]
+canonical = "do"
+
+[[entry]]
+canonical = "府"
+
+[[entry]]
+canonical = "fu"
+
+[[entry]]
+canonical = "市"
+
+[[entry]]
+canonical = "shi"
+
+[[entry]]
+canonical = "区"
+
+[[entry]]
+canonical = "ku"
+
+[[entry]]
+canonical = "郡"
+
+[[entry]]
+canonical = "gun"
+
+[[entry]]
+canonical = "町"
+
+[[entry]]
+canonical = "chō"
+variants = ["cho"]
+
+[[entry]]
+canonical = "machi"
+
+[[entry]]
+canonical = "村"
+
+[[entry]]
+canonical = "mura"
+
+[[entry]]
+canonical = "son"
+
+[[entry]]
+canonical = "字"
+
+[[entry]]
+canonical = "aza"
+
+[[entry]]
+canonical = "丁目"
+
+[[entry]]
+canonical = "chōme"
+variants = ["chome", "choume"]
+
+[[entry]]
+canonical = "駅"
+
+[[entry]]
+canonical = "eki"
+
+[[entry]]
+canonical = "大字"
+
+[[entry]]
+canonical = "ōaza"
+variants = ["oaza"]
+
+[[entry]]
+canonical = "小字"
+
+[[entry]]
+canonical = "koaza"
+
+[[entry]]
+canonical = "街区"
+
+[[entry]]
+canonical = "gaiku"
+
+[[entry]]
+canonical = "番"
+
+[[entry]]
+canonical = "ban"
+
+[[entry]]
+canonical = "番地"
+
+[[entry]]
+canonical = "banchi"
+
+[[entry]]
+canonical = "番地の"
+
+[[entry]]
+canonical = "banchi-no"
+variants = ["banchi no"]
+ambiguous_with = [{ category = "building_types", canonical = "banchi no" }]

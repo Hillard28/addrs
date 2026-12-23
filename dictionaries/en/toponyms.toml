@@ -1,0 +1,509 @@
+[meta]
+language = "en"
+category = "toponyms"
+sources = ["libpostal"]
+license = "MIT"
+upstream_commit = "25099c506612b34b23b1bfe286ca6321fcf06f35"
+upstream_files = [
+  "resources/dictionaries/en/toponyms.txt",
+  "resources/dictionaries/en/ambiguous_expansions.txt",
+]
+
+[[entry]]
+canonical = "alabama"
+variants = ["al"]
+also_literal = ["al"]
+ambiguous_with = [{ category = "street_types", canonical = "alley" }]
+
+[[entry]]
+canonical = "alberta"
+variants = ["ab"]
+also_literal = ["ab"]
+
+[[entry]]
+canonical = "alaska"
+variants = ["ak"]
+also_literal = ["ak"]
+
+[[entry]]
+canonical = "arizona"
+variants = ["az"]
+also_literal = ["az"]
+
+[[entry]]
+canonical = "arkansas"
+variants = ["ar"]
+also_literal = ["ar"]
+
+[[entry]]
+canonical = "australian antarctic territory"
+variants = ["aat"]
+also_literal = ["aat"]
+
+[[entry]]
+canonical = "australian capital territory"
+variants = ["act"]
+also_literal = ["act"]
+
+[[entry]]
+canonical = "british columbia"
+variants = ["bc"]
+also_literal = ["bc"]
+
+[[entry]]
+canonical = "california"
+variants = ["ca"]
+also_literal = ["ca"]
+
+[[entry]]
+canonical = "colorado"
+variants = ["co"]
+also_literal = ["co"]
+ambiguous_with = [
+  { category = "company_types", canonical = "company" },
+  { category = "synonyms", canonical = "county" },
+]
+
+[[entry]]
+canonical = "connecticut"
+variants = ["ct"]
+also_literal = ["ct"]
+ambiguous_with = [
+  { category = "street_names", canonical = "court" },
+  { category = "street_types", canonical = "court" },
+]
+
+[[entry]]
+canonical = "delaware"
+variants = ["de"]
+also_literal = ["de"]
+
+[[entry]]
+canonical = "district of columbia"
+variants = ["dc"]
+also_literal = ["dc"]
+
+[[entry]]
+canonical = "florida"
+variants = ["fl"]
+also_literal = ["fl"]
+ambiguous_with = [
+  { category = "level_types_numbered", canonical = "floor" },
+  { category = "street_names", canonical = "fall" },
+  { category = "street_names", canonical = "flat" },
+  { category = "street_types", canonical = "fall" },
+  { category = "street_types", canonical = "flat" },
+]
+
+[[entry]]
+canonical = "georgia"
+variants = ["ga"]
+also_literal = ["ga"]
+ambiguous_with = [
+  { category = "street_names", canonical = "gate" },
+  { category = "street_types", canonical = "gate" },
+]
+
+[[entry]]
+canonical = "hawaii"
+variants = ["hi"]
+also_literal = ["hi"]
+ambiguous_with = [{ category = "street_types", canonical = "highway" }]
+
+[[entry]]
+canonical = "hong kong"
+variants = ["hk", "h k", "h.k"]
+
+[[entry]]
+canonical = "hong kong island"
+variants = ["hk island", "h k island", "h.k island"]
+
+[[entry]]
+canonical = "hong kong special administrative region"
+variants = [
+  "hksar",
+  "hk sar",
+  "h k s a r",
+  "h.k.s.a.r",
+  "h.k s.a.r",
+  "hk s.a.r",
+  "hk s a r",
+]
+
+[[entry]]
+canonical = "idaho"
+variants = ["id"]
+also_literal = ["id"]
+ambiguous_with = [
+  { category = "street_names", canonical = "island" },
+  { category = "street_types", canonical = "island" },
+]
+
+[[entry]]
+canonical = "illinois"
+variants = ["il"]
+also_literal = ["il"]
+
+[[entry]]
+canonical = "indiana"
+variants = ["in"]
+also_literal = ["in"]
+ambiguous_with = [
+  { category = "near", canonical = "in" },
+  { category = "stopwords", canonical = "in" },
+]
+
+[[entry]]
+canonical = "iowa"
+variants = ["ia"]
+also_literal = ["ia"]
+
+[[entry]]
+canonical = "jervis bay territory"
+variants = ["jbt"]
+also_literal = ["jbt"]
+
+[[entry]]
+canonical = "kansas"
+variants = ["ks"]
+also_literal = ["ks"]
+
+[[entry]]
+canonical = "kentucky"
+variants = ["ky"]
+also_literal = ["ky"]
+ambiguous_with = [
+  { category = "street_names", canonical = "key" },
+  { category = "street_types", canonical = "key" },
+]
+
+[[entry]]
+canonical = "kowloon"
+variants = ["kln"]
+
+[[entry]]
+canonical = "louisiana"
+variants = ["la"]
+also_literal = ["la"]
+ambiguous_with = [{ category = "street_types", canonical = "lane" }]
+
+[[entry]]
+canonical = "maine"
+variants = ["me"]
+also_literal = ["me"]
+
+[[entry]]
+canonical = "manitoba"
+variants = ["mb"]
+also_literal = ["mb"]
+ambiguous_with = [
+  { category = "unit_types_numbered", canonical = "marine berth" },
+]
+
+[[entry]]
+canonical = "maryland"
+variants = ["md"]
+also_literal = ["md"]
+ambiguous_with = [
+  { category = "academic_degrees", canonical = "medical doctor" },
+  { category = "street_names", canonical = "mead" },
+  { category = "street_types", canonical = "mead" },
+]
+
+[[entry]]
+canonical = "massachusetts"
+variants = ["ma"]
+also_literal = ["ma"]
+ambiguous_with = [
+  { category = "academic_degrees", canonical = "master of arts" },
+]
+
+[[entry]]
+canonical = "melbourne"
+variants = ["melb"]
+
+[[entry]]
+canonical = "michigan"
+variants = ["mi"]
+also_literal = ["mi"]
+ambiguous_with = [
+  { category = "street_names", canonical = "mile" },
+  { category = "street_types", canonical = "mile" },
+]
+
+[[entry]]
+canonical = "minnesota"
+variants = ["mn"]
+also_literal = ["mn"]
+
+[[entry]]
+canonical = "mississippi"
+variants = ["ms"]
+also_literal = ["ms"]
+ambiguous_with = [
+  { category = "academic_degrees", canonical = "master of science" },
+  { category = "personal_titles", canonical = "ms" },
+  { category = "place_names", canonical = "middle school" },
+  { category = "post_office", canonical = "mailservice" },
+]
+
+[[entry]]
+canonical = "missouri"
+variants = ["mo"]
+also_literal = ["mo"]
+
+[[entry]]
+canonical = "montana"
+variants = ["mt"]
+also_literal = ["mt"]
+ambiguous_with = [
+  { category = "street_types", canonical = "mount" },
+  { category = "synonyms", canonical = "mount" },
+]
+
+[[entry]]
+canonical = "nebraska"
+variants = ["ne"]
+also_literal = ["ne"]
+ambiguous_with = [{ category = "directionals", canonical = "northeast" }]
+
+[[entry]]
+canonical = "nevada"
+variants = ["nv"]
+also_literal = ["nv"]
+
+[[entry]]
+canonical = "new brunswick"
+variants = ["nb"]
+also_literal = ["nb"]
+
+[[entry]]
+canonical = "new hampshire"
+variants = ["nh"]
+also_literal = ["nh"]
+ambiguous_with = [{ category = "place_names", canonical = "nursing home" }]
+
+[[entry]]
+canonical = "new jersey"
+variants = ["nj"]
+also_literal = ["nj"]
+
+[[entry]]
+canonical = "new mexico"
+variants = ["nm"]
+also_literal = ["nm"]
+
+[[entry]]
+canonical = "new south wales"
+variants = ["nsw"]
+also_literal = ["nsw"]
+
+[[entry]]
+canonical = "new territories"
+variants = ["nt"]
+also_literal = ["nt"]
+ambiguous_with = [
+  { category = "company_types", canonical = "intermediary" },
+  { category = "toponyms", canonical = "northern territory" },
+  { category = "toponyms", canonical = "northwest territories" },
+]
+
+[[entry]]
+canonical = "new york"
+variants = ["ny"]
+also_literal = ["ny"]
+
+[[entry]]
+canonical = "newfoundland"
+variants = ["nl"]
+also_literal = ["nl"]
+ambiguous_with = [{ category = "company_types", canonical = "no liability" }]
+
+[[entry]]
+canonical = "north carolina"
+variants = ["nc"]
+also_literal = ["nc"]
+
+[[entry]]
+canonical = "north dakota"
+variants = ["nd"]
+also_literal = ["nd"]
+
+[[entry]]
+canonical = "northern territory"
+variants = ["nt"]
+also_literal = ["nt"]
+ambiguous_with = [
+  { category = "company_types", canonical = "intermediary" },
+  { category = "toponyms", canonical = "new territories" },
+  { category = "toponyms", canonical = "northwest territories" },
+]
+
+[[entry]]
+canonical = "nova scotia"
+variants = ["ns"]
+also_literal = ["ns"]
+
+[[entry]]
+canonical = "northwest territories"
+variants = ["nt", "nwt"]
+also_literal = ["nt", "nwt"]
+ambiguous_with = [
+  { category = "company_types", canonical = "intermediary" },
+  { category = "toponyms", canonical = "new territories" },
+  { category = "toponyms", canonical = "northern territory" },
+]
+
+[[entry]]
+canonical = "nunavut"
+variants = ["nu"]
+also_literal = ["nu"]
+
+[[entry]]
+canonical = "ohio"
+variants = ["oh"]
+also_literal = ["oh"]
+
+[[entry]]
+canonical = "oklahoma"
+variants = ["ok"]
+also_literal = ["ok"]
+
+[[entry]]
+canonical = "ontario"
+variants = ["on"]
+also_literal = ["on"]
+ambiguous_with = [{ category = "stopwords", canonical = "on" }]
+
+[[entry]]
+canonical = "oregon"
+variants = ["or"]
+also_literal = ["or"]
+
+[[entry]]
+canonical = "pennsylvania"
+variants = ["pa"]
+also_literal = ["pa"]
+
+[[entry]]
+canonical = "prince edward island"
+variants = ["pe", "pei"]
+also_literal = ["pe", "pei"]
+
+[[entry]]
+canonical = "quebec"
+variants = ["qc"]
+also_literal = ["qc"]
+
+[[entry]]
+canonical = "queensland"
+variants = ["qld"]
+also_literal = ["qld"]
+
+[[entry]]
+canonical = "rhode island"
+variants = ["ri"]
+also_literal = ["ri"]
+ambiguous_with = [
+  { category = "street_names", canonical = "rise" },
+  { category = "street_types", canonical = "rise" },
+]
+
+[[entry]]
+canonical = "saskatchewan"
+variants = ["sk"]
+also_literal = ["sk"]
+
+[[entry]]
+canonical = "south carolina"
+variants = ["sc"]
+also_literal = ["sc"]
+
+[[entry]]
+canonical = "south dakota"
+variants = ["sd"]
+also_literal = ["sd"]
+ambiguous_with = [{ category = "unit_types_standalone", canonical = "side" }]
+
+[[entry]]
+canonical = "south australia"
+variants = ["sa"]
+also_literal = ["sa"]
+
+[[entry]]
+canonical = "tasmania"
+variants = ["tas"]
+also_literal = ["tas"]
+
+[[entry]]
+canonical = "tennessee"
+variants = ["tn"]
+also_literal = ["tn"]
+ambiguous_with = [
+  { category = "street_names", canonical = "tarn" },
+  { category = "street_names", canonical = "turn" },
+  { category = "street_types", canonical = "tarn" },
+  { category = "street_types", canonical = "turn" },
+]
+
+[[entry]]
+canonical = "texas"
+variants = ["tx"]
+also_literal = ["tx"]
+
+[[entry]]
+canonical = "utah"
+variants = ["ut"]
+also_literal = ["ut"]
+
+[[entry]]
+canonical = "vermont"
+variants = ["vt"]
+also_literal = ["vt"]
+
+[[entry]]
+canonical = "victoria"
+variants = ["vic"]
+also_literal = ["vic"]
+
+[[entry]]
+canonical = "virginia"
+variants = ["va"]
+also_literal = ["va"]
+ambiguous_with = [
+  { category = "street_names", canonical = "vale" },
+  { category = "street_types", canonical = "vale" },
+]
+
+[[entry]]
+canonical = "washington"
+variants = ["wa"]
+also_literal = ["wa"]
+ambiguous_with = [{ category = "toponyms", canonical = "western australia" }]
+
+[[entry]]
+canonical = "west virginia"
+variants = ["wv"]
+also_literal = ["wv"]
+
+[[entry]]
+canonical = "western australia"
+variants = ["wa"]
+also_literal = ["wa"]
+ambiguous_with = [{ category = "toponyms", canonical = "washington" }]
+
+[[entry]]
+canonical = "wisconsin"
+variants = ["wi"]
+also_literal = ["wi"]
+
+[[entry]]
+canonical = "wyoming"
+variants = ["wy"]
+also_literal = ["wy"]
+ambiguous_with = [{ category = "street_types", canonical = "way" }]
+
+[[entry]]
+canonical = "yukon"
+variants = ["yt", "the yukon", "yukon territory"]
+also_literal = ["yt"]

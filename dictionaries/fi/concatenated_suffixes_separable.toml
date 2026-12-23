@@ -1,0 +1,85 @@
+[meta]
+language = "fi"
+category = "concatenated_suffixes_separable"
+sources = ["libpostal"]
+license = "MIT"
+upstream_commit = "25099c506612b34b23b1bfe286ca6321fcf06f35"
+upstream_files = [
+  "resources/dictionaries/fi/concatenated_suffixes_separable.txt",
+]
+
+[[entry]]
+canonical = "alue"
+variants = ["al."]
+
+[[entry]]
+canonical = "aukio"
+variants = ["auk."]
+
+[[entry]]
+canonical = "bulevard"
+
+[[entry]]
+canonical = "bulevardi"
+
+[[entry]]
+canonical = "esplanadi"
+
+[[entry]]
+canonical = "kaari"
+variants = ["kri."]
+
+[[entry]]
+canonical = "katu"
+variants = ["k."]
+
+[[entry]]
+canonical = "kuja"
+variants = ["kj."]
+
+[[entry]]
+canonical = "penger"
+variants = ["pgr."]
+
+[[entry]]
+canonical = "polku"
+variants = ["p."]
+
+[[entry]]
+canonical = "puistikko"
+variants = ["pko."]
+
+[[entry]]
+canonical = "puisto"
+variants = ["ps."]
+
+[[entry]]
+canonical = "puistotie"
+
+[[entry]]
+canonical = "raitti"
+variants = ["r."]
+
+[[entry]]
+canonical = "ranta"
+variants = ["rt."]
+
+[[entry]]
+canonical = "rinne"
+variants = ["rn."]
+
+[[entry]]
+canonical = "taival"
+variants = ["tvl."]
+
+[[entry]]
+canonical = "tie"
+variants = ["t."]
+
+[[entry]]
+canonical = "tori"
+variants = ["tr."]
+
+[[entry]]
+canonical = "väylä"
+variants = ["vaeylae", "vlä.", "vlae."]

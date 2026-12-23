@@ -1,0 +1,235 @@
+[meta]
+language = "pl"
+category = "personal_titles"
+sources = ["libpostal"]
+license = "MIT"
+upstream_commit = "25099c506612b34b23b1bfe286ca6321fcf06f35"
+upstream_files = [
+  "resources/dictionaries/pl/personal_titles.txt",
+  "resources/dictionaries/pl/ambiguous_expansions.txt",
+]
+
+[[entry]]
+canonical = "adjunkt"
+variants = ["adj"]
+
+[[entry]]
+canonical = "admirał"
+variants = ["admiral", "adm"]
+ambiguous_with = [{ category = "synonyms", canonical = "administracja" }]
+
+[[entry]]
+canonical = "ambasador"
+variants = ["amb"]
+
+[[entry]]
+canonical = "architekt"
+variants = ["arch"]
+
+[[entry]]
+canonical = "arcybiskup"
+variants = ["abp"]
+
+[[entry]]
+canonical = "asystent"
+variants = ["as"]
+
+[[entry]]
+canonical = "bosman"
+variants = ["bosm"]
+
+[[entry]]
+canonical = "bosman sztabowy"
+variants = ["bosm sztab"]
+
+[[entry]]
+canonical = "biskupa"
+variants = ["bpa"]
+
+[[entry]]
+canonical = "doktora"
+variants = ["dr"]
+
+[[entry]]
+canonical = "dowódca"
+variants = ["dowodca", "dca", "d-ca"]
+
+[[entry]]
+canonical = "dyrektor"
+variants = ["dyr"]
+
+[[entry]]
+canonical = "dziekan"
+variants = ["dziek"]
+
+[[entry]]
+canonical = "generała"
+variants = ["generala", "gen"]
+
+[[entry]]
+canonical = "generał broni"
+variants = ["gen broni"]
+
+[[entry]]
+canonical = "generał brygady"
+variants = ["gen bryg"]
+
+[[entry]]
+canonical = "generał dywizji"
+variants = ["gen dyw"]
+
+[[entry]]
+canonical = "honorowy"
+variants = ["hon"]
+
+[[entry]]
+canonical = "hrabia"
+variants = ["hr"]
+
+[[entry]]
+canonical = "inżynier"
+variants = ["inż"]
+
+[[entry]]
+canonical = "kapral"
+variants = ["kpr"]
+
+[[entry]]
+canonical = "kapitan"
+variants = ["kpt"]
+
+[[entry]]
+canonical = "kapitan marynarki"
+variants = ["kpt mar"]
+
+[[entry]]
+canonical = "kardynała"
+variants = ["kardynala", "kard"]
+
+[[entry]]
+canonical = "kierownik"
+variants = ["kier"]
+
+[[entry]]
+canonical = "kontradmirał"
+variants = ["kontradmiral", "kadm", "kontradm"]
+
+[[entry]]
+canonical = "komandor"
+variants = ["kmdr"]
+
+[[entry]]
+canonical = "komandor porucznik"
+variants = ["kmdr por"]
+
+[[entry]]
+canonical = "komandor podporucznik"
+variants = ["kmdr ppor"]
+
+[[entry]]
+canonical = "komendant"
+variants = ["kmdt", "kom"]
+
+[[entry]]
+canonical = "ksiądz"
+variants = ["ks"]
+
+[[entry]]
+canonical = "lekarz"
+variants = ["lek"]
+
+[[entry]]
+canonical = "magister"
+variants = ["mgr"]
+
+[[entry]]
+canonical = "major"
+variants = ["mjr"]
+
+[[entry]]
+canonical = "marynarz"
+variants = ["mar"]
+
+[[entry]]
+canonical = "marszałka"
+variants = ["marszalka", "marsz"]
+
+[[entry]]
+canonical = "minister"
+variants = ["min"]
+
+[[entry]]
+canonical = "ojciec"
+variants = ["o"]
+also_literal = ["o"]
+
+[[entry]]
+canonical = "pułkownik"
+variants = ["płk"]
+
+[[entry]]
+canonical = "podoficer"
+variants = ["podofic"]
+
+[[entry]]
+canonical = "podsekretarz"
+variants = ["podsekr"]
+
+[[entry]]
+canonical = "profesor"
+variants = ["prof"]
+
+[[entry]]
+canonical = "sekretarz"
+variants = ["sekt"]
+
+[[entry]]
+canonical = "senator"
+variants = ["sen"]
+
+[[entry]]
+canonical = "sierżant"
+variants = ["sierz"]
+
+[[entry]]
+canonical = "starszy bosman"
+variants = ["st bosm"]
+
+[[entry]]
+canonical = "strzelec"
+variants = ["strz"]
+
+[[entry]]
+canonical = "starszy sierżant"
+variants = ["st sierz"]
+
+[[entry]]
+canonical = "starszy sierżant sztabowy"
+variants = ["st sierz sztab"]
+
+[[entry]]
+canonical = "starszy strzelec"
+variants = ["st strz"]
+
+[[entry]]
+canonical = "święty"
+variants = ["swiety", "św", "sw"]
+
+[[entry]]
+canonical = "wielebny"
+variants = ["w"]
+also_literal = ["w"]
+ambiguous_with = [
+  { category = "cross_streets", canonical = "w" },
+  { category = "directionals", canonical = "wschód" },
+  { category = "near", canonical = "w" },
+  { category = "stopwords", canonical = "w" },
+]
+
+[[entry]]
+canonical = "wiceadmirał"
+variants = ["wiceadmiral", "wiceadm"]
+
+[[entry]]
+canonical = "wiceminister"
+variants = ["wicemin"]

@@ -1,0 +1,24 @@
+[meta]
+language = "es"
+category = "post_office"
+sources = ["libpostal"]
+license = "MIT"
+upstream_commit = "25099c506612b34b23b1bfe286ca6321fcf06f35"
+upstream_files = ["resources/dictionaries/es/post_office.txt"]
+
+[[entry]]
+canonical = "apartado"
+variants = ["apdo", "aptdo"]
+
+[[entry]]
+canonical = "apartado de correos"
+variants = ["apdo de correos"]
+
+[[entry]]
+canonical = "apartado postal"
+variants = ["apdo postal", "aptdo postal"]
+
+[[entry]]
+canonical = "casilla de correos"
+variants = ["c.c", "cc", "c c"]
+ambiguous_with = [{ category = "place_names", canonical = "centro comercial" }]

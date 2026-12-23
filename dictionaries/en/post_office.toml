@@ -1,0 +1,102 @@
+[meta]
+language = "en"
+category = "post_office"
+sources = ["libpostal"]
+license = "MIT"
+upstream_commit = "25099c506612b34b23b1bfe286ca6321fcf06f35"
+upstream_files = [
+  "resources/dictionaries/en/post_office.txt",
+  "resources/dictionaries/en/ambiguous_expansions.txt",
+]
+
+[[entry]]
+canonical = "bag"
+
+[[entry]]
+canonical = "box"
+
+[[entry]]
+canonical = "locked mail bag"
+variants = ["lb", "lmb", "mailbag", "lockedbag", "mail bag", "locked bag"]
+ambiguous_with = [{ category = "post_office", canonical = "locked bag" }]
+
+[[entry]]
+canonical = "community mail bag"
+variants = ["cmb"]
+
+[[entry]]
+canonical = "general post office box"
+variants = ["gpo box", "gpo"]
+
+[[entry]]
+canonical = "post office box"
+variants = [
+  "p.o. box",
+  "p.o box",
+  "pobox",
+  "postbox",
+  "post box",
+  "po box",
+  "p o box",
+  "p office box",
+  "pb",
+  "pob",
+  "p o b",
+]
+
+[[entry]]
+canonical = "post mail box"
+variants = ["pmb"]
+ambiguous_with = [{ category = "post_office", canonical = "private mail box" }]
+
+[[entry]]
+canonical = "locked bag"
+ambiguous_with = [{ category = "post_office", canonical = "locked mail bag" }]
+
+[[entry]]
+canonical = "mailservice"
+variants = ["ms", "m s", "mail service"]
+also_literal = ["ms"]
+ambiguous_with = [
+  { category = "academic_degrees", canonical = "master of science" },
+  { category = "personal_titles", canonical = "ms" },
+  { category = "place_names", canonical = "middle school" },
+  { category = "toponyms", canonical = "mississippi" },
+]
+
+[[entry]]
+canonical = "mailcenter"
+variants = ["mail center", "mail centre", "mc", "m c"]
+
+[[entry]]
+canonical = "roadside mail box"
+variants = [
+  "rmb",
+  "road mail box",
+  "r m b",
+  "roadside mailbox",
+  "rms box",
+  "road mailbox",
+]
+ambiguous_with = [{ category = "post_office", canonical = "rural mail box" }]
+
+[[entry]]
+canonical = "roadside delivery"
+variants = ["rsd"]
+
+[[entry]]
+canonical = "roadside mail service"
+variants = ["rmd"]
+
+[[entry]]
+canonical = "rural mail box"
+variants = ["rmb", "r m b"]
+ambiguous_with = [{ category = "post_office", canonical = "roadside mail box" }]
+
+[[entry]]
+canonical = "private bag"
+
+[[entry]]
+canonical = "private mail box"
+variants = ["pmb"]
+ambiguous_with = [{ category = "post_office", canonical = "post mail box" }]

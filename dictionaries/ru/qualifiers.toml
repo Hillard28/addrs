@@ -1,0 +1,142 @@
+[meta]
+language = "ru"
+category = "qualifiers"
+sources = ["libpostal"]
+license = "MIT"
+upstream_commit = "25099c506612b34b23b1bfe286ca6321fcf06f35"
+upstream_files = [
+  "resources/dictionaries/ru/qualifiers.txt",
+  "resources/dictionaries/ru/ambiguous_expansions.txt",
+]
+
+[[entry]]
+canonical = "агрогородок"
+variants = ["аг"]
+
+[[entry]]
+canonical = "agrogorodok"
+variants = ["ag"]
+
+[[entry]]
+canonical = "блок"
+
+[[entry]]
+canonical = "blok"
+
+[[entry]]
+canonical = "деревня"
+variants = ["дер", "д"]
+also_literal = ["д"]
+ambiguous_with = [{ category = "house_numbers", canonical = "дом" }]
+
+[[entry]]
+canonical = "derevnya"
+variants = ["der", "d"]
+also_literal = ["d"]
+ambiguous_with = [{ category = "house_numbers", canonical = "dom" }]
+
+[[entry]]
+canonical = "гмина"
+variants = ["гм"]
+
+[[entry]]
+canonical = "gmina"
+variants = ["gm"]
+
+[[entry]]
+canonical = "квартал"
+variants = ["кварт", "кв", "кв-л"]
+ambiguous_with = [{ category = "unit_types_numbered", canonical = "квартира" }]
+
+[[entry]]
+canonical = "kvartal"
+variants = ["kvart", "kv", "kv-l"]
+ambiguous_with = [{ category = "unit_types_numbered", canonical = "kvartira" }]
+
+[[entry]]
+canonical = "микрорайон"
+
+[[entry]]
+canonical = "mikrorayon"
+
+[[entry]]
+canonical = "област"
+variants = ["обл"]
+
+[[entry]]
+canonical = "oblast"
+variants = ["obl"]
+
+[[entry]]
+canonical = "посблок"
+variants = ["пос"]
+ambiguous_with = [{ category = "qualifiers", canonical = "посёлок" }]
+
+[[entry]]
+canonical = "posblok"
+
+[[entry]]
+canonical = "остров"
+variants = ["о"]
+also_literal = ["о"]
+
+[[entry]]
+canonical = "ostrov"
+variants = ["o"]
+also_literal = ["o"]
+
+[[entry]]
+canonical = "город"
+variants = ["г"]
+also_literal = ["г"]
+
+[[entry]]
+canonical = "gorod"
+variants = ["g"]
+also_literal = ["g"]
+
+[[entry]]
+canonical = "городской посёлок"
+variants = ["гп"]
+
+[[entry]]
+canonical = "gorodskoy posolok"
+variants = ["gp"]
+
+[[entry]]
+canonical = "раион"
+variants = ["р-н"]
+
+[[entry]]
+canonical = "raion"
+variants = ["r-n"]
+
+[[entry]]
+canonical = "сельсовет"
+ambiguous_with = [{ category = "qualifiers", canonical = "сельский совет" }]
+
+[[entry]]
+canonical = "сельский совет"
+variants = ["с / с", "сельсовет", "сельскии совет"]
+ambiguous_with = [{ category = "qualifiers", canonical = "сельсовет" }]
+
+[[entry]]
+canonical = "sel'skiy sovet"
+variants = ["s / s", "sel'sovet", "selskiy sovet", "selsovet"]
+
+[[entry]]
+canonical = "посёлок"
+variants = ["поселок", "пос"]
+ambiguous_with = [{ category = "qualifiers", canonical = "посблок" }]
+
+[[entry]]
+canonical = "posolok"
+variants = ["pos"]
+
+[[entry]]
+canonical = "посёлок городско́го ти́па"
+variants = ["пгт", "посёлок городского типа", "поселок городского типа"]
+
+[[entry]]
+canonical = "posolok gorodskógo típa"
+variants = ["pgt", "posolok gorodskogo tipa"]

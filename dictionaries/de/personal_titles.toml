@@ -1,0 +1,84 @@
+[meta]
+language = "de"
+category = "personal_titles"
+sources = ["libpostal"]
+license = "MIT"
+upstream_commit = "25099c506612b34b23b1bfe286ca6321fcf06f35"
+upstream_files = ["resources/dictionaries/de/personal_titles.txt"]
+
+[[entry]]
+canonical = "doktor"
+variants = ["dr"]
+
+[[entry]]
+canonical = "bürgermeister"
+variants = ["buergermeister", "burgermeister", "bgm"]
+ambiguous_with = [
+  { category = "concatenated_suffixes_separable", canonical = "burgermeister" },
+]
+
+[[entry]]
+canonical = "direktor"
+variants = ["dir"]
+
+[[entry]]
+canonical = "frau"
+variants = ["fr"]
+
+[[entry]]
+canonical = "fraulein"
+variants = ["fri"]
+
+[[entry]]
+canonical = "heilige"
+variants = ["hl"]
+
+[[entry]]
+canonical = "heiliger"
+
+[[entry]]
+canonical = "heiliges"
+
+[[entry]]
+canonical = "herr"
+variants = ["hr"]
+
+[[entry]]
+canonical = "herrn"
+variants = ["hrn"]
+
+[[entry]]
+canonical = "ingnieur"
+variants = ["ing"]
+
+[[entry]]
+canonical = "kapitanleutnant"
+variants = ["ka leut"]
+
+[[entry]]
+canonical = "mitglied des bundestages"
+variants = ["mdb"]
+
+[[entry]]
+canonical = "mitglied des landtages"
+variants = ["mdl"]
+
+[[entry]]
+canonical = "oberburgermeister"
+variants = ["ob", "obgm"]
+ambiguous_with = [
+  { category = "stopwords", canonical = "ob" },
+  { category = "street_types", canonical = "obere" },
+  { category = "street_types", canonical = "oberer" },
+]
+
+[[entry]]
+canonical = "pater"
+
+[[entry]]
+canonical = "professor"
+variants = ["prof"]
+
+[[entry]]
+canonical = "sankt"
+variants = ["st", "skt"]

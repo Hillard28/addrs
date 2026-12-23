@@ -1,0 +1,25 @@
+[meta]
+language = "pt"
+category = "no_number"
+sources = ["libpostal"]
+license = "MIT"
+upstream_commit = "25099c506612b34b23b1bfe286ca6321fcf06f35"
+upstream_files = ["resources/dictionaries/pt/no_number.txt"]
+
+[[entry]]
+canonical = "sem número"
+variants = [
+  "sem numero",
+  "sn",
+  "s.n.",
+  "s.n",
+  "s / n",
+  "s n",
+  "s / nº",
+  "s / n°",
+  "s.nº",
+  "s.n°",
+  "snº",
+  "sn°",
+  "s / no",
+]

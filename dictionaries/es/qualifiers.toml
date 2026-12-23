@@ -1,0 +1,175 @@
+[meta]
+language = "es"
+category = "qualifiers"
+sources = ["libpostal"]
+license = "MIT"
+upstream_commit = "25099c506612b34b23b1bfe286ca6321fcf06f35"
+upstream_files = ["resources/dictionaries/es/qualifiers.txt"]
+
+[[entry]]
+canonical = "aldea"
+
+[[entry]]
+canonical = "ampliación"
+variants = ["amplicacion", "ampl", "amp"]
+
+[[entry]]
+canonical = "auzoa"
+
+[[entry]]
+canonical = "barriada"
+variants = ["barda"]
+
+[[entry]]
+canonical = "barrio"
+variants = ["bo", "brio", "brrio", "bº", "b°", "b.º", "b.°", "b /", "br"]
+ambiguous_with = [
+  { category = "level_types_standalone", canonical = "bajo" },
+  { category = "street_types", canonical = "bulevar" },
+]
+
+[[entry]]
+canonical = "barrios"
+variants = ["bos", "brios", "brrios"]
+
+[[entry]]
+canonical = "bloque"
+variants = ["blque", "bloq", "blq", "bl", "bq", "blo"]
+ambiguous_with = [{ category = "street_types", canonical = "bulevar" }]
+
+[[entry]]
+canonical = "colonia"
+variants = ["col"]
+ambiguous_with = [{ category = "personal_titles", canonical = "coronel" }]
+
+[[entry]]
+canonical = "comuna"
+
+[[entry]]
+canonical = "conjunto"
+variants = ["cjto", "conj", "cto"]
+ambiguous_with = [{ category = "street_types", canonical = "circuito" }]
+
+[[entry]]
+canonical = "ciudad"
+variants = ["cdad", "cd"]
+
+[[entry]]
+canonical = "cuadra"
+variants = ["cuadr"]
+
+[[entry]]
+canonical = "distrito"
+variants = ["dtto"]
+
+[[entry]]
+canonical = "distrito postal"
+variants = ["dp", "d p", "dtto postal"]
+
+[[entry]]
+canonical = "estado"
+variants = ["edo"]
+
+[[entry]]
+canonical = "extrarradio"
+variants = ["extrr"]
+
+[[entry]]
+canonical = "extramuros"
+variants = ["extrm"]
+
+[[entry]]
+canonical = "isla"
+variants = ["isl", "is"]
+
+[[entry]]
+canonical = "islas"
+variants = ["isls", "iss"]
+
+[[entry]]
+canonical = "kilómetro"
+variants = ["km", "kilometro", "kilom"]
+
+[[entry]]
+canonical = "manzana"
+variants = ["mz"]
+
+[[entry]]
+canonical = "núcleo"
+variants = ["ncleo", "nucleo"]
+
+[[entry]]
+canonical = "partida"
+variants = ["ptda"]
+
+[[entry]]
+canonical = "poblado"
+variants = ["pbdo", "pob", "pobl"]
+
+[[entry]]
+canonical = "polígono"
+variants = ["poligono", "políg", "polig", "pol"]
+
+[[entry]]
+canonical = "polígono residencial"
+variants = [
+  "poligono residencial",
+  "políg res",
+  "polig res",
+  "pol.res",
+  "pol res",
+  "pgres",
+  "pg res",
+  "pr",
+  "p.r.",
+  "p.r",
+  "p r",
+]
+ambiguous_with = [
+  { category = "level_types_standalone", canonical = "principal" },
+]
+
+[[entry]]
+canonical = "polígono industrial"
+variants = [
+  "poligono industrial",
+  "políg ind",
+  "polig ind",
+  "pol.ind",
+  "pol ind",
+  "pgind",
+  "pg ind",
+  "pi",
+  "p.i.",
+  "p.i",
+  "p i",
+]
+ambiguous_with = [{ category = "level_types_numbered", canonical = "piso" }]
+
+[[entry]]
+canonical = "provincia"
+variants = ["pcia"]
+
+[[entry]]
+canonical = "punto kilométrico"
+variants = ["punto kilometrico", "pk", "p.k.", "p k"]
+
+[[entry]]
+canonical = "sección"
+variants = ["seccion", "secc", "sccn", "scn", "sec"]
+
+[[entry]]
+canonical = "sector"
+variants = ["sect"]
+
+[[entry]]
+canonical = "urbanización"
+variants = ["urbanizacion", "urb", "ur"]
+
+[[entry]]
+canonical = "vecindario"
+variants = ["vecin"]
+
+[[entry]]
+canonical = "zona"
+variants = ["zna", "zn"]

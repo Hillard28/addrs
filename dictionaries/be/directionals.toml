@@ -1,0 +1,94 @@
+[meta]
+language = "be"
+category = "directionals"
+sources = ["libpostal"]
+license = "MIT"
+upstream_commit = "25099c506612b34b23b1bfe286ca6321fcf06f35"
+upstream_files = ["resources/dictionaries/be/directionals.txt"]
+
+[[entry]]
+canonical = "ўсход"
+variants = ["усход"]
+
+[[entry]]
+canonical = "ŭschod"
+variants = ["uschod"]
+
+[[entry]]
+canonical = "ŭskhod"
+variants = ["uskhod"]
+
+[[entry]]
+canonical = "усходняя"
+
+[[entry]]
+canonical = "ŭschodniaj"
+variants = ["uschodniaj"]
+
+[[entry]]
+canonical = "uskhodnyaya"
+
+[[entry]]
+canonical = "поўнач"
+
+[[entry]]
+canonical = "poŭnač"
+variants = ["pounac"]
+
+[[entry]]
+canonical = "poŭnačh"
+variants = ["pounach"]
+
+[[entry]]
+canonical = "паўночная"
+
+[[entry]]
+canonical = "paŭnochnaya"
+variants = ["paunochnaya"]
+
+[[entry]]
+canonical = "паўднёвая"
+
+[[entry]]
+canonical = "paŭdnyëvaya"
+variants = ["paudnyevaya"]
+
+[[entry]]
+canonical = "paŭdniovaja"
+variants = ["paudniovaja"]
+
+[[entry]]
+canonical = "захад"
+
+[[entry]]
+canonical = "zachad"
+
+[[entry]]
+canonical = "zakhad"
+
+[[entry]]
+canonical = "заходняя"
+
+[[entry]]
+canonical = "zakhodnyaya"
+
+[[entry]]
+canonical = "zachodniaja"
+
+[[entry]]
+canonical = "паўднёвы"
+
+[[entry]]
+canonical = "paŭdniovy"
+variants = ["padniovy"]
+
+[[entry]]
+canonical = "paŭdnyëvy"
+variants = ["paudnyevy"]
+
+[[entry]]
+canonical = "паўночны"
+
+[[entry]]
+canonical = "paŭnochny"
+variants = ["paunochny"]

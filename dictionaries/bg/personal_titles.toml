@@ -1,0 +1,63 @@
+[meta]
+language = "bg"
+category = "personal_titles"
+sources = ["libpostal"]
+license = "MIT"
+upstream_commit = "25099c506612b34b23b1bfe286ca6321fcf06f35"
+upstream_files = ["resources/dictionaries/bg/personal_titles.txt"]
+
+[[entry]]
+canonical = "доктор"
+variants = ["д-р", "др"]
+
+[[entry]]
+canonical = "doktor"
+variants = ["d-r", "dr"]
+
+[[entry]]
+canonical = "доцент"
+variants = ["доц"]
+
+[[entry]]
+canonical = "dotsent"
+variants = ["dots"]
+
+[[entry]]
+canonical = "генерал"
+variants = ["ген"]
+
+[[entry]]
+canonical = "general"
+variants = ["gen"]
+
+[[entry]]
+canonical = "капитан"
+variants = ["кап"]
+
+[[entry]]
+canonical = "kapitan"
+variants = ["kap"]
+
+[[entry]]
+canonical = "митрополит"
+variants = ["мит"]
+
+[[entry]]
+canonical = "mitropolit"
+variants = ["mit"]
+
+[[entry]]
+canonical = "професор"
+variants = ["проф"]
+
+[[entry]]
+canonical = "profesor"
+variants = ["prof"]
+
+[[entry]]
+canonical = "свети"
+variants = ["св"]
+
+[[entry]]
+canonical = "sveti"
+variants = ["sv"]

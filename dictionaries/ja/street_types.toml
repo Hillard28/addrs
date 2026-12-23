@@ -1,0 +1,223 @@
+[meta]
+language = "ja"
+category = "street_types"
+sources = ["libpostal"]
+license = "MIT"
+upstream_commit = "25099c506612b34b23b1bfe286ca6321fcf06f35"
+upstream_files = ["resources/dictionaries/ja/street_types.txt"]
+
+[[entry]]
+canonical = "バイパス道路"
+
+[[entry]]
+canonical = "baipasu dōro"
+variants = ["baipasu doro", "baipasudōro", "baipasudoro"]
+
+[[entry]]
+canonical = "バイパス"
+
+[[entry]]
+canonical = "baipasu"
+
+[[entry]]
+canonical = "ブールバール"
+
+[[entry]]
+canonical = "būrubāru"
+variants = ["burubaru"]
+
+[[entry]]
+canonical = "道路"
+
+[[entry]]
+canonical = "dōro"
+variants = ["doro"]
+
+[[entry]]
+canonical = "街路"
+
+[[entry]]
+canonical = "gairo"
+
+[[entry]]
+canonical = "ハイ・ストリート"
+
+[[entry]]
+canonical = "hai·sutorīto"
+variants = [
+  "hai sutorīto",
+  "haisutorīto",
+  "hai·sutorito",
+  "hai sutorito",
+  "haisutorito",
+]
+
+[[entry]]
+canonical = "自動車道"
+
+[[entry]]
+canonical = "jidōshadō"
+variants = ["jidoshado"]
+
+[[entry]]
+canonical = "街道"
+
+[[entry]]
+canonical = "kaidō"
+variants = ["kaido"]
+
+[[entry]]
+canonical = "環状道路"
+
+[[entry]]
+canonical = "kanjō dōro"
+variants = ["kanjo doro", "kanjōdōro"]
+
+[[entry]]
+canonical = "経路"
+
+[[entry]]
+canonical = "keiro"
+
+[[entry]]
+canonical = "公道"
+
+[[entry]]
+canonical = "kōdō"
+variants = ["kodo"]
+
+[[entry]]
+canonical = "公園道路"
+
+[[entry]]
+canonical = "kōen dōro"
+variants = ["koen doro", "kōendōro", "koendoro"]
+
+[[entry]]
+canonical = "国道"
+
+[[entry]]
+canonical = "kokudō"
+variants = ["kokudo"]
+
+[[entry]]
+canonical = "高速道路"
+
+[[entry]]
+canonical = "kōzokudōro"
+variants = [
+  "kozokudoro",
+  "kozoku doro",
+  "kōzoku dōro",
+  "kosukudoro",
+  "kosoku doro",
+]
+
+[[entry]]
+canonical = "クルドサック"
+
+[[entry]]
+canonical = "kurudosakku"
+
+[[entry]]
+canonical = "道"
+
+[[entry]]
+canonical = "michi"
+
+[[entry]]
+canonical = "表通り"
+
+[[entry]]
+canonical = "omotedōri"
+variants = ["omotedori"]
+
+[[entry]]
+canonical = "大通り"
+
+[[entry]]
+canonical = "ōdōri"
+variants = ["odori"]
+
+[[entry]]
+canonical = "メーンストリート"
+
+[[entry]]
+canonical = "mēnsutorīto"
+variants = ["mensutorito"]
+
+[[entry]]
+canonical = "メロディーロード"
+
+[[entry]]
+canonical = "merodīrōdo"
+variants = ["merodirodo"]
+
+[[entry]]
+canonical = "路地"
+
+[[entry]]
+canonical = "roji"
+
+[[entry]]
+canonical = "ローマ街道"
+
+[[entry]]
+canonical = "rōma kaidō"
+variants = ["roma kaido", "rōmakaidō", "romakaido"]
+
+[[entry]]
+canonical = "私道"
+
+[[entry]]
+canonical = "shidō"
+variants = ["shido"]
+
+[[entry]]
+canonical = "州間高速道路"
+
+[[entry]]
+canonical = "shūkankōsokudōro"
+variants = ["shukankosokudoro"]
+
+[[entry]]
+canonical = "ストリート"
+
+[[entry]]
+canonical = "sutorīto"
+variants = ["sutorito"]
+
+[[entry]]
+canonical = "通り"
+
+[[entry]]
+canonical = "tōri"
+variants = ["tori"]
+
+[[entry]]
+canonical = "通り道"
+
+[[entry]]
+canonical = "tōrimichi"
+variants = ["torimichi"]
+
+[[entry]]
+canonical = "都市高速道路"
+
+[[entry]]
+canonical = "toshi kōzokudōro"
+variants = ["toshi kozokudoro", "toshikōzokudōro", "toshikozokudoro"]
+
+[[entry]]
+canonical = "通路"
+
+[[entry]]
+canonical = "tsūro"
+variants = ["tsuro"]
+
+[[entry]]
+canonical = "有料道路"
+
+[[entry]]
+canonical = "yūryō dōro"
+variants = ["yuryo doro", "yūryōdōro", "yuryodoro"]

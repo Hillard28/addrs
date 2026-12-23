@@ -1,0 +1,122 @@
+[meta]
+language = "be"
+category = "street_types"
+sources = ["libpostal"]
+license = "MIT"
+upstream_commit = "25099c506612b34b23b1bfe286ca6321fcf06f35"
+upstream_files = [
+  "resources/dictionaries/be/street_types.txt",
+  "resources/dictionaries/be/ambiguous_expansions.txt",
+]
+
+[[entry]]
+canonical = "алея"
+variants = ["ал"]
+
+[[entry]]
+canonical = "alieja"
+variants = ["al"]
+
+[[entry]]
+canonical = "бульвар"
+variants = ["бульв", "бул"]
+
+[[entry]]
+canonical = "bulvar"
+variants = ["bul", "bulv"]
+
+[[entry]]
+canonical = "дарога"
+variants = ["дар"]
+
+[[entry]]
+canonical = "daroha"
+variants = ["dar"]
+
+[[entry]]
+canonical = "кальцавая"
+
+[[entry]]
+canonical = "kaĺcavaja"
+variants = ["kalcavaja"]
+
+[[entry]]
+canonical = "лінія"
+variants = ["лін"]
+
+[[entry]]
+canonical = "linija"
+variants = ["lin"]
+
+[[entry]]
+canonical = "набярэжная"
+variants = ["наб"]
+
+[[entry]]
+canonical = "nabiarežnaja"
+variants = ["nab"]
+
+[[entry]]
+canonical = "плошча"
+variants = ["пл"]
+
+[[entry]]
+canonical = "plošča"
+variants = ["plosca", "pl"]
+
+[[entry]]
+canonical = "праезд"
+variants = ["пр"]
+
+[[entry]]
+canonical = "prajezd"
+variants = ["pr"]
+
+[[entry]]
+canonical = "праспект"
+variants = ["прасп"]
+
+[[entry]]
+canonical = "praspiekt"
+variants = ["prasp"]
+
+[[entry]]
+canonical = "шаша"
+variants = ["ш"]
+also_literal = ["ш"]
+
+[[entry]]
+canonical = "šaša"
+variants = ["sasa", "s"]
+also_literal = ["s"]
+
+[[entry]]
+canonical = "шашэйная"
+
+[[entry]]
+canonical = "šašejnaja"
+variants = ["sasejnaja"]
+
+[[entry]]
+canonical = "тупік"
+variants = ["туп"]
+
+[[entry]]
+canonical = "tupik"
+variants = ["tup"]
+
+[[entry]]
+canonical = "вуліца"
+variants = ["вул"]
+
+[[entry]]
+canonical = "vulica"
+variants = ["vul"]
+
+[[entry]]
+canonical = "завулак"
+variants = ["зав"]
+
+[[entry]]
+canonical = "zavulak"
+variants = ["zav"]

@@ -1,0 +1,80 @@
+[meta]
+language = "fr"
+category = "toponyms"
+sources = ["libpostal"]
+license = "MIT"
+upstream_commit = "25099c506612b34b23b1bfe286ca6321fcf06f35"
+upstream_files = [
+  "resources/dictionaries/fr/toponyms.txt",
+  "resources/dictionaries/fr/ambiguous_expansions.txt",
+]
+
+[[entry]]
+canonical = "alberta"
+variants = ["ab"]
+also_literal = ["ab"]
+
+[[entry]]
+canonical = "colombie-britannique"
+variants = ["bc", "colombie britannique"]
+also_literal = ["bc"]
+
+[[entry]]
+canonical = "manitoba"
+variants = ["mb"]
+also_literal = ["mb"]
+
+[[entry]]
+canonical = "nouveau-brunswick"
+variants = ["nb", "nouveau brunswick"]
+also_literal = ["nb"]
+
+[[entry]]
+canonical = "terre-neuve-et-labrador"
+variants = ["nl", "terre neuve et labrador"]
+also_literal = ["nl"]
+
+[[entry]]
+canonical = "nouvelle-écosse"
+variants = ["ns", "nouvelle écosse", "nouvelle-ecosse", "nouvelle ecosse"]
+also_literal = ["ns"]
+
+[[entry]]
+canonical = "territoires du nord-ouest"
+variants = ["nt", "territoires du nord ouest"]
+also_literal = ["nt"]
+
+[[entry]]
+canonical = "nunavut"
+variants = ["nu"]
+also_literal = ["nu"]
+
+[[entry]]
+canonical = "ontario"
+variants = ["on", "ont"]
+also_literal = ["on"]
+
+[[entry]]
+canonical = "île-du-prince-édouard"
+variants = [
+  "îpé",
+  "î p é",
+  "île du prince édouard",
+  "ile-du-prince-edouard",
+  "ile du prince edouard",
+]
+
+[[entry]]
+canonical = "québec"
+variants = ["qc", "quebec"]
+also_literal = ["qc"]
+
+[[entry]]
+canonical = "saskatchewan"
+variants = ["sk"]
+also_literal = ["sk"]
+
+[[entry]]
+canonical = "yukon"
+variants = ["yt"]
+also_literal = ["yt"]

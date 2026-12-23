@@ -1,0 +1,24 @@
+[meta]
+language = "pt"
+category = "postcodes"
+sources = ["libpostal"]
+license = "MIT"
+upstream_commit = "25099c506612b34b23b1bfe286ca6321fcf06f35"
+upstream_files = ["resources/dictionaries/pt/postcodes.txt"]
+
+[[entry]]
+canonical = "código de endereçamento postal"
+variants = [
+  "cep",
+  "cep :",
+  "c.e.p",
+  "c e p",
+  "c de e p",
+  "c de ep",
+  "codigo de enderecamento postal",
+]
+
+[[entry]]
+canonical = "código postal"
+variants = ["cp", "c.p", "c p", "codigo postal"]
+ambiguous_with = [{ category = "post_office", canonical = "caixa postal" }]

@@ -1,0 +1,23 @@
+[meta]
+language = "sv"
+category = "unit_directions"
+sources = ["libpostal"]
+license = "MIT"
+upstream_commit = "25099c506612b34b23b1bfe286ca6321fcf06f35"
+upstream_files = ["resources/dictionaries/sv/unit_directions.txt"]
+
+[[entry]]
+canonical = "höger"
+variants = ["hoger"]
+
+[[entry]]
+canonical = "vänster"
+variants = ["vanster"]
+
+[[entry]]
+canonical = "till höger"
+variants = ["till hoger", "t.h", "th"]
+
+[[entry]]
+canonical = "till vänster"
+variants = ["till vanster", "t.v", "tv"]

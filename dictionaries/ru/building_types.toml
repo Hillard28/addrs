@@ -1,0 +1,22 @@
+[meta]
+language = "ru"
+category = "building_types"
+sources = ["libpostal"]
+license = "MIT"
+upstream_commit = "25099c506612b34b23b1bfe286ca6321fcf06f35"
+upstream_files = [
+  "resources/dictionaries/ru/building_types.txt",
+  "resources/dictionaries/ru/ambiguous_expansions.txt",
+]
+
+[[entry]]
+canonical = "корпус"
+variants = ["к"]
+also_literal = ["к"]
+ambiguous_with = [{ category = "unit_types_numbered", canonical = "кабинет" }]
+
+[[entry]]
+canonical = "korpus"
+variants = ["k"]
+also_literal = ["k"]
+ambiguous_with = [{ category = "unit_types_numbered", canonical = "kabinet" }]

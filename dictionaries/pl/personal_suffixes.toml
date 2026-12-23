@@ -1,0 +1,19 @@
+[meta]
+language = "pl"
+category = "personal_suffixes"
+sources = ["libpostal"]
+license = "MIT"
+upstream_commit = "25099c506612b34b23b1bfe286ca6321fcf06f35"
+upstream_files = ["resources/dictionaries/pl/personal_suffixes.txt"]
+
+[[entry]]
+canonical = "młodszy"
+variants = ["mł"]
+
+[[entry]]
+canonical = "starszy"
+variants = ["st"]
+ambiguous_with = [
+  { category = "place_names", canonical = "stacja" },
+  { category = "synonyms", canonical = "stary" },
+]

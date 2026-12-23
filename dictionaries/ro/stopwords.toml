@@ -1,0 +1,23 @@
+[meta]
+language = "ro"
+category = "stopwords"
+sources = ["libpostal"]
+license = "MIT"
+upstream_commit = "25099c506612b34b23b1bfe286ca6321fcf06f35"
+upstream_files = [
+  "resources/dictionaries/ro/stopwords.txt",
+  "resources/dictionaries/ro/ambiguous_expansions.txt",
+]
+
+[[entry]]
+canonical = "și"
+variants = ["si", "&"]
+also_literal = ["&"]
+ambiguous_with = [{ category = "cross_streets", canonical = "&" }]
+
+[[entry]]
+canonical = "cel"
+
+[[entry]]
+canonical = "intre"
+ambiguous_with = [{ category = "cross_streets", canonical = "între" }]

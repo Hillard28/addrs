@@ -1,0 +1,43 @@
+[meta]
+language = "et"
+category = "directionals"
+sources = ["libpostal"]
+license = "MIT"
+upstream_commit = "25099c506612b34b23b1bfe286ca6321fcf06f35"
+upstream_files = [
+  "resources/dictionaries/et/directionals.txt",
+  "resources/dictionaries/et/ambiguous_expansions.txt",
+]
+
+[[entry]]
+canonical = "edelasse"
+
+[[entry]]
+canonical = "ida"
+
+[[entry]]
+canonical = "kagu"
+
+[[entry]]
+canonical = "kirde"
+
+[[entry]]
+canonical = "lääs"
+variants = ["laas"]
+
+[[entry]]
+canonical = "loe"
+
+[[entry]]
+canonical = "lõuna"
+variants = ["louna", "l"]
+also_literal = ["l"]
+
+[[entry]]
+canonical = "põhi"
+variants = ["pohi", "p"]
+also_literal = ["p"]
+
+[[entry]]
+canonical = "põhja"
+variants = ["pohja"]

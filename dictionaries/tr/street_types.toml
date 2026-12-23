@@ -1,0 +1,49 @@
+[meta]
+language = "tr"
+category = "street_types"
+sources = ["libpostal"]
+license = "MIT"
+upstream_commit = "25099c506612b34b23b1bfe286ca6321fcf06f35"
+upstream_files = ["resources/dictionaries/tr/street_types.txt"]
+
+[[entry]]
+canonical = "bulvar"
+
+[[entry]]
+canonical = "bulvarı"
+variants = ["bulvari", "bl", "blv"]
+
+[[entry]]
+canonical = "cadde"
+variants = ["cd", "cad"]
+ambiguous_with = [{ category = "street_types", canonical = "caddesi" }]
+
+[[entry]]
+canonical = "caddesi"
+variants = ["cd", "cad"]
+ambiguous_with = [{ category = "street_types", canonical = "cadde" }]
+
+[[entry]]
+canonical = "çevre yolu"
+variants = ["çevreyolu", "cevre yolu", "cevreyolu"]
+
+[[entry]]
+canonical = "köprüsü"
+variants = ["koprusu"]
+
+[[entry]]
+canonical = "otoyolu"
+
+[[entry]]
+canonical = "sokak"
+variants = ["sk", "sok"]
+ambiguous_with = [{ category = "street_types", canonical = "sokağı" }]
+
+[[entry]]
+canonical = "sokağı"
+variants = ["sokagi", "sk", "sok"]
+ambiguous_with = [{ category = "street_types", canonical = "sokak" }]
+
+[[entry]]
+canonical = "yolu"
+variants = ["yol"]

@@ -1,0 +1,32 @@
+[meta]
+language = "ro"
+category = "cross_streets"
+sources = ["libpostal"]
+license = "MIT"
+upstream_commit = "25099c506612b34b23b1bfe286ca6321fcf06f35"
+upstream_files = [
+  "resources/dictionaries/ro/cross_streets.txt",
+  "resources/dictionaries/ro/ambiguous_expansions.txt",
+]
+
+[[entry]]
+canonical = "&"
+also_literal = ["&"]
+ambiguous_with = [{ category = "stopwords", canonical = "și" }]
+
+[[entry]]
+canonical = "colț"
+variants = ["colt", "colț cu", "colt cu"]
+
+[[entry]]
+canonical = "între"
+variants = ["intre"]
+ambiguous_with = [{ category = "stopwords", canonical = "intre" }]
+
+[[entry]]
+canonical = "la colțul de pe"
+variants = ["la coltul de pe"]
+
+[[entry]]
+canonical = "și"
+variants = ["si"]

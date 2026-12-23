@@ -1,0 +1,20 @@
+[meta]
+language = "de"
+category = "unit_directions"
+sources = ["libpostal"]
+license = "MIT"
+upstream_commit = "25099c506612b34b23b1bfe286ca6321fcf06f35"
+upstream_files = [
+  "resources/dictionaries/de/unit_directions.txt",
+  "resources/dictionaries/de/ambiguous_expansions.txt",
+]
+
+[[entry]]
+canonical = "links"
+variants = ["l"]
+also_literal = ["l"]
+
+[[entry]]
+canonical = "rechts"
+variants = ["r"]
+also_literal = ["r"]

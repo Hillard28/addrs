@@ -1,0 +1,141 @@
+[meta]
+language = "br"
+category = "street_types"
+sources = ["libpostal"]
+license = "MIT"
+upstream_commit = "25099c506612b34b23b1bfe286ca6321fcf06f35"
+upstream_files = ["resources/dictionaries/br/street_types.txt"]
+
+[[entry]]
+canonical = "alez"
+
+[[entry]]
+canonical = "alezioù"
+variants = ["aleziou"]
+
+[[entry]]
+canonical = "bali"
+
+[[entry]]
+canonical = "banell"
+
+[[entry]]
+canonical = "boulouard"
+
+[[entry]]
+canonical = "etrezek"
+
+[[entry]]
+canonical = "gardenn"
+
+[[entry]]
+canonical = "gourhent"
+
+[[entry]]
+canonical = "gwaremm"
+
+[[entry]]
+canonical = "gwenodenn"
+
+[[entry]]
+canonical = "gwenojenn"
+
+[[entry]]
+canonical = "gwenod"
+
+[[entry]]
+canonical = "hent"
+
+[[entry]]
+canonical = "hent-bras"
+variants = ["hent bras", "hentbras"]
+
+[[entry]]
+canonical = "hent-dall"
+variants = ["hent dall", "hentdall"]
+
+[[entry]]
+canonical = "hent-don"
+variants = ["hent don", "hentdon"]
+
+[[entry]]
+canonical = "hent moned"
+
+[[entry]]
+canonical = "hentoù"
+variants = ["hentou"]
+
+[[entry]]
+canonical = "hent-tro"
+variants = ["hent tro", "henttro"]
+
+[[entry]]
+canonical = "impase"
+
+[[entry]]
+canonical = "kae"
+
+[[entry]]
+canonical = "kêr"
+variants = ["ker"]
+
+[[entry]]
+canonical = "kêrig"
+variants = ["kerig"]
+
+[[entry]]
+canonical = "kloz"
+
+[[entry]]
+canonical = "kroas-hent"
+variants = ["kroas hent", "kroashent"]
+
+[[entry]]
+canonical = "kroasnent-tro"
+variants = ["kroasnent tro", "kroasnenttro"]
+
+[[entry]]
+canonical = "kroashent-tro"
+variants = ["kroashent tro", "kroashenttro"]
+
+[[entry]]
+canonical = "kroazhent-tro"
+variants = ["kroazhent tro", "kroazhenttro"]
+
+[[entry]]
+canonical = "lodennaoueg"
+
+[[entry]]
+canonical = "mailh"
+
+[[entry]]
+canonical = "plasenn"
+
+[[entry]]
+canonical = "pont"
+
+[[entry]]
+canonical = "reper"
+
+[[entry]]
+canonical = "ru"
+
+[[entry]]
+canonical = "ruioù"
+variants = ["ruiou"]
+
+[[entry]]
+canonical = "skwar"
+
+[[entry]]
+canonical = "strad"
+
+[[entry]]
+canonical = "straed"
+
+[[entry]]
+canonical = "streat"
+
+[[entry]]
+canonical = "straedoù"
+variants = ["straedou"]

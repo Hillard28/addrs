@@ -1,0 +1,287 @@
+[meta]
+language = "en"
+category = "company_types"
+sources = ["libpostal"]
+license = "MIT"
+upstream_commit = "25099c506612b34b23b1bfe286ca6321fcf06f35"
+upstream_files = [
+  "resources/dictionaries/en/company_types.txt",
+  "resources/dictionaries/en/ambiguous_expansions.txt",
+]
+
+[[entry]]
+canonical = "associates"
+variants = ["assoc"]
+ambiguous_with = [{ category = "company_types", canonical = "association" }]
+
+[[entry]]
+canonical = "association"
+variants = ["assoc"]
+ambiguous_with = [{ category = "company_types", canonical = "associates" }]
+
+[[entry]]
+canonical = "bank"
+
+[[entry]]
+canonical = "b corporation"
+variants = ["b corp", "bcorp"]
+
+[[entry]]
+canonical = "charitable incorporated organization"
+variants = ["cio", "c i o"]
+
+[[entry]]
+canonical = "chartered"
+
+[[entry]]
+canonical = "close corporation"
+variants = ["cc"]
+
+[[entry]]
+canonical = "company"
+variants = ["co"]
+also_literal = ["co"]
+ambiguous_with = [
+  { category = "synonyms", canonical = "county" },
+  { category = "toponyms", canonical = "colorado" },
+]
+
+[[entry]]
+canonical = "and company"
+variants = ["& company", "and co", "& co"]
+
+[[entry]]
+canonical = "community interest company"
+variants = ["cic", "c i c"]
+
+[[entry]]
+canonical = "cooperative"
+variants = ["coop", "co op"]
+also_literal = ["coop"]
+
+[[entry]]
+canonical = "corporation"
+variants = ["corp"]
+
+[[entry]]
+canonical = "doing business as"
+variants = ["d / b / a", "dba", "d b a"]
+
+[[entry]]
+canonical = "economic development corporation"
+variants = ["edc", "e d c"]
+
+[[entry]]
+canonical = "enterprise"
+variants = ["ent"]
+ambiguous_with = [
+  { category = "entrances", canonical = "entrance" },
+  { category = "street_names", canonical = "entrance" },
+  { category = "street_types", canonical = "entrance" },
+]
+
+[[entry]]
+canonical = "european economic interest grouping"
+variants = ["eeig", "e e i g"]
+
+[[entry]]
+canonical = "exempted limited partnership"
+variants = ["elp", "e l p"]
+
+[[entry]]
+canonical = "federal credit union"
+
+[[entry]]
+canonical = "federal savings bank"
+
+[[entry]]
+canonical = "football club"
+variants = ["fc", "f c"]
+
+[[entry]]
+canonical = "foundation"
+
+[[entry]]
+canonical = "fund"
+
+[[entry]]
+canonical = "general patnership"
+variants = ["gp", "g p"]
+ambiguous_with = [
+  { category = "street_names", canonical = "gap" },
+  { category = "street_types", canonical = "gap" },
+]
+
+[[entry]]
+canonical = "hindu undivided family"
+variants = ["huf", "h u f"]
+
+[[entry]]
+canonical = "incorporated"
+variants = ["inc"]
+
+[[entry]]
+canonical = "international business company"
+variants = ["ibc", "i b c"]
+
+[[entry]]
+canonical = "intermediary"
+variants = ["nt", "n t"]
+also_literal = ["nt"]
+ambiguous_with = [
+  { category = "toponyms", canonical = "new territories" },
+  { category = "toponyms", canonical = "northern territory" },
+  { category = "toponyms", canonical = "northwest territories" },
+]
+
+[[entry]]
+canonical = "investment company with variable capital"
+variants = ["icvc", "i c v c"]
+
+[[entry]]
+canonical = "joint venture"
+
+[[entry]]
+canonical = "limited"
+variants = ["ltd"]
+
+[[entry]]
+canonical = "limited by guarantee"
+variants = ["ltd gte", "ltd / gte"]
+
+[[entry]]
+canonical = "limited company"
+variants = ["lc", "l c", "ltd co"]
+
+[[entry]]
+canonical = "limited duration company"
+variants = ["ldc", "l d c"]
+
+[[entry]]
+canonical = "limited liability company"
+variants = ["llc", "l l c", "ltd liability company", "ltd liability co"]
+
+[[entry]]
+canonical = "limited liability limited partnership"
+variants = ["lllp", "l l l p"]
+
+[[entry]]
+canonical = "limited liability partnership"
+variants = ["llp", "l l p"]
+
+[[entry]]
+canonical = "limited partnership"
+variants = ["lp", "l p"]
+ambiguous_with = [
+  { category = "street_names", canonical = "loop" },
+  { category = "street_types", canonical = "loop" },
+]
+
+[[entry]]
+canonical = "look through company"
+variants = ["look through co", "lookthrough company", "lookthrough co", "ltc"]
+
+[[entry]]
+canonical = "national association"
+variants = ["na", "n a", "nat assoc", "natl assoc"]
+ambiguous_with = [{ category = "nulls", canonical = "not applicable" }]
+
+[[entry]]
+canonical = "national trust and savings association"
+variants = [
+  "national trust & savings association",
+  "nt & sa",
+  "nt and sa",
+  "nt sa",
+  "ntsa",
+]
+
+[[entry]]
+canonical = "no liability"
+variants = ["nl", "n l"]
+also_literal = ["nl"]
+ambiguous_with = [{ category = "toponyms", canonical = "newfoundland" }]
+
+[[entry]]
+canonical = "nonprofit"
+variants = ["non profit"]
+
+[[entry]]
+canonical = "open ended investment company"
+variants = ["oeic", "o e i c"]
+
+[[entry]]
+canonical = "private limited company"
+variants = ["pvt ltd"]
+
+[[entry]]
+canonical = "professional limited liability company"
+variants = ["pllc", "p l l c"]
+
+[[entry]]
+canonical = "professional service corporation"
+variants = ["psc", "p s c"]
+
+[[entry]]
+canonical = "proprietary"
+variants = ["pty"]
+
+[[entry]]
+canonical = "proprietary limited"
+variants = ["pty ltd"]
+
+[[entry]]
+canonical = "public limited company"
+variants = ["plc", "p l c", "pc ltd", "prc", "pr c"]
+ambiguous_with = [{ category = "street_types", canonical = "place" }]
+
+[[entry]]
+canonical = "public sector unit"
+variants = ["psu", "p s u", "public sector enterprise", "pse", "p s e"]
+
+[[entry]]
+canonical = "s corporation"
+variants = ["s corp", "scorp"]
+
+[[entry]]
+canonical = "sole proprietorship"
+variants = ["sp", "s p"]
+
+[[entry]]
+canonical = "european cooperative society"
+variants = ["societa cooperativa europaea", "sce"]
+
+[[entry]]
+canonical = "european company"
+variants = ["societa europaea", "se", "s e"]
+also_literal = ["se"]
+ambiguous_with = [
+  { category = "directionals", canonical = "southeast" },
+  { category = "unit_types_numbered", canonical = "suite" },
+]
+
+[[entry]]
+canonical = "european private company"
+variants = ["societa privata europaea", "spe", "s p e"]
+
+[[entry]]
+canonical = "single member company"
+variants = ["sme pvt", "sme ltd"]
+
+[[entry]]
+canonical = "society"
+variants = ["soc"]
+
+[[entry]]
+canonical = "trust"
+
+[[entry]]
+canonical = "undertakings for collective onvestment in transferable securities"
+variants = ["ucits", "u c i t s"]
+
+[[entry]]
+canonical = "unlimited"
+variants = ["ultd", "unltd"]
+
+[[entry]]
+canonical = "union"

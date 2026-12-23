@@ -1,0 +1,30 @@
+[meta]
+language = "sv"
+category = "cross_streets"
+sources = ["libpostal"]
+license = "MIT"
+upstream_commit = "25099c506612b34b23b1bfe286ca6321fcf06f35"
+upstream_files = [
+  "resources/dictionaries/sv/cross_streets.txt",
+  "resources/dictionaries/sv/ambiguous_expansions.txt",
+]
+
+[[entry]]
+canonical = "&"
+also_literal = ["&"]
+ambiguous_with = [{ category = "stopwords", canonical = "och" }]
+
+[[entry]]
+canonical = "hörnet av"
+variants = ["hornet av"]
+
+[[entry]]
+canonical = "i hörnet av"
+variants = ["i hornet av"]
+
+[[entry]]
+canonical = "mellan"
+variants = ["mell"]
+
+[[entry]]
+canonical = "och"

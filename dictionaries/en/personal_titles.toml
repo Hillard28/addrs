@@ -1,0 +1,417 @@
+[meta]
+language = "en"
+category = "personal_titles"
+sources = ["libpostal"]
+license = "MIT"
+upstream_commit = "25099c506612b34b23b1bfe286ca6321fcf06f35"
+upstream_files = [
+  "resources/dictionaries/en/personal_titles.txt",
+  "resources/dictionaries/en/ambiguous_expansions.txt",
+]
+
+[[entry]]
+canonical = "ambassador"
+
+[[entry]]
+canonical = "arch bishop"
+variants = ["archbishop"]
+
+[[entry]]
+canonical = "bishop"
+
+[[entry]]
+canonical = "brigadier general"
+variants = ["brig gen"]
+
+[[entry]]
+canonical = "cardinal"
+
+[[entry]]
+canonical = "colonel"
+variants = ["col"]
+also_literal = ["col"]
+
+[[entry]]
+canonical = "commander"
+variants = ["cmdr"]
+
+[[entry]]
+canonical = "congressman"
+variants = ["congress man"]
+
+[[entry]]
+canonical = "congresswoman"
+variants = ["congress woman"]
+
+[[entry]]
+canonical = "corporal"
+variants = ["cpl"]
+
+[[entry]]
+canonical = "captain"
+variants = ["capt", "cpt"]
+
+[[entry]]
+canonical = "chairman"
+variants = ["chair man"]
+
+[[entry]]
+canonical = "chairwoman"
+variants = ["chair woman"]
+
+[[entry]]
+canonical = "czar"
+variants = ["tsar"]
+
+[[entry]]
+canonical = "dame"
+
+[[entry]]
+canonical = "deputy prime minister"
+variants = ["deputy pm"]
+
+[[entry]]
+canonical = "district judge"
+
+[[entry]]
+canonical = "doctor"
+variants = ["dr", "doc"]
+also_literal = ["doc"]
+ambiguous_with = [
+  { category = "street_names", canonical = "drive" },
+  { category = "street_types", canonical = "drive" },
+]
+
+[[entry]]
+canonical = "doctors"
+variants = ["drs", "docs"]
+
+[[entry]]
+canonical = "duke"
+
+[[entry]]
+canonical = "dutchess"
+
+[[entry]]
+canonical = "emperor"
+
+[[entry]]
+canonical = "brother"
+variants = ["br"]
+ambiguous_with = [
+  { category = "street_names", canonical = "brace" },
+  { category = "street_names", canonical = "brae" },
+  { category = "street_names", canonical = "branch" },
+  { category = "street_names", canonical = "bridge" },
+  { category = "street_types", canonical = "brace" },
+  { category = "street_types", canonical = "brae" },
+  { category = "street_types", canonical = "branch" },
+  { category = "street_types", canonical = "bridge" },
+]
+
+[[entry]]
+canonical = "father"
+variants = ["fr"]
+ambiguous_with = [
+  { category = "street_names", canonical = "frontage" },
+  { category = "street_types", canonical = "frontage" },
+]
+
+[[entry]]
+canonical = "sister"
+variants = ["sr"]
+ambiguous_with = [
+  { category = "personal_suffixes", canonical = "senior" },
+  { category = "street_types", canonical = "state road" },
+  { category = "street_types", canonical = "state route" },
+]
+
+[[entry]]
+canonical = "his royal highness"
+variants = ["hrh", "h r h"]
+ambiguous_with = [
+  { category = "personal_titles", canonical = "her royal highness" },
+]
+
+[[entry]]
+canonical = "her royal highness"
+variants = ["hrh", "h r h"]
+ambiguous_with = [
+  { category = "personal_titles", canonical = "his royal highness" },
+]
+
+[[entry]]
+canonical = "general"
+variants = ["gen"]
+also_literal = ["gen"]
+
+[[entry]]
+canonical = "his honor"
+variants = ["his honour"]
+
+[[entry]]
+canonical = "her honor"
+variants = ["her honour"]
+
+[[entry]]
+canonical = "honorable"
+variants = ["honourable", "hon"]
+also_literal = ["hon"]
+
+[[entry]]
+canonical = "judge"
+
+[[entry]]
+canonical = "lady"
+
+[[entry]]
+canonical = "lieutenant"
+variants = ["lieut", "lgt", "lt"]
+ambiguous_with = [
+  { category = "street_names", canonical = "light" },
+  { category = "street_names", canonical = "little" },
+  { category = "street_names", canonical = "lot" },
+  { category = "street_types", canonical = "light" },
+  { category = "street_types", canonical = "little" },
+  { category = "street_types", canonical = "lot" },
+]
+
+[[entry]]
+canonical = "lieutenant governor"
+variants = [
+  "lieut governor",
+  "lgt governor",
+  "lieut gov",
+  "lgt gov",
+  "lt governor",
+  "lt gov",
+]
+
+[[entry]]
+canonical = "lieutenant colonel"
+variants = [
+  "lieut colonel",
+  "lgt colonel",
+  "lieut col",
+  "lgt col",
+  "lt colonel",
+  "lt col",
+]
+
+[[entry]]
+canonical = "lieutenant commander"
+variants = [
+  "lieut commander",
+  "lgt commander",
+  "lieut cmdr",
+  "lgt cmdr",
+  "lt commander",
+  "lt cmdr",
+]
+
+[[entry]]
+canonical = "lieutenant general"
+variants = [
+  "lieut general",
+  "lgt general",
+  "lieut gen",
+  "lgt gen",
+  "lt general",
+  "lt gen",
+]
+
+[[entry]]
+canonical = "lord"
+
+[[entry]]
+canonical = "king"
+variants = ["kg"]
+
+[[entry]]
+canonical = "madame"
+
+[[entry]]
+canonical = "madames"
+
+[[entry]]
+canonical = "major"
+variants = ["maj"]
+
+[[entry]]
+canonical = "major general"
+variants = ["maj gen", "maj general", "major gen"]
+
+[[entry]]
+canonical = "messrs"
+
+[[entry]]
+canonical = "mp"
+variants = ["member of parliament"]
+
+[[entry]]
+canonical = "mps"
+variants = ["members of parliament"]
+
+[[entry]]
+canonical = "mr"
+variants = ["mister"]
+also_literal = ["mr"]
+ambiguous_with = [
+  { category = "street_names", canonical = "meander" },
+  { category = "street_types", canonical = "meander" },
+]
+
+[[entry]]
+canonical = "mrs"
+variants = ["misses"]
+
+[[entry]]
+canonical = "ms"
+variants = ["miss"]
+also_literal = ["ms", "miss"]
+ambiguous_with = [
+  { category = "academic_degrees", canonical = "master of science" },
+  { category = "place_names", canonical = "middle school" },
+  { category = "post_office", canonical = "mailservice" },
+  { category = "toponyms", canonical = "mississippi" },
+]
+
+[[entry]]
+canonical = "officer"
+variants = ["ofcr"]
+
+[[entry]]
+canonical = "pope"
+
+[[entry]]
+canonical = "president"
+variants = ["pres"]
+
+[[entry]]
+canonical = "prime minister"
+variants = ["pm"]
+
+[[entry]]
+canonical = "prince"
+
+[[entry]]
+canonical = "princess"
+
+[[entry]]
+canonical = "private first class"
+variants = ["pfc", "p f c"]
+
+[[entry]]
+canonical = "professor"
+variants = ["prof"]
+
+[[entry]]
+canonical = "professors"
+variants = ["profs"]
+
+[[entry]]
+canonical = "queen"
+
+[[entry]]
+canonical = "reverend"
+variants = ["rev"]
+also_literal = ["rev"]
+
+[[entry]]
+canonical = "right honorable"
+variants = [
+  "right honourable",
+  "right hon",
+  "rt honorable",
+  "rt honourable",
+  "rt hon",
+  "rh",
+  "r h",
+  "r hon",
+  "right and honorable",
+  "right and honourable",
+]
+ambiguous_with = [{ category = "place_names", canonical = "retirement home" }]
+
+[[entry]]
+canonical = "saint"
+variants = ["st"]
+ambiguous_with = [{ category = "street_types", canonical = "street" }]
+
+[[entry]]
+canonical = "saints"
+variants = ["ss"]
+
+[[entry]]
+canonical = "sainte"
+variants = ["ste"]
+ambiguous_with = [{ category = "unit_types_numbered", canonical = "suite" }]
+
+[[entry]]
+canonical = "san"
+variants = ["s"]
+also_literal = ["s"]
+ambiguous_with = [{ category = "directionals", canonical = "south" }]
+
+[[entry]]
+canonical = "santa"
+variants = ["sta"]
+ambiguous_with = [{ category = "place_names", canonical = "station" }]
+
+[[entry]]
+canonical = "sargeant"
+variants = ["sgt"]
+
+[[entry]]
+canonical = "secretary"
+variants = ["sec"]
+also_literal = ["sec"]
+ambiguous_with = [
+  { category = "qualifiers", canonical = "section" },
+  { category = "unit_types_numbered", canonical = "section" },
+]
+
+[[entry]]
+canonical = "sir"
+
+[[entry]]
+canonical = "sirs"
+
+[[entry]]
+canonical = "representative"
+variants = ["rep"]
+also_literal = ["rep"]
+
+[[entry]]
+canonical = "representatives"
+variants = ["reps"]
+also_literal = ["reps"]
+
+[[entry]]
+canonical = "senator"
+variants = ["sen"]
+also_literal = ["sen"]
+
+[[entry]]
+canonical = "senators"
+variants = ["sens"]
+
+[[entry]]
+canonical = "vice chairman"
+variants = ["vice chair man"]
+
+[[entry]]
+canonical = "vice chairperson"
+variants = ["vice chair", "vice chair person"]
+
+[[entry]]
+canonical = "vice chairwoman"
+variants = ["vice chair woman"]
+
+[[entry]]
+canonical = "vice president"
+variants = ["vice pres"]
+
+[[entry]]
+canonical = "vice prime minister"
+variants = ["vice pm"]

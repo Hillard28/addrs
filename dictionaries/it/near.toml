@@ -1,0 +1,37 @@
+[meta]
+language = "it"
+category = "near"
+sources = ["libpostal"]
+license = "MIT"
+upstream_commit = "25099c506612b34b23b1bfe286ca6321fcf06f35"
+upstream_files = ["resources/dictionaries/it/near.txt"]
+
+[[entry]]
+canonical = "a"
+
+[[entry]]
+canonical = "ad"
+
+[[entry]]
+canonical = "in"
+
+[[entry]]
+canonical = "intorno a qui"
+
+[[entry]]
+canonical = "nelle vicinanze"
+
+[[entry]]
+canonical = "presso a"
+
+[[entry]]
+canonical = "qui vicino"
+
+[[entry]]
+canonical = "vicino"
+
+[[entry]]
+canonical = "vicino a"
+
+[[entry]]
+canonical = "vicino a me"

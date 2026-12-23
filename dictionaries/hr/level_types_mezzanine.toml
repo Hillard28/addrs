@@ -1,0 +1,10 @@
+[meta]
+language = "hr"
+category = "level_types_mezzanine"
+sources = ["libpostal"]
+license = "MIT"
+upstream_commit = "25099c506612b34b23b1bfe286ca6321fcf06f35"
+upstream_files = ["resources/dictionaries/hr/level_types_mezzanine.txt"]
+
+[[entry]]
+canonical = "polukat"

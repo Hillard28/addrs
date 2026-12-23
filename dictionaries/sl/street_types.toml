@@ -1,0 +1,25 @@
+[meta]
+language = "sl"
+category = "street_types"
+sources = ["libpostal"]
+license = "MIT"
+upstream_commit = "25099c506612b34b23b1bfe286ca6321fcf06f35"
+upstream_files = [
+  "resources/dictionaries/sl/street_types.txt",
+  "resources/dictionaries/sl/ambiguous_expansions.txt",
+]
+
+[[entry]]
+canonical = "cesta"
+variants = ["c"]
+also_literal = ["c"]
+
+[[entry]]
+canonical = "pot"
+
+[[entry]]
+canonical = "trg"
+
+[[entry]]
+canonical = "ulica"
+variants = ["ul"]

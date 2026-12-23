@@ -1,0 +1,18 @@
+[meta]
+language = "pt"
+category = "personal_suffixes"
+sources = ["libpostal"]
+license = "MIT"
+upstream_commit = "25099c506612b34b23b1bfe286ca6321fcf06f35"
+upstream_files = ["resources/dictionaries/pt/personal_suffixes.txt"]
+
+[[entry]]
+canonical = "filho"
+variants = ["f.o"]
+
+[[entry]]
+canonical = "júnior"
+variants = ["junior", "jr"]
+
+[[entry]]
+canonical = "neto"

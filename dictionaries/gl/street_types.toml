@@ -1,0 +1,104 @@
+[meta]
+language = "gl"
+category = "street_types"
+sources = ["libpostal"]
+license = "MIT"
+upstream_commit = "25099c506612b34b23b1bfe286ca6321fcf06f35"
+upstream_files = [
+  "resources/dictionaries/gl/street_types.txt",
+  "resources/dictionaries/gl/ambiguous_expansions.txt",
+]
+
+[[entry]]
+canonical = "autovía"
+variants = ["autovia"]
+
+[[entry]]
+canonical = "autopista"
+variants = ["auto", "autop"]
+
+[[entry]]
+canonical = "avenida"
+variants = ["av", "avd", "avda"]
+
+[[entry]]
+canonical = "alameda"
+
+[[entry]]
+canonical = "baixada"
+
+[[entry]]
+canonical = "camiño"
+variants = ["camino"]
+
+[[entry]]
+canonical = "costa"
+
+[[entry]]
+canonical = "encosta"
+
+[[entry]]
+canonical = "estrada"
+
+[[entry]]
+canonical = "glorieta"
+
+[[entry]]
+canonical = "paseo"
+
+[[entry]]
+canonical = "praza"
+variants = ["pr", "pza"]
+
+[[entry]]
+canonical = "praciña"
+variants = ["pracina"]
+
+[[entry]]
+canonical = "prazuela"
+variants = ["przla"]
+
+[[entry]]
+canonical = "rambla"
+variants = ["rbla"]
+
+[[entry]]
+canonical = "ronda"
+variants = ["rda"]
+
+[[entry]]
+canonical = "rotonda"
+variants = ["rtda"]
+
+[[entry]]
+canonical = "rúa"
+variants = ["rua", "r", "ru"]
+also_literal = ["r"]
+
+[[entry]]
+canonical = "rúas"
+variants = ["ruas", "rs"]
+
+[[entry]]
+canonical = "ruela"
+
+[[entry]]
+canonical = "sendeiro"
+
+[[entry]]
+canonical = "suba"
+
+[[entry]]
+canonical = "subida"
+variants = ["sbida"]
+
+[[entry]]
+canonical = "travesía"
+variants = ["travesia", "trav"]
+
+[[entry]]
+canonical = "vía"
+variants = ["via"]
+
+[[entry]]
+canonical = "viela"

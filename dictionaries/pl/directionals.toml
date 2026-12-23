@@ -1,0 +1,93 @@
+[meta]
+language = "pl"
+category = "directionals"
+sources = ["libpostal"]
+license = "MIT"
+upstream_commit = "25099c506612b34b23b1bfe286ca6321fcf06f35"
+upstream_files = [
+  "resources/dictionaries/pl/directionals.txt",
+  "resources/dictionaries/pl/ambiguous_expansions.txt",
+]
+
+[[entry]]
+canonical = "północ"
+variants = ["polnoc", "płn", "pln"]
+
+[[entry]]
+canonical = "północny wschód"
+variants = [
+  "polnocny wschod",
+  "pn.-wsch.",
+  "pn-wsch",
+  "pn wsch",
+  "płn.-wsch.",
+  "płn-wsch",
+  "płn wsch",
+  "pln.-wsch.",
+  "pln-wsch",
+  "pln wsch",
+]
+
+[[entry]]
+canonical = "północny zachód"
+variants = [
+  "polnocny zachod",
+  "pn.-zach.",
+  "pn-zach",
+  "pn zach",
+  "płn.-zach.",
+  "płn-zach",
+  "płn zach",
+  "pln.-zach.",
+  "pln-zach",
+  "pln zach",
+]
+
+[[entry]]
+canonical = "wschód"
+variants = ["wschod", "w", "wsch"]
+also_literal = ["w"]
+ambiguous_with = [
+  { category = "cross_streets", canonical = "w" },
+  { category = "near", canonical = "w" },
+  { category = "personal_titles", canonical = "wielebny" },
+  { category = "stopwords", canonical = "w" },
+]
+
+[[entry]]
+canonical = "południe"
+variants = ["poludnie", "pd", "płd", "pld"]
+
+[[entry]]
+canonical = "południowy wschód"
+variants = [
+  "poludniowy wschod",
+  "pd.-wsch.",
+  "pd-wsch",
+  "pd wsch",
+  "płd.-wsch.",
+  "płd-wsch",
+  "płd wsch",
+  "pld.-wsch.",
+  "pld-wsch",
+  "pld wsch",
+]
+
+[[entry]]
+canonical = "południowy zachód"
+variants = [
+  "poludniowy zachod",
+  "pd.-zach.",
+  "pd-zach",
+  "pd zach",
+  "płd.-zach.",
+  "płd-zach",
+  "płd zach",
+  "pld.-zach.",
+  "pld-zach",
+  "pld zach",
+]
+
+[[entry]]
+canonical = "zachód"
+variants = ["zachod", "z", "zach"]

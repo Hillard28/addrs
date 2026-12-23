@@ -1,0 +1,56 @@
+[meta]
+language = "sr"
+category = "street_types"
+sources = ["libpostal"]
+license = "MIT"
+upstream_commit = "25099c506612b34b23b1bfe286ca6321fcf06f35"
+upstream_files = ["resources/dictionaries/sr/street_types.txt"]
+
+[[entry]]
+canonical = "булевар"
+variants = ["бул"]
+
+[[entry]]
+canonical = "bulevar"
+variants = ["bul"]
+
+[[entry]]
+canonical = "bulevardi"
+
+[[entry]]
+canonical = "магистрала"
+
+[[entry]]
+canonical = "magistrala"
+
+[[entry]]
+canonical = "обилазница"
+
+[[entry]]
+canonical = "obilaznica"
+
+[[entry]]
+canonical = "прилаз"
+
+[[entry]]
+canonical = "prilaz"
+
+[[entry]]
+canonical = "пут"
+
+[[entry]]
+canonical = "put"
+
+[[entry]]
+canonical = "трг"
+
+[[entry]]
+canonical = "trg"
+
+[[entry]]
+canonical = "улица"
+variants = ["ул"]
+
+[[entry]]
+canonical = "ulica"
+variants = ["ul"]

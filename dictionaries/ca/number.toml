@@ -1,0 +1,16 @@
+[meta]
+language = "ca"
+category = "number"
+sources = ["libpostal"]
+license = "MIT"
+upstream_commit = "25099c506612b34b23b1bfe286ca6321fcf06f35"
+upstream_files = [
+  "resources/dictionaries/ca/number.txt",
+  "resources/dictionaries/ca/ambiguous_expansions.txt",
+]
+
+[[entry]]
+canonical = "número"
+variants = ["núm", "numero", "num", "n", "#"]
+also_literal = ["n"]
+ambiguous_with = [{ category = "directionals", canonical = "nord" }]

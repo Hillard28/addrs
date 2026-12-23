@@ -1,0 +1,139 @@
+[meta]
+language = "nl"
+category = "personal_titles"
+sources = ["libpostal"]
+license = "MIT"
+upstream_commit = "25099c506612b34b23b1bfe286ca6321fcf06f35"
+upstream_files = [
+  "resources/dictionaries/nl/personal_titles.txt",
+  "resources/dictionaries/nl/ambiguous_expansions.txt",
+]
+
+[[entry]]
+canonical = "baron"
+
+[[entry]]
+canonical = "broeder"
+variants = ["br"]
+
+[[entry]]
+canonical = "burgermeester"
+variants = ["burg", "bgm"]
+
+[[entry]]
+canonical = "commandant"
+variants = ["cmdt"]
+
+[[entry]]
+canonical = "dokter"
+variants = ["dr"]
+
+[[entry]]
+canonical = "dominee"
+variants = ["ds"]
+
+[[entry]]
+canonical = "gebroeders"
+variants = ["gebr"]
+
+[[entry]]
+canonical = "generaal"
+variants = ["gen"]
+
+[[entry]]
+canonical = "ingenieur"
+variants = ["ir"]
+
+[[entry]]
+canonical = "jonkheer"
+variants = ["jhr"]
+
+[[entry]]
+canonical = "kolonel"
+variants = ["kol"]
+
+[[entry]]
+canonical = "kardinaal"
+variants = ["kard"]
+
+[[entry]]
+canonical = "kort"
+variants = ["k"]
+also_literal = ["k"]
+
+[[entry]]
+canonical = "korte"
+variants = ["kte"]
+
+[[entry]]
+canonical = "koning"
+variants = ["kon"]
+ambiguous_with = [{ category = "personal_titles", canonical = "koningin" }]
+
+[[entry]]
+canonical = "koningin"
+variants = ["kon"]
+ambiguous_with = [{ category = "personal_titles", canonical = "koning" }]
+
+[[entry]]
+canonical = "luitenant"
+variants = ["luit"]
+
+[[entry]]
+canonical = "meester"
+variants = ["mr"]
+
+[[entry]]
+canonical = "mejuffrouw"
+variants = ["mej"]
+
+[[entry]]
+canonical = "mevrouw"
+variants = ["mevr"]
+
+[[entry]]
+canonical = "minister"
+variants = ["min"]
+
+[[entry]]
+canonical = "monseigneur"
+variants = ["mgr"]
+
+[[entry]]
+canonical = "onze lieve vrouwe"
+variants = ["onzelievevrouwe", "olv", "o l v"]
+
+[[entry]]
+canonical = "pastoor"
+variants = ["past"]
+
+[[entry]]
+canonical = "pater"
+
+[[entry]]
+canonical = "president"
+variants = ["pres"]
+
+[[entry]]
+canonical = "prins"
+variants = ["pr"]
+
+[[entry]]
+canonical = "prinses"
+variants = ["prs"]
+
+[[entry]]
+canonical = "professor"
+variants = ["prof"]
+
+[[entry]]
+canonical = "sint"
+variants = ["st"]
+
+[[entry]]
+canonical = "vrouwe"
+variants = ["vr"]
+
+[[entry]]
+canonical = "zuster"
+variants = ["zr"]

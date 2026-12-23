@@ -1,0 +1,19 @@
+[meta]
+language = "nl"
+category = "cross_streets"
+sources = ["libpostal"]
+license = "MIT"
+upstream_commit = "25099c506612b34b23b1bfe286ca6321fcf06f35"
+upstream_files = ["resources/dictionaries/nl/cross_streets.txt"]
+
+[[entry]]
+canonical = "en"
+
+[[entry]]
+canonical = "hoek van"
+
+[[entry]]
+canonical = "op de hoek van"
+
+[[entry]]
+canonical = "tussen"

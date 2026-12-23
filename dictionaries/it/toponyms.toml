@@ -1,0 +1,486 @@
+[meta]
+language = "it"
+category = "toponyms"
+sources = ["libpostal"]
+license = "MIT"
+upstream_commit = "25099c506612b34b23b1bfe286ca6321fcf06f35"
+upstream_files = ["resources/dictionaries/it/toponyms.txt"]
+
+[[entry]]
+canonical = "agrigento"
+variants = ["ag"]
+ambiguous_with = [{ category = "synonyms", canonical = "agosto" }]
+
+[[entry]]
+canonical = "alessandria"
+variants = ["al"]
+ambiguous_with = [{ category = "stopwords", canonical = "al" }]
+
+[[entry]]
+canonical = "ancona"
+variants = ["an"]
+
+[[entry]]
+canonical = "aosta"
+variants = ["ao"]
+
+[[entry]]
+canonical = "ascoli piceno"
+variants = ["ap"]
+
+[[entry]]
+canonical = "l'aquila"
+variants = ["aq"]
+
+[[entry]]
+canonical = "arezzo"
+variants = ["ar"]
+
+[[entry]]
+canonical = "asti"
+variants = ["at"]
+
+[[entry]]
+canonical = "avellino"
+variants = ["av"]
+
+[[entry]]
+canonical = "bari"
+variants = ["ba"]
+
+[[entry]]
+canonical = "bergamo"
+variants = ["bg"]
+
+[[entry]]
+canonical = "biella"
+variants = ["bi"]
+
+[[entry]]
+canonical = "belluno"
+variants = ["bl"]
+
+[[entry]]
+canonical = "benevento"
+variants = ["bn"]
+
+[[entry]]
+canonical = "bologna"
+variants = ["bo"]
+
+[[entry]]
+canonical = "brindisi"
+variants = ["br"]
+
+[[entry]]
+canonical = "brescia"
+variants = ["bs"]
+
+[[entry]]
+canonical = "barletta-andria-trani"
+variants = ["bt"]
+
+[[entry]]
+canonical = "bolzano"
+variants = ["bz"]
+
+[[entry]]
+canonical = "cagliari"
+variants = ["ca"]
+ambiguous_with = [
+  { category = "building_types", canonical = "casa" },
+  { category = "unit_types_numbered", canonical = "casa" },
+]
+
+[[entry]]
+canonical = "campobasso"
+variants = ["cb"]
+
+[[entry]]
+canonical = "caserta"
+variants = ["ce"]
+
+[[entry]]
+canonical = "chieti"
+variants = ["ch"]
+
+[[entry]]
+canonical = "carbonia-iglesias"
+variants = ["ci"]
+
+[[entry]]
+canonical = "caltanissetta"
+variants = ["cl"]
+
+[[entry]]
+canonical = "cuneo"
+variants = ["cn"]
+
+[[entry]]
+canonical = "como"
+variants = ["co"]
+ambiguous_with = [
+  { category = "company_types", canonical = "compagnia" },
+  { category = "post_office", canonical = "presso" },
+]
+
+[[entry]]
+canonical = "cremona"
+variants = ["cr"]
+
+[[entry]]
+canonical = "cosenza"
+variants = ["cs"]
+
+[[entry]]
+canonical = "catania"
+variants = ["ct"]
+
+[[entry]]
+canonical = "catanzaro"
+variants = ["cz"]
+
+[[entry]]
+canonical = "enna"
+variants = ["en"]
+
+[[entry]]
+canonical = "forlì-cesena"
+variants = ["fc"]
+ambiguous_with = [{ category = "company_types", canonical = "football club" }]
+
+[[entry]]
+canonical = "ferrara"
+variants = ["fe"]
+
+[[entry]]
+canonical = "foggia"
+variants = ["fg"]
+
+[[entry]]
+canonical = "firenze"
+variants = ["fi"]
+
+[[entry]]
+canonical = "fermo"
+variants = ["fm"]
+
+[[entry]]
+canonical = "frosinone"
+variants = ["fr"]
+
+[[entry]]
+canonical = "genova"
+variants = ["ge"]
+
+[[entry]]
+canonical = "gorizia"
+variants = ["go"]
+
+[[entry]]
+canonical = "grosseto"
+variants = ["gr"]
+ambiguous_with = [{ category = "synonyms", canonical = "gran" }]
+
+[[entry]]
+canonical = "imperia"
+variants = ["im"]
+
+[[entry]]
+canonical = "isernia"
+variants = ["is"]
+
+[[entry]]
+canonical = "crotone"
+variants = ["kr"]
+
+[[entry]]
+canonical = "lecco"
+variants = ["lc"]
+
+[[entry]]
+canonical = "lecce"
+variants = ["le"]
+
+[[entry]]
+canonical = "livorno"
+variants = ["li"]
+
+[[entry]]
+canonical = "lodi"
+variants = ["lo"]
+
+[[entry]]
+canonical = "latina"
+variants = ["lt"]
+
+[[entry]]
+canonical = "lucca"
+variants = ["lu"]
+
+[[entry]]
+canonical = "monza e brianza"
+variants = ["mb"]
+
+[[entry]]
+canonical = "macerata"
+variants = ["mc"]
+
+[[entry]]
+canonical = "messina"
+variants = ["me"]
+
+[[entry]]
+canonical = "milano"
+variants = ["mi"]
+
+[[entry]]
+canonical = "mantova"
+variants = ["mn"]
+
+[[entry]]
+canonical = "modena"
+variants = ["mo"]
+
+[[entry]]
+canonical = "massa e carrara"
+variants = ["ms"]
+
+[[entry]]
+canonical = "matera"
+variants = ["mt"]
+
+[[entry]]
+canonical = "napoli"
+variants = ["na"]
+
+[[entry]]
+canonical = "novara"
+variants = ["no"]
+ambiguous_with = [
+  { category = "directionals", canonical = "nord ovest" },
+  { category = "number", canonical = "numero" },
+]
+
+[[entry]]
+canonical = "nuoro"
+variants = ["nu"]
+
+[[entry]]
+canonical = "ogliastra"
+variants = ["og"]
+
+[[entry]]
+canonical = "oristano"
+variants = ["or"]
+
+[[entry]]
+canonical = "olbia-tempio"
+variants = ["ot"]
+
+[[entry]]
+canonical = "palermo"
+variants = ["pa"]
+
+[[entry]]
+canonical = "piacenza"
+variants = ["pc"]
+
+[[entry]]
+canonical = "padova"
+variants = ["pd"]
+
+[[entry]]
+canonical = "pescara"
+variants = ["pe"]
+
+[[entry]]
+canonical = "perugia"
+variants = ["pg"]
+
+[[entry]]
+canonical = "pisa"
+variants = ["pi"]
+
+[[entry]]
+canonical = "pordenone"
+variants = ["pn"]
+
+[[entry]]
+canonical = "prato"
+variants = ["po"]
+ambiguous_with = [{ category = "level_types_numbered", canonical = "piano" }]
+
+[[entry]]
+canonical = "parma"
+variants = ["pr"]
+
+[[entry]]
+canonical = "pistoia"
+variants = ["pt"]
+ambiguous_with = [
+  { category = "level_types_standalone", canonical = "piano terra" },
+]
+
+[[entry]]
+canonical = "pesaro e urbino"
+variants = ["pu"]
+
+[[entry]]
+canonical = "pavia"
+variants = ["pv"]
+
+[[entry]]
+canonical = "potenza"
+variants = ["pz"]
+
+[[entry]]
+canonical = "ravenna"
+variants = ["ra"]
+
+[[entry]]
+canonical = "reggio calabria"
+variants = ["rc"]
+
+[[entry]]
+canonical = "reggio emilia"
+variants = ["re"]
+ambiguous_with = [{ category = "personal_titles", canonical = "re" }]
+
+[[entry]]
+canonical = "ragusa"
+variants = ["rg"]
+
+[[entry]]
+canonical = "rieti"
+variants = ["ri"]
+ambiguous_with = [{ category = "street_types", canonical = "ripa" }]
+
+[[entry]]
+canonical = "roma"
+variants = ["rm"]
+ambiguous_with = [
+  { category = "personal_titles", canonical = "reverendo madre" },
+]
+
+[[entry]]
+canonical = "rimini"
+variants = ["rn"]
+
+[[entry]]
+canonical = "rovigo"
+variants = ["ro"]
+
+[[entry]]
+canonical = "salerno"
+variants = ["sa"]
+
+[[entry]]
+canonical = "siena"
+variants = ["si"]
+
+[[entry]]
+canonical = "sondrio"
+variants = ["so"]
+ambiguous_with = [{ category = "directionals", canonical = "sud ovest" }]
+
+[[entry]]
+canonical = "la spezia"
+variants = ["sp"]
+ambiguous_with = [
+  { category = "personal_titles", canonical = "santo padre" },
+  { category = "street_types", canonical = "strada provinciale" },
+]
+
+[[entry]]
+canonical = "siracusa"
+variants = ["sr"]
+ambiguous_with = [{ category = "street_types", canonical = "strada regionale" }]
+
+[[entry]]
+canonical = "sassari"
+variants = ["ss"]
+ambiguous_with = [
+  { category = "company_types", canonical = "società semplice" },
+  { category = "personal_titles", canonical = "santi" },
+  { category = "street_types", canonical = "strada statale" },
+]
+
+[[entry]]
+canonical = "savona"
+variants = ["sv"]
+ambiguous_with = [{ category = "street_types", canonical = "strada vicinale" }]
+
+[[entry]]
+canonical = "taranto"
+variants = ["ta"]
+
+[[entry]]
+canonical = "teramo"
+variants = ["te"]
+
+[[entry]]
+canonical = "trento"
+variants = ["tn"]
+
+[[entry]]
+canonical = "torino"
+variants = ["to"]
+
+[[entry]]
+canonical = "trapani"
+variants = ["tp"]
+
+[[entry]]
+canonical = "terni"
+variants = ["tr"]
+
+[[entry]]
+canonical = "trieste"
+variants = ["ts"]
+
+[[entry]]
+canonical = "treviso"
+variants = ["tv"]
+
+[[entry]]
+canonical = "udine"
+variants = ["ud"]
+
+[[entry]]
+canonical = "varese"
+variants = ["va"]
+
+[[entry]]
+canonical = "verbano-cusio-ossola"
+variants = ["vb"]
+
+[[entry]]
+canonical = "vercelli"
+variants = ["vc"]
+ambiguous_with = [{ category = "street_types", canonical = "via comunale" }]
+
+[[entry]]
+canonical = "venezia"
+variants = ["ve"]
+
+[[entry]]
+canonical = "vicenza"
+variants = ["vi"]
+
+[[entry]]
+canonical = "verona"
+variants = ["vr"]
+
+[[entry]]
+canonical = "medio campidano"
+variants = ["vs"]
+ambiguous_with = [{ category = "street_types", canonical = "via statale" }]
+
+[[entry]]
+canonical = "viterbo"
+variants = ["vt"]
+
+[[entry]]
+canonical = "vibo valentia"
+variants = ["vv"]

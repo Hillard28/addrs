@@ -1,0 +1,124 @@
+[meta]
+language = "vi"
+category = "place_names"
+sources = ["libpostal"]
+license = "MIT"
+upstream_commit = "25099c506612b34b23b1bfe286ca6321fcf06f35"
+upstream_files = ["resources/dictionaries/vi/place_names.txt"]
+
+[[entry]]
+canonical = "cao đẳng"
+variants = ["cao dang", "cd", "c d"]
+
+[[entry]]
+canonical = "câu lạc bộ"
+variants = ["cau lac bo", "clb", "c l b"]
+
+[[entry]]
+canonical = "công ty cổ phần"
+variants = ["cong ty co phan", "ctcp", "c t c p", "cty cp", "cty c p"]
+
+[[entry]]
+canonical = "công ty"
+variants = ["cong ty", "cty"]
+
+[[entry]]
+canonical = "công viên văn hóa"
+variants = ["cong vien van hoa", "cvvh", "c v v h"]
+
+[[entry]]
+canonical = "công viên"
+variants = ["cong vien", "cv", "c v"]
+
+[[entry]]
+canonical = "căn cứ không quân"
+variants = ["can cu khong quan", "cckq", "c c k q"]
+
+[[entry]]
+canonical = "đại học"
+variants = ["dai hoc", "dh", "d h"]
+
+[[entry]]
+canonical = "đường sắt"
+variants = ["duong sat", "ds", "d s"]
+
+[[entry]]
+canonical = "khu công nghiệp"
+variants = ["khu cong nghiep", "kcn", "k c n"]
+
+[[entry]]
+canonical = "khu du lịch"
+variants = ["khu du lich", "kdl", "k d l"]
+
+[[entry]]
+canonical = "khu nghỉ mát"
+variants = ["khu nghi mat", "knm", "k n m"]
+
+[[entry]]
+canonical = "khách sạn"
+variants = ["khach san", "ks", "k / s"]
+
+[[entry]]
+canonical = "nhà hát"
+variants = ["nha hat", "nh", "n h"]
+
+[[entry]]
+canonical = "nhà thi đấu"
+variants = ["nha thi dau", "ntd", "n t d"]
+
+[[entry]]
+canonical = "nhà thờ"
+variants = ["nha tho", "nt", "n t"]
+
+[[entry]]
+canonical = "phi trường"
+variants = ["phi trong", "pt", "p t"]
+
+[[entry]]
+canonical = "rạp hát"
+variants = ["rap hat", "rh", "r h"]
+
+[[entry]]
+canonical = "sân bay quốc tế"
+variants = ["san bay quoc te", "sbqt", "s b q t"]
+
+[[entry]]
+canonical = "sân bay"
+variants = ["san bay", "sb", "s b"]
+
+[[entry]]
+canonical = "sân vận động"
+variants = ["san van dong", "svd", "s v d"]
+
+[[entry]]
+canonical = "tiểu học"
+variants = ["tieu hoc", "th", "t h"]
+
+[[entry]]
+canonical = "trung học cơ sở"
+variants = ["trung hoc co so", "thcs", "t h c s"]
+
+[[entry]]
+canonical = "trung học phổ thông"
+variants = ["trung hoc pho thong", "thpt", "t h p t"]
+
+[[entry]]
+canonical = "trung tâm thương mại"
+variants = ["trung tam thuong mai", "tttm", "t t t m"]
+
+[[entry]]
+canonical = "trung tâm"
+variants = ["trung tam", "tt", "t t"]
+ambiguous_with = [{ category = "qualifiers", canonical = "thị trấn" }]
+
+[[entry]]
+canonical = "tổng công ty"
+variants = ["tong cong ty", "tcty", "tct"]
+
+[[entry]]
+canonical = "viện bảo tàng"
+variants = ["vien bao tang", "vbt", "v b t"]
+
+[[entry]]
+canonical = "vươn quốc gia"
+variants = ["vuon quoc gia", "vqg", "v q g"]

@@ -1,0 +1,308 @@
+[meta]
+language = "es"
+category = "synonyms"
+sources = ["libpostal"]
+license = "MIT"
+upstream_commit = "25099c506612b34b23b1bfe286ca6321fcf06f35"
+upstream_files = [
+  "resources/dictionaries/es/synonyms.txt",
+  "resources/dictionaries/es/ambiguous_expansions.txt",
+]
+
+[[entry]]
+canonical = "abril"
+variants = ["abr", "abl"]
+
+[[entry]]
+canonical = "agosto"
+variants = ["ag", "agto", "ag.to", "agt"]
+also_literal = ["ag"]
+ambiguous_with = [{ category = "toponyms", canonical = "aguascalientes" }]
+
+[[entry]]
+canonical = "altura"
+variants = ["alt"]
+
+[[entry]]
+canonical = "alturas"
+variants = ["alts"]
+
+[[entry]]
+canonical = "arboleda"
+variants = ["arb"]
+
+[[entry]]
+canonical = "arrabal"
+variants = ["arral"]
+
+[[entry]]
+canonical = "bosque"
+variants = ["bsq"]
+
+[[entry]]
+canonical = "brigada"
+variants = ["brig"]
+ambiguous_with = [{ category = "personal_titles", canonical = "brigadier" }]
+
+[[entry]]
+canonical = "cabo"
+variants = ["cbo"]
+
+[[entry]]
+canonical = "campo"
+variants = ["cpo", "cmpo"]
+
+[[entry]]
+canonical = "campos"
+variants = ["cpos", "cmpos"]
+
+[[entry]]
+canonical = "canal"
+variants = ["cnl"]
+
+[[entry]]
+canonical = "centro"
+variants = ["cntro", "ctro"]
+
+[[entry]]
+canonical = "cerro"
+variants = ["crro"]
+
+[[entry]]
+canonical = "corral"
+variants = ["crral"]
+
+[[entry]]
+canonical = "corralillo"
+variants = ["crrlo"]
+
+[[entry]]
+canonical = "diseminado"
+variants = ["disem"]
+
+[[entry]]
+canonical = "enero"
+variants = ["en", "eno", "ene", "en o"]
+ambiguous_with = [
+  { category = "cross_streets", canonical = "en" },
+  { category = "near", canonical = "en" },
+  { category = "stopwords", canonical = "en" },
+]
+
+[[entry]]
+canonical = "diciembre"
+variants = [
+  "dic",
+  "dicbre",
+  "dic.bre",
+  "dice",
+  "dic.e",
+  "dbre",
+  "d.bre",
+  "10bre",
+  "10.bre",
+  "10 bre",
+  "xbre",
+  "x.bre",
+  "x bre",
+]
+
+[[entry]]
+canonical = "febrero"
+variants = ["febo", "feb.o", "febro", "feb.ro", "febr", "feb"]
+
+[[entry]]
+canonical = "gobierno"
+variants = ["gob", "gobno", "gob.no"]
+ambiguous_with = [{ category = "personal_titles", canonical = "gobernador" }]
+
+[[entry]]
+canonical = "grande"
+variants = ["gr"]
+also_literal = ["gr"]
+ambiguous_with = [{ category = "toponyms", canonical = "guerrero" }]
+
+[[entry]]
+canonical = "guerra"
+variants = ["ga"]
+
+[[entry]]
+canonical = "independencia"
+variants = ["indep"]
+
+[[entry]]
+canonical = "infantería"
+variants = ["infanteria", "infa", "ynfa", "ynfanta"]
+ambiguous_with = [{ category = "personal_titles", canonical = "infanta" }]
+
+[[entry]]
+canonical = "jardín"
+variants = ["jdin", "jard", "jardin"]
+
+[[entry]]
+canonical = "jardínes"
+variants = ["jdins", "jards", "jardines"]
+
+[[entry]]
+canonical = "junio"
+variants = ["jun", "jn"]
+
+[[entry]]
+canonical = "julio"
+variants = ["jul", "jl"]
+
+[[entry]]
+canonical = "lago"
+variants = ["lg"]
+
+[[entry]]
+canonical = "lagos"
+variants = ["lgs"]
+
+[[entry]]
+canonical = "laguna"
+variants = ["lgna"]
+
+[[entry]]
+canonical = "llanura"
+variants = ["llnra"]
+
+[[entry]]
+canonical = "llanuras"
+variants = ["llnras"]
+
+[[entry]]
+canonical = "marzo"
+variants = ["mzo", "mar"]
+
+[[entry]]
+canonical = "mayo"
+variants = ["my", "may"]
+ambiguous_with = [{ category = "personal_titles", canonical = "mayor" }]
+
+[[entry]]
+canonical = "militar"
+variants = ["milr"]
+
+[[entry]]
+canonical = "monte"
+variants = ["mt", "mte", "mnte"]
+
+[[entry]]
+canonical = "montes"
+variants = ["mts", "mtes", "mntes", "mnts"]
+
+[[entry]]
+canonical = "nacional"
+variants = ["nal", "nacl"]
+
+[[entry]]
+canonical = "noviembre"
+variants = [
+  "nbre",
+  "n.bre",
+  "nvre",
+  "n.vre",
+  "nove",
+  "nov.e",
+  "novre",
+  "nov.re",
+  "novbre",
+  "nov.bre",
+  "9bre",
+  "9.bre",
+  "9 bre",
+]
+
+[[entry]]
+canonical = "octubre"
+variants = [
+  "oct",
+  "octbre",
+  "oct.bre",
+  "octe",
+  "oct.e",
+  "8bre",
+  "8.bre",
+  "8 bre",
+]
+
+[[entry]]
+canonical = "portillo"
+variants = ["ptilo", "ptllo"]
+
+[[entry]]
+canonical = "prado"
+variants = ["prdo"]
+
+[[entry]]
+canonical = "primeros"
+variants = ["pros"]
+
+[[entry]]
+canonical = "privada"
+variants = ["priv"]
+
+[[entry]]
+canonical = "punta"
+variants = ["pnta"]
+
+[[entry]]
+canonical = "quebrada"
+variants = ["qbda"]
+
+[[entry]]
+canonical = "real"
+variants = ["rl"]
+
+[[entry]]
+canonical = "republica"
+variants = ["rep"]
+
+[[entry]]
+canonical = "revolucion"
+variants = ["rev"]
+ambiguous_with = [{ category = "personal_titles", canonical = "reverendo" }]
+
+[[entry]]
+canonical = "ribera"
+variants = ["ribr"]
+
+[[entry]]
+canonical = "río"
+variants = ["rio"]
+
+[[entry]]
+canonical = "septiembre"
+variants = [
+  "setbre",
+  "set.bre",
+  "sepe",
+  "sep.e",
+  "sepbre",
+  "sep.bre",
+  "7bre",
+  "7 re",
+  "7re",
+  "7.re",
+  "7 bre",
+  "7.bre",
+  "sep",
+  "set",
+]
+
+[[entry]]
+canonical = "sierra"
+variants = ["srra"]
+
+[[entry]]
+canonical = "valle"
+variants = ["vlle"]
+
+[[entry]]
+canonical = "volcan"
+variants = ["vlcn"]
+
+[[entry]]
+canonical = "voluntarios"
+variants = ["voluntos"]

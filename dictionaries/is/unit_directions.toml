@@ -1,0 +1,15 @@
+[meta]
+language = "is"
+category = "unit_directions"
+sources = ["libpostal"]
+license = "MIT"
+upstream_commit = "25099c506612b34b23b1bfe286ca6321fcf06f35"
+upstream_files = ["resources/dictionaries/is/unit_directions.txt"]
+
+[[entry]]
+canonical = "til hægri"
+variants = ["til haegri", "t.h", "th", "t h"]
+
+[[entry]]
+canonical = "til vinstri"
+variants = ["t.v", "tv", "t v"]

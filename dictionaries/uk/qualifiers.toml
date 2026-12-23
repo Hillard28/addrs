@@ -1,0 +1,49 @@
+[meta]
+language = "uk"
+category = "qualifiers"
+sources = ["libpostal"]
+license = "MIT"
+upstream_commit = "25099c506612b34b23b1bfe286ca6321fcf06f35"
+upstream_files = ["resources/dictionaries/uk/qualifiers.txt"]
+
+[[entry]]
+canonical = "блок"
+variants = ["бл"]
+
+[[entry]]
+canonical = "blok"
+variants = ["bl"]
+
+[[entry]]
+canonical = "квартал"
+variants = ["кварт", "кв", "кв-л"]
+ambiguous_with = [{ category = "unit_types_numbered", canonical = "квартира" }]
+
+[[entry]]
+canonical = "kvartal"
+variants = ["kvart", "kv", "kv-l"]
+ambiguous_with = [{ category = "unit_types_numbered", canonical = "kvartyra" }]
+
+[[entry]]
+canonical = "область"
+variants = ["обл"]
+
+[[entry]]
+canonical = "oblast"
+variants = ["obl"]
+
+[[entry]]
+canonical = "район"
+variants = ["р-н"]
+
+[[entry]]
+canonical = "raion"
+variants = ["r-n"]
+
+[[entry]]
+canonical = "місто"
+variants = ["міс", "м"]
+
+[[entry]]
+canonical = "misto"
+variants = ["mis", "m"]

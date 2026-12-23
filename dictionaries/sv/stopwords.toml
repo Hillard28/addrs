@@ -1,0 +1,97 @@
+[meta]
+language = "sv"
+category = "stopwords"
+sources = ["libpostal"]
+license = "MIT"
+upstream_commit = "25099c506612b34b23b1bfe286ca6321fcf06f35"
+upstream_files = [
+  "resources/dictionaries/sv/stopwords.txt",
+  "resources/dictionaries/sv/ambiguous_expansions.txt",
+]
+
+[[entry]]
+canonical = "åt"
+
+[[entry]]
+canonical = "aat"
+
+[[entry]]
+canonical = "av"
+
+[[entry]]
+canonical = "bak"
+
+[[entry]]
+canonical = "bakom"
+
+[[entry]]
+canonical = "emellan"
+
+[[entry]]
+canonical = "för"
+variants = ["foer"]
+
+[[entry]]
+canonical = "från"
+variants = ["fraan"]
+
+[[entry]]
+canonical = "framför"
+variants = ["framfoer"]
+
+[[entry]]
+canonical = "framme"
+
+[[entry]]
+canonical = "före"
+variants = ["foere"]
+
+[[entry]]
+canonical = "i"
+
+[[entry]]
+canonical = "in"
+
+[[entry]]
+canonical = "i närheten"
+variants = ["i naerheten"]
+
+[[entry]]
+canonical = "intill"
+
+[[entry]]
+canonical = "mellan"
+
+[[entry]]
+canonical = "motliggande"
+
+[[entry]]
+canonical = "närmast"
+variants = ["naermast"]
+
+[[entry]]
+canonical = "och"
+variants = ["&"]
+also_literal = ["&"]
+ambiguous_with = [{ category = "cross_streets", canonical = "&" }]
+
+[[entry]]
+canonical = "över"
+variants = ["oever"]
+
+[[entry]]
+canonical = "på"
+variants = ["paa"]
+
+[[entry]]
+canonical = "på andra sidan"
+variants = ["paa andra sidan"]
+
+[[entry]]
+canonical = "till"
+
+[[entry]]
+canonical = "under"
+
+[[entry]]
+canonical = "via"

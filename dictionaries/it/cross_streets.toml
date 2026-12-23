@@ -1,0 +1,37 @@
+[meta]
+language = "it"
+category = "cross_streets"
+sources = ["libpostal"]
+license = "MIT"
+upstream_commit = "25099c506612b34b23b1bfe286ca6321fcf06f35"
+upstream_files = [
+  "resources/dictionaries/it/cross_streets.txt",
+  "resources/dictionaries/it/ambiguous_expansions.txt",
+]
+
+[[entry]]
+canonical = "&"
+also_literal = ["&"]
+ambiguous_with = [{ category = "stopwords", canonical = "e" }]
+
+[[entry]]
+canonical = "a"
+
+[[entry]]
+canonical = "all'angolo tra"
+variants = ["allangolo tra"]
+
+[[entry]]
+canonical = "angolo"
+
+[[entry]]
+canonical = "angolo di"
+
+[[entry]]
+canonical = "e"
+also_literal = ["e"]
+ambiguous_with = [{ category = "directionals", canonical = "est" }]
+
+[[entry]]
+canonical = "tra"
+ambiguous_with = [{ category = "street_types", canonical = "traversa" }]

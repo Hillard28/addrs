@@ -1,0 +1,25 @@
+[meta]
+language = "ko"
+category = "qualifiers"
+sources = ["libpostal"]
+license = "MIT"
+upstream_commit = "25099c506612b34b23b1bfe286ca6321fcf06f35"
+upstream_files = ["resources/dictionaries/ko/qualifiers.txt"]
+
+[[entry]]
+canonical = "구"
+
+[[entry]]
+canonical = "gu"
+
+[[entry]]
+canonical = "동"
+
+[[entry]]
+canonical = "dong"
+
+[[entry]]
+canonical = "번지"
+
+[[entry]]
+canonical = "beonji"

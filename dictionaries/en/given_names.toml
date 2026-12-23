@@ -1,0 +1,15 @@
+[meta]
+language = "en"
+category = "given_names"
+sources = ["libpostal"]
+license = "MIT"
+upstream_commit = "25099c506612b34b23b1bfe286ca6321fcf06f35"
+upstream_files = ["resources/dictionaries/en/given_names.txt"]
+
+[[entry]]
+canonical = "robert"
+variants = ["robt"]
+
+[[entry]]
+canonical = "william"
+variants = ["wm"]

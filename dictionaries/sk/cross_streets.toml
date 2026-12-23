@@ -1,0 +1,38 @@
+[meta]
+language = "sk"
+category = "cross_streets"
+sources = ["libpostal"]
+license = "MIT"
+upstream_commit = "25099c506612b34b23b1bfe286ca6321fcf06f35"
+upstream_files = [
+  "resources/dictionaries/sk/cross_streets.txt",
+  "resources/dictionaries/sk/ambiguous_expansions.txt",
+]
+
+[[entry]]
+canonical = "&"
+also_literal = ["&"]
+ambiguous_with = [{ category = "stopwords", canonical = "a" }]
+
+[[entry]]
+canonical = "a"
+
+[[entry]]
+canonical = "i"
+
+[[entry]]
+canonical = "medzi"
+
+[[entry]]
+canonical = "na"
+
+[[entry]]
+canonical = "na rohu"
+
+[[entry]]
+canonical = "roh"
+
+[[entry]]
+canonical = "v"
+also_literal = ["v"]
+ambiguous_with = [{ category = "directionals", canonical = "východ" }]

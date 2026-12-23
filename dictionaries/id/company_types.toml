@@ -1,0 +1,81 @@
+[meta]
+language = "id"
+category = "company_types"
+sources = ["libpostal"]
+license = "MIT"
+upstream_commit = "25099c506612b34b23b1bfe286ca6321fcf06f35"
+upstream_files = [
+  "resources/dictionaries/id/company_types.txt",
+  "resources/dictionaries/id/ambiguous_expansions.txt",
+]
+
+[[entry]]
+canonical = "asosiasi"
+
+[[entry]]
+canonical = "dan rekan"
+variants = ["& rekan"]
+
+[[entry]]
+canonical = "firma"
+variants = ["fa", "f a"]
+also_literal = ["fa", "f a"]
+
+[[entry]]
+canonical = "koperasi"
+variants = ["kop", "kprs"]
+
+[[entry]]
+canonical = "koperasi usaha dagang"
+variants = ["kud", "k ud"]
+
+[[entry]]
+canonical = "persekutuan"
+
+[[entry]]
+canonical = "perseroan komanditer"
+variants = ["comanditaire venotschap", "cv", "c v"]
+
+[[entry]]
+canonical = "perseroan terbatas"
+variants = ["pt", "p t"]
+also_literal = ["pt", "p t"]
+
+[[entry]]
+canonical = "perusahaan daerah"
+variants = ["pd"]
+also_literal = ["pd"]
+ambiguous_with = [
+  { category = "company_types", canonical = "perusahaan dagang" },
+]
+
+[[entry]]
+canonical = "perusahaan dagang"
+variants = ["pd", "p d"]
+also_literal = ["pd", "p d"]
+ambiguous_with = [
+  { category = "company_types", canonical = "perusahaan daerah" },
+]
+
+[[entry]]
+canonical = "perusahaan jawatan"
+variants = ["pj", "pjaw", "p jaw", "p j"]
+also_literal = ["pj", "p j"]
+
+[[entry]]
+canonical = "perusahaan otobus"
+variants = ["po", "p o"]
+also_literal = ["po", "p o"]
+
+[[entry]]
+canonical = "perusahaan umum"
+variants = ["perum", "p u"]
+also_literal = ["p u"]
+
+[[entry]]
+canonical = "usaha dagang"
+variants = ["ud", "u d"]
+also_literal = ["ud", "u d"]
+
+[[entry]]
+canonical = "yayasan"

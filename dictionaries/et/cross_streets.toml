@@ -1,0 +1,19 @@
+[meta]
+language = "et"
+category = "cross_streets"
+sources = ["libpostal"]
+license = "MIT"
+upstream_commit = "25099c506612b34b23b1bfe286ca6321fcf06f35"
+upstream_files = ["resources/dictionaries/et/cross_streets.txt"]
+
+[[entry]]
+canonical = "ja"
+
+[[entry]]
+canonical = "nurgal"
+
+[[entry]]
+canonical = "nurgas"
+
+[[entry]]
+canonical = "vahel"

@@ -1,0 +1,25 @@
+[meta]
+language = "fr"
+category = "cross_streets"
+sources = ["libpostal"]
+license = "MIT"
+upstream_commit = "25099c506612b34b23b1bfe286ca6321fcf06f35"
+upstream_files = ["resources/dictionaries/fr/cross_streets.txt"]
+
+[[entry]]
+canonical = "à"
+
+[[entry]]
+canonical = "au"
+ambiguous_with = [{ category = "street_types", canonical = "quai" }]
+
+[[entry]]
+canonical = "l'angle de"
+variants = ["langle de"]
+
+[[entry]]
+canonical = "à l'angle de"
+variants = ["a l'angle de", "a langle de"]
+
+[[entry]]
+canonical = "entre"

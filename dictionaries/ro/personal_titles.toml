@@ -1,0 +1,58 @@
+[meta]
+language = "ro"
+category = "personal_titles"
+sources = ["libpostal"]
+license = "MIT"
+upstream_commit = "25099c506612b34b23b1bfe286ca6321fcf06f35"
+upstream_files = ["resources/dictionaries/ro/personal_titles.txt"]
+
+[[entry]]
+canonical = "amiral"
+
+[[entry]]
+canonical = "căpitan"
+variants = ["capitan", "capt"]
+
+[[entry]]
+canonical = "colonel"
+variants = ["col"]
+
+[[entry]]
+canonical = "comandor"
+
+[[entry]]
+canonical = "contra amiral"
+
+[[entry]]
+canonical = "doctor"
+variants = ["dr"]
+
+[[entry]]
+canonical = "general"
+variants = ["gen", "g-ral"]
+
+[[entry]]
+canonical = "major"
+variants = ["maj"]
+
+[[entry]]
+canonical = "locotenent"
+
+[[entry]]
+canonical = "locotenent colonel"
+
+[[entry]]
+canonical = "pictor"
+
+[[entry]]
+canonical = "profesor"
+variants = ["prof"]
+
+[[entry]]
+canonical = "sergent"
+
+[[entry]]
+canonical = "sublocotenent"
+
+[[entry]]
+canonical = "vice amiral"

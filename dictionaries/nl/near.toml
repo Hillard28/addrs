@@ -1,0 +1,28 @@
+[meta]
+language = "nl"
+category = "near"
+sources = ["libpostal"]
+license = "MIT"
+upstream_commit = "25099c506612b34b23b1bfe286ca6321fcf06f35"
+upstream_files = ["resources/dictionaries/nl/near.txt"]
+
+[[entry]]
+canonical = "bij"
+
+[[entry]]
+canonical = "in"
+
+[[entry]]
+canonical = "in de buurt"
+
+[[entry]]
+canonical = "in de buurt van"
+
+[[entry]]
+canonical = "in de buurt van me"
+
+[[entry]]
+canonical = "nabij"
+
+[[entry]]
+canonical = "te"

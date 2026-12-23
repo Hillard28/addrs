@@ -1,0 +1,58 @@
+[meta]
+language = "sr"
+category = "directionals"
+sources = ["libpostal"]
+license = "MIT"
+upstream_commit = "25099c506612b34b23b1bfe286ca6321fcf06f35"
+upstream_files = [
+  "resources/dictionaries/sr/directionals.txt",
+  "resources/dictionaries/sr/ambiguous_expansions.txt",
+]
+
+[[entry]]
+canonical = "исток"
+variants = ["и"]
+also_literal = ["и"]
+ambiguous_with = [
+  { category = "cross_streets", canonical = "и" },
+  { category = "stopwords", canonical = "и" },
+]
+
+[[entry]]
+canonical = "istok"
+variants = ["i"]
+also_literal = ["i"]
+ambiguous_with = [
+  { category = "cross_streets", canonical = "i" },
+  { category = "stopwords", canonical = "i" },
+]
+
+[[entry]]
+canonical = "југ"
+variants = ["ј"]
+also_literal = ["ј"]
+
+[[entry]]
+canonical = "jug"
+variants = ["j"]
+also_literal = ["j"]
+
+[[entry]]
+canonical = "север"
+variants = ["с"]
+also_literal = ["с"]
+
+[[entry]]
+canonical = "sever"
+variants = ["s"]
+also_literal = ["s"]
+
+[[entry]]
+canonical = "запад"
+variants = ["з"]
+also_literal = ["з"]
+
+[[entry]]
+canonical = "zapad"
+variants = ["z"]
+also_literal = ["z"]

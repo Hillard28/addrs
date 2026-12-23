@@ -1,0 +1,29 @@
+[meta]
+language = "el"
+category = "personal_titles"
+sources = ["libpostal"]
+license = "MIT"
+upstream_commit = "25099c506612b34b23b1bfe286ca6321fcf06f35"
+upstream_files = ["resources/dictionaries/el/personal_titles.txt"]
+
+[[entry]]
+canonical = "αγίου"
+variants = ["αγιου"]
+
+[[entry]]
+canonical = "agiou"
+
+[[entry]]
+canonical = "αγίας"
+variants = ["αγιας"]
+
+[[entry]]
+canonical = "agías"
+
+[[entry]]
+canonical = "στρατηγού"
+variants = ["στρατηγου"]
+
+[[entry]]
+canonical = "stratigoú"
+variants = ["stratigou"]

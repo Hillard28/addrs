@@ -1,0 +1,17 @@
+[meta]
+language = "zh"
+category = "postcodes"
+sources = ["libpostal"]
+license = "MIT"
+upstream_commit = "25099c506612b34b23b1bfe286ca6321fcf06f35"
+upstream_files = ["resources/dictionaries/zh/postcodes.txt"]
+
+[[entry]]
+canonical = "郵編"
+
+[[entry]]
+canonical = "邮编"
+
+[[entry]]
+canonical = "yóubiān"
+variants = ["youbian"]

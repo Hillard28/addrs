@@ -1,0 +1,30 @@
+[meta]
+language = "is"
+category = "directionals"
+sources = ["libpostal"]
+license = "MIT"
+upstream_commit = "25099c506612b34b23b1bfe286ca6321fcf06f35"
+upstream_files = [
+  "resources/dictionaries/is/directionals.txt",
+  "resources/dictionaries/is/ambiguous_expansions.txt",
+]
+
+[[entry]]
+canonical = "austur"
+variants = ["a"]
+also_literal = ["a"]
+
+[[entry]]
+canonical = "norður"
+variants = ["norour", "n"]
+also_literal = ["n"]
+
+[[entry]]
+canonical = "suður"
+variants = ["suour", "s"]
+also_literal = ["s"]
+
+[[entry]]
+canonical = "vestur"
+variants = ["v"]
+also_literal = ["v"]

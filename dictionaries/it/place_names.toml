@@ -1,0 +1,731 @@
+[meta]
+language = "it"
+category = "place_names"
+sources = ["libpostal"]
+license = "MIT"
+upstream_commit = "25099c506612b34b23b1bfe286ca6321fcf06f35"
+upstream_files = ["resources/dictionaries/it/place_names.txt"]
+
+[[entry]]
+canonical = "abbazia"
+variants = ["abbadia", "badia", "abb.a", "abba", "b.ia", "bia"]
+
+[[entry]]
+canonical = "abbazie"
+variants = ["abbadie", "abb.e", "abbe"]
+
+[[entry]]
+canonical = "accademia"
+variants = ["accad.a", "accada"]
+
+[[entry]]
+canonical = "accademie"
+variants = ["accad.e", "accade"]
+
+[[entry]]
+canonical = "acquario"
+variants = ["acq.rio", "acqrio"]
+
+[[entry]]
+canonical = "acquari"
+variants = ["acq.ri", "acqri"]
+
+[[entry]]
+canonical = "acquedotti"
+variants = ["acq.ti", "acqti"]
+
+[[entry]]
+canonical = "acquedotto"
+variants = ["acq.to", "acqto"]
+
+[[entry]]
+canonical = "aeroporto"
+variants = ["aerop.to", "aeropto"]
+
+[[entry]]
+canonical = "agenzia"
+
+[[entry]]
+canonical = "agenzia immobiliare"
+
+[[entry]]
+canonical = "alberghi"
+variants = ["alb.i", "albi"]
+
+[[entry]]
+canonical = "albergo"
+variants = ["alb.o", "albo"]
+
+[[entry]]
+canonical = "alimentari"
+
+[[entry]]
+canonical = "ambasciata"
+
+[[entry]]
+canonical = "anfiteatri"
+variants = ["anfit.i", "anfiti"]
+
+[[entry]]
+canonical = "anfiteatro"
+variants = ["anfit.o", "anfito"]
+
+[[entry]]
+canonical = "area cani"
+
+[[entry]]
+canonical = "area comune"
+
+[[entry]]
+canonical = "area di svago"
+
+[[entry]]
+canonical = "asilo infantile"
+
+[[entry]]
+canonical = "asilo nido"
+
+[[entry]]
+canonical = "autonoleggio"
+
+[[entry]]
+canonical = "autolavaggio"
+
+[[entry]]
+canonical = "bagno"
+variants = ["bgno", "b.gno"]
+
+[[entry]]
+canonical = "bagni"
+variants = ["bgni", "b.gni"]
+
+[[entry]]
+canonical = "banca"
+
+[[entry]]
+canonical = "bar"
+
+[[entry]]
+canonical = "baraccamento"
+variants = ["bmento", "b.mento"]
+
+[[entry]]
+canonical = "baraccamenti"
+variants = ["bmenti", "b.menti"]
+
+[[entry]]
+canonical = "baracche"
+variants = ["bar.che", "barche"]
+
+[[entry]]
+canonical = "barbiere"
+
+[[entry]]
+canonical = "basilica"
+variants = ["basca", "bas.ca"]
+
+[[entry]]
+canonical = "basiliche"
+variants = ["basche", "bas.che"]
+
+[[entry]]
+canonical = "bettola"
+variants = ["bet.a", "beta"]
+
+[[entry]]
+canonical = "bettole"
+variants = ["bet.e", "bete"]
+
+[[entry]]
+canonical = "biblioteca"
+
+[[entry]]
+canonical = "birreria"
+variants = ["birr.a", "birra"]
+
+[[entry]]
+canonical = "birrerie"
+variants = ["birr.e", "birre"]
+
+[[entry]]
+canonical = "bordello"
+
+[[entry]]
+canonical = "bottega"
+
+[[entry]]
+canonical = "boutique"
+
+[[entry]]
+canonical = "caffè"
+variants = ["caffe"]
+
+[[entry]]
+canonical = "caffeteria"
+
+[[entry]]
+canonical = "calzaturificio"
+variants = ["calzat.cio", "calzatcio"]
+
+[[entry]]
+canonical = "calzolaio"
+
+[[entry]]
+canonical = "cambiavalute"
+
+[[entry]]
+canonical = "cambia valute"
+
+[[entry]]
+canonical = "campeggio"
+variants = ["camp.gio", "campgio"]
+
+[[entry]]
+canonical = "campeggi"
+variants = ["camp.gi", "campgi"]
+
+[[entry]]
+canonical = "campo da golf"
+
+[[entry]]
+canonical = "campo sportivo"
+
+[[entry]]
+canonical = "cappella"
+variants = ["cap.la", "capla"]
+
+[[entry]]
+canonical = "cappelleria"
+
+[[entry]]
+canonical = "cappelletta"
+variants = ["cap.ta", "capta"]
+
+[[entry]]
+canonical = "carabinieri"
+variants = ["carab.ri", "carabri"]
+
+[[entry]]
+canonical = "carcere"
+variants = ["carc.e", "carce"]
+
+[[entry]]
+canonical = "carenaggio"
+variants = ["car.ggio", "carggio"]
+
+[[entry]]
+canonical = "cartiera"
+
+[[entry]]
+canonical = "cartoleria"
+
+[[entry]]
+canonical = "casa"
+
+[[entry]]
+canonical = "casale"
+variants = ["c.ale", "cale"]
+
+[[entry]]
+canonical = "casaletto"
+variants = ["c.letto", "cletto"]
+
+[[entry]]
+canonical = "caserma"
+variants = ["cas.ma", "casma"]
+
+[[entry]]
+canonical = "casetta"
+variants = ["c.ta", "cta"]
+ambiguous_with = [{ category = "street_types", canonical = "costa" }]
+
+[[entry]]
+canonical = "casette"
+variants = ["c.te", "cte"]
+ambiguous_with = [{ category = "street_types", canonical = "corte" }]
+
+[[entry]]
+canonical = "casinò"
+variants = ["casino"]
+
+[[entry]]
+canonical = "casolare"
+variants = ["c.lare", "clare"]
+
+[[entry]]
+canonical = "casone"
+variants = ["c.one", "cone"]
+
+[[entry]]
+canonical = "casotto"
+variants = ["cas.to", "casto"]
+ambiguous_with = [{ category = "place_names", canonical = "castello" }]
+
+[[entry]]
+canonical = "cassina"
+variants = ["cass.a", "cassa"]
+
+[[entry]]
+canonical = "castello"
+variants = ["cast.o", "casto"]
+ambiguous_with = [{ category = "place_names", canonical = "casotto" }]
+
+[[entry]]
+canonical = "catacomba"
+variants = ["cat.ba", "cat ba"]
+
+[[entry]]
+canonical = "catacombe"
+variants = ["cat.be", "cat be"]
+
+[[entry]]
+canonical = "cattedrale"
+variants = ["catt.le", "cattle"]
+
+[[entry]]
+canonical = "centro commerciale"
+variants = [
+  "centro comm.le",
+  "centro comm",
+  "centro comm le",
+  "cc",
+  "c.c.",
+  "c.c",
+  "c c",
+]
+
+[[entry]]
+canonical = "centro sportivo"
+
+[[entry]]
+canonical = "chalet"
+variants = ["ch.t", "cht"]
+
+[[entry]]
+canonical = "chiesa"
+variants = ["ch.sa", "chsa"]
+
+[[entry]]
+canonical = "chiesetta"
+variants = ["ch.etta", "chetta"]
+
+[[entry]]
+canonical = "cimitero"
+
+[[entry]]
+canonical = "cinema"
+
+[[entry]]
+canonical = "cittadella"
+variants = ["c.della", "cdella"]
+
+[[entry]]
+canonical = "club"
+
+[[entry]]
+canonical = "collegio"
+variants = ["coll.io", "collio"]
+
+[[entry]]
+canonical = "conservatorio"
+variants = ["cons.rio", "consrio"]
+
+[[entry]]
+canonical = "convento"
+variants = ["conv.to", "convto"]
+
+[[entry]]
+canonical = "crematorio"
+
+[[entry]]
+canonical = "dentista"
+
+[[entry]]
+canonical = "diga"
+
+[[entry]]
+canonical = "dipartimento"
+variants = ["dipart.o", "dpmto"]
+
+[[entry]]
+canonical = "dissalazione"
+variants = ["dissal.ne", "dissalne"]
+
+[[entry]]
+canonical = "distilleria"
+variants = ["distill.a", "distilla"]
+
+[[entry]]
+canonical = "dormitorio"
+
+[[entry]]
+canonical = "dormitori"
+
+[[entry]]
+canonical = "drogheria"
+
+[[entry]]
+canonical = "enoteca"
+
+[[entry]]
+canonical = "ergastolo"
+variants = ["erg.lo", "erglo"]
+
+[[entry]]
+canonical = "fabbrica"
+variants = ["fabbr.a", "fabbra"]
+
+[[entry]]
+canonical = "faro"
+variants = ["f.ro", "fro"]
+
+[[entry]]
+canonical = "farmacia"
+
+[[entry]]
+canonical = "fattoria"
+variants = ["fatt.a", "fatta"]
+
+[[entry]]
+canonical = "ferramenta"
+
+[[entry]]
+canonical = "ferriera"
+variants = ["ferr.ra", "ferrra"]
+
+[[entry]]
+canonical = "ferrovia"
+variants = ["ferr.a", "fv", "f.v.", "f.v", "f v"]
+
+[[entry]]
+canonical = "ferroviaria"
+variants = ["ferr.ria", "ferrria"]
+
+[[entry]]
+canonical = "ferroviario"
+variants = ["ferr.rio", "ferrrio"]
+
+[[entry]]
+canonical = "fiera"
+
+[[entry]]
+canonical = "fioraio"
+
+[[entry]]
+canonical = "fonderia"
+variants = ["fond.a"]
+
+[[entry]]
+canonical = "fontana"
+variants = ["font.na", "fontna"]
+
+[[entry]]
+canonical = "forni"
+variants = ["f.ni", "fni"]
+
+[[entry]]
+canonical = "forno"
+variants = ["f.no", "fno"]
+
+[[entry]]
+canonical = "foro"
+
+[[entry]]
+canonical = "forte"
+
+[[entry]]
+canonical = "fortezza"
+variants = ["fort.za", "fortza"]
+
+[[entry]]
+canonical = "forti"
+
+[[entry]]
+canonical = "fortificazione"
+variants = ["fort.one", "fortone"]
+
+[[entry]]
+canonical = "fortilizio"
+variants = ["fort.zio", "fortzio"]
+
+[[entry]]
+canonical = "fratelli"
+
+[[entry]]
+canonical = "galleria"
+variants = ["gal"]
+
+[[entry]]
+canonical = "gelateria"
+
+[[entry]]
+canonical = "gendarmeria"
+variants = ["gend.ria", "gendria"]
+
+[[entry]]
+canonical = "giolleria"
+
+[[entry]]
+canonical = "giornalaio"
+
+[[entry]]
+canonical = "hotel"
+
+[[entry]]
+canonical = "impianto"
+variants = ["imp.to", "impto"]
+
+[[entry]]
+canonical = "ippodromo"
+variants = ["ip.dromo", "ipdromo"]
+
+[[entry]]
+canonical = "istituto"
+variants = ["ist"]
+
+[[entry]]
+canonical = "kebab"
+
+[[entry]]
+canonical = "laboratorio"
+variants = ["lab.o", "labo"]
+
+[[entry]]
+canonical = "latteria"
+
+[[entry]]
+canonical = "lavanderia"
+variants = ["lavand.a", "lavanda"]
+
+[[entry]]
+canonical = "lavanderia a gettone"
+
+[[entry]]
+canonical = "libreria"
+
+[[entry]]
+canonical = "locanda"
+variants = ["loc.a"]
+
+[[entry]]
+canonical = "lunetta"
+variants = ["l.etta"]
+
+[[entry]]
+canonical = "macelleria"
+
+[[entry]]
+canonical = "madonnella"
+variants = ["mad.la", "madla"]
+
+[[entry]]
+canonical = "madonnetta"
+variants = ["mad.ta", "madta"]
+
+[[entry]]
+canonical = "magazzini"
+variants = ["magaz.i", "magazi"]
+
+[[entry]]
+canonical = "magazzino"
+variants = ["magaz.o", "magazo"]
+
+[[entry]]
+canonical = "masseria"
+variants = ["mass.a", "mas"]
+
+[[entry]]
+canonical = "mercato"
+variants = ["mec"]
+
+[[entry]]
+canonical = "ministero"
+variants = ["min.ro", "minro"]
+
+[[entry]]
+canonical = "molino"
+
+[[entry]]
+canonical = "monastero"
+variants = ["monast.o", "monasto"]
+
+[[entry]]
+canonical = "municipio"
+
+[[entry]]
+canonical = "monumento"
+variants = ["monum.o", "monumo"]
+
+[[entry]]
+canonical = "mulino"
+
+[[entry]]
+canonical = "museo"
+
+[[entry]]
+canonical = "negozio"
+
+[[entry]]
+canonical = "obelisco"
+variants = ["ob.sco", "obsco"]
+
+[[entry]]
+canonical = "orologiaio"
+
+[[entry]]
+canonical = "ospedale"
+variants = ["osp.le", "osple"]
+
+[[entry]]
+canonical = "ostello"
+
+[[entry]]
+canonical = "osteria"
+variants = ["ost.a", "osta"]
+
+[[entry]]
+canonical = "ottica"
+
+[[entry]]
+canonical = "padiglinoe"
+variants = ["pad.ne", "padne"]
+
+[[entry]]
+canonical = "panetteria"
+
+[[entry]]
+canonical = "panificio"
+
+[[entry]]
+canonical = "parcheggio"
+variants = ["pach.o"]
+
+[[entry]]
+canonical = "parco"
+variants = ["p.rco", "prco", "pco"]
+
+[[entry]]
+canonical = "parco giochi"
+variants = ["p.rco giochi", "prco giochi"]
+
+[[entry]]
+canonical = "parco acquatico"
+variants = ["p.rco acquatico", "prco acquatico"]
+
+[[entry]]
+canonical = "parrucchiere"
+
+[[entry]]
+canonical = "pasticceria"
+
+[[entry]]
+canonical = "pelletteria"
+
+[[entry]]
+canonical = "pensilina"
+
+[[entry]]
+canonical = "pescheria"
+
+[[entry]]
+canonical = "piscina"
+variants = ["psi"]
+
+[[entry]]
+canonical = "pista di ghiaccio"
+
+[[entry]]
+canonical = "pizzeria"
+
+[[entry]]
+canonical = "polizia"
+
+[[entry]]
+canonical = "pompieri"
+
+[[entry]]
+canonical = "porto"
+variants = ["pto"]
+
+[[entry]]
+canonical = "porto turistico"
+
+[[entry]]
+canonical = "prigione"
+
+[[entry]]
+canonical = "profumeria"
+
+[[entry]]
+canonical = "pub"
+
+[[entry]]
+canonical = "rifugio per animali"
+
+[[entry]]
+canonical = "ristorante"
+
+[[entry]]
+canonical = "salone di bellezza"
+
+[[entry]]
+canonical = "sarto"
+
+[[entry]]
+canonical = "sauna"
+
+[[entry]]
+canonical = "scuola"
+
+[[entry]]
+canonical = "scuola guida"
+
+[[entry]]
+canonical = "scuola superiore"
+
+[[entry]]
+canonical = "stadio"
+
+[[entry]]
+canonical = "supermercato"
+variants = ["super mercato"]
+
+[[entry]]
+canonical = "tabaccheria"
+
+[[entry]]
+canonical = "tabacchi"
+
+[[entry]]
+canonical = "teatro"
+
+[[entry]]
+canonical = "terminal traghetto"
+
+[[entry]]
+canonical = "tintoria"
+
+[[entry]]
+canonical = "torre"
+
+[[entry]]
+canonical = "trattoria"
+
+[[entry]]
+canonical = "tribunale"
+
+[[entry]]
+canonical = "ufficio"
+
+[[entry]]
+canonical = "ufficio postale"
+
+[[entry]]
+canonical = "università"
+variants = ["universita", "univ", "uni", "univers"]
+
+[[entry]]
+canonical = "veterinario"
+
+[[entry]]
+canonical = "vigili del fuoco"

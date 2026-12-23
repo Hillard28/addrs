@@ -1,0 +1,46 @@
+[meta]
+language = "pt"
+category = "qualifiers"
+sources = ["libpostal"]
+license = "MIT"
+upstream_commit = "25099c506612b34b23b1bfe286ca6321fcf06f35"
+upstream_files = [
+  "resources/dictionaries/pt/qualifiers.txt",
+  "resources/dictionaries/pt/ambiguous_expansions.txt",
+]
+
+[[entry]]
+canonical = "bairro"
+variants = ["b", "bº", "b°", "bo", "brº", "br°", "bro"]
+also_literal = ["b"]
+
+[[entry]]
+canonical = "distrito"
+variants = ["dtto", "dist"]
+
+[[entry]]
+canonical = "divisao"
+variants = ["div"]
+
+[[entry]]
+canonical = "quadra"
+variants = ["q", "qd"]
+also_literal = ["q"]
+
+[[entry]]
+canonical = "secao"
+variants = ["sec"]
+ambiguous_with = [{ category = "personal_titles", canonical = "secretario" }]
+
+[[entry]]
+canonical = "superquadra"
+variants = ["super quadra", "sq", "s.q.", "s.q", "s q"]
+
+[[entry]]
+canonical = "urbanização"
+variants = ["urbanizacao", "urb"]
+ambiguous_with = [{ category = "street_types", canonical = "urbanizacao" }]
+
+[[entry]]
+canonical = "zona"
+variants = ["zn"]

@@ -1,0 +1,118 @@
+[meta]
+language = "uk"
+category = "street_types"
+sources = ["libpostal"]
+license = "MIT"
+upstream_commit = "25099c506612b34b23b1bfe286ca6321fcf06f35"
+upstream_files = [
+  "resources/dictionaries/uk/street_types.txt",
+  "resources/dictionaries/uk/ambiguous_expansions.txt",
+]
+
+[[entry]]
+canonical = "аллея"
+variants = ["ал"]
+
+[[entry]]
+canonical = "alleya"
+variants = ["al"]
+
+[[entry]]
+canonical = "бульвар"
+variants = ["бул"]
+
+[[entry]]
+canonical = "bulvar"
+variants = ["bul"]
+
+[[entry]]
+canonical = "boulevard"
+variants = ["blvd"]
+
+[[entry]]
+canonical = "дорога"
+variants = ["дор"]
+
+[[entry]]
+canonical = "doroha"
+variants = ["dor"]
+
+[[entry]]
+canonical = "набережна"
+variants = ["наб"]
+
+[[entry]]
+canonical = "naberezhna"
+variants = ["nab"]
+
+[[entry]]
+canonical = "провулок"
+variants = ["пров"]
+
+[[entry]]
+canonical = "provulok"
+variants = ["pro"]
+
+[[entry]]
+canonical = "площа"
+variants = ["пл"]
+
+[[entry]]
+canonical = "ploshcha"
+variants = ["pl"]
+
+[[entry]]
+canonical = "проїзд"
+variants = ["пр"]
+ambiguous_with = [{ category = "street_types", canonical = "проспект" }]
+
+[[entry]]
+canonical = "proyizd"
+
+[[entry]]
+canonical = "проспект"
+variants = ["просп", "пр"]
+ambiguous_with = [{ category = "street_types", canonical = "проїзд" }]
+
+[[entry]]
+canonical = "prospekt"
+variants = ["pr", "prkt"]
+
+[[entry]]
+canonical = "лінія"
+variants = ["лін"]
+
+[[entry]]
+canonical = "liniya"
+variants = ["lin"]
+ambiguous_with = [{ category = "street_types", canonical = "liniia" }]
+
+[[entry]]
+canonical = "liniia"
+variants = ["lin"]
+ambiguous_with = [{ category = "street_types", canonical = "liniya" }]
+
+[[entry]]
+canonical = "шосе"
+variants = ["ш"]
+also_literal = ["ш"]
+
+[[entry]]
+canonical = "shose"
+variants = ["sh"]
+
+[[entry]]
+canonical = "тупик"
+variants = ["туп"]
+
+[[entry]]
+canonical = "tupyk"
+variants = ["tup"]
+
+[[entry]]
+canonical = "вулиця"
+variants = ["вул"]
+
+[[entry]]
+canonical = "vulytsya"
+variants = ["vul"]

@@ -1,0 +1,36 @@
+[meta]
+language = "gd"
+category = "building_types"
+sources = ["libpostal"]
+license = "MIT"
+upstream_commit = "25099c506612b34b23b1bfe286ca6321fcf06f35"
+upstream_files = ["resources/dictionaries/gd/building_types.txt"]
+
+[[entry]]
+canonical = "cotaichean"
+
+[[entry]]
+canonical = "flataichean"
+
+[[entry]]
+canonical = "pàirc gnìomhachais"
+variants = ["pairc gniomhachais"]
+
+[[entry]]
+canonical = "pàirc gnothachais"
+variants = ["pairc gnothachais"]
+
+[[entry]]
+canonical = "pàirc malairt"
+variants = ["pairc malairt"]
+
+[[entry]]
+canonical = "pàirc reic"
+variants = ["pairc reic"]
+
+[[entry]]
+canonical = "raon gnìomhachais"
+variants = ["raon gniomhachais"]
+
+[[entry]]
+canonical = "togalaichean"

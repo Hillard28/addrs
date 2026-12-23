@@ -1,0 +1,19 @@
+[meta]
+language = "ms"
+category = "given_names"
+sources = ["libpostal"]
+license = "MIT"
+upstream_commit = "25099c506612b34b23b1bfe286ca6321fcf06f35"
+upstream_files = ["resources/dictionaries/ms/given_names.txt"]
+
+[[entry]]
+canonical = "mohammad"
+variants = ["muhammad", "mohd"]
+
+[[entry]]
+canonical = "suleiman"
+variants = ["sulaiman"]
+
+[[entry]]
+canonical = "yusuf"
+variants = ["yusof"]

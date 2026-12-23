@@ -1,0 +1,21 @@
+[meta]
+language = "es"
+category = "given_names"
+sources = ["libpostal"]
+license = "MIT"
+upstream_commit = "25099c506612b34b23b1bfe286ca6321fcf06f35"
+upstream_files = ["resources/dictionaries/es/given_names.txt"]
+
+[[entry]]
+canonical = "federico"
+variants = ["fco", "fcº", "fc°"]
+ambiguous_with = [{ category = "given_names", canonical = "francisco" }]
+
+[[entry]]
+canonical = "francisco"
+variants = ["fco", "fcº", "franc", "fc°"]
+ambiguous_with = [{ category = "given_names", canonical = "federico" }]
+
+[[entry]]
+canonical = "maria"
+variants = ["mª", "m.a", "m.ª"]

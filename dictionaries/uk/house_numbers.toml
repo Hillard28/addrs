@@ -1,0 +1,28 @@
+[meta]
+language = "uk"
+category = "house_numbers"
+sources = ["libpostal"]
+license = "MIT"
+upstream_commit = "25099c506612b34b23b1bfe286ca6321fcf06f35"
+upstream_files = [
+  "resources/dictionaries/uk/house_numbers.txt",
+  "resources/dictionaries/uk/ambiguous_expansions.txt",
+]
+
+[[entry]]
+canonical = "дом"
+variants = ["д"]
+also_literal = ["д"]
+
+[[entry]]
+canonical = "dom"
+variants = ["d"]
+also_literal = ["d"]
+
+[[entry]]
+canonical = "будинок"
+variants = ["буд"]
+
+[[entry]]
+canonical = "budynok"
+variants = ["bud"]

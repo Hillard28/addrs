@@ -1,0 +1,20 @@
+[meta]
+language = "hr"
+category = "unit_types_numbered"
+sources = ["libpostal"]
+license = "MIT"
+upstream_commit = "25099c506612b34b23b1bfe286ca6321fcf06f35"
+upstream_files = ["resources/dictionaries/hr/unit_types_numbered.txt"]
+
+[[entry]]
+canonical = "apartman"
+variants = ["ap", "apt"]
+
+[[entry]]
+canonical = "soba"
+
+[[entry]]
+canonical = "stan"
+
+[[entry]]
+canonical = "ured"

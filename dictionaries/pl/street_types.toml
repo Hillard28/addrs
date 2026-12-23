@@ -1,0 +1,67 @@
+[meta]
+language = "pl"
+category = "street_types"
+sources = ["libpostal"]
+license = "MIT"
+upstream_commit = "25099c506612b34b23b1bfe286ca6321fcf06f35"
+upstream_files = ["resources/dictionaries/pl/street_types.txt"]
+
+[[entry]]
+canonical = "aleja"
+variants = ["al"]
+
+[[entry]]
+canonical = "autostrada"
+
+[[entry]]
+canonical = "boczna"
+
+[[entry]]
+canonical = "bulwar"
+variants = ["bulw"]
+
+[[entry]]
+canonical = "droga"
+
+[[entry]]
+canonical = "obwodnica"
+
+[[entry]]
+canonical = "ogród"
+
+[[entry]]
+canonical = "osiedle"
+variants = ["os"]
+
+[[entry]]
+canonical = "park"
+
+[[entry]]
+canonical = "plac"
+variants = ["pl"]
+
+[[entry]]
+canonical = "rondo"
+
+[[entry]]
+canonical = "rynek"
+
+[[entry]]
+canonical = "skwer"
+
+[[entry]]
+canonical = "szosa"
+
+[[entry]]
+canonical = "ulica"
+variants = ["ul"]
+
+[[entry]]
+canonical = "wybrzeże"
+variants = ["wyb"]
+
+[[entry]]
+canonical = "wyspa"
+
+[[entry]]
+canonical = "zaulek"

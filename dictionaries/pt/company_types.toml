@@ -1,0 +1,169 @@
+[meta]
+language = "pt"
+category = "company_types"
+sources = ["libpostal"]
+license = "MIT"
+upstream_commit = "25099c506612b34b23b1bfe286ca6321fcf06f35"
+upstream_files = ["resources/dictionaries/pt/company_types.txt"]
+
+[[entry]]
+canonical = "agrupamento complementar de empresas"
+variants = ["ace", "a.c.e.", "a.c.e", "a c e"]
+
+[[entry]]
+canonical = "associação desportiva"
+variants = ["associacao desportiva", "ad", "a.d.", "a.d", "a d"]
+
+[[entry]]
+canonical = "associação em sentido estrito"
+variants = ["associacao em sentido estrito"]
+
+[[entry]]
+canonical = "clube desportivo"
+variants = ["cd", "c.d.", "c.d", "c d"]
+
+[[entry]]
+canonical = "companhia"
+variants = ["cia", "comp"]
+
+[[entry]]
+canonical = "companhia anonima"
+variants = ["ca", "c.a.", "c.a", "c a"]
+
+[[entry]]
+canonical = "companhia de responsabilidao limitada"
+variants = ["crl", "c.r.l.", "c.r.l", "c r l"]
+
+[[entry]]
+canonical = "empresa individual"
+variants = ["ei", "e i", "e.i.", "e.i", "firma individual"]
+
+[[entry]]
+canonical = "empresa individual de responsabilidade limitada"
+variants = ["eireli", "e.i.r.e.l.i.", "e.i.r.e.l.i", "e i r e l i"]
+
+[[entry]]
+canonical = "empresa pública"
+variants = ["empresa publica", "ep", "e.p.", "e.p", "e p"]
+
+[[entry]]
+canonical = "fundação privada"
+variants = ["fundacao privada"]
+
+[[entry]]
+canonical = "fundação pública"
+variants = ["fundacao publica"]
+
+[[entry]]
+canonical = "futebol clube"
+variants = ["fc", "f.c.", "f.c", "f c"]
+
+[[entry]]
+canonical = "limitada"
+variants = ["ltda", "lt.da", "lda", "l.da"]
+
+[[entry]]
+canonical = "organização nao governamental"
+variants = ["organizacao nao governamental", "ong", "o.n.g.", "o.n.g", "o n g"]
+
+[[entry]]
+canonical = "organização da sociedade civil de interesse público"
+variants = [
+  "organizacao da sociedade civil de interesse publico",
+  "oscip",
+  "o.s.c.i.p.",
+  "o.s.c.i.p",
+  "o s c i p",
+]
+
+[[entry]]
+canonical = "sociedade aberta"
+variants = ["sa", "s.a.", "s.a", "s a"]
+ambiguous_with = [
+  { category = "company_types", canonical = "sociedade anónima" },
+  { category = "company_types", canonical = "sociedade por acoes" },
+  { category = "personal_titles", canonical = "senhora" },
+]
+
+[[entry]]
+canonical = "sociedade anónima"
+variants = ["sociedade anonima", "sa", "s.a.", "s.a", "s a", "s / a"]
+ambiguous_with = [
+  { category = "company_types", canonical = "sociedade aberta" },
+  { category = "company_types", canonical = "sociedade por acoes" },
+  { category = "personal_titles", canonical = "senhora" },
+]
+
+[[entry]]
+canonical = "sociedade anónima de responsabilidade limitada"
+variants = [
+  "sociedade anonima de responsabilidade limitada",
+  "sarl",
+  "s.a.r.l.",
+  "s.a.r.l",
+  "s a r l",
+]
+
+[[entry]]
+canonical = "sociedade anónima desportiva"
+variants = ["sociedade anonima desportiva", "sad", "s.a.d.", "s.a.d", "s a d"]
+
+[[entry]]
+canonical = "sociedade em nome coletivo"
+variants = ["snc", "s.n.c.", "s.n.c", "s n c"]
+
+[[entry]]
+canonical = "sociedade em conta de participacao"
+variants = ["scp", "s.c.p.", "s.c.p", "s c p"]
+
+[[entry]]
+canonical = "sociedade em comandita simples"
+variants = ["scs", "s.c.s.", "s.c.s", "s c s"]
+
+[[entry]]
+canonical = "sociedade em comum"
+
+[[entry]]
+canonical = "sociedade fechada"
+variants = ["sf", "s.f.", "s.f", "s f"]
+
+[[entry]]
+canonical = "sociedade gestora de participacoes socials"
+variants = ["sgps", "s.g.p.s.", "s.g.p.s", "s g p s"]
+
+[[entry]]
+canonical = "sociedade limitada"
+variants = [
+  "sociedade por quotas limitada",
+  "sl",
+  "s.l.",
+  "s.l",
+  "s l",
+  "s limitada",
+  "s ltda",
+  "s lt.da",
+  "s lda",
+  "s l.da",
+]
+
+[[entry]]
+canonical = "sociedade por acoes"
+variants = ["sa", "s.a.", "s.a", "s a"]
+ambiguous_with = [
+  { category = "company_types", canonical = "sociedade aberta" },
+  { category = "company_types", canonical = "sociedade anónima" },
+  { category = "personal_titles", canonical = "senhora" },
+]
+
+[[entry]]
+canonical = "sociedade simples"
+variants = ["pllc", "p.l.l.c.", "p.l.l.c", "p l l c"]
+
+[[entry]]
+canonical = "sport clube"
+variants = ["sc", "s.c.", "s.c", "s c"]
+ambiguous_with = [{ category = "toponyms", canonical = "santa catarina" }]
+
+[[entry]]
+canonical = "unipessoal lda"
+variants = ["ulda", "u.l.d.a.", "u.l.d.a", "u l d a"]

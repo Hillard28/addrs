@@ -1,0 +1,47 @@
+[meta]
+language = "et"
+category = "company_types"
+sources = ["libpostal"]
+license = "MIT"
+upstream_commit = "25099c506612b34b23b1bfe286ca6321fcf06f35"
+upstream_files = ["resources/dictionaries/et/company_types.txt"]
+
+[[entry]]
+canonical = "as"
+variants = ["a / s", "aktsiaselts"]
+
+[[entry]]
+canonical = "kompanii"
+variants = ["ko", "komp"]
+
+[[entry]]
+canonical = "korporatsioon"
+variants = ["korp"]
+
+[[entry]]
+canonical = "mtü"
+variants = ["mtu", "mittetulundusühing", "mittetulundusuhing"]
+
+[[entry]]
+canonical = "oü"
+variants = ["ou", "osaühing", "osauhing"]
+
+[[entry]]
+canonical = "ras"
+variants = ["riiklik aktsiaselts"]
+
+[[entry]]
+canonical = "tü"
+variants = ["tu", "täisühing", "taisuhing"]
+
+[[entry]]
+canonical = "üf"
+variants = ["ühisfirma", "uhisfirma"]
+
+[[entry]]
+canonical = "üh"
+variants = ["ühing", "uhing"]
+
+[[entry]]
+canonical = "uü"
+variants = ["uu", "usaldusühing", "usaldusuhing"]

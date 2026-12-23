@@ -1,0 +1,92 @@
+[meta]
+language = "de"
+category = "synonyms"
+sources = ["libpostal"]
+license = "MIT"
+upstream_commit = "25099c506612b34b23b1bfe286ca6321fcf06f35"
+upstream_files = [
+  "resources/dictionaries/de/synonyms.txt",
+  "resources/dictionaries/de/ambiguous_expansions.txt",
+]
+
+[[entry]]
+canonical = "deutsch"
+variants = ["dt"]
+
+[[entry]]
+canonical = "ehemalige"
+variants = ["ehem"]
+
+[[entry]]
+canonical = "gebruder"
+variants = ["gebr"]
+
+[[entry]]
+canonical = "haltestelle"
+variants = ["hst"]
+
+[[entry]]
+canonical = "hinter"
+variants = ["hint", "ht"]
+
+[[entry]]
+canonical = "internationale"
+variants = ["int"]
+
+[[entry]]
+canonical = "kleine"
+variants = ["kl"]
+ambiguous_with = [
+  { category = "place_names", canonical = "konzentrationslager" },
+  { category = "synonyms", canonical = "kleiner" },
+  { category = "synonyms", canonical = "kleines" },
+]
+
+[[entry]]
+canonical = "kleiner"
+variants = ["kl"]
+ambiguous_with = [
+  { category = "place_names", canonical = "konzentrationslager" },
+  { category = "synonyms", canonical = "kleine" },
+  { category = "synonyms", canonical = "kleines" },
+]
+
+[[entry]]
+canonical = "kleines"
+variants = ["kl"]
+ambiguous_with = [
+  { category = "place_names", canonical = "konzentrationslager" },
+  { category = "synonyms", canonical = "kleine" },
+  { category = "synonyms", canonical = "kleiner" },
+]
+
+[[entry]]
+canonical = "kogel"
+variants = ["kg"]
+ambiguous_with = [{ category = "company_types", canonical = "kg" }]
+
+[[entry]]
+canonical = "niedere"
+variants = ["nd"]
+
+[[entry]]
+canonical = "rhein"
+variants = ["rh"]
+
+[[entry]]
+canonical = "see"
+variants = ["s"]
+also_literal = ["s"]
+ambiguous_with = [{ category = "directionals", canonical = "süd" }]
+
+[[entry]]
+canonical = "spitze"
+variants = ["sp"]
+
+[[entry]]
+canonical = "vordere"
+variants = ["vd", "vord"]
+
+[[entry]]
+canonical = "wiese"
+variants = ["ws"]

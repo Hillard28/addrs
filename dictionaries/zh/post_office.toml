@@ -1,0 +1,17 @@
+[meta]
+language = "zh"
+category = "post_office"
+sources = ["libpostal"]
+license = "MIT"
+upstream_commit = "25099c506612b34b23b1bfe286ca6321fcf06f35"
+upstream_files = ["resources/dictionaries/zh/post_office.txt"]
+
+[[entry]]
+canonical = "邮政信箱"
+
+[[entry]]
+canonical = "郵政信箱"
+
+[[entry]]
+canonical = "yóuzhèng xìnxiāng"
+variants = ["youzheng xinxiang"]

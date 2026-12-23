@@ -1,0 +1,132 @@
+[meta]
+language = "pl"
+category = "place_names"
+sources = ["libpostal"]
+license = "MIT"
+upstream_commit = "25099c506612b34b23b1bfe286ca6321fcf06f35"
+upstream_files = [
+  "resources/dictionaries/pl/place_names.txt",
+  "resources/dictionaries/pl/ambiguous_expansions.txt",
+]
+
+[[entry]]
+canonical = "akademia"
+variants = ["akad"]
+
+[[entry]]
+canonical = "bank"
+
+[[entry]]
+canonical = "bazylika"
+
+[[entry]]
+canonical = "biblioteka"
+variants = ["bibl", "b-ka", "bka"]
+
+[[entry]]
+canonical = "biblioteka narodowa"
+variants = ["bn"]
+ambiguous_with = [{ category = "synonyms", canonical = "batalion" }]
+
+[[entry]]
+canonical = "biblioteczka"
+variants = ["bczka", "b-czka"]
+
+[[entry]]
+canonical = "departament"
+variants = ["dep"]
+
+[[entry]]
+canonical = "farmacja"
+variants = ["farm"]
+
+[[entry]]
+canonical = "fabryka"
+variants = ["f-ka"]
+
+[[entry]]
+canonical = "gimnazjum"
+variants = ["gim"]
+
+[[entry]]
+canonical = "gospodarka"
+variants = ["gosp"]
+
+[[entry]]
+canonical = "hotel"
+
+[[entry]]
+canonical = "instytut"
+variants = ["inst"]
+
+[[entry]]
+canonical = "katedra"
+
+[[entry]]
+canonical = "kolejowy"
+variants = ["kol"]
+
+[[entry]]
+canonical = "kościół"
+variants = ["kosciol"]
+
+[[entry]]
+canonical = "liceum"
+variants = ["lic"]
+
+[[entry]]
+canonical = "muzeum"
+
+[[entry]]
+canonical = "muzeum narodowe"
+variants = ["mn"]
+
+[[entry]]
+canonical = "oddział"
+variants = ["oddz"]
+
+[[entry]]
+canonical = "opat"
+variants = ["op"]
+
+[[entry]]
+canonical = "organizacja"
+variants = ["organ"]
+
+[[entry]]
+canonical = "ośrodek"
+variants = ["ośr"]
+
+[[entry]]
+canonical = "parkowa"
+
+[[entry]]
+canonical = "politechnika"
+
+[[entry]]
+canonical = "stacja"
+variants = ["st"]
+ambiguous_with = [
+  { category = "personal_suffixes", canonical = "starszy" },
+  { category = "synonyms", canonical = "stary" },
+]
+
+[[entry]]
+canonical = "stacja kolejowa"
+variants = ["st kol"]
+
+[[entry]]
+canonical = "szkoła"
+
+[[entry]]
+canonical = "technikum"
+variants = ["techn"]
+
+[[entry]]
+canonical = "uniwersytet"
+variants = ["u", "un", "uniw"]
+also_literal = ["u"]
+
+[[entry]]
+canonical = "zakład"
+variants = ["zaklad", "zakł", "zakl"]

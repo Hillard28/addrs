@@ -1,0 +1,228 @@
+[meta]
+language = "pt"
+category = "place_names"
+sources = ["libpostal"]
+license = "MIT"
+upstream_commit = "25099c506612b34b23b1bfe286ca6321fcf06f35"
+upstream_files = [
+  "resources/dictionaries/pt/place_names.txt",
+  "resources/dictionaries/pt/ambiguous_expansions.txt",
+]
+
+[[entry]]
+canonical = "academia"
+variants = ["acad"]
+
+[[entry]]
+canonical = "aeroporto"
+
+[[entry]]
+canonical = "agência bancária"
+variants = ["agencia bancaria"]
+
+[[entry]]
+canonical = "associacao"
+variants = ["ass"]
+
+[[entry]]
+canonical = "arquitecto"
+variants = ["arq", "arqo", "arq.o"]
+
+[[entry]]
+canonical = "bairro"
+variants = ["b", "bo", "br", "b.o"]
+also_literal = ["b"]
+
+[[entry]]
+canonical = "banco"
+
+[[entry]]
+canonical = "bar"
+ambiguous_with = [{ category = "personal_titles", canonical = "barao" }]
+
+[[entry]]
+canonical = "bombeiros voluntários"
+variants = ["bombeiros voluntarios", "bv", "b v"]
+
+[[entry]]
+canonical = "câmara municipal"
+variants = ["camara municipal", "cm", "c.m.", "c.m", "c m"]
+
+[[entry]]
+canonical = "câmbio"
+variants = ["cambio"]
+
+[[entry]]
+canonical = "cambista"
+
+[[entry]]
+canonical = "casal"
+variants = ["csl"]
+
+[[entry]]
+canonical = "castelo"
+variants = ["cast"]
+
+[[entry]]
+canonical = "centro comercial"
+variants = ["cc", "c.c.", "c.c", "c c"]
+ambiguous_with = [{ category = "street_types", canonical = "calçada" }]
+
+[[entry]]
+canonical = "ciclo do ensino básico"
+variants = ["ciclo do ensino basico", "ceb", "c.e.b.", "c.e.b", "c e b"]
+
+[[entry]]
+canonical = "departamento"
+variants = ["dep", "depto"]
+ambiguous_with = [{ category = "personal_titles", canonical = "deputado" }]
+
+[[entry]]
+canonical = "departamentos"
+variants = ["deps", "deptos"]
+
+[[entry]]
+canonical = "escadaria"
+
+[[entry]]
+canonical = "escadas"
+variants = ["esc"]
+ambiguous_with = [{ category = "staircases", canonical = "escadaria" }]
+
+[[entry]]
+canonical = "escadinhas"
+variants = ["escnh"]
+
+[[entry]]
+canonical = "escola"
+
+[[entry]]
+canonical = "escola básica"
+variants = ["escola basica", "eb", "e.b.", "e.b", "e b"]
+
+[[entry]]
+canonical = "estação"
+variants = ["estacao"]
+
+[[entry]]
+canonical = "estação de tratamento de águas residuais"
+variants = [
+  "estacao de tratamento de aguas residuais",
+  "etar",
+  "e.t.a.r.",
+  "e.t.a.r",
+  "e t a r",
+]
+
+[[entry]]
+canonical = "estação de autocarros"
+variants = ["estacao de autocarros"]
+
+[[entry]]
+canonical = "estação de camionagem"
+variants = ["estacao de camionagem"]
+
+[[entry]]
+canonical = "estação de comboios"
+variants = ["estacao de comboios"]
+
+[[entry]]
+canonical = "estação ferroviária"
+variants = ["estacao ferroviaria"]
+
+[[entry]]
+canonical = "estação de ônibus"
+variants = ["estacao de onibus"]
+
+[[entry]]
+canonical = "estação de trem"
+variants = ["estacao de trem"]
+
+[[entry]]
+canonical = "estação rodoviária"
+variants = ["estacao rodoviaria"]
+
+[[entry]]
+canonical = "fonte"
+variants = ["f.te", "fte"]
+ambiguous_with = [{ category = "unit_directions", canonical = "frente" }]
+
+[[entry]]
+canonical = "galeria"
+variants = ["gal"]
+ambiguous_with = [{ category = "personal_titles", canonical = "general" }]
+
+[[entry]]
+canonical = "guarda nacional republicana"
+variants = ["gnr", "g.n.r.", "g.n.r", "g n r"]
+
+[[entry]]
+canonical = "instituto"
+variants = ["inst"]
+
+[[entry]]
+canonical = "loja"
+variants = ["lj"]
+
+[[entry]]
+canonical = "lojas"
+variants = ["ljs"]
+
+[[entry]]
+canonical = "loteamento"
+variants = ["loteam"]
+
+[[entry]]
+canonical = "museu"
+variants = ["mus"]
+
+[[entry]]
+canonical = "parque"
+variants = ["pq", "prq", "parq"]
+
+[[entry]]
+canonical = "pavilhão"
+variants = ["pailhao", "pav"]
+
+[[entry]]
+canonical = "polícia de segurança pública"
+variants = ["policia de seguranca publica", "psp", "p.s.p.", "p.s.p", "p s p"]
+
+[[entry]]
+canonical = "polícia judiciária"
+variants = ["policia judiciaria", "pj", "p.j.", "p.j", "p j"]
+
+[[entry]]
+canonical = "ponte"
+variants = ["pont", "pte", "p.te", "pnte"]
+
+[[entry]]
+canonical = "porto"
+variants = ["pto", "p.to"]
+ambiguous_with = [
+  { category = "street_types", canonical = "ponto" },
+  { category = "synonyms", canonical = "pátio" },
+]
+
+[[entry]]
+canonical = "praia"
+
+[[entry]]
+canonical = "rodoviaria"
+variants = ["rdv"]
+
+[[entry]]
+canonical = "ruínas"
+variants = ["ruinas"]
+
+[[entry]]
+canonical = "terminal rodoviário"
+variants = ["terminal rodoviario"]
+
+[[entry]]
+canonical = "seminario"
+variants = ["sem", "semin"]
+
+[[entry]]
+canonical = "universidade"
+variants = ["uni", "univ", "univers"]

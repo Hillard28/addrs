@@ -1,0 +1,40 @@
+[meta]
+language = "bg"
+category = "cross_streets"
+sources = ["libpostal"]
+license = "MIT"
+upstream_commit = "25099c506612b34b23b1bfe286ca6321fcf06f35"
+upstream_files = ["resources/dictionaries/bg/cross_streets.txt"]
+
+[[entry]]
+canonical = "и"
+
+[[entry]]
+canonical = "i"
+
+[[entry]]
+canonical = "между"
+
+[[entry]]
+canonical = "mezhdu"
+
+[[entry]]
+canonical = "на ъгъла на"
+
+[[entry]]
+canonical = "na ŭgŭla na"
+variants = ["na ugula na"]
+
+[[entry]]
+canonical = "ъгъл"
+
+[[entry]]
+canonical = "ŭgŭl"
+variants = ["ugul"]
+
+[[entry]]
+canonical = "ъгъл на"
+
+[[entry]]
+canonical = "ŭgŭl na"
+variants = ["ugul na"]

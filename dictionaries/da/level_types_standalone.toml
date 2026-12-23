@@ -1,0 +1,18 @@
+[meta]
+language = "da"
+category = "level_types_standalone"
+sources = ["libpostal"]
+license = "MIT"
+upstream_commit = "25099c506612b34b23b1bfe286ca6321fcf06f35"
+upstream_files = ["resources/dictionaries/da/level_types_standalone.txt"]
+
+[[entry]]
+canonical = "stueetage"
+
+[[entry]]
+canonical = "stuen"
+variants = ["st"]
+ambiguous_with = [
+  { category = "personal_titles", canonical = "sankt" },
+  { category = "synonyms", canonical = "store" },
+]

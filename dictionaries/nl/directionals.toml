@@ -1,0 +1,110 @@
+[meta]
+language = "nl"
+category = "directionals"
+sources = ["libpostal"]
+license = "MIT"
+upstream_commit = "25099c506612b34b23b1bfe286ca6321fcf06f35"
+upstream_files = [
+  "resources/dictionaries/nl/directionals.txt",
+  "resources/dictionaries/nl/ambiguous_expansions.txt",
+]
+
+[[entry]]
+canonical = "noord"
+variants = ["n"]
+also_literal = ["n"]
+ambiguous_with = [{ category = "directionals", canonical = "noorden" }]
+
+[[entry]]
+canonical = "noorden"
+variants = ["n"]
+also_literal = ["n"]
+ambiguous_with = [{ category = "directionals", canonical = "noord" }]
+
+[[entry]]
+canonical = "noordelijke"
+
+[[entry]]
+canonical = "noordoost"
+variants = ["noord oost", "no", "n.o.", "n.o", "n o"]
+ambiguous_with = [{ category = "directionals", canonical = "noordoosten" }]
+
+[[entry]]
+canonical = "noordoosten"
+variants = ["noord oosten", "no", "n.o.", "n.o", "n o"]
+ambiguous_with = [{ category = "directionals", canonical = "noordoost" }]
+
+[[entry]]
+canonical = "noordwest"
+variants = ["noord west", "nw", "n.w.", "n.w", "n w"]
+ambiguous_with = [{ category = "directionals", canonical = "noordwesten" }]
+
+[[entry]]
+canonical = "noordwesten"
+variants = ["noord westen", "nw", "n.w.", "n.w", "n w"]
+ambiguous_with = [{ category = "directionals", canonical = "noordwest" }]
+
+[[entry]]
+canonical = "oost"
+variants = ["o"]
+also_literal = ["o"]
+ambiguous_with = [{ category = "directionals", canonical = "oosten" }]
+
+[[entry]]
+canonical = "oosten"
+variants = ["o"]
+also_literal = ["o"]
+ambiguous_with = [{ category = "directionals", canonical = "oost" }]
+
+[[entry]]
+canonical = "oostelijke"
+
+[[entry]]
+canonical = "west"
+variants = ["w"]
+also_literal = ["w"]
+ambiguous_with = [{ category = "directionals", canonical = "westen" }]
+
+[[entry]]
+canonical = "westen"
+variants = ["w"]
+also_literal = ["w"]
+ambiguous_with = [{ category = "directionals", canonical = "west" }]
+
+[[entry]]
+canonical = "westelijke"
+
+[[entry]]
+canonical = "zuidoost"
+variants = ["zuid oost", "zo", "z.o.", "z.o", "z o"]
+ambiguous_with = [{ category = "directionals", canonical = "zuidoosten" }]
+
+[[entry]]
+canonical = "zuidoosten"
+variants = ["zuid oosten", "zo", "z.o.", "z.o", "z o"]
+ambiguous_with = [{ category = "directionals", canonical = "zuidoost" }]
+
+[[entry]]
+canonical = "zuidwest"
+variants = ["zw", "z.w.", "z.w", "z w"]
+ambiguous_with = [{ category = "directionals", canonical = "zuidwesten" }]
+
+[[entry]]
+canonical = "zuidwesten"
+variants = ["zw", "z.w.", "z.w", "z w"]
+ambiguous_with = [{ category = "directionals", canonical = "zuidwest" }]
+
+[[entry]]
+canonical = "zuid"
+variants = ["z"]
+also_literal = ["z"]
+ambiguous_with = [{ category = "directionals", canonical = "zuiden" }]
+
+[[entry]]
+canonical = "zuiden"
+variants = ["z"]
+also_literal = ["z"]
+ambiguous_with = [{ category = "directionals", canonical = "zuid" }]
+
+[[entry]]
+canonical = "zuidlijke"

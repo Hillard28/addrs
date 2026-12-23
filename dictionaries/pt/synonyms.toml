@@ -1,0 +1,108 @@
+[meta]
+language = "pt"
+category = "synonyms"
+sources = ["libpostal"]
+license = "MIT"
+upstream_commit = "25099c506612b34b23b1bfe286ca6321fcf06f35"
+upstream_files = ["resources/dictionaries/pt/synonyms.txt"]
+
+[[entry]]
+canonical = "abril"
+variants = ["abr"]
+
+[[entry]]
+canonical = "batalhao"
+variants = ["btl"]
+
+[[entry]]
+canonical = "agosto"
+variants = ["ago"]
+
+[[entry]]
+canonical = "dezembro"
+variants = [
+  "dezbro",
+  "dezbr.o",
+  "dezb.ro",
+  "dez.bro",
+  "dez",
+  "10bro",
+  "10.bro",
+  "10b.ro",
+  "10br.o",
+]
+
+[[entry]]
+canonical = "educacao"
+variants = ["educ"]
+
+[[entry]]
+canonical = "fevereiro"
+variants = ["fev", "fevro", "fev.ro"]
+
+[[entry]]
+canonical = "informacao"
+variants = ["inf", "inform"]
+ambiguous_with = [{ category = "personal_titles", canonical = "infante" }]
+
+[[entry]]
+canonical = "janeiro"
+variants = ["janero", "janro", "janr.o", "jan.ro", "jan"]
+
+[[entry]]
+canonical = "jardim"
+variants = ["jrd", "jard", "jd"]
+
+[[entry]]
+canonical = "junho"
+variants = ["jun"]
+
+[[entry]]
+canonical = "julho"
+variants = ["jul"]
+
+[[entry]]
+canonical = "março"
+variants = ["mar"]
+ambiguous_with = [{ category = "personal_titles", canonical = "marechal" }]
+
+[[entry]]
+canonical = "maio"
+variants = ["mai"]
+
+[[entry]]
+canonical = "monte"
+variants = ["mnt", "mte", "mnte"]
+
+[[entry]]
+canonical = "liberdade"
+variants = ["liberde", "liberd.e"]
+
+[[entry]]
+canonical = "novembro"
+variants = ["9bro", "9.bro", "9b.ro", "9br.o", "nov"]
+
+[[entry]]
+canonical = "outubro"
+variants = ["8bro", "8.bro", "8b.ro", "8br.o", "out"]
+
+[[entry]]
+canonical = "pátio"
+variants = ["patio", "pto"]
+ambiguous_with = [
+  { category = "place_names", canonical = "porto" },
+  { category = "street_types", canonical = "ponto" },
+]
+
+[[entry]]
+canonical = "ribeira"
+variants = ["ra", "r.a", "riba", "ribra", "ribr.a"]
+
+[[entry]]
+canonical = "ribeiro"
+variants = ["ro", "r.o", "ribo", "ribro", "ribr.o"]
+ambiguous_with = [{ category = "toponyms", canonical = "rondônia" }]
+
+[[entry]]
+canonical = "setembro"
+variants = ["7bro", "7.bro", "7b.ro", "7br.o", "set"]

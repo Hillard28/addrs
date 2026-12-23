@@ -1,0 +1,75 @@
+[meta]
+language = "az"
+category = "street_types"
+sources = ["libpostal"]
+license = "MIT"
+upstream_commit = "25099c506612b34b23b1bfe286ca6321fcf06f35"
+upstream_files = ["resources/dictionaries/az/street_types.txt"]
+
+[[entry]]
+canonical = "bazi"
+
+[[entry]]
+canonical = "bulvar"
+variants = ["bul"]
+
+[[entry]]
+canonical = "çıxılmaz"
+variants = ["cixilmaz"]
+
+[[entry]]
+canonical = "dalan"
+
+[[entry]]
+canonical = "keçid"
+variants = ["kecid"]
+
+[[entry]]
+canonical = "küçə"
+variants = ["kuce"]
+
+[[entry]]
+canonical = "küçəsi"
+variants = ["kucesi"]
+
+[[entry]]
+canonical = "meydanı"
+
+[[entry]]
+canonical = "prospekt"
+variants = ["prosp", "pr"]
+ambiguous_with = [{ category = "street_types", canonical = "prospekti" }]
+
+[[entry]]
+canonical = "prospekti"
+variants = ["prosp", "pr"]
+ambiguous_with = [{ category = "street_types", canonical = "prospekt" }]
+
+[[entry]]
+canonical = "sahə"
+variants = ["sahe"]
+
+[[entry]]
+canonical = "şose"
+variants = ["sose"]
+
+[[entry]]
+canonical = "şosesi"
+variants = ["sosesi"]
+
+[[entry]]
+canonical = "üzük"
+variants = ["uzuk"]
+
+[[entry]]
+canonical = "xətt"
+variants = ["xett"]
+
+[[entry]]
+canonical = "xiyabanı"
+
+[[entry]]
+canonical = "yol"
+
+[[entry]]
+canonical = "yolu"

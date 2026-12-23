@@ -1,0 +1,120 @@
+[meta]
+language = "it"
+category = "company_types"
+sources = ["libpostal"]
+license = "MIT"
+upstream_commit = "25099c506612b34b23b1bfe286ca6321fcf06f35"
+upstream_files = ["resources/dictionaries/it/company_types.txt"]
+
+[[entry]]
+canonical = "associazione calcio"
+variants = ["ac", "a.c.", "a.c", "a c"]
+
+[[entry]]
+canonical = "compagnia"
+variants = ["co", "comp"]
+ambiguous_with = [
+  { category = "post_office", canonical = "presso" },
+  { category = "toponyms", canonical = "como" },
+]
+
+[[entry]]
+canonical = "cooperativa"
+variants = ["coop.va", "coopva"]
+
+[[entry]]
+canonical = "cooperativo"
+variants = ["coop.vo", "coopvo"]
+
+[[entry]]
+canonical = "gruppo di interesse economico"
+variants = [
+  "gruppo d'interesse economico",
+  "gruppo d' interesse economico",
+  "gie",
+  "g.i.e.",
+  "g.i.e",
+  "g i e",
+]
+
+[[entry]]
+canonical = "ditta individuale"
+
+[[entry]]
+canonical = "football club"
+variants = ["fc", "f.c.", "f.c", "f c"]
+ambiguous_with = [{ category = "toponyms", canonical = "forlì-cesena" }]
+
+[[entry]]
+canonical = "società"
+variants = ["societa", "sta"]
+ambiguous_with = [{ category = "street_types", canonical = "stazione" }]
+
+[[entry]]
+canonical = "società cooperativa a responsabilità limitata"
+variants = [
+  "societa cooperativa a responsabilita limitata",
+  "scrl",
+  "s.c.r.l.",
+  "s.c.r.l",
+  "s c r l",
+]
+
+[[entry]]
+canonical = "società semplice"
+variants = ["societa semplice", "ss", "s.s.", "s.s", "s s"]
+ambiguous_with = [
+  { category = "personal_titles", canonical = "santi" },
+  { category = "street_types", canonical = "strada statale" },
+  { category = "toponyms", canonical = "sassari" },
+]
+
+[[entry]]
+canonical = "società in accomandità semplice"
+variants = [
+  "societa in accomandita semplice",
+  "sas",
+  "s.a.s.",
+  "s.a.s",
+  "s a s",
+]
+
+[[entry]]
+canonical = "società in nome collettivo"
+variants = ["societa in nome collettivo", "snc", "s.n.c.", "s.n.c", "s n c"]
+ambiguous_with = [{ category = "no_number", canonical = "senza numero civico" }]
+
+[[entry]]
+canonical = "società per azioni"
+variants = ["societa per azioni", "spa", "s.p.a.", "s.p.a", "s p a"]
+ambiguous_with = [{ category = "street_types", canonical = "spalto" }]
+
+[[entry]]
+canonical = "società in accomandità per azioni"
+variants = [
+  "societa in accomandita per azioni",
+  "sapa",
+  "s.a.p.a.",
+  "s.a.p.a",
+  "s a p a",
+]
+
+[[entry]]
+canonical = "società a garanzia limitata"
+variants = [
+  "societa a garanzia limitata",
+  "sagl",
+  "s.a.g.l.",
+  "s.a.g.l",
+  "s a g l",
+]
+
+[[entry]]
+canonical = "società a responsabilità limitata"
+variants = [
+  "societa a responsabilita limitata",
+  "srl",
+  "s.r.l.",
+  "s.r.l",
+  "s r l",
+]

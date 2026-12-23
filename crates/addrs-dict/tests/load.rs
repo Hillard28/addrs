@@ -171,9 +171,23 @@ fn missing_folder_is_an_error() {
     assert!(matches!(err, LoadError::Read { .. }), "{err:?}");
 }
 
-/// The dictionaries that ship. Until libpostal's are converted (#65), the
-/// folder holds only its README and this checks nothing.
+/// The dictionaries that ship. Every file converted from libpostal must be
+/// there, so that an empty folder does not pass.
 #[test]
 fn repository_dictionaries_pass() {
-    load_valid(&workspace().join("dictionaries"));
+    let root = workspace().join("dictionaries");
+    let dictionaries = load_valid(&root);
+    let loaded: BTreeSet<&str> = dictionaries.files.iter().map(|f| f.path.as_str()).collect();
+
+    let summary = std::fs::read_to_string(root.join("libpostal-conversion.toml"));
+    let summary: toml::Table = summary.expect("the summary").parse().expect("TOML");
+    let files = summary["file"].as_array().expect("an array of files");
+    let outputs: Vec<&str> = files
+        .iter()
+        .filter_map(|file| Some(file.get("output")?.as_str().expect("a path")))
+        .collect();
+    assert!(!outputs.is_empty(), "the summary names no output");
+    for output in outputs {
+        assert!(loaded.contains(output), "{output} is missing");
+    }
 }

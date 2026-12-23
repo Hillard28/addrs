@@ -1,0 +1,24 @@
+[meta]
+language = "nl"
+category = "level_types_standalone"
+sources = ["libpostal"]
+license = "MIT"
+upstream_commit = "25099c506612b34b23b1bfe286ca6321fcf06f35"
+upstream_files = ["resources/dictionaries/nl/level_types_standalone.txt"]
+
+[[entry]]
+canonical = "begane grond"
+variants = ["begane gro", "bg"]
+
+[[entry]]
+canonical = "benedenverdieping"
+variants = ["benedenverdiep"]
+
+[[entry]]
+canonical = "gelijkvloers"
+
+[[entry]]
+canonical = "het gelijkvloers"
+
+[[entry]]
+canonical = "parterre"

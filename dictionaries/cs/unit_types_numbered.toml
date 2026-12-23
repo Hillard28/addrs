@@ -1,0 +1,19 @@
+[meta]
+language = "cs"
+category = "unit_types_numbered"
+sources = ["libpostal"]
+license = "MIT"
+upstream_commit = "25099c506612b34b23b1bfe286ca6321fcf06f35"
+upstream_files = ["resources/dictionaries/cs/unit_types_numbered.txt"]
+
+[[entry]]
+canonical = "apartmán"
+variants = ["apartman", "apt"]
+
+[[entry]]
+canonical = "kancelář"
+variants = ["kancelar"]
+
+[[entry]]
+canonical = "pokoj"
+variants = ["pok"]

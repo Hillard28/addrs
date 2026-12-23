@@ -1,0 +1,27 @@
+[meta]
+language = "fr"
+category = "number"
+sources = ["libpostal"]
+license = "MIT"
+upstream_commit = "25099c506612b34b23b1bfe286ca6321fcf06f35"
+upstream_files = ["resources/dictionaries/fr/number.txt"]
+
+[[entry]]
+canonical = "numéro"
+variants = [
+  "nº",
+  "n°",
+  "#",
+  "№",
+  "n.º",
+  "n.°",
+  "no",
+  "num",
+  "numero",
+  "numr",
+  "num.ro",
+  "nr",
+  "nro",
+  "n.ro",
+]
+ambiguous_with = [{ category = "directionals", canonical = "nord ouest" }]

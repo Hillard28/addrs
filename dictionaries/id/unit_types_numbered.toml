@@ -1,0 +1,77 @@
+[meta]
+language = "id"
+category = "unit_types_numbered"
+sources = ["libpostal"]
+license = "MIT"
+upstream_commit = "25099c506612b34b23b1bfe286ca6321fcf06f35"
+upstream_files = [
+  "resources/dictionaries/id/unit_types_numbered.txt",
+  "resources/dictionaries/id/ambiguous_expansions.txt",
+]
+
+[[entry]]
+canonical = "garasi"
+variants = ["grsi"]
+
+[[entry]]
+canonical = "gedung"
+variants = ["gdg", "gd"]
+also_literal = ["gd"]
+
+[[entry]]
+canonical = "gudang"
+variants = ["gdng"]
+
+[[entry]]
+canonical = "hangar"
+variants = ["hngr"]
+
+[[entry]]
+canonical = "kamar"
+variants = ["kmr"]
+
+[[entry]]
+canonical = "kantor"
+
+[[entry]]
+canonical = "kavling"
+variants = ["kav", "kv"]
+also_literal = ["kv"]
+
+[[entry]]
+canonical = "kebun"
+variants = ["kebon", "kbn"]
+ambiguous_with = [{ category = "place_names", canonical = "perkebunan" }]
+
+[[entry]]
+canonical = "kios"
+
+[[entry]]
+canonical = "pabrik"
+variants = ["pabrk", "pbrk"]
+
+[[entry]]
+canonical = "parkiran"
+variants = ["park"]
+
+[[entry]]
+canonical = "rukun tetangga"
+variants = ["rt"]
+also_literal = ["rt"]
+
+[[entry]]
+canonical = "rukun warga"
+variants = ["rw"]
+also_literal = ["rw"]
+
+[[entry]]
+canonical = "stasiun"
+
+[[entry]]
+canonical = "toko"
+variants = ["tko"]
+
+[[entry]]
+canonical = "vila"
+variants = ["vla", "vl"]
+also_literal = ["vl"]

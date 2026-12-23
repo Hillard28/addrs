@@ -1,0 +1,32 @@
+[meta]
+language = "tr"
+category = "directionals"
+sources = ["libpostal"]
+license = "MIT"
+upstream_commit = "25099c506612b34b23b1bfe286ca6321fcf06f35"
+upstream_files = [
+  "resources/dictionaries/tr/directionals.txt",
+  "resources/dictionaries/tr/ambiguous_expansions.txt",
+]
+
+[[entry]]
+canonical = "batı"
+variants = ["bati", "b"]
+also_literal = ["b"]
+
+[[entry]]
+canonical = "doğu"
+variants = ["dogu", "d"]
+also_literal = ["d"]
+ambiguous_with = [{ category = "unit_types_numbered", canonical = "daire" }]
+
+[[entry]]
+canonical = "güney"
+variants = ["guney", "g"]
+also_literal = ["g"]
+
+[[entry]]
+canonical = "kuzey"
+variants = ["k"]
+also_literal = ["k"]
+ambiguous_with = [{ category = "level_types_numbered", canonical = "kat" }]

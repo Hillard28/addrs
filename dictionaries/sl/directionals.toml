@@ -1,0 +1,38 @@
+[meta]
+language = "sl"
+category = "directionals"
+sources = ["libpostal"]
+license = "MIT"
+upstream_commit = "25099c506612b34b23b1bfe286ca6321fcf06f35"
+upstream_files = [
+  "resources/dictionaries/sl/directionals.txt",
+  "resources/dictionaries/sl/ambiguous_expansions.txt",
+]
+
+[[entry]]
+canonical = "jug"
+variants = ["j"]
+also_literal = ["j"]
+
+[[entry]]
+canonical = "sever"
+variants = ["s"]
+also_literal = ["s"]
+
+[[entry]]
+canonical = "vzhod"
+variants = ["v"]
+also_literal = ["v"]
+ambiguous_with = [
+  { category = "near", canonical = "v" },
+  { category = "stopwords", canonical = "v" },
+  { category = "synonyms", canonical = "velika" },
+  { category = "synonyms", canonical = "velike" },
+  { category = "synonyms", canonical = "veliki" },
+  { category = "synonyms", canonical = "veliko" },
+]
+
+[[entry]]
+canonical = "zahod"
+variants = ["z"]
+also_literal = ["z"]

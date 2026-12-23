@@ -1,0 +1,58 @@
+[meta]
+language = "sk"
+category = "near"
+sources = ["libpostal"]
+license = "MIT"
+upstream_commit = "25099c506612b34b23b1bfe286ca6321fcf06f35"
+upstream_files = [
+  "resources/dictionaries/sk/near.txt",
+  "resources/dictionaries/sk/ambiguous_expansions.txt",
+]
+
+[[entry]]
+canonical = "blízko"
+variants = ["blizko"]
+ambiguous_with = [{ category = "stopwords", canonical = "bližko" }]
+
+[[entry]]
+canonical = "blízkosti"
+variants = ["blizkosti"]
+
+[[entry]]
+canonical = "okolo"
+
+[[entry]]
+canonical = "tady"
+
+[[entry]]
+canonical = "tady blízkosti"
+variants = ["tady blizkosti"]
+
+[[entry]]
+canonical = "tu"
+
+[[entry]]
+canonical = "u"
+
+[[entry]]
+canonical = "v"
+also_literal = ["v"]
+ambiguous_with = [{ category = "directionals", canonical = "východ" }]
+
+[[entry]]
+canonical = "v blízkosti tu"
+variants = ["v blizkosti tu"]
+
+[[entry]]
+canonical = "v blízkosti"
+variants = ["v blizkosti"]
+
+[[entry]]
+canonical = "v blízkosti mne"
+
+[[entry]]
+canonical = "v okolí"
+variants = ["v okoli"]
+
+[[entry]]
+canonical = "vo"

@@ -1,0 +1,43 @@
+[meta]
+language = "pt"
+category = "unit_types_numbered"
+sources = ["libpostal"]
+license = "MIT"
+upstream_commit = "25099c506612b34b23b1bfe286ca6321fcf06f35"
+upstream_files = ["resources/dictionaries/pt/unit_types_numbered.txt"]
+
+[[entry]]
+canonical = "apartamento"
+variants = ["ap", "apt", "apto", "apt.o"]
+ambiguous_with = [{ category = "toponyms", canonical = "amapá" }]
+
+[[entry]]
+canonical = "casa"
+
+[[entry]]
+canonical = "conjunto"
+variants = ["conj", "cj"]
+
+[[entry]]
+canonical = "letra"
+
+[[entry]]
+canonical = "lote"
+variants = ["lt"]
+
+[[entry]]
+canonical = "parcela"
+
+[[entry]]
+canonical = "porta"
+variants = ["pta"]
+
+[[entry]]
+canonical = "moradia"
+
+[[entry]]
+canonical = "sala"
+
+[[entry]]
+canonical = "unidade"
+variants = ["un"]

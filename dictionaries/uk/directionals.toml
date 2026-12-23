@@ -1,0 +1,46 @@
+[meta]
+language = "uk"
+category = "directionals"
+sources = ["libpostal"]
+license = "MIT"
+upstream_commit = "25099c506612b34b23b1bfe286ca6321fcf06f35"
+upstream_files = [
+  "resources/dictionaries/uk/directionals.txt",
+  "resources/dictionaries/uk/ambiguous_expansions.txt",
+]
+
+[[entry]]
+canonical = "схід"
+variants = ["с"]
+also_literal = ["с"]
+
+[[entry]]
+canonical = "skhid"
+variants = ["s"]
+also_literal = ["s"]
+
+[[entry]]
+canonical = "північ"
+variants = ["півн"]
+
+[[entry]]
+canonical = "pivnikh"
+variants = ["pivn"]
+
+[[entry]]
+canonical = "південь"
+variants = ["півд"]
+
+[[entry]]
+canonical = "pivden'"
+variants = ["pivden", "pivd"]
+
+[[entry]]
+canonical = "захід"
+variants = ["з"]
+also_literal = ["з"]
+
+[[entry]]
+canonical = "zakhid"
+variants = ["z"]
+also_literal = ["z"]

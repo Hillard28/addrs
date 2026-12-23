@@ -1,0 +1,308 @@
+[meta]
+language = "it"
+category = "personal_titles"
+sources = ["libpostal"]
+license = "MIT"
+upstream_commit = "25099c506612b34b23b1bfe286ca6321fcf06f35"
+upstream_files = [
+  "resources/dictionaries/it/personal_titles.txt",
+  "resources/dictionaries/it/ambiguous_expansions.txt",
+]
+
+[[entry]]
+canonical = "architetto"
+variants = ["arch"]
+
+[[entry]]
+canonical = "arciprete"
+
+[[entry]]
+canonical = "avvocato"
+variants = ["avv"]
+
+[[entry]]
+canonical = "barone"
+variants = ["bne", "b.ne"]
+
+[[entry]]
+canonical = "baronessa"
+variants = ["bnssa", "bn.ssa"]
+
+[[entry]]
+canonical = "capitano"
+variants = ["cap"]
+
+[[entry]]
+canonical = "caporale"
+
+[[entry]]
+canonical = "caporale maggiore"
+
+[[entry]]
+canonical = "cardinale"
+variants = ["card"]
+
+[[entry]]
+canonical = "cavaliere"
+variants = ["cav"]
+
+[[entry]]
+canonical = "cavaliere ufficiale"
+variants = ["cav uff"]
+
+[[entry]]
+canonical = "colonnello"
+variants = ["col"]
+
+[[entry]]
+canonical = "commendatore"
+variants = ["comm"]
+
+[[entry]]
+canonical = "console"
+variants = ["cons"]
+
+[[entry]]
+canonical = "conte"
+
+[[entry]]
+canonical = "contessa"
+
+[[entry]]
+canonical = "corpo d'armata"
+variants = ["corpo darmata", "cda", "c.d.a.", "c.d.a", "c d a"]
+ambiguous_with = [{ category = "street_types", canonical = "contrada" }]
+
+[[entry]]
+canonical = "curato"
+
+[[entry]]
+canonical = "don"
+
+[[entry]]
+canonical = "donna"
+
+[[entry]]
+canonical = "dottore"
+variants = ["dott", "dr"]
+
+[[entry]]
+canonical = "dottoressa"
+variants = ["dottssa", "dott.ssa", "drssa", "dr.ssa"]
+
+[[entry]]
+canonical = "duca"
+
+[[entry]]
+canonical = "duchessa"
+
+[[entry]]
+canonical = "egregio"
+variants = ["egr"]
+
+[[entry]]
+canonical = "emissario"
+variants = ["emiss.o"]
+
+[[entry]]
+canonical = "gentile"
+
+[[entry]]
+canonical = "gentili"
+
+[[entry]]
+canonical = "generale"
+variants = ["gen"]
+ambiguous_with = [{ category = "synonyms", canonical = "gennaio" }]
+
+[[entry]]
+canonical = "generali"
+variants = ["gen.li"]
+
+[[entry]]
+canonical = "grande ufficiale"
+variants = ["gr uff"]
+
+[[entry]]
+canonical = "giudice"
+
+[[entry]]
+canonical = "imperatore"
+
+[[entry]]
+canonical = "imperatrice"
+
+[[entry]]
+canonical = "ingegnere"
+variants = ["ing"]
+
+[[entry]]
+canonical = "maestra"
+
+[[entry]]
+canonical = "maestro"
+
+[[entry]]
+canonical = "maggiore"
+variants = ["magg"]
+ambiguous_with = [{ category = "synonyms", canonical = "maggio" }]
+
+[[entry]]
+canonical = "marchesa"
+
+[[entry]]
+canonical = "marchese"
+
+[[entry]]
+canonical = "maresciallo"
+variants = ["mar"]
+ambiguous_with = [{ category = "synonyms", canonical = "marzo" }]
+
+[[entry]]
+canonical = "ministero"
+variants = ["ministro", "min"]
+
+[[entry]]
+canonical = "monsignore"
+variants = ["mons"]
+
+[[entry]]
+canonical = "onorevole"
+variants = ["on"]
+
+[[entry]]
+canonical = "presidente"
+variants = ["pres"]
+
+[[entry]]
+canonical = "presidente emerito"
+variants = ["pres emerito"]
+
+[[entry]]
+canonical = "prete"
+
+[[entry]]
+canonical = "prevosto"
+
+[[entry]]
+canonical = "professore"
+variants = ["prof"]
+
+[[entry]]
+canonical = "professoressa"
+variants = ["profssa", "prof.ssa"]
+
+[[entry]]
+canonical = "re"
+ambiguous_with = [{ category = "toponyms", canonical = "reggio emilia" }]
+
+[[entry]]
+canonical = "regina"
+
+[[entry]]
+canonical = "reverendo"
+variants = ["rev"]
+
+[[entry]]
+canonical = "reverendo madre"
+variants = ["rm", "r.m.", "r.m", "r m"]
+ambiguous_with = [{ category = "toponyms", canonical = "roma" }]
+
+[[entry]]
+canonical = "reverendo padre"
+variants = ["rp", "r.p.", "r.p", "r p"]
+
+[[entry]]
+canonical = "san"
+variants = ["s"]
+also_literal = ["s"]
+ambiguous_with = [
+  { category = "directionals", canonical = "sud" },
+  { category = "personal_titles", canonical = "santa" },
+  { category = "personal_titles", canonical = "santo" },
+  { category = "street_types", canonical = "strada" },
+]
+
+[[entry]]
+canonical = "sant'"
+
+[[entry]]
+canonical = "santa"
+variants = ["s"]
+also_literal = ["s"]
+ambiguous_with = [
+  { category = "directionals", canonical = "sud" },
+  { category = "personal_titles", canonical = "san" },
+  { category = "personal_titles", canonical = "santo" },
+  { category = "street_types", canonical = "strada" },
+]
+
+[[entry]]
+canonical = "santi"
+variants = ["ss", "s.s", "s.s.", "s s"]
+ambiguous_with = [
+  { category = "company_types", canonical = "società semplice" },
+  { category = "street_types", canonical = "strada statale" },
+  { category = "toponyms", canonical = "sassari" },
+]
+
+[[entry]]
+canonical = "santo"
+variants = ["s"]
+also_literal = ["s"]
+ambiguous_with = [
+  { category = "directionals", canonical = "sud" },
+  { category = "personal_titles", canonical = "san" },
+  { category = "personal_titles", canonical = "santa" },
+  { category = "street_types", canonical = "strada" },
+]
+
+[[entry]]
+canonical = "santo padre"
+variants = ["sp", "s.p.", "s.p", "s p"]
+ambiguous_with = [
+  { category = "street_types", canonical = "strada provinciale" },
+  { category = "toponyms", canonical = "la spezia" },
+]
+
+[[entry]]
+canonical = "senatore"
+variants = ["sen"]
+
+[[entry]]
+canonical = "sergente"
+variants = ["serg"]
+
+[[entry]]
+canonical = "signora"
+variants = ["sigra", "sig.ra"]
+
+[[entry]]
+canonical = "signore"
+variants = ["sig"]
+
+[[entry]]
+canonical = "signori"
+variants = ["sigg"]
+
+[[entry]]
+canonical = "signorina"
+variants = ["signa", "sig.na"]
+
+[[entry]]
+canonical = "sottotenente"
+variants = ["sten", "s.ten"]
+
+[[entry]]
+canonical = "tenente"
+variants = ["ten"]
+
+[[entry]]
+canonical = "tenente colonnello"
+variants = ["ten col"]
+
+[[entry]]
+canonical = "visconte"
+
+[[entry]]
+canonical = "viscontessa"

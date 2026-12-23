@@ -1,0 +1,19 @@
+[meta]
+language = "it"
+category = "post_office"
+sources = ["libpostal"]
+license = "MIT"
+upstream_commit = "25099c506612b34b23b1bfe286ca6321fcf06f35"
+upstream_files = ["resources/dictionaries/it/post_office.txt"]
+
+[[entry]]
+canonical = "casella postale"
+variants = ["cp", "c.p.", "c.p", "c p", "cpt", "cas pos"]
+
+[[entry]]
+canonical = "presso"
+variants = ["co", "c \\ o", "c / o"]
+ambiguous_with = [
+  { category = "company_types", canonical = "compagnia" },
+  { category = "toponyms", canonical = "como" },
+]

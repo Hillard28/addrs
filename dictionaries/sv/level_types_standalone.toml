@@ -1,0 +1,26 @@
+[meta]
+language = "sv"
+category = "level_types_standalone"
+sources = ["libpostal"]
+license = "MIT"
+upstream_commit = "25099c506612b34b23b1bfe286ca6321fcf06f35"
+upstream_files = ["resources/dictionaries/sv/level_types_standalone.txt"]
+
+[[entry]]
+canonical = "bottenvåning"
+variants = ["bottenvaaning", "bv", "bottenvån"]
+
+[[entry]]
+canonical = "entréplan"
+variants = ["entreplan"]
+
+[[entry]]
+canonical = "källare"
+variants = ["kallare"]
+
+[[entry]]
+canonical = "vindsvåningen"
+variants = ["vindsvaaningen", "vindsvaningen"]
+
+[[entry]]
+canonical = "vinds"

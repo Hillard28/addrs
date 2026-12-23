@@ -1,0 +1,65 @@
+[meta]
+language = "fr"
+category = "directionals"
+sources = ["libpostal"]
+license = "MIT"
+upstream_commit = "25099c506612b34b23b1bfe286ca6321fcf06f35"
+upstream_files = [
+  "resources/dictionaries/fr/directionals.txt",
+  "resources/dictionaries/fr/ambiguous_expansions.txt",
+]
+
+[[entry]]
+canonical = "central"
+variants = ["ctrl"]
+
+[[entry]]
+canonical = "centre"
+variants = ["c", "ctre", "cntre"]
+also_literal = ["c"]
+
+[[entry]]
+canonical = "est"
+variants = ["e"]
+also_literal = ["e"]
+
+[[entry]]
+canonical = "levant"
+
+[[entry]]
+canonical = "nord"
+variants = ["n"]
+also_literal = ["n"]
+
+[[entry]]
+canonical = "nord est"
+variants = ["ne", "n.e.", "n.e", "n e"]
+
+[[entry]]
+canonical = "nord ouest"
+variants = ["no", "n.o.", "n.o", "n o"]
+ambiguous_with = [{ category = "number", canonical = "numéro" }]
+
+[[entry]]
+canonical = "orient"
+
+[[entry]]
+canonical = "ouest"
+variants = ["o"]
+also_literal = ["o"]
+
+[[entry]]
+canonical = "sud"
+variants = ["s"]
+also_literal = ["s"]
+
+[[entry]]
+canonical = "sud est"
+variants = ["se", "s.e.", "s.e", "s e"]
+ambiguous_with = [
+  { category = "personal_titles", canonical = "son excellence" },
+]
+
+[[entry]]
+canonical = "sud ouest"
+variants = ["so", "s.o.", "s.o", "s o"]

@@ -1,0 +1,29 @@
+[meta]
+language = "lv"
+category = "cross_streets"
+sources = ["libpostal"]
+license = "MIT"
+upstream_commit = "25099c506612b34b23b1bfe286ca6321fcf06f35"
+upstream_files = [
+  "resources/dictionaries/lv/cross_streets.txt",
+  "resources/dictionaries/lv/ambiguous_expansions.txt",
+]
+
+[[entry]]
+canonical = "&"
+also_literal = ["&"]
+ambiguous_with = [{ category = "stopwords", canonical = "un" }]
+
+[[entry]]
+canonical = "un"
+
+[[entry]]
+canonical = "starp"
+
+[[entry]]
+canonical = "stūris"
+variants = ["sturis"]
+
+[[entry]]
+canonical = "stūrī"
+variants = ["sturi"]

@@ -1,0 +1,27 @@
+[meta]
+language = "ca"
+category = "level_types_standalone"
+sources = ["libpostal"]
+license = "MIT"
+upstream_commit = "25099c506612b34b23b1bfe286ca6321fcf06f35"
+upstream_files = ["resources/dictionaries/ca/level_types_standalone.txt"]
+
+[[entry]]
+canonical = "àtic"
+variants = ["àt", "atic", "at"]
+
+[[entry]]
+canonical = "baixos"
+variants = ["bxs"]
+
+[[entry]]
+canonical = "planta baixa"
+variants = ["pb"]
+
+[[entry]]
+canonical = "principal"
+variants = ["pr", "pral"]
+
+[[entry]]
+canonical = "sobreàtic"
+variants = ["s / àt", "s / at", "sobreatic", "s àt", "s at"]

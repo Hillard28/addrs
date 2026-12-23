@@ -1,0 +1,202 @@
+[meta]
+language = "eu"
+category = "place_names"
+sources = ["libpostal"]
+license = "MIT"
+upstream_commit = "25099c506612b34b23b1bfe286ca6321fcf06f35"
+upstream_files = ["resources/dictionaries/eu/place_names.txt"]
+
+[[entry]]
+canonical = "aireportu"
+
+[[entry]]
+canonical = "antzokia"
+
+[[entry]]
+canonical = "aparkaleku"
+
+[[entry]]
+canonical = "arte zentroa"
+
+[[entry]]
+canonical = "autobus-geltoki"
+variants = ["autobus geltoki"]
+
+[[entry]]
+canonical = "auto garbiketa"
+
+[[entry]]
+canonical = "banku"
+
+[[entry]]
+canonical = "birziklatze gune"
+
+[[entry]]
+canonical = "bulego"
+
+[[entry]]
+canonical = "denda"
+
+[[entry]]
+canonical = "dentista"
+
+[[entry]]
+canonical = "diru-truke bulegoa"
+variants = ["diru truke bulegoa", "dirutruke bulegoa"]
+
+[[entry]]
+canonical = "diskoteka"
+variants = ["disko"]
+
+[[entry]]
+canonical = "dorre"
+
+[[entry]]
+canonical = "eliza"
+
+[[entry]]
+canonical = "enbaxada"
+
+[[entry]]
+canonical = "entzunareto"
+
+[[entry]]
+canonical = "epaitegia"
+
+[[entry]]
+canonical = "erosketak"
+
+[[entry]]
+canonical = "errauste labe"
+
+[[entry]]
+canonical = "eskolaurre"
+
+[[entry]]
+canonical = "espetxe"
+
+[[entry]]
+canonical = "estadio"
+
+[[entry]]
+canonical = "estudio"
+
+[[entry]]
+canonical = "etxea"
+
+[[entry]]
+canonical = "farmazia"
+
+[[entry]]
+canonical = "gau-klub"
+variants = ["gau klub", "gauklub"]
+
+[[entry]]
+canonical = "gaztelekua"
+
+[[entry]]
+canonical = "gimnasioa"
+
+[[entry]]
+canonical = "haurtzaindegi"
+
+[[entry]]
+canonical = "herri azoka"
+
+[[entry]]
+canonical = "hilerri"
+
+[[entry]]
+canonical = "hotel"
+
+[[entry]]
+canonical = "ibilgailu-alokairu"
+variants = ["ibilgailu alokairu"]
+
+[[entry]]
+canonical = "ikastetxe"
+
+[[entry]]
+canonical = "iturri"
+
+[[entry]]
+canonical = "izozkiak"
+
+[[entry]]
+canonical = "janari azkarra"
+
+[[entry]]
+canonical = "jatetxe"
+
+[[entry]]
+canonical = "kafetegi"
+
+[[entry]]
+canonical = "kapera"
+
+[[entry]]
+canonical = "kasino"
+
+[[entry]]
+canonical = "klinika"
+
+[[entry]]
+canonical = "komunitate zentroa"
+
+[[entry]]
+canonical = "liburutegia"
+
+[[entry]]
+canonical = "medikuak"
+
+[[entry]]
+canonical = "merkatu"
+
+[[entry]]
+canonical = "merkatua"
+
+[[entry]]
+canonical = "osasun zentroa"
+
+[[entry]]
+canonical = "ospitalea"
+
+[[entry]]
+canonical = "parke"
+
+[[entry]]
+canonical = "polizia"
+
+[[entry]]
+canonical = "postetxe"
+
+[[entry]]
+canonical = "putetxe"
+
+[[entry]]
+canonical = "sauna"
+
+[[entry]]
+canonical = "suhiltzaileak"
+
+[[entry]]
+canonical = "supermerkatu"
+variants = ["super merkatu"]
+
+[[entry]]
+canonical = "taberna"
+
+[[entry]]
+canonical = "tren geltokia"
+
+[[entry]]
+canonical = "txirrindu alokairua"
+
+[[entry]]
+canonical = "udaletxe"
+
+[[entry]]
+canonical = "unibertsitate"
+
+[[entry]]
+canonical = "zinema"

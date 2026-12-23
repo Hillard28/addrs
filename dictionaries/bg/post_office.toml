@@ -1,0 +1,15 @@
+[meta]
+language = "bg"
+category = "post_office"
+sources = ["libpostal"]
+license = "MIT"
+upstream_commit = "25099c506612b34b23b1bfe286ca6321fcf06f35"
+upstream_files = ["resources/dictionaries/bg/post_office.txt"]
+
+[[entry]]
+canonical = "пощенска кутия"
+variants = ["пк", "п.к", "п к"]
+
+[[entry]]
+canonical = "poshtenska kutiya"
+variants = ["pk", "p.k", "p k"]

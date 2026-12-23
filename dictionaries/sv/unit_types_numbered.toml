@@ -1,0 +1,32 @@
+[meta]
+language = "sv"
+category = "unit_types_numbered"
+sources = ["libpostal"]
+license = "MIT"
+upstream_commit = "25099c506612b34b23b1bfe286ca6321fcf06f35"
+upstream_files = ["resources/dictionaries/sv/unit_types_numbered.txt"]
+
+[[entry]]
+canonical = "bostad"
+variants = ["bst"]
+
+[[entry]]
+canonical = "hus"
+
+[[entry]]
+canonical = "lägenhet"
+variants = ["lgh", "lagenhet", "laegenhet", "lg"]
+
+[[entry]]
+canonical = "lägenhetsnummer"
+variants = [
+  "lgh nr",
+  "lghnr",
+  "lagenhetsnummer",
+  "laegenhetsnummer",
+  "lgnr",
+  "lg nr",
+]
+
+[[entry]]
+canonical = "rum"

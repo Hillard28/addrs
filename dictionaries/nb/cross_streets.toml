@@ -1,0 +1,25 @@
+[meta]
+language = "nb"
+category = "cross_streets"
+sources = ["libpostal"]
+license = "MIT"
+upstream_commit = "25099c506612b34b23b1bfe286ca6321fcf06f35"
+upstream_files = ["resources/dictionaries/nb/cross_streets.txt"]
+
+[[entry]]
+canonical = "på hjørnet av"
+variants = ["pa hjornet av", "paa hjornet av"]
+
+[[entry]]
+canonical = "hjørne av"
+variants = ["hjorne av"]
+
+[[entry]]
+canonical = "i"
+
+[[entry]]
+canonical = "og"
+
+[[entry]]
+canonical = "mellom"
+variants = ["mell"]

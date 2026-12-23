@@ -1,0 +1,36 @@
+[meta]
+language = "pl"
+category = "cross_streets"
+sources = ["libpostal"]
+license = "MIT"
+upstream_commit = "25099c506612b34b23b1bfe286ca6321fcf06f35"
+upstream_files = [
+  "resources/dictionaries/pl/cross_streets.txt",
+  "resources/dictionaries/pl/ambiguous_expansions.txt",
+]
+
+[[entry]]
+canonical = "&"
+also_literal = ["&"]
+ambiguous_with = [{ category = "stopwords", canonical = "i" }]
+
+[[entry]]
+canonical = "i"
+
+[[entry]]
+canonical = "na rogu"
+
+[[entry]]
+canonical = "pomiędzy"
+variants = ["pomiedzy"]
+
+[[entry]]
+canonical = "rogu"
+
+[[entry]]
+canonical = "w"
+also_literal = ["w"]
+ambiguous_with = [
+  { category = "directionals", canonical = "wschód" },
+  { category = "personal_titles", canonical = "wielebny" },
+]

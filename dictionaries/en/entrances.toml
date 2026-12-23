@@ -1,0 +1,12 @@
+[meta]
+language = "en"
+category = "entrances"
+sources = ["libpostal"]
+license = "MIT"
+upstream_commit = "25099c506612b34b23b1bfe286ca6321fcf06f35"
+upstream_files = ["resources/dictionaries/en/entrances.txt"]
+
+[[entry]]
+canonical = "entrance"
+variants = ["entr", "ent"]
+ambiguous_with = [{ category = "company_types", canonical = "enterprise" }]

@@ -1,0 +1,34 @@
+[meta]
+language = "fr"
+category = "elisions"
+sources = ["libpostal"]
+license = "MIT"
+upstream_commit = "25099c506612b34b23b1bfe286ca6321fcf06f35"
+upstream_files = ["resources/dictionaries/fr/elisions.txt"]
+
+[[entry]]
+canonical = "c'"
+
+[[entry]]
+canonical = "d'"
+
+[[entry]]
+canonical = "j'"
+
+[[entry]]
+canonical = "l'"
+
+[[entry]]
+canonical = "m'"
+
+[[entry]]
+canonical = "n'"
+
+[[entry]]
+canonical = "qu'"
+
+[[entry]]
+canonical = "s'"
+
+[[entry]]
+canonical = "t'"

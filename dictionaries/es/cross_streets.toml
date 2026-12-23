@@ -1,0 +1,45 @@
+[meta]
+language = "es"
+category = "cross_streets"
+sources = ["libpostal"]
+license = "MIT"
+upstream_commit = "25099c506612b34b23b1bfe286ca6321fcf06f35"
+upstream_files = [
+  "resources/dictionaries/es/cross_streets.txt",
+  "resources/dictionaries/es/ambiguous_expansions.txt",
+]
+
+[[entry]]
+canonical = "&"
+also_literal = ["&"]
+ambiguous_with = [{ category = "stopwords", canonical = "y" }]
+
+[[entry]]
+canonical = "y"
+
+[[entry]]
+canonical = "en"
+ambiguous_with = [{ category = "synonyms", canonical = "enero" }]
+
+[[entry]]
+canonical = "con"
+
+[[entry]]
+canonical = "x"
+
+[[entry]]
+canonical = "esquina"
+variants = ["esq"]
+
+[[entry]]
+canonical = "en la esquina de"
+variants = ["en la esq de"]
+
+[[entry]]
+canonical = "esquina de"
+variants = ["esq de"]
+
+[[entry]]
+canonical = "entre"
+variants = ["entre /", "e /"]
+also_literal = ["e /"]

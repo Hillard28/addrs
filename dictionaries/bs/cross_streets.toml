@@ -1,0 +1,31 @@
+[meta]
+language = "bs"
+category = "cross_streets"
+sources = ["libpostal"]
+license = "MIT"
+upstream_commit = "25099c506612b34b23b1bfe286ca6321fcf06f35"
+upstream_files = [
+  "resources/dictionaries/bs/cross_streets.txt",
+  "resources/dictionaries/bs/ambiguous_expansions.txt",
+]
+
+[[entry]]
+canonical = "i"
+also_literal = ["i"]
+ambiguous_with = [{ category = "directionals", canonical = "istok" }]
+
+[[entry]]
+canonical = "između"
+variants = ["izmedu"]
+
+[[entry]]
+canonical = "na"
+
+[[entry]]
+canonical = "na uglu"
+
+[[entry]]
+canonical = "ugao"
+
+[[entry]]
+canonical = "uglu"

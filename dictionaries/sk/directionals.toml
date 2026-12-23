@@ -1,0 +1,105 @@
+[meta]
+language = "sk"
+category = "directionals"
+sources = ["libpostal"]
+license = "MIT"
+upstream_commit = "25099c506612b34b23b1bfe286ca6321fcf06f35"
+upstream_files = [
+  "resources/dictionaries/sk/directionals.txt",
+  "resources/dictionaries/sk/ambiguous_expansions.txt",
+]
+
+[[entry]]
+canonical = "centrum"
+variants = ["centr"]
+
+[[entry]]
+canonical = "juh"
+variants = ["j"]
+also_literal = ["j"]
+
+[[entry]]
+canonical = "južná"
+variants = ["juzna"]
+
+[[entry]]
+canonical = "južné"
+variants = ["juzne"]
+
+[[entry]]
+canonical = "južný"
+variants = ["juzny"]
+
+[[entry]]
+canonical = "juhovýchod"
+variants = ["juhovychod"]
+
+[[entry]]
+canonical = "juhozápad"
+variants = ["juhozapad"]
+
+[[entry]]
+canonical = "sever"
+variants = ["s"]
+also_literal = ["s"]
+ambiguous_with = [{ category = "stopwords", canonical = "s" }]
+
+[[entry]]
+canonical = "severná"
+variants = ["severna"]
+
+[[entry]]
+canonical = "severné"
+variants = ["severne"]
+
+[[entry]]
+canonical = "severný"
+variants = ["severny"]
+
+[[entry]]
+canonical = "severovýchod"
+variants = ["severovychod"]
+
+[[entry]]
+canonical = "severozápad"
+variants = ["severozapad"]
+
+[[entry]]
+canonical = "východ"
+variants = ["vychod", "v"]
+also_literal = ["v"]
+ambiguous_with = [
+  { category = "cross_streets", canonical = "v" },
+  { category = "near", canonical = "v" },
+  { category = "stopwords", canonical = "v" },
+]
+
+[[entry]]
+canonical = "východná"
+variants = ["vychodna"]
+
+[[entry]]
+canonical = "východné"
+variants = ["vychodne"]
+
+[[entry]]
+canonical = "východný"
+variants = ["vychodny"]
+
+[[entry]]
+canonical = "západ"
+variants = ["zapad", "z"]
+also_literal = ["z"]
+ambiguous_with = [{ category = "stopwords", canonical = "z" }]
+
+[[entry]]
+canonical = "západná"
+variants = ["zapadna"]
+
+[[entry]]
+canonical = "západné"
+variants = ["zapadne"]
+
+[[entry]]
+canonical = "západný"
+variants = ["zapadny"]

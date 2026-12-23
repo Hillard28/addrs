@@ -1,0 +1,46 @@
+[meta]
+language = "gsw"
+category = "street_types"
+sources = ["libpostal"]
+license = "MIT"
+upstream_commit = "25099c506612b34b23b1bfe286ca6321fcf06f35"
+upstream_files = [
+  "resources/dictionaries/gsw/street_types.txt",
+  "resources/dictionaries/gsw/ambiguous_expansions.txt",
+]
+
+[[entry]]
+canonical = "gass"
+
+[[entry]]
+canonical = "gàss"
+
+[[entry]]
+canonical = "hof"
+
+[[entry]]
+canonical = "platz"
+variants = ["pl"]
+
+[[entry]]
+canonical = "stross"
+
+[[entry]]
+canonical = "wäg"
+variants = ["wag", "waeg", "w"]
+also_literal = ["w"]
+ambiguous_with = [{ category = "street_types", canonical = "waj" }]
+
+[[entry]]
+canonical = "waj"
+variants = ["w"]
+also_literal = ["w"]
+ambiguous_with = [{ category = "street_types", canonical = "wäg" }]
+
+[[entry]]
+canonical = "wäj"
+variants = ["waej", "w."]
+ambiguous_with = [
+  { category = "concatenated_suffixes_separable", canonical = "waj" },
+  { category = "concatenated_suffixes_separable", canonical = "wäg" },
+]

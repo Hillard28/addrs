@@ -1,0 +1,41 @@
+[meta]
+language = "ru"
+category = "company_types"
+sources = ["libpostal"]
+license = "MIT"
+upstream_commit = "25099c506612b34b23b1bfe286ca6321fcf06f35"
+upstream_files = ["resources/dictionaries/ru/company_types.txt"]
+
+[[entry]]
+canonical = "ано"
+variants = ["ano", "автономная некоммерческая организация"]
+
+[[entry]]
+canonical = "kooperativ"
+
+[[entry]]
+canonical = "кооператив"
+
+[[entry]]
+canonical = "nko"
+variants = ["nekommercheskaya organizatsiya"]
+
+[[entry]]
+canonical = "нко"
+variants = ["некоммерческая организация"]
+
+[[entry]]
+canonical = "оао"
+variants = ["открытое акционерное общество"]
+
+[[entry]]
+canonical = "oao"
+variants = ["otkrytoye aktsionernoye obshchestvo"]
+
+[[entry]]
+canonical = "ооо"
+variants = ["общество с ограниченной ответственностью"]
+
+[[entry]]
+canonical = "ooo"
+variants = ["obshchestvo s ogranichennoy otvetstvennostyu"]

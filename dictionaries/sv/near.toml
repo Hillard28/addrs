@@ -1,0 +1,50 @@
+[meta]
+language = "sv"
+category = "near"
+sources = ["libpostal"]
+license = "MIT"
+upstream_commit = "25099c506612b34b23b1bfe286ca6321fcf06f35"
+upstream_files = ["resources/dictionaries/sv/near.txt"]
+
+[[entry]]
+canonical = "i"
+
+[[entry]]
+canonical = "i närheten av mig"
+variants = ["i narheten av mig"]
+
+[[entry]]
+canonical = "i närheten"
+variants = ["i narheten"]
+
+[[entry]]
+canonical = "i närheten av"
+variants = ["i narheten av"]
+
+[[entry]]
+canonical = "nära"
+variants = ["nara"]
+
+[[entry]]
+canonical = "nära här"
+variants = ["nara har"]
+
+[[entry]]
+canonical = "nära till här"
+variants = ["nara till har"]
+
+[[entry]]
+canonical = "nära mig"
+variants = ["nara mig"]
+
+[[entry]]
+canonical = "omkring här"
+variants = ["omkring har"]
+
+[[entry]]
+canonical = "på"
+variants = ["paa"]
+
+[[entry]]
+canonical = "runt här"
+variants = ["runt har"]

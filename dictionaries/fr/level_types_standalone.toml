@@ -1,0 +1,49 @@
+[meta]
+language = "fr"
+category = "level_types_standalone"
+sources = ["libpostal"]
+license = "MIT"
+upstream_commit = "25099c506612b34b23b1bfe286ca6321fcf06f35"
+upstream_files = ["resources/dictionaries/fr/level_types_standalone.txt"]
+
+[[entry]]
+canonical = "bel étage"
+variants = ["bel etage"]
+
+[[entry]]
+canonical = "dernier étage"
+variants = ["dernier etage"]
+
+[[entry]]
+canonical = "étage noble"
+variants = ["etage noble"]
+
+[[entry]]
+canonical = "parterre"
+
+[[entry]]
+canonical = "rez-de-chaussée"
+variants = [
+  "rdc",
+  "r.d.c",
+  "r d c",
+  "rez",
+  "rez-de-chaussee",
+  "rez de chaussée",
+  "rez de chaussee",
+  "rc",
+  "r.c",
+  "r c",
+]
+
+[[entry]]
+canonical = "rez-de-jardin"
+variants = ["rez de jardin"]
+
+[[entry]]
+canonical = "rez-de-chaussée bas"
+variants = ["rcb", "r.c.b", "r c b"]
+
+[[entry]]
+canonical = "rez-de-chaussée haut"
+variants = ["rch", "r.c.h", "r c h"]

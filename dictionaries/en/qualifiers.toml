@@ -1,0 +1,60 @@
+[meta]
+language = "en"
+category = "qualifiers"
+sources = ["libpostal"]
+license = "MIT"
+upstream_commit = "25099c506612b34b23b1bfe286ca6321fcf06f35"
+upstream_files = [
+  "resources/dictionaries/en/qualifiers.txt",
+  "resources/dictionaries/en/ambiguous_expansions.txt",
+]
+
+[[entry]]
+canonical = "block"
+variants = ["blk", "bl", "blck"]
+ambiguous_with = [
+  { category = "street_names", canonical = "bowl" },
+  { category = "street_types", canonical = "boulevard" },
+  { category = "street_types", canonical = "bowl" },
+]
+
+[[entry]]
+canonical = "quadrant"
+variants = ["qd", "quad"]
+also_literal = ["quad"]
+ambiguous_with = [
+  { category = "street_names", canonical = "quad" },
+  { category = "street_types", canonical = "quad" },
+]
+
+[[entry]]
+canonical = "section"
+variants = ["sec", "sect", "sxn"]
+also_literal = ["sec", "sect"]
+ambiguous_with = [{ category = "personal_titles", canonical = "secretary" }]
+
+[[entry]]
+canonical = "township"
+variants = ["twp", "tshp"]
+
+[[entry]]
+canonical = "village"
+variants = [
+  "vil",
+  "vge",
+  "vill",
+  "villag",
+  "villg",
+  "vlg",
+  "vlge",
+  "vllg",
+  "vl",
+]
+also_literal = ["vill"]
+ambiguous_with = [
+  { category = "building_types", canonical = "villa" },
+  { category = "street_names", canonical = "vale" },
+  { category = "street_types", canonical = "vale" },
+  { category = "synonyms", canonical = "ville" },
+  { category = "unit_types_numbered", canonical = "villa" },
+]

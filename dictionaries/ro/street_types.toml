@@ -1,0 +1,74 @@
+[meta]
+language = "ro"
+category = "street_types"
+sources = ["libpostal"]
+license = "MIT"
+upstream_commit = "25099c506612b34b23b1bfe286ca6321fcf06f35"
+upstream_files = ["resources/dictionaries/ro/street_types.txt"]
+
+[[entry]]
+canonical = "aleea"
+variants = ["ale", "alea", "al"]
+
+[[entry]]
+canonical = "bulevardul"
+variants = [
+  "bd",
+  "bul",
+  "bdul",
+  "blv",
+  "blvd",
+  "b-dul",
+  "b.dul",
+  "bulev",
+  "bulevardu",
+  "bulevard",
+]
+
+[[entry]]
+canonical = "calea"
+variants = ["cale", "cal"]
+
+[[entry]]
+canonical = "drumul"
+variants = ["drum"]
+
+[[entry]]
+canonical = "fundătura"
+variants = ["fundatura", "fnd"]
+
+[[entry]]
+canonical = "fundacul"
+variants = ["fdc"]
+
+[[entry]]
+canonical = "intrarea"
+variants = ["int", "intr"]
+ambiguous_with = [
+  { category = "entrances", canonical = "intrare" },
+  { category = "unit_types_numbered", canonical = "interior" },
+]
+
+[[entry]]
+canonical = "piaţa"
+variants = ["piata", "piață", "pta", "pţa", "p-ta", "p-ţa"]
+
+[[entry]]
+canonical = "strada"
+variants = ["str", "st"]
+
+[[entry]]
+canonical = "stradela"
+variants = ["str-la", "sdla"]
+
+[[entry]]
+canonical = "șoseaua"
+variants = ["soseaua", "sos", "șos"]
+
+[[entry]]
+canonical = "splaiul"
+variants = ["sp", "spl"]
+
+[[entry]]
+canonical = "vârful"
+variants = ["varful", "virful", "vîrful", "varf", "vf"]

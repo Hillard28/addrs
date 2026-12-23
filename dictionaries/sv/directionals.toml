@@ -1,0 +1,47 @@
+[meta]
+language = "sv"
+category = "directionals"
+sources = ["libpostal"]
+license = "MIT"
+upstream_commit = "25099c506612b34b23b1bfe286ca6321fcf06f35"
+upstream_files = [
+  "resources/dictionaries/sv/directionals.txt",
+  "resources/dictionaries/sv/ambiguous_expansions.txt",
+]
+
+[[entry]]
+canonical = "norr"
+variants = ["n"]
+also_literal = ["n"]
+
+[[entry]]
+canonical = "norra"
+variants = ["n:a"]
+
+[[entry]]
+canonical = "öst"
+variants = ["ost", "oest", "ö", "o"]
+also_literal = ["ö", "o"]
+
+[[entry]]
+canonical = "östra"
+variants = ["ostra", "oestra", "ö:a", "o:a"]
+
+[[entry]]
+canonical = "söd"
+variants = ["s", "sod", "soed"]
+also_literal = ["s"]
+
+[[entry]]
+canonical = "södra"
+variants = ["sodra", "soedra", "s:a"]
+
+[[entry]]
+canonical = "väst"
+variants = ["vast", "vaest", "v"]
+also_literal = ["v"]
+ambiguous_with = [{ category = "street_types", canonical = "väg" }]
+
+[[entry]]
+canonical = "västra"
+variants = ["vastra", "vaestra", "v:a"]

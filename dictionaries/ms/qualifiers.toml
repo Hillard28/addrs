@@ -1,0 +1,26 @@
+[meta]
+language = "ms"
+category = "qualifiers"
+sources = ["libpostal"]
+license = "MIT"
+upstream_commit = "25099c506612b34b23b1bfe286ca6321fcf06f35"
+upstream_files = ["resources/dictionaries/ms/qualifiers.txt"]
+
+[[entry]]
+canonical = "blok"
+
+[[entry]]
+canonical = "kampung"
+variants = ["kampong", "kg"]
+
+[[entry]]
+canonical = "nusa"
+
+[[entry]]
+canonical = "penampang"
+
+[[entry]]
+canonical = "pulau"
+
+[[entry]]
+canonical = "seksyen"

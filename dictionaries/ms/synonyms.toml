@@ -1,0 +1,115 @@
+[meta]
+language = "ms"
+category = "synonyms"
+sources = ["libpostal"]
+license = "MIT"
+upstream_commit = "25099c506612b34b23b1bfe286ca6321fcf06f35"
+upstream_files = ["resources/dictionaries/ms/synonyms.txt"]
+
+[[entry]]
+canonical = "air"
+variants = ["ayer"]
+
+[[entry]]
+canonical = "bandar"
+variants = ["bdr"]
+
+[[entry]]
+canonical = "batu"
+variants = ["bt"]
+
+[[entry]]
+canonical = "bukit"
+variants = ["bkt"]
+
+[[entry]]
+canonical = "buluh"
+variants = ["buloh"]
+
+[[entry]]
+canonical = "chempaka"
+variants = ["cempaka"]
+
+[[entry]]
+canonical = "dwitasik"
+variants = ["dwitasek"]
+
+[[entry]]
+canonical = "fasa"
+variants = ["phasa"]
+
+[[entry]]
+canonical = "glugor"
+variants = ["gelugor"]
+
+[[entry]]
+canonical = "itam"
+variants = ["hitam"]
+
+[[entry]]
+canonical = "jelutung"
+variants = ["jelutong"]
+
+[[entry]]
+canonical = "kampung"
+variants = ["kampong", "kg"]
+
+[[entry]]
+canonical = "kawasan"
+variants = ["kaw"]
+
+[[entry]]
+canonical = "kecil"
+variants = ["kechil"]
+
+[[entry]]
+canonical = "manjalara"
+variants = ["menjalara"]
+
+[[entry]]
+canonical = "putera"
+variants = ["putra"]
+
+[[entry]]
+canonical = "puteri"
+variants = ["putri"]
+
+[[entry]]
+canonical = "selasih"
+variants = ["selaseh"]
+
+[[entry]]
+canonical = "sri"
+variants = ["seri"]
+
+[[entry]]
+canonical = "suleiman"
+variants = ["sulaiman"]
+
+[[entry]]
+canonical = "sungai"
+variants = ["sungei", "sg"]
+
+[[entry]]
+canonical = "tanduk"
+variants = ["tandok"]
+
+[[entry]]
+canonical = "tanjung"
+variants = ["tanjong"]
+
+[[entry]]
+canonical = "tasik"
+variants = ["tasek"]
+
+[[entry]]
+canonical = "teluk"
+variants = ["telok"]
+
+[[entry]]
+canonical = "timur"
+variants = ["timor"]
+
+[[entry]]
+canonical = "yusuf"
+variants = ["yusof"]

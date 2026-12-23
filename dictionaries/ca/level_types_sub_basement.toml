@@ -1,0 +1,11 @@
+[meta]
+language = "ca"
+category = "level_types_sub_basement"
+sources = ["libpostal"]
+license = "MIT"
+upstream_commit = "25099c506612b34b23b1bfe286ca6321fcf06f35"
+upstream_files = ["resources/dictionaries/ca/level_types_sub_basement.txt"]
+
+[[entry]]
+canonical = "sub soterrani"
+variants = ["ss", "s.s", "s s"]

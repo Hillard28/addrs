@@ -1,0 +1,257 @@
+[meta]
+language = "nl"
+category = "place_names"
+sources = ["libpostal"]
+license = "MIT"
+upstream_commit = "25099c506612b34b23b1bfe286ca6321fcf06f35"
+upstream_files = ["resources/dictionaries/nl/place_names.txt"]
+
+[[entry]]
+canonical = "ambassade"
+
+[[entry]]
+canonical = "apotheek"
+
+[[entry]]
+canonical = "auditorium"
+
+[[entry]]
+canonical = "autodelen"
+
+[[entry]]
+canonical = "autowasstraat"
+
+[[entry]]
+canonical = "autoverhuur"
+
+[[entry]]
+canonical = "bank"
+
+[[entry]]
+canonical = "bar"
+
+[[entry]]
+canonical = "begraafplaats"
+
+[[entry]]
+canonical = "bejaardentehuis"
+
+[[entry]]
+canonical = "beschutting"
+
+[[entry]]
+canonical = "bibliotheek"
+
+[[entry]]
+canonical = "bioscoop"
+
+[[entry]]
+canonical = "boerderij"
+
+[[entry]]
+canonical = "bordeel"
+
+[[entry]]
+canonical = "brandweer"
+
+[[entry]]
+canonical = "bunker"
+
+[[entry]]
+canonical = "busstation"
+
+[[entry]]
+canonical = "café"
+variants = ["cafe"]
+
+[[entry]]
+canonical = "casino"
+
+[[entry]]
+canonical = "cinema"
+
+[[entry]]
+canonical = "club"
+
+[[entry]]
+canonical = "crematorium"
+
+[[entry]]
+canonical = "dierenarts"
+
+[[entry]]
+canonical = "discotheek"
+variants = ["disco"]
+
+[[entry]]
+canonical = "dokters"
+
+[[entry]]
+canonical = "fietsenstalling"
+
+[[entry]]
+canonical = "fietsverhuur"
+
+[[entry]]
+canonical = "fitnesscentrum"
+
+[[entry]]
+canonical = "fontein"
+
+[[entry]]
+canonical = "gemeenschapscentrum"
+
+[[entry]]
+canonical = "gemeentehuis"
+
+[[entry]]
+canonical = "gevangenis"
+
+[[entry]]
+canonical = "gezondheidscentrum"
+
+[[entry]]
+canonical = "hal"
+
+[[entry]]
+canonical = "hogeschool"
+
+[[entry]]
+canonical = "hotel"
+
+[[entry]]
+canonical = "huis"
+
+[[entry]]
+canonical = "huizen"
+
+[[entry]]
+canonical = "ijs"
+
+[[entry]]
+canonical = "jeugdcentrum"
+
+[[entry]]
+canonical = "kapel"
+
+[[entry]]
+canonical = "kantoor"
+
+[[entry]]
+canonical = "kasteel"
+
+[[entry]]
+canonical = "kerk"
+
+[[entry]]
+canonical = "kleuterschool"
+
+[[entry]]
+canonical = "kliniek"
+
+[[entry]]
+canonical = "kunstcollectief"
+
+[[entry]]
+canonical = "luchthaven"
+
+[[entry]]
+canonical = "markt"
+variants = ["mkt"]
+
+[[entry]]
+canonical = "marktplein"
+variants = ["marktpln", "markt plein", "mkt plein", "mkt pln"]
+
+[[entry]]
+canonical = "nachtclub"
+
+[[entry]]
+canonical = "openbare markt"
+variants = ["openbare mkt"]
+
+[[entry]]
+canonical = "park"
+
+[[entry]]
+canonical = "peuterspeelzaal"
+
+[[entry]]
+canonical = "politie"
+
+[[entry]]
+canonical = "postkantoor"
+
+[[entry]]
+canonical = "rechtbank"
+
+[[entry]]
+canonical = "recyclingpunt"
+
+[[entry]]
+canonical = "recyclage"
+
+[[entry]]
+canonical = "restaurant"
+
+[[entry]]
+canonical = "rijschool"
+
+[[entry]]
+canonical = "rusthuis"
+
+[[entry]]
+canonical = "rvt"
+
+[[entry]]
+canonical = "sauna"
+
+[[entry]]
+canonical = "school"
+
+[[entry]]
+canonical = "spoorwegstation"
+
+[[entry]]
+canonical = "stadion"
+
+[[entry]]
+canonical = "studentenhuis"
+
+[[entry]]
+canonical = "studio"
+
+[[entry]]
+canonical = "supermarkt"
+variants = ["supermkt", "super markt", "super mkt"]
+
+[[entry]]
+canonical = "tandarts"
+
+[[entry]]
+canonical = "theater"
+
+[[entry]]
+canonical = "toren"
+
+[[entry]]
+canonical = "universiteit"
+variants = ["univ", "uni"]
+
+[[entry]]
+canonical = "veerterminal"
+
+[[entry]]
+canonical = "verpleeghuis"
+
+[[entry]]
+canonical = "winkel"
+
+[[entry]]
+canonical = "winkelen"
+
+[[entry]]
+canonical = "wisselkantoor"
+
+[[entry]]
+canonical = "ziekenhuis"

@@ -1,0 +1,70 @@
+[meta]
+language = "de"
+category = "concatenated_suffixes_separable"
+sources = ["libpostal"]
+license = "MIT"
+upstream_commit = "25099c506612b34b23b1bfe286ca6321fcf06f35"
+upstream_files = [
+  "resources/dictionaries/de/concatenated_suffixes_separable.txt",
+]
+
+[[entry]]
+canonical = "allee"
+
+[[entry]]
+canonical = "brücke"
+variants = ["br.", "brucke", "bruecke"]
+
+[[entry]]
+canonical = "burgermeister"
+variants = ["bgm."]
+ambiguous_with = [{ category = "personal_titles", canonical = "bürgermeister" }]
+
+[[entry]]
+canonical = "damm"
+
+[[entry]]
+canonical = "gasse"
+
+[[entry]]
+canonical = "hof"
+
+[[entry]]
+canonical = "kreuz"
+variants = ["kz."]
+
+[[entry]]
+canonical = "markt"
+variants = ["mkt."]
+
+[[entry]]
+canonical = "platz"
+variants = ["pl."]
+
+[[entry]]
+canonical = "quelle"
+variants = ["qu", "q."]
+
+[[entry]]
+canonical = "rundwanderweg"
+variants = ["rww."]
+
+[[entry]]
+canonical = "siedlung"
+variants = ["sdlg."]
+
+[[entry]]
+canonical = "stiege"
+variants = ["stg."]
+
+[[entry]]
+canonical = "straße"
+variants = ["str.", "strasse"]
+
+[[entry]]
+canonical = "weg"
+variants = ["w."]
+
+[[entry]]
+canonical = "wiese"
+variants = ["ws."]

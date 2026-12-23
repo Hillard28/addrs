@@ -1,0 +1,50 @@
+[meta]
+language = "pt"
+category = "cross_streets"
+sources = ["libpostal"]
+license = "MIT"
+upstream_commit = "25099c506612b34b23b1bfe286ca6321fcf06f35"
+upstream_files = [
+  "resources/dictionaries/pt/cross_streets.txt",
+  "resources/dictionaries/pt/ambiguous_expansions.txt",
+]
+
+[[entry]]
+canonical = "&"
+also_literal = ["&"]
+ambiguous_with = [{ category = "stopwords", canonical = "e" }]
+
+[[entry]]
+canonical = "e"
+also_literal = ["e"]
+ambiguous_with = [{ category = "directionals", canonical = "este" }]
+
+[[entry]]
+canonical = "em"
+ambiguous_with = [
+  { category = "street_types", canonical = "estrada municipal" },
+]
+
+[[entry]]
+canonical = "com"
+
+[[entry]]
+canonical = "esquina"
+variants = ["esq"]
+ambiguous_with = [
+  { category = "street_types", canonical = "esquerdo" },
+  { category = "unit_directions", canonical = "esquerdo" },
+]
+
+[[entry]]
+canonical = "na esquina da"
+variants = ["na esq de"]
+
+[[entry]]
+canonical = "esquina da"
+variants = ["esq da"]
+
+[[entry]]
+canonical = "entre"
+variants = ["entre /", "e /"]
+also_literal = ["e /"]

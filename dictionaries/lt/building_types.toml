@@ -1,0 +1,11 @@
+[meta]
+language = "lt"
+category = "building_types"
+sources = ["libpostal"]
+license = "MIT"
+upstream_commit = "25099c506612b34b23b1bfe286ca6321fcf06f35"
+upstream_files = ["resources/dictionaries/lt/building_types.txt"]
+
+[[entry]]
+canonical = "vienkiemis"
+variants = ["vienk"]

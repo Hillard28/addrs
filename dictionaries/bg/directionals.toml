@@ -1,0 +1,31 @@
+[meta]
+language = "bg"
+category = "directionals"
+sources = ["libpostal"]
+license = "MIT"
+upstream_commit = "25099c506612b34b23b1bfe286ca6321fcf06f35"
+upstream_files = ["resources/dictionaries/bg/directionals.txt"]
+
+[[entry]]
+canonical = "изток"
+
+[[entry]]
+canonical = "istok"
+
+[[entry]]
+canonical = "север"
+
+[[entry]]
+canonical = "sever"
+
+[[entry]]
+canonical = "юг"
+
+[[entry]]
+canonical = "yug"
+
+[[entry]]
+canonical = "запад"
+
+[[entry]]
+canonical = "zapad"

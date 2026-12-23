@@ -1,0 +1,91 @@
+[meta]
+language = "sk"
+category = "personal_titles"
+sources = ["libpostal"]
+license = "MIT"
+upstream_commit = "25099c506612b34b23b1bfe286ca6321fcf06f35"
+upstream_files = ["resources/dictionaries/sk/personal_titles.txt"]
+
+[[entry]]
+canonical = "armádneho generála"
+variants = ["arm gen", "armadneho generala"]
+
+[[entry]]
+canonical = "doktora"
+variants = ["dr"]
+
+[[entry]]
+canonical = "generála"
+variants = ["gen", "generala"]
+
+[[entry]]
+canonical = "inžiniera"
+variants = ["ing", "inziniera"]
+
+[[entry]]
+canonical = "kapitána"
+variants = ["kpt", "kapitana"]
+
+[[entry]]
+canonical = "kráľa"
+variants = ["krala", "kral'a"]
+
+[[entry]]
+canonical = "majora"
+variants = ["mjr"]
+
+[[entry]]
+canonical = "profesora"
+variants = ["prof"]
+
+[[entry]]
+canonical = "plukovníka"
+variants = ["plk", "plukovnika"]
+
+[[entry]]
+canonical = "podplukovníka"
+variants = ["pplk", "podplukovnika"]
+
+[[entry]]
+canonical = "poručíka"
+variants = ["por", "porucika"]
+
+[[entry]]
+canonical = "podporučíka"
+variants = ["ppor", "podporucika"]
+
+[[entry]]
+canonical = "svätá"
+variants = ["sv", "svata"]
+ambiguous_with = [
+  { category = "personal_titles", canonical = "svätej" },
+  { category = "personal_titles", canonical = "sväty" },
+  { category = "personal_titles", canonical = "svätého" },
+]
+
+[[entry]]
+canonical = "sväty"
+variants = ["sv", "svaty"]
+ambiguous_with = [
+  { category = "personal_titles", canonical = "svätej" },
+  { category = "personal_titles", canonical = "svätá" },
+  { category = "personal_titles", canonical = "svätého" },
+]
+
+[[entry]]
+canonical = "svätého"
+variants = ["sv", "svateho"]
+ambiguous_with = [
+  { category = "personal_titles", canonical = "svätej" },
+  { category = "personal_titles", canonical = "sväty" },
+  { category = "personal_titles", canonical = "svätá" },
+]
+
+[[entry]]
+canonical = "svätej"
+variants = ["sv", "svatej"]
+ambiguous_with = [
+  { category = "personal_titles", canonical = "sväty" },
+  { category = "personal_titles", canonical = "svätá" },
+  { category = "personal_titles", canonical = "svätého" },
+]

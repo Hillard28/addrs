@@ -1,0 +1,138 @@
+[meta]
+language = "id"
+category = "toponyms"
+sources = ["libpostal"]
+license = "MIT"
+upstream_commit = "25099c506612b34b23b1bfe286ca6321fcf06f35"
+upstream_files = ["resources/dictionaries/id/toponyms.txt"]
+
+[[entry]]
+canonical = "bali"
+
+[[entry]]
+canonical = "bangka belitung"
+variants = ["babel", "ba bel"]
+
+[[entry]]
+canonical = "banten"
+
+[[entry]]
+canonical = "bengkulu"
+
+[[entry]]
+canonical = "daerah istimewa yogyakarta"
+variants = ["di yogyakarta", "d.i. yogyakarta", "diy", "d i y"]
+
+[[entry]]
+canonical = "dki jakarta"
+variants = ["jakarta"]
+
+[[entry]]
+canonical = "gorontalo"
+
+[[entry]]
+canonical = "jambi"
+
+[[entry]]
+canonical = "jawa barat"
+variants = ["jabar", "ja bar"]
+
+[[entry]]
+canonical = "jawa tengah"
+variants = ["jateng", "ja teng"]
+
+[[entry]]
+canonical = "jawa timur"
+variants = ["jatim", "ja tim"]
+
+[[entry]]
+canonical = "kalimantan barat"
+variants = ["kalbar", "kal bar"]
+
+[[entry]]
+canonical = "kalimantan selatan"
+variants = ["kalsel", "kal sel"]
+
+[[entry]]
+canonical = "kalimantan tengah"
+variants = ["kalteng", "kal teng"]
+
+[[entry]]
+canonical = "kalimantan timur"
+variants = ["kaltim", "kal tim"]
+
+[[entry]]
+canonical = "kalimantan utara"
+variants = ["kalut", "kal ut"]
+
+[[entry]]
+canonical = "kepulauan riau"
+variants = ["kepri", "kep ri"]
+
+[[entry]]
+canonical = "lampung"
+
+[[entry]]
+canonical = "maluku"
+
+[[entry]]
+canonical = "maluku utara"
+variants = ["malut", "mal ut"]
+
+[[entry]]
+canonical = "nanggroe aceh darussalam"
+variants = [
+  "nanggro aceh darussalam",
+  "nanggroe aceh darusalam",
+  "nad",
+  "n a d",
+]
+
+[[entry]]
+canonical = "nusa tenggara barat"
+variants = ["ntb", "n t b"]
+
+[[entry]]
+canonical = "nusa tenggara timur"
+variants = ["ntt", "n t t"]
+
+[[entry]]
+canonical = "papua"
+
+[[entry]]
+canonical = "papua barat"
+
+[[entry]]
+canonical = "riau"
+
+[[entry]]
+canonical = "sulawesi barat"
+variants = ["sulbar", "sul bar"]
+
+[[entry]]
+canonical = "sulawesi selatan"
+variants = ["sulsel", "sul sel"]
+
+[[entry]]
+canonical = "sulawesi tengah"
+variants = ["sulteng", "sul teng"]
+
+[[entry]]
+canonical = "sulawesi tenggara"
+variants = ["sultra", "sul tra"]
+
+[[entry]]
+canonical = "sulawesi utara"
+variants = ["sulut", "sul ut"]
+
+[[entry]]
+canonical = "sumatera barat"
+variants = ["sumatra barat", "sumbar", "sum bar"]
+
+[[entry]]
+canonical = "sumatera selatan"
+variants = ["sumatra selatan", "sumsel", "sum sel"]
+
+[[entry]]
+canonical = "sumatera utara"
+variants = ["sumatra utara", "sumut", "sum ut"]

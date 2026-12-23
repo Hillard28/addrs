@@ -1,0 +1,340 @@
+[meta]
+language = "id"
+category = "academic_degrees"
+sources = ["libpostal"]
+license = "MIT"
+upstream_commit = "25099c506612b34b23b1bfe286ca6321fcf06f35"
+upstream_files = [
+  "resources/dictionaries/id/academic_degrees.txt",
+  "resources/dictionaries/id/ambiguous_expansions.txt",
+]
+
+[[entry]]
+canonical = "magister administrasi bisnis"
+variants = ["mab", "m ab"]
+
+[[entry]]
+canonical = "magister administrasi publi"
+variants = ["map", "m ap"]
+
+[[entry]]
+canonical = "magister administrasi rumah sakit"
+variants = ["mars", "m a r s"]
+
+[[entry]]
+canonical = "magister agama"
+variants = ["mag", "m ag"]
+
+[[entry]]
+canonical = "magister akuntansi"
+variants = ["mak", "m ak"]
+
+[[entry]]
+canonical = "magister epidemiolog"
+variants = ["mepid", "m epid"]
+
+[[entry]]
+canonical = "magister farmasi"
+variants = ["mfarm", "m farmasi"]
+
+[[entry]]
+canonical = "magister hukum"
+variants = ["m h", "mh"]
+also_literal = ["m h", "mh"]
+
+[[entry]]
+canonical = "magister humaniora"
+variants = ["mhum", "m hum"]
+
+[[entry]]
+canonical = "magister ilmu biomedik"
+variants = ["mbiomedik", "m biomedik"]
+
+[[entry]]
+canonical = "magister ilmu komputer"
+variants = ["mkom", "m kom"]
+
+[[entry]]
+canonical = "magister kehutanan"
+variants = ["mhut", "m hut"]
+
+[[entry]]
+canonical = "magister kenotariatan"
+variants = ["mkn", "m kn"]
+
+[[entry]]
+canonical = "magister keperawatan"
+variants = ["mkep", "m kep"]
+
+[[entry]]
+canonical = "magister kesehatan"
+variants = ["mkes", "m kes"]
+
+[[entry]]
+canonical = "magister manajemen"
+variants = ["mm", "m m"]
+also_literal = ["mm", "m m"]
+
+[[entry]]
+canonical = "magister manajemen pendidikan"
+variants = ["mmpd", "m mpd"]
+
+[[entry]]
+canonical = "magister manajemen sistem informasi"
+variants = ["mmsi", "m msi"]
+
+[[entry]]
+canonical = "magister marine"
+variants = ["mmar", "m mar"]
+
+[[entry]]
+canonical = "magister pendidikan"
+variants = ["mpd", "m pd"]
+
+[[entry]]
+canonical = "magister psikologi"
+variants = ["mpsi", "m psi"]
+
+[[entry]]
+canonical = "magister sains bidang ilmu pertahanan"
+variants = ["msihan", "m si han"]
+
+[[entry]]
+canonical = "magister seni"
+variants = ["msn", "m sn"]
+
+[[entry]]
+canonical = "magister statistik"
+variants = ["mstat", "m stat"]
+
+[[entry]]
+canonical = "magister teknik"
+variants = ["mt", "m t"]
+also_literal = ["mt", "m t"]
+
+[[entry]]
+canonical = "magister teknologi informasi"
+variants = ["mti", "m ti"]
+
+[[entry]]
+canonical = "magister veteriner"
+variants = ["mvet", "m vet"]
+
+[[entry]]
+canonical = "sarjana administrasi bisnis"
+variants = ["sab", "s ab"]
+
+[[entry]]
+canonical = "sarjana administrasi publik"
+variants = ["sap", "s ap"]
+
+[[entry]]
+canonical = "sarjana agama"
+variants = ["s ag", "sag", "sa g", "s a g"]
+
+[[entry]]
+canonical = "sarjana agroteknologi"
+variants = ["sagr", "s agr"]
+
+[[entry]]
+canonical = "sarjana antropologi"
+variants = ["sant", "s ant"]
+
+[[entry]]
+canonical = "sarjana arsitektur"
+variants = ["sars", "s ars"]
+
+[[entry]]
+canonical = "sarjana desain"
+variants = ["sds", "s ds"]
+
+[[entry]]
+canonical = "sarjana ekonomi islam"
+variants = ["sei", "s e i"]
+
+[[entry]]
+canonical = "sarjana ekonomi"
+variants = ["se", "s e"]
+also_literal = ["se", "s e"]
+
+[[entry]]
+canonical = "sarjana farmasi"
+variants = ["sfarm", "s farm"]
+
+[[entry]]
+canonical = "sarjana hubungan internasional"
+variants = ["shint", "s h int", "sh int"]
+
+[[entry]]
+canonical = "sarjana hukum islam"
+variants = ["shi", "s h i", "sh i", "s hi"]
+
+[[entry]]
+canonical = "sarjana hukum"
+variants = ["sh", "s h"]
+also_literal = ["sh", "s h"]
+
+[[entry]]
+canonical = "sarjana humaniora"
+variants = ["shum", "s hum"]
+
+[[entry]]
+canonical = "sarjana ilmu gizi"
+variants = ["sgz", "s gz"]
+
+[[entry]]
+canonical = "sarjana ilmu kelautan"
+variants = ["skel", "s kel"]
+
+[[entry]]
+canonical = "sarjana ilmu kepolisian"
+variants = ["s ik", "sik", "si k"]
+
+[[entry]]
+canonical = "sarjana ilmu perpustakaan"
+variants = ["sip", "s ip"]
+ambiguous_with = [
+  { category = "academic_degrees", canonical = "sarjana ilmu politik" },
+]
+
+[[entry]]
+canonical = "sarjana ilmu politik"
+variants = ["sarjana ilmu pemerintahan", "sip", "s i p"]
+ambiguous_with = [
+  { category = "academic_degrees", canonical = "sarjana ilmu perpustakaan" },
+]
+
+[[entry]]
+canonical = "sarjana ilmu psikologi"
+variants = ["sikom", "s i kom", "si kom"]
+
+[[entry]]
+canonical = "sarjana intelijen"
+variants = ["sin", "s in"]
+
+[[entry]]
+canonical = "sarjana kedokteran gigi"
+variants = ["skg", "s kg"]
+
+[[entry]]
+canonical = "sarjana kedokteran hewan"
+variants = ["skh", "s kh"]
+
+[[entry]]
+canonical = "sarjana kedokteran"
+variants = ["s ked", "sked"]
+
+[[entry]]
+canonical = "sarjana kehutanan"
+variants = ["shut", "s hut"]
+
+[[entry]]
+canonical = "sarjana komputer"
+variants = ["skom", "s kom"]
+
+[[entry]]
+canonical = "sarjana komunikasi dan pengembangan masyarakat"
+variants = ["skpm", "s kpm"]
+
+[[entry]]
+canonical = "sarjana manajemen bisnis"
+variants = ["smb", "s mb"]
+
+[[entry]]
+canonical = "sarjana pariwisata"
+variants = ["spar", "s par"]
+
+[[entry]]
+canonical = "sarjana pendidikan islam"
+variants = ["spdi", "s pd i", "s pdi"]
+
+[[entry]]
+canonical = "sarjana pendidikan sekolah dasar"
+variants = ["spdsd", "s pd sd"]
+
+[[entry]]
+canonical = "sarjana pendidikan"
+variants = ["spd", "s pd", "sp d", "s p d"]
+
+[[entry]]
+canonical = "sarjana pertahanan"
+variants = ["shan", "s han"]
+
+[[entry]]
+canonical = "sarjana pertanian"
+variants = ["sp", "s p"]
+also_literal = ["sp", "s p"]
+
+[[entry]]
+canonical = "sarjana peternakan"
+variants = ["spt", "s pt"]
+
+[[entry]]
+canonical = "sarjana psikologi"
+variants = ["s psi", "spsi"]
+
+[[entry]]
+canonical = "sarjana sains"
+variants = ["s si", "ssi"]
+ambiguous_with = [
+  { category = "academic_degrees", canonical = "sarjana sistem informasi" },
+  { category = "unit_types_standalone", canonical = "sisi" },
+]
+
+[[entry]]
+canonical = "sarjana sains terapan pemerintahan"
+variants = ["sstp", "s stp"]
+
+[[entry]]
+canonical = "sarjana sastra"
+variants = ["ss", "s s"]
+also_literal = ["ss", "s s"]
+
+[[entry]]
+canonical = "sarjana seni"
+variants = ["s sn", "ssn"]
+
+[[entry]]
+canonical = "sarjana sistem informasi"
+variants = ["ssi", "s si"]
+ambiguous_with = [
+  { category = "academic_degrees", canonical = "sarjana sains" },
+  { category = "unit_types_standalone", canonical = "sisi" },
+]
+
+[[entry]]
+canonical = "sarjana sosial"
+variants = ["ssos", "s sos"]
+
+[[entry]]
+canonical = "sarjana syari ah"
+variants = ["s sy", "ssy"]
+
+[[entry]]
+canonical = "sarjana teknik"
+variants = ["st", "s t"]
+also_literal = ["st", "s t"]
+
+[[entry]]
+canonical = "sarjana teknologi informasi"
+variants = ["sti", "s ti", "s t i"]
+
+[[entry]]
+canonical = "sarjana teknologi pertanian"
+variants = ["stp", "s tp", "st p", "s t p"]
+
+[[entry]]
+canonical = "sarjana teologi islam"
+variants = ["s thi", "s th i", "sthi"]
+
+[[entry]]
+canonical = "sarjana teologi kristen"
+variants = ["sthk", "s th k", "s thk"]
+
+[[entry]]
+canonical = "sarjana teologi"
+variants = ["s teol", "steol"]
+
+[[entry]]
+canonical = "sarjana terapan kepolisian"
+variants = ["strk", "s trk"]

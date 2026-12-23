@@ -1,0 +1,143 @@
+[meta]
+language = "nl"
+category = "stopwords"
+sources = ["libpostal"]
+license = "MIT"
+upstream_commit = "25099c506612b34b23b1bfe286ca6321fcf06f35"
+upstream_files = [
+  "resources/dictionaries/nl/stopwords.txt",
+  "resources/dictionaries/nl/ambiguous_expansions.txt",
+]
+
+[[entry]]
+canonical = "aan"
+
+[[entry]]
+canonical = "af"
+
+[[entry]]
+canonical = "al"
+
+[[entry]]
+canonical = "als"
+
+[[entry]]
+canonical = "bij"
+
+[[entry]]
+canonical = "de"
+
+[[entry]]
+canonical = "den"
+
+[[entry]]
+canonical = "der"
+
+[[entry]]
+canonical = "die"
+
+[[entry]]
+canonical = "dit"
+
+[[entry]]
+canonical = "een"
+
+[[entry]]
+canonical = "en"
+variants = ["&"]
+also_literal = ["&"]
+
+[[entry]]
+canonical = "hem"
+
+[[entry]]
+canonical = "het"
+
+[[entry]]
+canonical = "hoe"
+
+[[entry]]
+canonical = "in"
+
+[[entry]]
+canonical = "kan"
+
+[[entry]]
+canonical = "me"
+
+[[entry]]
+canonical = "met"
+
+[[entry]]
+canonical = "mij"
+
+[[entry]]
+canonical = "nog"
+
+[[entry]]
+canonical = "nu"
+
+[[entry]]
+canonical = "of"
+
+[[entry]]
+canonical = "ons"
+
+[[entry]]
+canonical = "'t"
+
+[[entry]]
+canonical = "te"
+
+[[entry]]
+canonical = "tot"
+
+[[entry]]
+canonical = "uit"
+
+[[entry]]
+canonical = "van"
+variants = ["v"]
+also_literal = ["v"]
+
+[[entry]]
+canonical = "van 't"
+
+[[entry]]
+canonical = "van de"
+variants = ["vd", "v d"]
+ambiguous_with = [
+  { category = "stopwords", canonical = "van den" },
+  { category = "stopwords", canonical = "van der" },
+]
+
+[[entry]]
+canonical = "van den"
+variants = ["vd", "v d"]
+ambiguous_with = [
+  { category = "stopwords", canonical = "van de" },
+  { category = "stopwords", canonical = "van der" },
+]
+
+[[entry]]
+canonical = "van der"
+variants = ["vd", "v d"]
+ambiguous_with = [
+  { category = "stopwords", canonical = "van de" },
+  { category = "stopwords", canonical = "van den" },
+]
+
+[[entry]]
+canonical = "ver"
+
+[[entry]]
+canonical = "was"
+
+[[entry]]
+canonical = "wel"
+
+[[entry]]
+canonical = "zij"
+
+[[entry]]
+canonical = "zou"

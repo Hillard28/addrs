@@ -1,0 +1,28 @@
+[meta]
+language = "fa"
+category = "street_types"
+sources = ["libpostal"]
+license = "MIT"
+upstream_commit = "25099c506612b34b23b1bfe286ca6321fcf06f35"
+upstream_files = ["resources/dictionaries/fa/street_types.txt"]
+
+[[entry]]
+canonical = "خیابان"
+
+[[entry]]
+canonical = "بلوار"
+
+[[entry]]
+canonical = "کوچه"
+
+[[entry]]
+canonical = "جاده"
+
+[[entry]]
+canonical = "بزرگراه"
+
+[[entry]]
+canonical = "آزادراه"
+
+[[entry]]
+canonical = "کوی"

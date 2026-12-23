@@ -1,0 +1,34 @@
+[meta]
+language = "pt"
+category = "building_types"
+sources = ["libpostal"]
+license = "MIT"
+upstream_commit = "25099c506612b34b23b1bfe286ca6321fcf06f35"
+upstream_files = ["resources/dictionaries/pt/building_types.txt"]
+
+[[entry]]
+canonical = "bloco"
+variants = ["bl"]
+
+[[entry]]
+canonical = "condominio"
+
+[[entry]]
+canonical = "edifício"
+variants = ["edificio", "edf", "edif"]
+
+[[entry]]
+canonical = "habitação"
+variants = ["habitacao", "hab"]
+
+[[entry]]
+canonical = "residencia"
+variants = ["res"]
+
+[[entry]]
+canonical = "torre"
+variants = ["tr"]
+
+[[entry]]
+canonical = "vivenda"
+variants = ["vv", "vvda"]

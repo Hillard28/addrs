@@ -1,0 +1,15 @@
+[meta]
+language = "lv"
+category = "staircases"
+sources = ["libpostal"]
+license = "MIT"
+upstream_commit = "25099c506612b34b23b1bfe286ca6321fcf06f35"
+upstream_files = ["resources/dictionaries/lv/staircases.txt"]
+
+[[entry]]
+canonical = "kāpņu"
+variants = ["kapnu"]
+
+[[entry]]
+canonical = "kāpņu telpa"
+variants = ["kapnu telpa"]

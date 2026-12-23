@@ -1,0 +1,19 @@
+[meta]
+language = "si"
+category = "qualifiers"
+sources = ["libpostal"]
+license = "MIT"
+upstream_commit = "25099c506612b34b23b1bfe286ca6321fcf06f35"
+upstream_files = ["resources/dictionaries/si/qualifiers.txt"]
+
+[[entry]]
+canonical = "duwa"
+
+[[entry]]
+canonical = "gama"
+
+[[entry]]
+canonical = "nuwara"
+
+[[entry]]
+canonical = "pura"

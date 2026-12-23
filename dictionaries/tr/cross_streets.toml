@@ -1,0 +1,22 @@
+[meta]
+language = "tr"
+category = "cross_streets"
+sources = ["libpostal"]
+license = "MIT"
+upstream_commit = "25099c506612b34b23b1bfe286ca6321fcf06f35"
+upstream_files = ["resources/dictionaries/tr/cross_streets.txt"]
+
+[[entry]]
+canonical = "arasında"
+variants = ["arasinda"]
+
+[[entry]]
+canonical = "köşe"
+variants = ["kose"]
+
+[[entry]]
+canonical = "köşesinde"
+variants = ["kosesinde"]
+
+[[entry]]
+canonical = "ve"

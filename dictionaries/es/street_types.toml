@@ -1,0 +1,543 @@
+[meta]
+language = "es"
+category = "street_types"
+sources = ["libpostal"]
+license = "MIT"
+upstream_commit = "25099c506612b34b23b1bfe286ca6321fcf06f35"
+upstream_files = [
+  "resources/dictionaries/es/street_types.txt",
+  "resources/dictionaries/es/ambiguous_expansions.txt",
+]
+
+[[entry]]
+canonical = "acceso"
+variants = ["acces"]
+
+[[entry]]
+canonical = "alameda"
+variants = ["alam"]
+
+[[entry]]
+canonical = "alquería"
+variants = ["alqueria", "alque"]
+
+[[entry]]
+canonical = "andador"
+variants = ["andad"]
+
+[[entry]]
+canonical = "angosta"
+variants = ["angta"]
+
+[[entry]]
+canonical = "apeadero"
+variants = ["apdro"]
+
+[[entry]]
+canonical = "autopista"
+variants = ["auto", "autop", "aut", "ap"]
+ambiguous_with = [
+  { category = "unit_types_numbered", canonical = "apartamento" },
+]
+
+[[entry]]
+canonical = "autovía"
+variants = ["autovia", "autov"]
+
+[[entry]]
+canonical = "avenida"
+variants = ["av", "avd", "avda", "av /"]
+ambiguous_with = [{ category = "street_types", canonical = "avenida calle" }]
+
+[[entry]]
+canonical = "avenida calle"
+variants = ["ac", "av cl", "av", "cll", "av calle"]
+ambiguous_with = [
+  { category = "company_types", canonical = "asociación civil" },
+  { category = "street_types", canonical = "avenida" },
+  { category = "street_types", canonical = "calle" },
+]
+
+[[entry]]
+canonical = "avenida carrera"
+variants = ["ak", "av cr", "av cra", "avda cra", "avda cr"]
+
+[[entry]]
+canonical = "bajada"
+variants = ["bjada"]
+
+[[entry]]
+canonical = "banda"
+variants = ["bda"]
+
+[[entry]]
+canonical = "barranco"
+variants = ["branc"]
+
+[[entry]]
+canonical = "barranquillo"
+variants = ["bqllo"]
+
+[[entry]]
+canonical = "barriada"
+variants = ["barda"]
+
+[[entry]]
+canonical = "brazal"
+variants = ["brzal"]
+
+[[entry]]
+canonical = "bulevar"
+variants = [
+  "bulev",
+  "blev",
+  "blv",
+  "bv",
+  "bl",
+  "br",
+  "boulevard",
+  "blvd",
+  "bvd",
+]
+ambiguous_with = [
+  { category = "qualifiers", canonical = "barrio" },
+  { category = "qualifiers", canonical = "bloque" },
+]
+
+[[entry]]
+canonical = "calle"
+variants = ["c", "cl", "cll", "c /", "ca", "call"]
+also_literal = ["c", "cl", "ca"]
+ambiguous_with = [
+  { category = "company_types", canonical = "compañía" },
+  { category = "company_types", canonical = "compañía anónima" },
+  { category = "street_types", canonical = "avenida calle" },
+  { category = "toponyms", canonical = "coahuila" },
+  { category = "toponyms", canonical = "colima" },
+]
+
+[[entry]]
+canonical = "calleja"
+variants = ["cllja"]
+
+[[entry]]
+canonical = "callejón"
+variants = ["callejon", "callej", "cjón", "cjon", "cllon", "cllón", "cj"]
+
+[[entry]]
+canonical = "calle privada"
+variants = ["calle priv", "c priv", "cl priv", "cll priv", "c / priv"]
+
+[[entry]]
+canonical = "callejuela"
+variants = ["cjla"]
+
+[[entry]]
+canonical = "callizo"
+variants = ["cllzo"]
+
+[[entry]]
+canonical = "calzada"
+variants = ["czada", "calz"]
+
+[[entry]]
+canonical = "camino"
+variants = ["cno", "cmo", "cmno", "cm"]
+also_literal = ["cm"]
+ambiguous_with = [{ category = "toponyms", canonical = "campeche" }]
+
+[[entry]]
+canonical = "camino hondo"
+variants = ["ch", "c.h.", "c.h", "c h"]
+also_literal = ["ch"]
+ambiguous_with = [{ category = "toponyms", canonical = "chihuahua" }]
+
+[[entry]]
+canonical = "camino nuevo"
+variants = ["cn", "c.n.", "c.n", "c n"]
+ambiguous_with = [
+  { category = "unit_types_numbered", canonical = "consultorio" },
+]
+
+[[entry]]
+canonical = "camino viejo"
+variants = ["cv", "c.v.", "c.v", "c v"]
+ambiguous_with = [{ category = "street_types", canonical = "circunvalar" }]
+
+[[entry]]
+canonical = "caminito"
+variants = ["cmt"]
+
+[[entry]]
+canonical = "camping"
+variants = ["campg"]
+
+[[entry]]
+canonical = "cantera"
+variants = ["cantr"]
+
+[[entry]]
+canonical = "cantón"
+variants = ["canton", "cant"]
+
+[[entry]]
+canonical = "carrera"
+variants = ["cra", "carra", "carr", "cr", "kra", "kr"]
+also_literal = ["cr"]
+ambiguous_with = [{ category = "street_types", canonical = "carretera" }]
+
+[[entry]]
+canonical = "carretera"
+variants = ["ctra", "cr", "ct"]
+also_literal = ["cr"]
+ambiguous_with = [
+  { category = "personal_titles", canonical = "cabo tercero" },
+  { category = "street_types", canonical = "carrera" },
+]
+
+[[entry]]
+canonical = "carreterín"
+variants = ["carreterin", "ctrin"]
+
+[[entry]]
+canonical = "carretil"
+variants = ["crtil"]
+
+[[entry]]
+canonical = "carril"
+variants = ["crril"]
+
+[[entry]]
+canonical = "cerrada"
+variants = ["cda", "cer"]
+
+[[entry]]
+canonical = "cinturón"
+variants = ["cinturon", "cint"]
+
+[[entry]]
+canonical = "circular"
+variants = ["cq"]
+
+[[entry]]
+canonical = "circuito"
+variants = ["cto"]
+ambiguous_with = [
+  { category = "building_types", canonical = "conjunto" },
+  { category = "place_names", canonical = "conjunto" },
+  { category = "qualifiers", canonical = "conjunto" },
+]
+
+[[entry]]
+canonical = "circunvalar"
+variants = ["cv", "crv", "cirv"]
+ambiguous_with = [{ category = "street_types", canonical = "camino viejo" }]
+
+[[entry]]
+canonical = "circunvalación"
+variants = ["circunvalacion", "ccvcn"]
+
+[[entry]]
+canonical = "corredor"
+variants = ["crrdo"]
+
+[[entry]]
+canonical = "costanilla"
+variants = ["cstan"]
+
+[[entry]]
+canonical = "costera"
+
+[[entry]]
+canonical = "cuesta"
+variants = ["custa"]
+
+[[entry]]
+canonical = "diagonal"
+variants = ["diag", "dg"]
+ambiguous_with = [{ category = "personal_titles", canonical = "dragoneante" }]
+
+[[entry]]
+canonical = "diseminado"
+variants = ["disem"]
+
+[[entry]]
+canonical = "espalda"
+variants = ["eslda"]
+
+[[entry]]
+canonical = "estrada"
+variants = ["estda"]
+
+[[entry]]
+canonical = "explanada"
+variants = ["expla"]
+
+[[entry]]
+canonical = "extensión"
+variants = ["ext", "extension"]
+ambiguous_with = [{ category = "house_numbers", canonical = "exterior" }]
+
+[[entry]]
+canonical = "extramuros"
+variants = ["extrm"]
+
+[[entry]]
+canonical = "galería"
+variants = ["galeria", "gale"]
+
+[[entry]]
+canonical = "glorieta"
+variants = ["gta", "g"]
+also_literal = ["g"]
+
+[[entry]]
+canonical = "gran vía"
+variants = ["gran via", "gv", "g v"]
+
+[[entry]]
+canonical = "hacienda"
+variants = ["hda"]
+
+[[entry]]
+canonical = "ladera"
+variants = ["ldera"]
+
+[[entry]]
+canonical = "laderas"
+variants = ["lderas"]
+
+[[entry]]
+canonical = "llanura"
+variants = ["llnra"]
+
+[[entry]]
+canonical = "malecón"
+variants = ["malecon", "malec"]
+
+[[entry]]
+canonical = "mirador"
+variants = ["mrdor"]
+
+[[entry]]
+canonical = "muelle"
+variants = ["meull"]
+
+[[entry]]
+canonical = "pantano"
+variants = ["pant"]
+
+[[entry]]
+canonical = "paraje"
+variants = ["praje"]
+
+[[entry]]
+canonical = "parque"
+variants = ["pque", "parq", "pq", "pqe"]
+
+[[entry]]
+canonical = "particular"
+variants = ["parti"]
+
+[[entry]]
+canonical = "partida"
+variants = ["ptda"]
+
+[[entry]]
+canonical = "pasadizo"
+variants = ["pzo"]
+
+[[entry]]
+canonical = "pasaje"
+variants = ["psaje", "psj"]
+
+[[entry]]
+canonical = "paseo"
+variants = [
+  "pº",
+  "p°",
+  "po",
+  "pso",
+  "pseo",
+  "pas",
+  "ps",
+  "p",
+  "p.o",
+  "p.º",
+  "p.°",
+]
+also_literal = ["p"]
+ambiguous_with = [
+  { category = "level_types_numbered", canonical = "piso" },
+  { category = "level_types_numbered", canonical = "planta" },
+]
+
+[[entry]]
+canonical = "paseo maritimo"
+variants = ["psmar", "ps mar"]
+
+[[entry]]
+canonical = "paso"
+
+[[entry]]
+canonical = "pasillo"
+variants = ["psllo"]
+
+[[entry]]
+canonical = "peatonal"
+variants = ["peat"]
+
+[[entry]]
+canonical = "periferico"
+variants = ["perif"]
+
+[[entry]]
+canonical = "plaza"
+variants = ["pl", "plza", "pza", "p.za", "pz"]
+ambiguous_with = [{ category = "level_types_numbered", canonical = "planta" }]
+
+[[entry]]
+canonical = "plazoleta"
+variants = ["pzta", "plzta", "plta"]
+
+[[entry]]
+canonical = "plazuela"
+variants = ["plzla"]
+
+[[entry]]
+canonical = "poblado"
+variants = ["pbdo"]
+
+[[entry]]
+canonical = "polígono residencial"
+variants = [
+  "poligono residencial",
+  "políg res",
+  "polig res",
+  "pol.res",
+  "pol res",
+  "pgres",
+  "pg res",
+  "pr",
+  "p.r.",
+  "p.r",
+  "p r",
+]
+ambiguous_with = [
+  { category = "level_types_standalone", canonical = "principal" },
+]
+
+[[entry]]
+canonical = "polígono industrial"
+variants = [
+  "poligono industrial",
+  "políg ind",
+  "polig ind",
+  "pol.ind",
+  "pol ind",
+  "pgind",
+  "pg ind",
+  "pi",
+  "p.i.",
+  "p.i",
+  "p i",
+]
+ambiguous_with = [{ category = "level_types_numbered", canonical = "piso" }]
+
+[[entry]]
+canonical = "prolongación"
+variants = ["prolongacion", "prol"]
+
+[[entry]]
+canonical = "puebla"
+variants = ["pbla"]
+
+[[entry]]
+canonical = "pueblo"
+variants = ["pblo"]
+
+[[entry]]
+canonical = "puente"
+variants = ["pnte"]
+
+[[entry]]
+canonical = "rambla"
+variants = ["rbla"]
+
+[[entry]]
+canonical = "rampla"
+variants = ["rampa", "rpla"]
+
+[[entry]]
+canonical = "retorno"
+variants = ["ret", "rt"]
+
+[[entry]]
+canonical = "rincón"
+variants = ["rincon", "rcon", "rin", "rncn", "rncon"]
+
+[[entry]]
+canonical = "rinconada"
+variants = ["rcda", "rcnda"]
+
+[[entry]]
+canonical = "ronda"
+variants = ["rda"]
+
+[[entry]]
+canonical = "rotonda"
+variants = ["rtda"]
+
+[[entry]]
+canonical = "ruta"
+variants = ["rta"]
+
+[[entry]]
+canonical = "sector"
+variants = ["sect"]
+
+[[entry]]
+canonical = "sendera"
+variants = ["sedra"]
+
+[[entry]]
+canonical = "sendero"
+variants = ["send", "sedro"]
+
+[[entry]]
+canonical = "subida"
+variants = ["sbida"]
+
+[[entry]]
+canonical = "tránsito"
+variants = ["transito", "trans"]
+ambiguous_with = [{ category = "place_names", canonical = "transito" }]
+
+[[entry]]
+canonical = "transversal"
+variants = ["trval", "trvsal", "tv", "tr"]
+
+[[entry]]
+canonical = "trasera"
+variants = ["tras"]
+
+[[entry]]
+canonical = "travesía"
+variants = ["travesia", "trva", "trvsía", "trvsia"]
+
+[[entry]]
+canonical = "vereda"
+variants = ["vreda", "ver"]
+
+[[entry]]
+canonical = "viaducto"
+variants = ["vcto", "vd"]
+
+[[entry]]
+canonical = "via"
+variants = ["v"]
+also_literal = ["v"]
+
+[[entry]]
+canonical = "vista"
+variants = ["vst", "vsta", "vist"]

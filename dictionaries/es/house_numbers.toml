@@ -1,0 +1,51 @@
+[meta]
+language = "es"
+category = "house_numbers"
+sources = ["libpostal"]
+license = "MIT"
+upstream_commit = "25099c506612b34b23b1bfe286ca6321fcf06f35"
+upstream_files = ["resources/dictionaries/es/house_numbers.txt"]
+
+[[entry]]
+canonical = "exterior"
+variants = ["ext", "ex"]
+ambiguous_with = [
+  { category = "place_names", canonical = "extensión" },
+  { category = "street_types", canonical = "extensión" },
+]
+
+[[entry]]
+canonical = "número exterior"
+variants = [
+  "no ext",
+  "# ext",
+  "nº ext",
+  "n° ext",
+  "n.º ext",
+  "n.° ext",
+  "núm ext",
+  "númr ext",
+  "numr ext",
+  "númro ext",
+  "numro ext",
+  "núm.ro ext",
+  "nr ext",
+  "num.ro ext",
+  "nro ext",
+  "n.ro ext",
+  "no ex",
+  "# ex",
+  "nº ex",
+  "n.º ex",
+  "n.° ex",
+  "núm ex",
+  "númr ex",
+  "numr ex",
+  "númro ex",
+  "numro ex",
+  "núm.ro ex",
+  "nr ex",
+  "num.ro ex",
+  "nro ex",
+  "n.ro ex",
+]

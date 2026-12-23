@@ -1,0 +1,40 @@
+[meta]
+language = "de"
+category = "unit_types_numbered"
+sources = ["libpostal"]
+license = "MIT"
+upstream_commit = "25099c506612b34b23b1bfe286ca6321fcf06f35"
+upstream_files = [
+  "resources/dictionaries/de/unit_types_numbered.txt",
+  "resources/dictionaries/de/ambiguous_expansions.txt",
+]
+
+[[entry]]
+canonical = "appartement"
+variants = ["apt", "app"]
+
+[[entry]]
+canonical = "büro"
+variants = ["buro", "buero"]
+
+[[entry]]
+canonical = "haus"
+
+[[entry]]
+canonical = "top"
+
+[[entry]]
+canonical = "wohnung"
+variants = ["whg", "w", "/ w", "/ / w"]
+also_literal = ["w"]
+ambiguous_with = [
+  { category = "directionals", canonical = "west" },
+  { category = "street_types", canonical = "weg" },
+]
+
+[[entry]]
+canonical = "wohnungsnummer"
+
+[[entry]]
+canonical = "zimmer"
+variants = ["zi"]

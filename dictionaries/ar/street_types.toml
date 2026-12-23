@@ -1,0 +1,40 @@
+[meta]
+language = "ar"
+category = "street_types"
+sources = ["libpostal"]
+license = "MIT"
+upstream_commit = "25099c506612b34b23b1bfe286ca6321fcf06f35"
+upstream_files = ["resources/dictionaries/ar/street_types.txt"]
+
+[[entry]]
+canonical = "شارع"
+
+[[entry]]
+canonical = "الطريق"
+
+[[entry]]
+canonical = "طريق"
+
+[[entry]]
+canonical = "السيار"
+
+[[entry]]
+canonical = "نهج"
+
+[[entry]]
+canonical = "الطريق الدائري"
+
+[[entry]]
+canonical = "جادة"
+
+[[entry]]
+canonical = "حارة"
+
+[[entry]]
+canonical = "ميدان"
+
+[[entry]]
+canonical = "الشارع"
+
+[[entry]]
+canonical = "ساحة"

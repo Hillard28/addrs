@@ -1,0 +1,41 @@
+[meta]
+language = "es"
+category = "number"
+sources = ["libpostal"]
+license = "MIT"
+upstream_commit = "25099c506612b34b23b1bfe286ca6321fcf06f35"
+upstream_files = ["resources/dictionaries/es/number.txt"]
+
+[[entry]]
+canonical = "número"
+variants = [
+  "#",
+  "num",
+  "núm",
+  "no",
+  "numero",
+  "№",
+  "nº",
+  "n°",
+  "n.º",
+  "n.°",
+  "númr",
+  "numr",
+  "númro",
+  "numro",
+  "núm.ro",
+  "nr",
+  "num.ro",
+  "nro",
+  "n.ro",
+  "nrº",
+  "nr°",
+  "nr.º",
+  "nr.°",
+  "nmro",
+  "nmr.o",
+  "nmrº",
+  "nmr°",
+  "nmr.º",
+  "nmr.°",
+]

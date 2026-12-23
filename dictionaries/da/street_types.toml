@@ -1,0 +1,136 @@
+[meta]
+language = "da"
+category = "street_types"
+sources = ["libpostal"]
+license = "MIT"
+upstream_commit = "25099c506612b34b23b1bfe286ca6321fcf06f35"
+upstream_files = [
+  "resources/dictionaries/da/street_types.txt",
+  "resources/dictionaries/da/ambiguous_expansions.txt",
+]
+
+[[entry]]
+canonical = "allé"
+variants = ["alle"]
+
+[[entry]]
+canonical = "anlæg"
+variants = ["anlaeg"]
+
+[[entry]]
+canonical = "bakken"
+
+[[entry]]
+canonical = "banen"
+
+[[entry]]
+canonical = "boulevard"
+
+[[entry]]
+canonical = "boulevarden"
+
+[[entry]]
+canonical = "buen"
+
+[[entry]]
+canonical = "dammen"
+
+[[entry]]
+canonical = "dossering"
+
+[[entry]]
+canonical = "gade"
+
+[[entry]]
+canonical = "gangen"
+
+[[entry]]
+canonical = "get"
+
+[[entry]]
+canonical = "grænsen"
+
+[[entry]]
+canonical = "haven"
+
+[[entry]]
+canonical = "have"
+
+[[entry]]
+canonical = "havn"
+
+[[entry]]
+canonical = "høj"
+variants = ["hoj"]
+
+[[entry]]
+canonical = "højen"
+variants = ["hojen"]
+
+[[entry]]
+canonical = "holmen"
+
+[[entry]]
+canonical = "huset"
+
+[[entry]]
+canonical = "kær"
+variants = ["kaer"]
+
+[[entry]]
+canonical = "krænten"
+variants = ["kraenten"]
+
+[[entry]]
+canonical = "længen"
+variants = ["laengen"]
+
+[[entry]]
+canonical = "marken"
+
+[[entry]]
+canonical = "park"
+
+[[entry]]
+canonical = "parken"
+
+[[entry]]
+canonical = "passagen"
+
+[[entry]]
+canonical = "plads"
+
+[[entry]]
+canonical = "siden"
+
+[[entry]]
+canonical = "stien"
+
+[[entry]]
+canonical = "stræde"
+variants = ["straede"]
+
+[[entry]]
+canonical = "svinget"
+
+[[entry]]
+canonical = "toften"
+
+[[entry]]
+canonical = "torv"
+
+[[entry]]
+canonical = "vangen"
+
+[[entry]]
+canonical = "varden"
+
+[[entry]]
+canonical = "vej"
+variants = ["v"]
+also_literal = ["v"]
+ambiguous_with = [{ category = "directionals", canonical = "vest" }]
+
+[[entry]]
+canonical = "vænge"
+variants = ["vaenge"]

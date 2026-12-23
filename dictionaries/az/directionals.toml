@@ -1,0 +1,39 @@
+[meta]
+language = "az"
+category = "directionals"
+sources = ["libpostal"]
+license = "MIT"
+upstream_commit = "25099c506612b34b23b1bfe286ca6321fcf06f35"
+upstream_files = ["resources/dictionaries/az/directionals.txt"]
+
+[[entry]]
+canonical = "cənub"
+variants = ["cenub"]
+
+[[entry]]
+canonical = "cənub-şərq"
+variants = ["cənub şərq", "cənubşərq", "cenub serq", "cenub-serq", "cenubserq"]
+
+[[entry]]
+canonical = "cənub-qərb"
+variants = ["cənub qərb", "cənubqərb", "cenub qerb", "cenub-qerb", "cenubqerb"]
+
+[[entry]]
+canonical = "qərb"
+variants = ["qerb"]
+
+[[entry]]
+canonical = "şərq"
+variants = ["serq"]
+
+[[entry]]
+canonical = "şimal"
+variants = ["simal"]
+
+[[entry]]
+canonical = "şimal-şərq"
+variants = ["şimal şərq", "şimalşərq", "simal serq", "simal-serq", "simalserq"]
+
+[[entry]]
+canonical = "şimal-qərb"
+variants = ["şimal qərb", "şimalqərb", "simal qerb", "simal-qerb", "simalqerb"]

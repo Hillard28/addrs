@@ -1,0 +1,31 @@
+[meta]
+language = "si"
+category = "place_names"
+sources = ["libpostal"]
+license = "MIT"
+upstream_commit = "25099c506612b34b23b1bfe286ca6321fcf06f35"
+upstream_files = ["resources/dictionaries/si/place_names.txt"]
+
+[[entry]]
+canonical = "apana sala"
+
+[[entry]]
+canonical = "bank eka"
+
+[[entry]]
+canonical = "bet sappuwa"
+
+[[entry]]
+canonical = "hotela"
+
+[[entry]]
+canonical = "kopi"
+
+[[entry]]
+canonical = "tara"
+
+[[entry]]
+canonical = "tota"
+
+[[entry]]
+canonical = "vihara"

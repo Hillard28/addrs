@@ -1,0 +1,41 @@
+[meta]
+language = "sl"
+category = "stopwords"
+sources = ["libpostal"]
+license = "MIT"
+upstream_commit = "25099c506612b34b23b1bfe286ca6321fcf06f35"
+upstream_files = [
+  "resources/dictionaries/sl/stopwords.txt",
+  "resources/dictionaries/sl/ambiguous_expansions.txt",
+]
+
+[[entry]]
+canonical = "in"
+variants = ["&"]
+also_literal = ["&"]
+
+[[entry]]
+canonical = "na"
+
+[[entry]]
+canonical = "ob"
+
+[[entry]]
+canonical = "pot"
+
+[[entry]]
+canonical = "pri"
+
+[[entry]]
+canonical = "v"
+also_literal = ["v"]
+ambiguous_with = [
+  { category = "directionals", canonical = "vzhod" },
+  { category = "synonyms", canonical = "velika" },
+  { category = "synonyms", canonical = "velike" },
+  { category = "synonyms", canonical = "veliki" },
+  { category = "synonyms", canonical = "veliko" },
+]
+
+[[entry]]
+canonical = "vas"

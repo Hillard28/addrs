@@ -1,0 +1,60 @@
+[meta]
+language = "de"
+category = "concatenated_prefixes_separable"
+sources = ["libpostal"]
+license = "MIT"
+upstream_commit = "25099c506612b34b23b1bfe286ca6321fcf06f35"
+upstream_files = [
+  "resources/dictionaries/de/concatenated_prefixes_separable.txt",
+]
+
+[[entry]]
+canonical = "hinter"
+
+[[entry]]
+canonical = "hintere"
+
+[[entry]]
+canonical = "hinterer"
+
+[[entry]]
+canonical = "klein"
+
+[[entry]]
+canonical = "kleine"
+
+[[entry]]
+canonical = "kleiner"
+
+[[entry]]
+canonical = "ober"
+
+[[entry]]
+canonical = "obere"
+
+[[entry]]
+canonical = "oberen"
+
+[[entry]]
+canonical = "oberer"
+
+[[entry]]
+canonical = "unter"
+
+[[entry]]
+canonical = "untere"
+
+[[entry]]
+canonical = "unteren"
+
+[[entry]]
+canonical = "unterer"
+
+[[entry]]
+canonical = "vorder"
+
+[[entry]]
+canonical = "vordere"
+
+[[entry]]
+canonical = "vorderes"

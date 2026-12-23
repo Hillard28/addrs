@@ -1,0 +1,478 @@
+[meta]
+language = "it"
+category = "synonyms"
+sources = ["libpostal"]
+license = "MIT"
+upstream_commit = "25099c506612b34b23b1bfe286ca6321fcf06f35"
+upstream_files = [
+  "resources/dictionaries/it/synonyms.txt",
+  "resources/dictionaries/it/ambiguous_expansions.txt",
+]
+
+[[entry]]
+canonical = "agosto"
+variants = ["ag", "ago"]
+ambiguous_with = [{ category = "toponyms", canonical = "agrigento" }]
+
+[[entry]]
+canonical = "altezza"
+variants = ["alt.za", "altza"]
+
+[[entry]]
+canonical = "altezze"
+variants = ["alt.ze", "altze"]
+
+[[entry]]
+canonical = "antica"
+variants = ["ant.a", "anta"]
+
+[[entry]]
+canonical = "antiche"
+variants = ["ant.e", "ante"]
+
+[[entry]]
+canonical = "antichi"
+variants = ["ant.i", "anti"]
+
+[[entry]]
+canonical = "antico"
+variants = ["ant.o", "anto"]
+
+[[entry]]
+canonical = "aprile"
+variants = ["apr"]
+
+[[entry]]
+canonical = "arcipelaghi"
+variants = ["arcip.ghi", "arcipghi"]
+
+[[entry]]
+canonical = "arcipelagho"
+variants = ["arcip.gho", "arcipgho"]
+
+[[entry]]
+canonical = "badde"
+variants = ["b.de", "bde"]
+
+[[entry]]
+canonical = "bassa"
+variants = ["b.sa", "bsa"]
+
+[[entry]]
+canonical = "bassi"
+variants = ["b.si", "bsi"]
+
+[[entry]]
+canonical = "basso"
+variants = ["b.so", "bso"]
+
+[[entry]]
+canonical = "basse"
+variants = ["b.se", "bse"]
+
+[[entry]]
+canonical = "bealera"
+variants = ["b.ra", "bra"]
+
+[[entry]]
+canonical = "bealere"
+variants = ["b.re", "bre"]
+
+[[entry]]
+canonical = "calvario"
+variants = ["calv.o", "calvo"]
+
+[[entry]]
+canonical = "canale"
+variants = ["can.le", "canle"]
+
+[[entry]]
+canonical = "canali"
+variants = ["can.li", "canli"]
+
+[[entry]]
+canonical = "caverna"
+variants = ["cav.na", "cavna"]
+
+[[entry]]
+canonical = "caverne"
+variants = ["cav.ne", "cavne"]
+
+[[entry]]
+canonical = "centrale"
+variants = ["centr.e", "ctrle"]
+
+[[entry]]
+canonical = "colla"
+variants = ["c.la", "cla"]
+
+[[entry]]
+canonical = "colle"
+variants = ["c.le", "cle"]
+ambiguous_with = [{ category = "street_types", canonical = "cortile" }]
+
+[[entry]]
+canonical = "colletta"
+variants = ["c.tta", "ctta"]
+
+[[entry]]
+canonical = "collina"
+variants = ["cll.a", "clla"]
+
+[[entry]]
+canonical = "colline"
+variants = ["cll.e", "clle"]
+
+[[entry]]
+canonical = "collo"
+variants = ["c.llo", "cllo"]
+
+[[entry]]
+canonical = "cozzi"
+variants = ["c.zi", "czi"]
+
+[[entry]]
+canonical = "cozzo"
+variants = ["c.zo", "czo"]
+
+[[entry]]
+canonical = "commerciale"
+variants = ["comm.le", "commle"]
+
+[[entry]]
+canonical = "comunale"
+variants = ["com.le", "comle"]
+
+[[entry]]
+canonical = "comunità"
+variants = ["comunita", "com.ta", "comta"]
+
+[[entry]]
+canonical = "decembre"
+variants = ["dec"]
+
+[[entry]]
+canonical = "dicembre"
+variants = ["dic", "10.bre", "10bre", "10 bre", "x.bre", "xbre", "x bre"]
+
+[[entry]]
+canonical = "distretto"
+variants = ["distr.o", "distro"]
+
+[[entry]]
+canonical = "diversivo"
+variants = ["div.vo", "divvo"]
+
+[[entry]]
+canonical = "fanteria"
+variants = ["fant.a", "fanta"]
+
+[[entry]]
+canonical = "febbraio"
+variants = ["febbr", "feb", "fev"]
+
+[[entry]]
+canonical = "fontanile"
+variants = ["font.ile", "fontile"]
+
+[[entry]]
+canonical = "fonte"
+variants = ["f.te", "fte"]
+
+[[entry]]
+canonical = "fosso"
+variants = ["f.so", "fso"]
+
+[[entry]]
+canonical = "fossa"
+variants = ["f.sa", "fsa"]
+
+[[entry]]
+canonical = "fratelli"
+variants = ["f.lli", "flli"]
+
+[[entry]]
+canonical = "gennaio"
+variants = ["gen"]
+ambiguous_with = [{ category = "personal_titles", canonical = "generale" }]
+
+[[entry]]
+canonical = "ghiacciai"
+variants = ["gh.i", "ghi"]
+
+[[entry]]
+canonical = "ghiacciaio"
+variants = ["gh.io", "ghio"]
+
+[[entry]]
+canonical = "giardino"
+variants = ["g.no", "gno"]
+
+[[entry]]
+canonical = "giardini"
+variants = ["g.ni", "gni"]
+
+[[entry]]
+canonical = "giugno"
+variants = ["giug"]
+
+[[entry]]
+canonical = "giulio"
+variants = ["giul"]
+
+[[entry]]
+canonical = "gran"
+variants = ["gr"]
+ambiguous_with = [{ category = "toponyms", canonical = "grosseto" }]
+
+[[entry]]
+canonical = "grande"
+variants = ["gr.de", "grde"]
+
+[[entry]]
+canonical = "grandi"
+variants = ["gr.di", "grdi"]
+
+[[entry]]
+canonical = "grossa"
+variants = ["gr.sa", "grsa"]
+
+[[entry]]
+canonical = "grosse"
+variants = ["gr.se", "grse"]
+
+[[entry]]
+canonical = "grossi"
+variants = ["gr.si", "grsi"]
+
+[[entry]]
+canonical = "grosso"
+variants = ["gr.so", "grso"]
+
+[[entry]]
+canonical = "grotta"
+variants = ["gr.ta", "grta"]
+
+[[entry]]
+canonical = "gortte"
+variants = ["gr.te", "grte"]
+
+[[entry]]
+canonical = "gruppi"
+variants = ["gr.pi", "grpi"]
+
+[[entry]]
+canonical = "gruppo"
+variants = ["gr.po", "grpo"]
+
+[[entry]]
+canonical = "incoronata"
+variants = ["incor.ta"]
+
+[[entry]]
+canonical = "industria"
+variants = ["ind.ia"]
+
+[[entry]]
+canonical = "industriale"
+variants = ["ind.ale", "indale"]
+
+[[entry]]
+canonical = "industriali"
+variants = ["ind.ali", "indali"]
+
+[[entry]]
+canonical = "inferiore"
+variants = ["inf.e", "infe"]
+
+[[entry]]
+canonical = "inferiori"
+variants = ["inf.i", "infi"]
+
+[[entry]]
+canonical = "internazionale"
+variants = ["intern.le"]
+
+[[entry]]
+canonical = "internazionali"
+variants = ["intern.li"]
+
+[[entry]]
+canonical = "interne"
+variants = ["int.ne", "intne"]
+
+[[entry]]
+canonical = "interni"
+variants = ["int.ni", "intni"]
+
+[[entry]]
+canonical = "interno"
+variants = ["int.no", "intno"]
+
+[[entry]]
+canonical = "laghetto"
+variants = ["lag.to", "lagto"]
+
+[[entry]]
+canonical = "lago"
+variants = ["l"]
+also_literal = ["l"]
+
+[[entry]]
+canonical = "laguna"
+variants = ["lag.a"]
+
+[[entry]]
+canonical = "lunghi"
+variants = ["l.ghi", "lghi"]
+
+[[entry]]
+canonical = "lungo"
+variants = ["l.go", "lgo"]
+ambiguous_with = [{ category = "street_types", canonical = "largo" }]
+
+[[entry]]
+canonical = "maggio"
+variants = ["magg", "mag"]
+ambiguous_with = [{ category = "personal_titles", canonical = "maggiore" }]
+
+[[entry]]
+canonical = "maddalena"
+variants = ["madd.na", "maddna"]
+
+[[entry]]
+canonical = "madonna"
+variants = ["mad.na", "madna"]
+
+[[entry]]
+canonical = "madonne"
+variants = ["mad.ne", "madne"]
+
+[[entry]]
+canonical = "maggiore"
+variants = ["magg.re", "maggre"]
+
+[[entry]]
+canonical = "maggiori"
+variants = ["magg.ri", "maggri"]
+
+[[entry]]
+canonical = "mandamento"
+variants = ["mand.to", "mandto"]
+
+[[entry]]
+canonical = "mannu"
+variants = ["m.nu", "mnu"]
+
+[[entry]]
+canonical = "marinella"
+variants = ["marin.la", "marinla"]
+
+[[entry]]
+canonical = "marino"
+variants = ["m.ino", "mrno"]
+
+[[entry]]
+canonical = "marittimo"
+variants = ["maritt.o"]
+
+[[entry]]
+canonical = "marzo"
+variants = ["mar"]
+ambiguous_with = [{ category = "personal_titles", canonical = "maresciallo" }]
+
+[[entry]]
+canonical = "media"
+variants = ["med.a"]
+
+[[entry]]
+canonical = "mediterraneo"
+variants = ["medit.eo"]
+
+[[entry]]
+canonical = "metropolitana"
+variants = ["metr.na", "metrna", "metro"]
+
+[[entry]]
+canonical = "militare"
+variants = ["mil.re", "milre"]
+
+[[entry]]
+canonical = "muri"
+variants = ["m.ri", "mri"]
+
+[[entry]]
+canonical = "muro"
+variants = ["m.ro", "mro"]
+
+[[entry]]
+canonical = "navigli"
+variants = ["nav.i"]
+
+[[entry]]
+canonical = "naviglio"
+variants = ["nav.o"]
+
+[[entry]]
+canonical = "nazionale"
+variants = ["naz.le", "nazle"]
+
+[[entry]]
+canonical = "nazionali"
+variants = ["naz.li", "nazli"]
+
+[[entry]]
+canonical = "nostra"
+variants = ["n.ra", "nra"]
+
+[[entry]]
+canonical = "nostro"
+variants = ["n.ro", "nro"]
+
+[[entry]]
+canonical = "novembre"
+variants = ["nov", "9.bre", "9bre", "9 bre", "9.mbre", "9mbre", "9 mbre"]
+
+[[entry]]
+canonical = "nuova"
+variants = ["n.va", "nva"]
+
+[[entry]]
+canonical = "nuove"
+variants = ["n.ve", "nve"]
+
+[[entry]]
+canonical = "nuovi"
+variants = ["n.vi", "nvi"]
+
+[[entry]]
+canonical = "nuovo"
+variants = ["n.vo", "nvo"]
+
+[[entry]]
+canonical = "ottobre"
+variants = ["ott", "8.bre", "8bre", "8 bre"]
+
+[[entry]]
+canonical = "penisola"
+variants = ["penis.a"]
+
+[[entry]]
+canonical = "piccola"
+variants = ["p.cola", "pcola"]
+
+[[entry]]
+canonical = "piccole"
+variants = ["p.cole", "pcole"]
+
+[[entry]]
+canonical = "piccoli"
+variants = ["p.coli", "pcoli"]
+
+[[entry]]
+canonical = "piccolo"
+variants = ["p.colo", "pcolo"]
+
+[[entry]]
+canonical = "settembre"
+variants = ["sett", "set", "7.bre", "7bre", "7 bre"]

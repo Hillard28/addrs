@@ -1,0 +1,74 @@
+[meta]
+language = "zh"
+category = "qualifiers"
+sources = ["libpostal"]
+license = "MIT"
+upstream_commit = "25099c506612b34b23b1bfe286ca6321fcf06f35"
+upstream_files = ["resources/dictionaries/zh/qualifiers.txt"]
+
+[[entry]]
+canonical = "省"
+
+[[entry]]
+canonical = "shěng"
+variants = ["sheng"]
+
+[[entry]]
+canonical = "縣"
+
+[[entry]]
+canonical = "xiàn"
+variants = ["xian"]
+
+[[entry]]
+canonical = "市"
+
+[[entry]]
+canonical = "shì"
+variants = ["shi"]
+
+[[entry]]
+canonical = "區"
+
+[[entry]]
+canonical = "区"
+
+[[entry]]
+canonical = "qū"
+variants = ["qu"]
+
+[[entry]]
+canonical = "鎮"
+
+[[entry]]
+canonical = "zhèn"
+variants = ["zhen"]
+
+[[entry]]
+canonical = "鄉"
+
+[[entry]]
+canonical = "xiāng"
+variants = ["xiang"]
+ambiguous_with = [{ category = "street_types", canonical = "xiàng" }]
+
+[[entry]]
+canonical = "里"
+
+[[entry]]
+canonical = "lǐ"
+variants = ["li"]
+
+[[entry]]
+canonical = "村"
+
+[[entry]]
+canonical = "cūn"
+variants = ["cun"]
+
+[[entry]]
+canonical = "鄰"
+
+[[entry]]
+canonical = "lín"
+variants = ["lin"]

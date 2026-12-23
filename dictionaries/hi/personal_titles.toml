@@ -1,0 +1,83 @@
+[meta]
+language = "hi"
+category = "personal_titles"
+sources = ["libpostal"]
+license = "MIT"
+upstream_commit = "25099c506612b34b23b1bfe286ca6321fcf06f35"
+upstream_files = ["resources/dictionaries/hi/personal_titles.txt"]
+
+[[entry]]
+canonical = "baba"
+
+[[entry]]
+canonical = "babu"
+
+[[entry]]
+canonical = "bhagat"
+
+[[entry]]
+canonical = "guru"
+
+[[entry]]
+canonical = "jagirdar"
+
+[[entry]]
+canonical = "maharaja"
+variants = ["maharaj"]
+
+[[entry]]
+canonical = "mahatma"
+variants = ["महात्मा"]
+
+[[entry]]
+canonical = "pandit"
+
+[[entry]]
+canonical = "raja"
+
+[[entry]]
+canonical = "rajarshi"
+
+[[entry]]
+canonical = "rajkumar"
+
+[[entry]]
+canonical = "rajkumari"
+
+[[entry]]
+canonical = "rani"
+
+[[entry]]
+canonical = "rishi"
+
+[[entry]]
+canonical = "sahib"
+
+[[entry]]
+canonical = "sant"
+
+[[entry]]
+canonical = "sardar"
+
+[[entry]]
+canonical = "senapati"
+
+[[entry]]
+canonical = "shah"
+
+[[entry]]
+canonical = "shrimati"
+variants = ["smt", "srimathi", "श्रीमती"]
+
+[[entry]]
+canonical = "shri"
+variants = ["shree", "sri", "श्री"]
+
+[[entry]]
+canonical = "sushri"
+
+[[entry]]
+canonical = "swami"
+
+[[entry]]
+canonical = "ustad"

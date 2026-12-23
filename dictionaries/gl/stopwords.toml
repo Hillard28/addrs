@@ -1,0 +1,132 @@
+[meta]
+language = "gl"
+category = "stopwords"
+sources = ["libpostal"]
+license = "MIT"
+upstream_commit = "25099c506612b34b23b1bfe286ca6321fcf06f35"
+upstream_files = [
+  "resources/dictionaries/gl/stopwords.txt",
+  "resources/dictionaries/gl/ambiguous_expansions.txt",
+]
+
+[[entry]]
+canonical = "a"
+
+[[entry]]
+canonical = "á"
+
+[[entry]]
+canonical = "al"
+
+[[entry]]
+canonical = "al lado"
+
+[[entry]]
+canonical = "as"
+
+[[entry]]
+canonical = "ata"
+
+[[entry]]
+canonical = "cerca"
+
+[[entry]]
+canonical = "con"
+
+[[entry]]
+canonical = "de"
+
+[[entry]]
+canonical = "debaixo"
+
+[[entry]]
+canonical = "defronte"
+
+[[entry]]
+canonical = "del"
+
+[[entry]]
+canonical = "dela"
+
+[[entry]]
+canonical = "deles"
+
+[[entry]]
+canonical = "delas"
+
+[[entry]]
+canonical = "detras"
+
+[[entry]]
+canonical = "do"
+
+[[entry]]
+canonical = "e"
+variants = ["&"]
+also_literal = ["e", "&"]
+ambiguous_with = [{ category = "directionals", canonical = "leste" }]
+
+[[entry]]
+canonical = "en"
+
+[[entry]]
+canonical = "encima"
+
+[[entry]]
+canonical = "enfronte"
+
+[[entry]]
+canonical = "enriba"
+
+[[entry]]
+canonical = "entre"
+
+[[entry]]
+canonical = "la"
+
+[[entry]]
+canonical = "las"
+
+[[entry]]
+canonical = "lo"
+
+[[entry]]
+canonical = "los"
+
+[[entry]]
+canonical = "nel"
+
+[[entry]]
+canonical = "nela"
+
+[[entry]]
+canonical = "neles"
+
+[[entry]]
+canonical = "nelas"
+
+[[entry]]
+canonical = "o"
+also_literal = ["o"]
+ambiguous_with = [{ category = "directionals", canonical = "oeste" }]
+
+[[entry]]
+canonical = "ó"
+
+[[entry]]
+canonical = "os"
+
+[[entry]]
+canonical = "para"
+
+[[entry]]
+canonical = "y"
+
+[[entry]]
+canonical = "un"
+
+[[entry]]
+canonical = "unha"
+
+[[entry]]
+canonical = "xunto"

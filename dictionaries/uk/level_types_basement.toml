@@ -1,0 +1,21 @@
+[meta]
+language = "uk"
+category = "level_types_basement"
+sources = ["libpostal"]
+license = "MIT"
+upstream_commit = "25099c506612b34b23b1bfe286ca6321fcf06f35"
+upstream_files = ["resources/dictionaries/uk/level_types_basement.txt"]
+
+[[entry]]
+canonical = "підвал"
+
+[[entry]]
+canonical = "pidval"
+
+[[entry]]
+canonical = "цокольний поверх"
+variants = ["цок пов"]
+
+[[entry]]
+canonical = "tsokolʹnyy poverkh"
+variants = ["tsokolnyy poverkh", "tsok pov"]

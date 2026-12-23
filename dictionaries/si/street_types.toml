@@ -1,0 +1,14 @@
+[meta]
+language = "si"
+category = "street_types"
+sources = ["libpostal"]
+license = "MIT"
+upstream_commit = "25099c506612b34b23b1bfe286ca6321fcf06f35"
+upstream_files = ["resources/dictionaries/si/street_types.txt"]
+
+[[entry]]
+canonical = "mawatha"
+variants = ["mw"]
+
+[[entry]]
+canonical = "para"

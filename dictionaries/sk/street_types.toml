@@ -1,0 +1,75 @@
+[meta]
+language = "sk"
+category = "street_types"
+sources = ["libpostal"]
+license = "MIT"
+upstream_commit = "25099c506612b34b23b1bfe286ca6321fcf06f35"
+upstream_files = ["resources/dictionaries/sk/street_types.txt"]
+
+[[entry]]
+canonical = "alej"
+
+[[entry]]
+canonical = "brána"
+variants = ["brana"]
+
+[[entry]]
+canonical = "cesta"
+
+[[entry]]
+canonical = "chodnik"
+variants = ["chodnick"]
+
+[[entry]]
+canonical = "dvor"
+
+[[entry]]
+canonical = "haj"
+
+[[entry]]
+canonical = "hradska"
+
+[[entry]]
+canonical = "kopec"
+
+[[entry]]
+canonical = "korzo"
+
+[[entry]]
+canonical = "mólo"
+variants = ["molo"]
+
+[[entry]]
+canonical = "nábrežie"
+variants = ["nábr", "nabrezie", "nabr"]
+
+[[entry]]
+canonical = "nadvorie"
+
+[[entry]]
+canonical = "námestie"
+variants = ["nám", "namestie", "nam"]
+
+[[entry]]
+canonical = "park"
+
+[[entry]]
+canonical = "pole"
+
+[[entry]]
+canonical = "promenada"
+
+[[entry]]
+canonical = "terasa"
+
+[[entry]]
+canonical = "trať"
+variants = ["trat"]
+
+[[entry]]
+canonical = "ulica"
+variants = ["ul"]
+
+[[entry]]
+canonical = "ulička"
+variants = ["ulicka"]

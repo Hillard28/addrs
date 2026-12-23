@@ -1,0 +1,47 @@
+[meta]
+language = "hu"
+category = "directionals"
+sources = ["libpostal"]
+license = "MIT"
+upstream_commit = "25099c506612b34b23b1bfe286ca6321fcf06f35"
+upstream_files = [
+  "resources/dictionaries/hu/directionals.txt",
+  "resources/dictionaries/hu/ambiguous_expansions.txt",
+]
+
+[[entry]]
+canonical = "dél"
+variants = ["del", "d"]
+also_literal = ["d"]
+ambiguous_with = [{ category = "street_types", canonical = "dűlő" }]
+
+[[entry]]
+canonical = "délnyugat"
+variants = ["delnyugat"]
+
+[[entry]]
+canonical = "délkeleti"
+variants = ["delkeleti"]
+
+[[entry]]
+canonical = "észak"
+variants = ["eszak", "e"]
+also_literal = ["e"]
+
+[[entry]]
+canonical = "északnyugat"
+variants = ["eszaknyugat"]
+
+[[entry]]
+canonical = "északkeleti"
+variants = ["eszakkeleti"]
+
+[[entry]]
+canonical = "kelet"
+variants = ["k"]
+also_literal = ["k"]
+
+[[entry]]
+canonical = "nyugat"
+variants = ["n"]
+also_literal = ["n"]

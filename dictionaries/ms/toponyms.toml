@@ -1,0 +1,32 @@
+[meta]
+language = "ms"
+category = "toponyms"
+sources = ["libpostal"]
+license = "MIT"
+upstream_commit = "25099c506612b34b23b1bfe286ca6321fcf06f35"
+upstream_files = ["resources/dictionaries/ms/toponyms.txt"]
+
+[[entry]]
+canonical = "kuala lumpur"
+variants = [
+  "federal territory kuala lumpur",
+  "federal territory of kuala lumpur",
+  "wilayah persekutuan kuala lumpur",
+  "kl",
+]
+
+[[entry]]
+canonical = "labuan"
+variants = [
+  "federal territory labuan",
+  "federal territory of labuan",
+  "wilayah persekutuan labuan",
+]
+
+[[entry]]
+canonical = "putrajaya"
+variants = [
+  "federal territory putrajaya",
+  "federal territory of putrajaya",
+  "wilayah persekutuan putrajaya",
+]

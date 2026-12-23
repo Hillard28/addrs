@@ -1,0 +1,55 @@
+[meta]
+language = "pt"
+category = "near"
+sources = ["libpostal"]
+license = "MIT"
+upstream_commit = "25099c506612b34b23b1bfe286ca6321fcf06f35"
+upstream_files = ["resources/dictionaries/pt/near.txt"]
+
+[[entry]]
+canonical = "aqui"
+
+[[entry]]
+canonical = "aqui perto"
+
+[[entry]]
+canonical = "de"
+
+[[entry]]
+canonical = "em"
+ambiguous_with = [
+  { category = "street_types", canonical = "estrada municipal" },
+]
+
+[[entry]]
+canonical = "na"
+ambiguous_with = [{ category = "stopwords", canonical = "nossa" }]
+
+[[entry]]
+canonical = "no"
+ambiguous_with = [
+  { category = "directionals", canonical = "noroeste" },
+  { category = "number", canonical = "número" },
+]
+
+[[entry]]
+canonical = "perto"
+
+[[entry]]
+canonical = "perto daqui"
+
+[[entry]]
+canonical = "perto de"
+
+[[entry]]
+canonical = "perto de mim"
+
+[[entry]]
+canonical = "perto do"
+
+[[entry]]
+canonical = "por aqui"
+
+[[entry]]
+canonical = "próximo"
+variants = ["proximo"]

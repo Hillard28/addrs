@@ -1,0 +1,13 @@
+[meta]
+language = "cy"
+category = "personal_titles"
+sources = ["libpostal"]
+license = "MIT"
+upstream_commit = "25099c506612b34b23b1bfe286ca6321fcf06f35"
+upstream_files = ["resources/dictionaries/cy/personal_titles.txt"]
+
+[[entry]]
+canonical = "brenin"
+
+[[entry]]
+canonical = "sant"

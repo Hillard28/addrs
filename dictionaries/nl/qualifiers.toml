@@ -1,0 +1,23 @@
+[meta]
+language = "nl"
+category = "qualifiers"
+sources = ["libpostal"]
+license = "MIT"
+upstream_commit = "25099c506612b34b23b1bfe286ca6321fcf06f35"
+upstream_files = ["resources/dictionaries/nl/qualifiers.txt"]
+
+[[entry]]
+canonical = "noordzijde"
+variants = ["nz", "n.z.", "n.z", "n z"]
+
+[[entry]]
+canonical = "oostzijde"
+variants = ["oz", "o.z.", "o.z", "o z"]
+
+[[entry]]
+canonical = "westzijde"
+variants = ["wz", "w.z.", "w.z", "w z"]
+
+[[entry]]
+canonical = "zuidzijde"
+variants = ["zz", "z.z.", "z.z", "z z"]

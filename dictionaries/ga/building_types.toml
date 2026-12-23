@@ -1,0 +1,63 @@
+[meta]
+language = "ga"
+category = "building_types"
+sources = ["libpostal"]
+license = "MIT"
+upstream_commit = "25099c506612b34b23b1bfe286ca6321fcf06f35"
+upstream_files = ["resources/dictionaries/ga/building_types.txt"]
+
+[[entry]]
+canonical = "leithlanna"
+
+[[entry]]
+canonical = "foirgnimh"
+
+[[entry]]
+canonical = "iostáin"
+variants = ["iostain"]
+
+[[entry]]
+canonical = "teaghais"
+
+[[entry]]
+canonical = "feirm"
+
+[[entry]]
+canonical = "mionárasáin"
+variants = ["mionarasain"]
+
+[[entry]]
+canonical = "árasáin"
+variants = ["arasain"]
+
+[[entry]]
+canonical = "halla"
+
+[[entry]]
+canonical = "teach"
+
+[[entry]]
+canonical = "tithe"
+
+[[entry]]
+canonical = "lóiste"
+variants = ["loiste"]
+
+[[entry]]
+canonical = "teaghaiseáin"
+variants = ["teaghaiseain"]
+
+[[entry]]
+canonical = "mainéar"
+variants = ["mainear"]
+
+[[entry]]
+canonical = "arais"
+
+[[entry]]
+canonical = "túr"
+variants = ["tur"]
+
+[[entry]]
+canonical = "bailtíní"
+variants = ["bailtini"]

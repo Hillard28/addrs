@@ -1,0 +1,31 @@
+[meta]
+language = "bg"
+category = "street_types"
+sources = ["libpostal"]
+license = "MIT"
+upstream_commit = "25099c506612b34b23b1bfe286ca6321fcf06f35"
+upstream_files = ["resources/dictionaries/bg/street_types.txt"]
+
+[[entry]]
+canonical = "булевард"
+variants = ["бул"]
+
+[[entry]]
+canonical = "bulevard"
+variants = ["bul"]
+
+[[entry]]
+canonical = "площад"
+variants = ["пл"]
+
+[[entry]]
+canonical = "ploshtad"
+variants = ["pl"]
+
+[[entry]]
+canonical = "улица"
+variants = ["ул"]
+
+[[entry]]
+canonical = "ulitsa"
+variants = ["ul"]

@@ -1,0 +1,50 @@
+[meta]
+language = "id"
+category = "stopwords"
+sources = ["libpostal"]
+license = "MIT"
+upstream_commit = "25099c506612b34b23b1bfe286ca6321fcf06f35"
+upstream_files = [
+  "resources/dictionaries/id/stopwords.txt",
+  "resources/dictionaries/id/ambiguous_expansions.txt",
+]
+
+[[entry]]
+canonical = "berlawanan"
+variants = ["lawanan", "lwnn"]
+
+[[entry]]
+canonical = "dan"
+variants = ["dn", "n", "en", "&"]
+also_literal = ["dn", "n", "&"]
+ambiguous_with = [{ category = "cross_streets", canonical = "&" }]
+
+[[entry]]
+canonical = "dari"
+variants = ["dr"]
+also_literal = ["dr"]
+ambiguous_with = [{ category = "personal_titles", canonical = "doktor" }]
+
+[[entry]]
+canonical = "dekat"
+variants = ["dkt"]
+
+[[entry]]
+canonical = "di"
+also_literal = ["di"]
+
+[[entry]]
+canonical = "ke"
+also_literal = ["ke"]
+
+[[entry]]
+canonical = "lewat"
+variants = ["lwt"]
+
+[[entry]]
+canonical = "seberang"
+variants = ["sebrang", "sbrg"]
+
+[[entry]]
+canonical = "semua"
+variants = ["semoa", "smua", "smoa"]

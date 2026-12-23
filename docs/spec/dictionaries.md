@@ -713,9 +713,11 @@ The coverage test checks, for every `[[file]]`:
   it names the whole file, and is dropped for the reason given there. Every
   file the list names is in the summary.
 
-With a libpostal checkout (locally, not in CI), the test also converts it
-again in memory. The result must agree with the whole summary, and with the
-entries of every converted file that has not been edited.
+With a libpostal checkout (locally, not in CI), a second test converts it
+again in memory:
+`ADDRS_LIBPOSTAL_SRC=<dir> cargo nextest run -p xtask --run-ignored only`.
+The result must agree with the whole summary, and with the entries of every
+converted file that has not been edited.
 
 Why a hash: comparing the committed files with the summary's counts would
 fail at the first hand edit, and editing the summary to follow would make

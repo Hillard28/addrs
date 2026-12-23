@@ -1,0 +1,63 @@
+[meta]
+language = "ca"
+category = "synonyms"
+sources = ["libpostal"]
+license = "MIT"
+upstream_commit = "25099c506612b34b23b1bfe286ca6321fcf06f35"
+upstream_files = ["resources/dictionaries/ca/synonyms.txt"]
+
+[[entry]]
+canonical = "baixada"
+variants = ["bda"]
+
+[[entry]]
+canonical = "baixos"
+variants = ["bxs"]
+
+[[entry]]
+canonical = "barranc"
+variants = ["bnc"]
+
+[[entry]]
+canonical = "dreta"
+variants = ["dta"]
+
+[[entry]]
+canonical = "finca"
+variants = ["fca"]
+
+[[entry]]
+canonical = "municipal"
+variants = ["mpal"]
+
+[[entry]]
+canonical = "nacional"
+variants = ["nac"]
+
+[[entry]]
+canonical = "nombre"
+variants = ["nre"]
+
+[[entry]]
+canonical = "parada"
+variants = ["par"]
+
+[[entry]]
+canonical = "població"
+variants = ["pobl", "poblacio"]
+
+[[entry]]
+canonical = "principal"
+variants = ["pral"]
+
+[[entry]]
+canonical = "pujada"
+variants = ["pda"]
+
+[[entry]]
+canonical = "sagrada"
+variants = ["sgda"]
+
+[[entry]]
+canonical = "sagrat"
+variants = ["sgt"]

@@ -1,0 +1,138 @@
+[meta]
+language = "en"
+category = "academic_degrees"
+sources = ["libpostal"]
+license = "MIT"
+upstream_commit = "25099c506612b34b23b1bfe286ca6321fcf06f35"
+upstream_files = [
+  "resources/dictionaries/en/academic_degrees.txt",
+  "resources/dictionaries/en/ambiguous_expansions.txt",
+]
+
+[[entry]]
+canonical = "attorney"
+variants = ["atty", "attorney at law", "atty at law"]
+
+[[entry]]
+canonical = "bachelor of arts"
+variants = ["ba", "b a", "bachelor of art"]
+also_literal = ["ba"]
+
+[[entry]]
+canonical = "bachelor of sciences"
+variants = ["bs", "b s", "bachelor of science"]
+
+[[entry]]
+canonical = "esquire"
+variants = ["esq"]
+
+[[entry]]
+canonical = "juris doctor"
+variants = ["jd", "j d"]
+
+[[entry]]
+canonical = "doctor of philosophy"
+variants = ["phd", "ph d", "d phil"]
+
+[[entry]]
+canonical = "master of business administration"
+variants = ["mba", "m b a"]
+
+[[entry]]
+canonical = "master of science"
+variants = ["ms", "m s"]
+also_literal = ["ms"]
+ambiguous_with = [
+  { category = "personal_titles", canonical = "ms" },
+  { category = "place_names", canonical = "middle school" },
+  { category = "post_office", canonical = "mailservice" },
+  { category = "toponyms", canonical = "mississippi" },
+]
+
+[[entry]]
+canonical = "bachelor of laws"
+variants = ["llb", "ll b"]
+
+[[entry]]
+canonical = "master of arts"
+variants = ["ma", "m a"]
+also_literal = ["ma"]
+ambiguous_with = [{ category = "toponyms", canonical = "massachusetts" }]
+
+[[entry]]
+canonical = "doctor of divinity"
+variants = ["dd", "d d"]
+
+[[entry]]
+canonical = "master of fine arts"
+variants = ["mfa", "m f a", "master in arts"]
+
+[[entry]]
+canonical = "medical doctor"
+variants = ["md", "m d", "doctor of medicine"]
+also_literal = ["md"]
+ambiguous_with = [
+  { category = "street_names", canonical = "mead" },
+  { category = "street_types", canonical = "mead" },
+  { category = "toponyms", canonical = "maryland" },
+]
+
+[[entry]]
+canonical = "doctor of science"
+variants = ["scd", "sc d", "d sc", "dsc"]
+
+[[entry]]
+canonical = "master of laws"
+variants = ["llm", "ll m"]
+
+[[entry]]
+canonical = "doctor of letters"
+variants = ["dlitt", "d litt", "d lit", "litt d", "lit d"]
+
+[[entry]]
+canonical = "master of public administration"
+variants = ["mpa", "m p a", "m p adm"]
+
+[[entry]]
+canonical = "master of public policy"
+variants = ["mpp", "m p p"]
+
+[[entry]]
+canonical = "bachelor of education"
+variants = ["b ed"]
+
+[[entry]]
+canonical = "master of education"
+variants = ["m ed", "mse", "ms ed", "m s ed", "m s e"]
+
+[[entry]]
+canonical = "doctor of laws"
+variants = ["lld", "ll d", "legum doctor"]
+
+[[entry]]
+canonical = "master of philosophy"
+variants = ["m phil", "mphil", "ph m", "phm"]
+
+[[entry]]
+canonical = "doctor of theology"
+variants = ["th d", "d th"]
+
+[[entry]]
+canonical = "master of engineering"
+variants = ["m eng"]
+
+[[entry]]
+canonical = "registered nurse"
+variants = ["rn"]
+ambiguous_with = [
+  { category = "street_names", canonical = "run" },
+  { category = "street_types", canonical = "run" },
+]
+
+[[entry]]
+canonical = "doctor of osteopathic medicine"
+variants = ["d.o"]
+
+[[entry]]
+canonical = "doctor of pharmacy"
+variants = ["pharm d", "pharmd"]

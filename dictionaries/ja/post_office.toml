@@ -1,0 +1,13 @@
+[meta]
+language = "ja"
+category = "post_office"
+sources = ["libpostal"]
+license = "MIT"
+upstream_commit = "25099c506612b34b23b1bfe286ca6321fcf06f35"
+upstream_files = ["resources/dictionaries/ja/post_office.txt"]
+
+[[entry]]
+canonical = "私 書 箱"
+
+[[entry]]
+canonical = "shishobako"

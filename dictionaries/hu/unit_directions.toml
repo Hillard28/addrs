@@ -1,0 +1,13 @@
+[meta]
+language = "hu"
+category = "unit_directions"
+sources = ["libpostal"]
+license = "MIT"
+upstream_commit = "25099c506612b34b23b1bfe286ca6321fcf06f35"
+upstream_files = ["resources/dictionaries/hu/unit_directions.txt"]
+
+[[entry]]
+canonical = "bal"
+
+[[entry]]
+canonical = "jobb"

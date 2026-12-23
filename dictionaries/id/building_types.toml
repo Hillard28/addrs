@@ -1,0 +1,41 @@
+[meta]
+language = "id"
+category = "building_types"
+sources = ["libpostal"]
+license = "MIT"
+upstream_commit = "25099c506612b34b23b1bfe286ca6321fcf06f35"
+upstream_files = [
+  "resources/dictionaries/id/building_types.txt",
+  "resources/dictionaries/id/ambiguous_expansions.txt",
+]
+
+[[entry]]
+canonical = "apartemen"
+variants = ["apart", "aprtmn"]
+
+[[entry]]
+canonical = "garasi"
+variants = ["grs"]
+
+[[entry]]
+canonical = "gedung"
+variants = ["gd", "gdg"]
+also_literal = ["gd"]
+
+[[entry]]
+canonical = "gudang"
+variants = ["gdang"]
+
+[[entry]]
+canonical = "kebun"
+variants = ["kebon", "kbn"]
+ambiguous_with = [{ category = "place_names", canonical = "perkebunan" }]
+
+[[entry]]
+canonical = "rumah"
+variants = ["rmah", "rmh"]
+
+[[entry]]
+canonical = "vila"
+variants = ["vla", "vl"]
+also_literal = ["vl"]

@@ -1,0 +1,23 @@
+[meta]
+language = "sv"
+category = "company_types"
+sources = ["libpostal"]
+license = "MIT"
+upstream_commit = "25099c506612b34b23b1bfe286ca6321fcf06f35"
+upstream_files = ["resources/dictionaries/sv/company_types.txt"]
+
+[[entry]]
+canonical = "aktiebolag"
+variants = ["ab"]
+
+[[entry]]
+canonical = "publiktaktiebolag"
+variants = ["ab ( publ )", "ab publ"]
+
+[[entry]]
+canonical = "handelsbolag"
+variants = ["hb"]
+
+[[entry]]
+canonical = "kommanditbolag"
+variants = ["kb"]

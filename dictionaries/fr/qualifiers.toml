@@ -1,0 +1,84 @@
+[meta]
+language = "fr"
+category = "qualifiers"
+sources = ["libpostal"]
+license = "MIT"
+upstream_commit = "25099c506612b34b23b1bfe286ca6321fcf06f35"
+upstream_files = [
+  "resources/dictionaries/fr/qualifiers.txt",
+  "resources/dictionaries/fr/ambiguous_expansions.txt",
+]
+
+[[entry]]
+canonical = "agglomeratión"
+variants = ["agglomeration", "agl", "agglom"]
+
+[[entry]]
+canonical = "arrondissement"
+variants = ["arrdt"]
+
+[[entry]]
+canonical = "aire"
+
+[[entry]]
+canonical = "aires"
+
+[[entry]]
+canonical = "bloc"
+
+[[entry]]
+canonical = "bourg"
+variants = ["brg"]
+
+[[entry]]
+canonical = "canton"
+variants = ["con"]
+
+[[entry]]
+canonical = "cité"
+variants = ["cite"]
+
+[[entry]]
+canonical = "cités"
+variants = ["cites"]
+
+[[entry]]
+canonical = "domaine"
+variants = ["dom"]
+
+[[entry]]
+canonical = "domaines"
+variants = ["doms"]
+
+[[entry]]
+canonical = "faubourg"
+variants = ["faub", "faubg", "faugrb", "fg"]
+
+[[entry]]
+canonical = "île"
+variants = ["ile"]
+
+[[entry]]
+canonical = "îles"
+variants = ["iles"]
+
+[[entry]]
+canonical = "lieu-dit"
+variants = ["lieu dit", "lieudit", "ld", "ldit", "l dit", "l-dit"]
+
+[[entry]]
+canonical = "lotissement"
+variants = ["lot"]
+
+[[entry]]
+canonical = "lotissements"
+variants = ["lots"]
+
+[[entry]]
+canonical = "quartier"
+variants = ["qua", "qrt", "qu"]
+
+[[entry]]
+canonical = "zone"
+variants = ["z"]
+also_literal = ["z"]

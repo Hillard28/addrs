@@ -1,0 +1,28 @@
+[meta]
+language = "el"
+category = "street_types"
+sources = ["libpostal"]
+license = "MIT"
+upstream_commit = "25099c506612b34b23b1bfe286ca6321fcf06f35"
+upstream_files = ["resources/dictionaries/el/street_types.txt"]
+
+[[entry]]
+canonical = "οδός"
+
+[[entry]]
+canonical = "odós"
+variants = ["odos", "odhos"]
+
+[[entry]]
+canonical = "λεωφόρος"
+
+[[entry]]
+canonical = "leoforos"
+
+[[entry]]
+canonical = "πλατεία"
+variants = ["πλατεια"]
+
+[[entry]]
+canonical = "plateía"
+variants = ["plateia"]

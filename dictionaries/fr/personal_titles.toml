@@ -1,0 +1,262 @@
+[meta]
+language = "fr"
+category = "personal_titles"
+sources = ["libpostal"]
+license = "MIT"
+upstream_commit = "25099c506612b34b23b1bfe286ca6321fcf06f35"
+upstream_files = [
+  "resources/dictionaries/fr/personal_titles.txt",
+  "resources/dictionaries/fr/ambiguous_expansions.txt",
+]
+
+[[entry]]
+canonical = "amiral"
+variants = ["am"]
+
+[[entry]]
+canonical = "baron"
+
+[[entry]]
+canonical = "baronne"
+
+[[entry]]
+canonical = "capitaine"
+variants = ["capte", "capt"]
+
+[[entry]]
+canonical = "caporal"
+variants = ["capl"]
+
+[[entry]]
+canonical = "chez"
+variants = ["chz"]
+
+[[entry]]
+canonical = "colonel"
+variants = ["col", "cel"]
+ambiguous_with = [{ category = "street_types", canonical = "col" }]
+
+[[entry]]
+canonical = "commandant"
+variants = ["cdt"]
+
+[[entry]]
+canonical = "commander"
+variants = ["cmdr", "cdr"]
+
+[[entry]]
+canonical = "commodore"
+variants = ["cmdre"]
+
+[[entry]]
+canonical = "comte"
+variants = ["cte"]
+
+[[entry]]
+canonical = "comtesse"
+variants = ["ctesse"]
+
+[[entry]]
+canonical = "contre amiral"
+variants = ["contre-amiral", "contreamiral", "cam", "c am"]
+
+[[entry]]
+canonical = "docteur"
+variants = ["dr"]
+ambiguous_with = [{ category = "unit_directions", canonical = "droit" }]
+
+[[entry]]
+canonical = "docteurs"
+variants = ["drs"]
+
+[[entry]]
+canonical = "frère"
+variants = ["frere"]
+
+[[entry]]
+canonical = "général"
+variants = ["general", "gén", "gen", "gal"]
+ambiguous_with = [{ category = "street_types", canonical = "galerie" }]
+
+[[entry]]
+canonical = "lieutenant commander"
+variants = [
+  "lieutenant cmdr",
+  "lcdr",
+  "l cdr",
+  "ltcdr",
+  "lt cdr",
+  "lcmdr",
+  "l cmdr",
+  "ltcmdr",
+  "lt cmdr",
+]
+
+[[entry]]
+canonical = "lieutenant colonel"
+variants = ["lt col", "lcol", "l col"]
+
+[[entry]]
+canonical = "lieutenant général"
+variants = ["lgén", "lgen", "l gén", "l gen", "leiutenant general"]
+
+[[entry]]
+canonical = "lieutenant"
+variants = ["lt"]
+
+[[entry]]
+canonical = "madame"
+variants = ["mme"]
+
+[[entry]]
+canonical = "mesdames"
+variants = ["mmes"]
+
+[[entry]]
+canonical = "mademoiselle"
+variants = ["mlle", "mle"]
+
+[[entry]]
+canonical = "mademoiselles"
+variants = ["mlles", "mles"]
+
+[[entry]]
+canonical = "maître"
+variants = ["maitre", "me"]
+
+[[entry]]
+canonical = "maîtres"
+variants = ["maitres"]
+
+[[entry]]
+canonical = "maîtresse"
+variants = ["maitresse"]
+
+[[entry]]
+canonical = "major"
+variants = ["maj"]
+
+[[entry]]
+canonical = "major général"
+variants = ["mgén", "mgen", "m gén", "m gen", "major general"]
+
+[[entry]]
+canonical = "maréchal"
+variants = ["marechal", "mal"]
+
+[[entry]]
+canonical = "marquis"
+variants = ["mis"]
+
+[[entry]]
+canonical = "marquise"
+variants = ["mise"]
+
+[[entry]]
+canonical = "messieurs"
+variants = ["mm", "mrs"]
+
+[[entry]]
+canonical = "monseigneur"
+variants = ["mgr"]
+
+[[entry]]
+canonical = "monsieur"
+variants = ["m", "mr"]
+also_literal = ["m"]
+
+[[entry]]
+canonical = "notre-dame"
+variants = ["n.-d", "n-d", "nd", "n d"]
+
+[[entry]]
+canonical = "père"
+variants = ["pere"]
+
+[[entry]]
+canonical = "professeur"
+variants = ["prof", "pr"]
+
+[[entry]]
+canonical = "professeure"
+variants = ["profe", "pre"]
+
+[[entry]]
+canonical = "professeures"
+variants = ["profes", "pres"]
+ambiguous_with = [{ category = "stopwords", canonical = "pres" }]
+
+[[entry]]
+canonical = "professeurs"
+variants = ["profs", "prs"]
+
+[[entry]]
+canonical = "révérend"
+variants = ["rév", "reverend", "rev"]
+
+[[entry]]
+canonical = "révérend père"
+variants = ["rp", "r.p.", "r.p", "r p", "rév père", "rev pere", "reverend pere"]
+
+[[entry]]
+canonical = "révérend père jésuit"
+variants = [
+  "reverend pere jesuit",
+  "rpj",
+  "r.p.j.",
+  "r.p.j",
+  "r p j",
+  "rév père jésuit",
+  "rev pere jesuit",
+]
+
+[[entry]]
+canonical = "sa saintete"
+variants = ["ss", "s.s.", "s.s", "s s"]
+ambiguous_with = [{ category = "company_types", canonical = "sociéte simple" }]
+
+[[entry]]
+canonical = "saint"
+variants = ["st"]
+
+[[entry]]
+canonical = "sainte"
+variants = ["ste"]
+
+[[entry]]
+canonical = "sergente"
+variants = ["sgt"]
+
+[[entry]]
+canonical = "son altesse"
+variants = ["sa", "s.a.", "s.a", "s a"]
+ambiguous_with = [{ category = "company_types", canonical = "sociéte anonyme" }]
+
+[[entry]]
+canonical = "son altesse impériale"
+variants = ["son altesse imperiale", "sai", "s.a.i.", "s.a.i", "s a i"]
+
+[[entry]]
+canonical = "son altesse royale"
+variants = ["sar", "s.a.r.", "s.a.r", "s a r"]
+
+[[entry]]
+canonical = "son eminence"
+variants = ["s em"]
+
+[[entry]]
+canonical = "son excellence"
+variants = ["se", "s.e.", "s.e", "s e", "s exc"]
+ambiguous_with = [{ category = "directionals", canonical = "sud est" }]
+
+[[entry]]
+canonical = "sous lieutenant"
+variants = ["sous-lieutenant", "souslieutenant", "slt", "s lt"]
+
+[[entry]]
+canonical = "veuve"
+variants = ["vve"]
+
+[[entry]]
+canonical = "vice amiral"
+variants = ["vice-amiral", "viceamiral", "vam", "v am"]

@@ -1,0 +1,13 @@
+[meta]
+language = "af"
+category = "concatenated_suffixes_inseparable"
+sources = ["libpostal"]
+license = "MIT"
+upstream_commit = "25099c506612b34b23b1bfe286ca6321fcf06f35"
+upstream_files = [
+  "resources/dictionaries/af/concatenated_suffixes_inseparable.txt",
+]
+
+[[entry]]
+canonical = "park"
+variants = ["pk."]

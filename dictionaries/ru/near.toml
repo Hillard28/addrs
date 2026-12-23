@@ -1,0 +1,94 @@
+[meta]
+language = "ru"
+category = "near"
+sources = ["libpostal"]
+license = "MIT"
+upstream_commit = "25099c506612b34b23b1bfe286ca6321fcf06f35"
+upstream_files = [
+  "resources/dictionaries/ru/near.txt",
+  "resources/dictionaries/ru/ambiguous_expansions.txt",
+]
+
+[[entry]]
+canonical = "близ"
+
+[[entry]]
+canonical = "bliz"
+
+[[entry]]
+canonical = "около"
+
+[[entry]]
+canonical = "okolo"
+
+[[entry]]
+canonical = "под"
+
+[[entry]]
+canonical = "pod"
+
+[[entry]]
+canonical = "поблизости"
+
+[[entry]]
+canonical = "poblizosti"
+
+[[entry]]
+canonical = "рядом"
+
+[[entry]]
+canonical = "ryadom"
+
+[[entry]]
+canonical = "рядом с"
+
+[[entry]]
+canonical = "ryadom s"
+
+[[entry]]
+canonical = "рядом с мной"
+
+[[entry]]
+canonical = "ryadom s mnoy"
+
+[[entry]]
+canonical = "рядом здесь"
+
+[[entry]]
+canonical = "ryadom zdes'"
+variants = ["ryadom zdes"]
+
+[[entry]]
+canonical = "у"
+
+[[entry]]
+canonical = "u"
+
+[[entry]]
+canonical = "в"
+also_literal = ["в"]
+ambiguous_with = [{ category = "directionals", canonical = "восток" }]
+
+[[entry]]
+canonical = "v"
+also_literal = ["v"]
+ambiguous_with = [{ category = "directionals", canonical = "vostok" }]
+
+[[entry]]
+canonical = "возле"
+
+[[entry]]
+canonical = "vozle"
+
+[[entry]]
+canonical = "вблизи"
+
+[[entry]]
+canonical = "vblizi"
+
+[[entry]]
+canonical = "здесь"
+
+[[entry]]
+canonical = "zdes'"
+variants = ["zdes"]

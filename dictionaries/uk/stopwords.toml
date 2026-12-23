@@ -1,0 +1,22 @@
+[meta]
+language = "uk"
+category = "stopwords"
+sources = ["libpostal"]
+license = "MIT"
+upstream_commit = "25099c506612b34b23b1bfe286ca6321fcf06f35"
+upstream_files = [
+  "resources/dictionaries/uk/stopwords.txt",
+  "resources/dictionaries/uk/ambiguous_expansions.txt",
+]
+
+[[entry]]
+canonical = "і"
+variants = ["&"]
+also_literal = ["&"]
+ambiguous_with = [{ category = "stopwords", canonical = "i" }]
+
+[[entry]]
+canonical = "i"
+variants = ["&"]
+also_literal = ["&"]
+ambiguous_with = [{ category = "stopwords", canonical = "і" }]

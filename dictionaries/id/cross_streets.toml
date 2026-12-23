@@ -1,0 +1,34 @@
+[meta]
+language = "id"
+category = "cross_streets"
+sources = ["libpostal"]
+license = "MIT"
+upstream_commit = "25099c506612b34b23b1bfe286ca6321fcf06f35"
+upstream_files = [
+  "resources/dictionaries/id/cross_streets.txt",
+  "resources/dictionaries/id/ambiguous_expansions.txt",
+]
+
+[[entry]]
+canonical = "&"
+also_literal = ["&"]
+ambiguous_with = [{ category = "stopwords", canonical = "dan" }]
+
+[[entry]]
+canonical = "dan"
+
+[[entry]]
+canonical = "di"
+also_literal = ["di"]
+
+[[entry]]
+canonical = "di pojok"
+variants = ["d pjk"]
+
+[[entry]]
+canonical = "pojok"
+variants = ["pjk"]
+
+[[entry]]
+canonical = "di antara"
+variants = ["d antr"]

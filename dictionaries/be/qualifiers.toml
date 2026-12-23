@@ -1,0 +1,82 @@
+[meta]
+language = "be"
+category = "qualifiers"
+sources = ["libpostal"]
+license = "MIT"
+upstream_commit = "25099c506612b34b23b1bfe286ca6321fcf06f35"
+upstream_files = [
+  "resources/dictionaries/be/qualifiers.txt",
+  "resources/dictionaries/be/ambiguous_expansions.txt",
+]
+
+[[entry]]
+canonical = "блок"
+
+[[entry]]
+canonical = "blok"
+
+[[entry]]
+canonical = "горад"
+variants = ["г"]
+also_literal = ["г"]
+
+[[entry]]
+canonical = "horad"
+variants = ["h"]
+also_literal = ["h"]
+
+[[entry]]
+canonical = "вёска"
+
+[[entry]]
+canonical = "vioska"
+
+[[entry]]
+canonical = "мікрараён"
+
+[[entry]]
+canonical = "mikrarajon"
+
+[[entry]]
+canonical = "область"
+
+[[entry]]
+canonical = "oblast"
+
+[[entry]]
+canonical = "посблок"
+variants = ["пос"]
+
+[[entry]]
+canonical = "пасёлак"
+variants = ["пас"]
+
+[[entry]]
+canonical = "pasiolak"
+variants = ["pas"]
+
+[[entry]]
+canonical = "posblok"
+
+[[entry]]
+canonical = "раион"
+variants = ["р-н"]
+
+[[entry]]
+canonical = "raion"
+variants = ["r-n"]
+
+[[entry]]
+canonical = "во́бласць"
+variants = ["вобласць"]
+
+[[entry]]
+canonical = "voblast"
+
+[[entry]]
+canonical = "востраў"
+variants = ["во"]
+
+[[entry]]
+canonical = "vostraŭ"
+variants = ["vostrau", "vo"]

@@ -1,0 +1,44 @@
+[meta]
+language = "en"
+category = "cross_streets"
+sources = ["libpostal"]
+license = "MIT"
+upstream_commit = "25099c506612b34b23b1bfe286ca6321fcf06f35"
+upstream_files = [
+  "resources/dictionaries/en/cross_streets.txt",
+  "resources/dictionaries/en/ambiguous_expansions.txt",
+]
+
+[[entry]]
+canonical = "&"
+also_literal = ["&"]
+ambiguous_with = [{ category = "stopwords", canonical = "and" }]
+
+[[entry]]
+canonical = "and"
+
+[[entry]]
+canonical = "@"
+
+[[entry]]
+canonical = "at"
+
+[[entry]]
+canonical = "at the corner of"
+variants = ["at the cnr of"]
+
+[[entry]]
+canonical = "corner"
+variants = ["cnr"]
+
+[[entry]]
+canonical = "corner of"
+variants = ["cnr of"]
+
+[[entry]]
+canonical = "between"
+variants = ["betw", "btwn", "btw", "btween", "b / t"]
+
+[[entry]]
+canonical = "x"
+also_literal = ["x"]

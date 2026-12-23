@@ -1,0 +1,18 @@
+[meta]
+language = "id"
+category = "level_types_standalone"
+sources = ["libpostal"]
+license = "MIT"
+upstream_commit = "25099c506612b34b23b1bfe286ca6321fcf06f35"
+upstream_files = ["resources/dictionaries/id/level_types_standalone.txt"]
+
+[[entry]]
+canonical = "lantai atas"
+variants = ["lantai ats", "lt ats", "lt. ats", "lt. atas"]
+
+[[entry]]
+canonical = "lantai dasar"
+variants = ["lt dsr", "lt dsar", "lt. dsr", "lt. dasar"]
+
+[[entry]]
+canonical = "lobi"

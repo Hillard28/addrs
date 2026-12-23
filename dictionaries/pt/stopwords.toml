@@ -1,0 +1,150 @@
+[meta]
+language = "pt"
+category = "stopwords"
+sources = ["libpostal"]
+license = "MIT"
+upstream_commit = "25099c506612b34b23b1bfe286ca6321fcf06f35"
+upstream_files = [
+  "resources/dictionaries/pt/stopwords.txt",
+  "resources/dictionaries/pt/ambiguous_expansions.txt",
+]
+
+[[entry]]
+canonical = "á"
+
+[[entry]]
+canonical = "a"
+
+[[entry]]
+canonical = "ao"
+
+[[entry]]
+canonical = "aos"
+
+[[entry]]
+canonical = "ás"
+variants = ["as"]
+
+[[entry]]
+canonical = "até"
+variants = ["ate"]
+
+[[entry]]
+canonical = "atrás"
+variants = ["atras"]
+
+[[entry]]
+canonical = "com"
+
+[[entry]]
+canonical = "da"
+ambiguous_with = [{ category = "personal_titles", canonical = "dona" }]
+
+[[entry]]
+canonical = "das"
+
+[[entry]]
+canonical = "de"
+variants = ["d'"]
+ambiguous_with = [{ category = "elisions", canonical = "d'" }]
+
+[[entry]]
+canonical = "dela"
+
+[[entry]]
+canonical = "debaixo"
+
+[[entry]]
+canonical = "defronte"
+
+[[entry]]
+canonical = "do"
+
+[[entry]]
+canonical = "dos"
+
+[[entry]]
+canonical = "e"
+variants = ["&"]
+also_literal = ["e", "&"]
+ambiguous_with = [
+  { category = "cross_streets", canonical = "&" },
+  { category = "directionals", canonical = "este" },
+]
+
+[[entry]]
+canonical = "em"
+ambiguous_with = [
+  { category = "street_types", canonical = "estrada municipal" },
+]
+
+[[entry]]
+canonical = "em frente de"
+variants = ["em ft de"]
+
+[[entry]]
+canonical = "entre"
+
+[[entry]]
+canonical = "junta"
+
+[[entry]]
+canonical = "na"
+ambiguous_with = [{ category = "stopwords", canonical = "nossa" }]
+
+[[entry]]
+canonical = "nas"
+
+[[entry]]
+canonical = "no"
+ambiguous_with = [
+  { category = "directionals", canonical = "noroeste" },
+  { category = "number", canonical = "número" },
+]
+
+[[entry]]
+canonical = "nos"
+
+[[entry]]
+canonical = "nossa"
+variants = ["nª", "na", "n.ª", "n.a"]
+ambiguous_with = [
+  { category = "near", canonical = "na" },
+  { category = "stopwords", canonical = "na" },
+]
+
+[[entry]]
+canonical = "nosso"
+variants = ["n"]
+also_literal = ["n"]
+ambiguous_with = [{ category = "directionals", canonical = "norte" }]
+
+[[entry]]
+canonical = "o"
+also_literal = ["o"]
+ambiguous_with = [{ category = "directionals", canonical = "oeste" }]
+
+[[entry]]
+canonical = "os"
+
+[[entry]]
+canonical = "para"
+ambiguous_with = [{ category = "toponyms", canonical = "pará" }]
+
+[[entry]]
+canonical = "perto"
+
+[[entry]]
+canonical = "rio"
+variants = ["r"]
+also_literal = ["r"]
+ambiguous_with = [{ category = "street_types", canonical = "rua" }]
+
+[[entry]]
+canonical = "sobre"
+
+[[entry]]
+canonical = "um"
+
+[[entry]]
+canonical = "uma"

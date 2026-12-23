@@ -1,0 +1,31 @@
+[meta]
+language = "ro"
+category = "near"
+sources = ["libpostal"]
+license = "MIT"
+upstream_commit = "25099c506612b34b23b1bfe286ca6321fcf06f35"
+upstream_files = ["resources/dictionaries/ro/near.txt"]
+
+[[entry]]
+canonical = "aici"
+
+[[entry]]
+canonical = "aproape de aici"
+
+[[entry]]
+canonical = "din"
+
+[[entry]]
+canonical = "in apropiere de"
+
+[[entry]]
+canonical = "în apropiere"
+variants = ["in apropiere"]
+
+[[entry]]
+canonical = "în jurul aici"
+variants = ["in jurul aici"]
+
+[[entry]]
+canonical = "lângă mine"
+variants = ["langa mine", "lângă", "langa"]

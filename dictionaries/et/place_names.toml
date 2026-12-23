@@ -1,0 +1,135 @@
+[meta]
+language = "et"
+category = "place_names"
+sources = ["libpostal"]
+license = "MIT"
+upstream_commit = "25099c506612b34b23b1bfe286ca6321fcf06f35"
+upstream_files = ["resources/dictionaries/et/place_names.txt"]
+
+[[entry]]
+canonical = "akadeemia"
+
+[[entry]]
+canonical = "apteek"
+
+[[entry]]
+canonical = "baar"
+
+[[entry]]
+canonical = "farmaatsia"
+variants = ["farm"]
+
+[[entry]]
+canonical = "gümnaasium"
+variants = ["gumnaasium"]
+
+[[entry]]
+canonical = "haigla"
+
+[[entry]]
+canonical = "instituut"
+variants = ["inst"]
+
+[[entry]]
+canonical = "jaoskond"
+variants = ["jsk"]
+
+[[entry]]
+canonical = "keskkool"
+variants = ["kk"]
+
+[[entry]]
+canonical = "kalmistu"
+
+[[entry]]
+canonical = "kirik"
+
+[[entry]]
+canonical = "kiriku"
+
+[[entry]]
+canonical = "kool"
+
+[[entry]]
+canonical = "kooli"
+
+[[entry]]
+canonical = "kohvik"
+
+[[entry]]
+canonical = "kontserdipaik"
+
+[[entry]]
+canonical = "lasteaed"
+
+[[entry]]
+canonical = "lasteaia"
+
+[[entry]]
+canonical = "lossi"
+
+[[entry]]
+canonical = "majaka"
+
+[[entry]]
+canonical = "ministeerium"
+variants = ["min"]
+
+[[entry]]
+canonical = "observatoorium"
+variants = ["obs"]
+
+[[entry]]
+canonical = "organisatsioon"
+variants = ["org"]
+
+[[entry]]
+canonical = "osakond"
+variants = ["osk"]
+
+[[entry]]
+canonical = "pargi"
+
+[[entry]]
+canonical = "põhikool"
+variants = ["pohikool"]
+
+[[entry]]
+canonical = "postkontor"
+
+[[entry]]
+canonical = "raamatukogu"
+variants = ["rmtk"]
+
+[[entry]]
+canonical = "raamatukauplus"
+variants = ["rmtkpl"]
+
+[[entry]]
+canonical = "sild"
+
+[[entry]]
+canonical = "staadioni"
+
+[[entry]]
+canonical = "teater"
+
+[[entry]]
+canonical = "teatriala"
+variants = ["teatr"]
+
+[[entry]]
+canonical = "tehase"
+
+[[entry]]
+canonical = "torni"
+
+[[entry]]
+canonical = "turu"
+
+[[entry]]
+canonical = "ülikool"
+variants = ["ulikool"]
+
+[[entry]]
+canonical = "vabriku"

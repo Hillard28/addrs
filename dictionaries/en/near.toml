@@ -1,0 +1,33 @@
+[meta]
+language = "en"
+category = "near"
+sources = ["libpostal"]
+license = "MIT"
+upstream_commit = "25099c506612b34b23b1bfe286ca6321fcf06f35"
+upstream_files = [
+  "resources/dictionaries/en/near.txt",
+  "resources/dictionaries/en/ambiguous_expansions.txt",
+]
+
+[[entry]]
+canonical = "around"
+
+[[entry]]
+canonical = "around here"
+
+[[entry]]
+canonical = "in"
+also_literal = ["in"]
+ambiguous_with = [{ category = "toponyms", canonical = "indiana" }]
+
+[[entry]]
+canonical = "near"
+
+[[entry]]
+canonical = "near me"
+
+[[entry]]
+canonical = "near here"
+
+[[entry]]
+canonical = "nearby"

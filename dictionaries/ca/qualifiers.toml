@@ -1,0 +1,43 @@
+[meta]
+language = "ca"
+category = "qualifiers"
+sources = ["libpostal"]
+license = "MIT"
+upstream_commit = "25099c506612b34b23b1bfe286ca6321fcf06f35"
+upstream_files = [
+  "resources/dictionaries/ca/qualifiers.txt",
+  "resources/dictionaries/ca/ambiguous_expansions.txt",
+]
+
+[[entry]]
+canonical = "barri"
+variants = ["b"]
+also_literal = ["b"]
+
+[[entry]]
+canonical = "bloc"
+variants = ["bl"]
+
+[[entry]]
+canonical = "cantonada"
+variants = ["cant"]
+
+[[entry]]
+canonical = "districte"
+variants = ["distr"]
+
+[[entry]]
+canonical = "polígon"
+variants = ["pol", "poligon"]
+
+[[entry]]
+canonical = "polígon industrial"
+variants = ["pi", "poligon industrial", "pol ind"]
+
+[[entry]]
+canonical = "punt quilomètric"
+variants = ["punt quilometric", "pk", "p.k.", "p k"]
+
+[[entry]]
+canonical = "urbanització"
+variants = ["urb", "urbanitzacio"]

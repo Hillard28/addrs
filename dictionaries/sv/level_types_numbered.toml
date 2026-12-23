@@ -1,0 +1,44 @@
+[meta]
+language = "sv"
+category = "level_types_numbered"
+sources = ["libpostal"]
+license = "MIT"
+upstream_commit = "25099c506612b34b23b1bfe286ca6321fcf06f35"
+upstream_files = ["resources/dictionaries/sv/level_types_numbered.txt"]
+
+[[entry]]
+canonical = "plan"
+
+[[entry]]
+canonical = "trappa upp"
+variants = ["tr upp"]
+ambiguous_with = [
+  { category = "level_types_numbered", canonical = "trappor upp" },
+]
+
+[[entry]]
+canonical = "trappa"
+variants = ["tr"]
+ambiguous_with = [{ category = "level_types_numbered", canonical = "trappor" }]
+
+[[entry]]
+canonical = "trappor upp"
+variants = ["tr upp"]
+ambiguous_with = [
+  { category = "level_types_numbered", canonical = "trappa upp" },
+]
+
+[[entry]]
+canonical = "trappor"
+variants = ["tr"]
+ambiguous_with = [{ category = "level_types_numbered", canonical = "trappa" }]
+
+[[entry]]
+canonical = "våning"
+variants = ["vån", "vaan", "vaning", "vaaning"]
+ambiguous_with = [{ category = "level_types_numbered", canonical = "våningen" }]
+
+[[entry]]
+canonical = "våningen"
+variants = ["vån", "vaan", "vaningen", "vaaningen"]
+ambiguous_with = [{ category = "level_types_numbered", canonical = "våning" }]

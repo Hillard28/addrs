@@ -1,0 +1,15 @@
+[meta]
+language = "sv"
+category = "post_office"
+sources = ["libpostal"]
+license = "MIT"
+upstream_commit = "25099c506612b34b23b1bfe286ca6321fcf06f35"
+upstream_files = ["resources/dictionaries/sv/post_office.txt"]
+
+[[entry]]
+canonical = "box"
+
+[[entry]]
+canonical = "postlåda"
+variants = ["postlaada", "postlada", "pl"]
+ambiguous_with = [{ category = "street_types", canonical = "plats" }]

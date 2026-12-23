@@ -1,0 +1,1246 @@
+[meta]
+language = "en"
+category = "place_names"
+sources = ["libpostal"]
+license = "MIT"
+upstream_commit = "25099c506612b34b23b1bfe286ca6321fcf06f35"
+upstream_files = [
+  "resources/dictionaries/en/place_names.txt",
+  "resources/dictionaries/en/ambiguous_expansions.txt",
+]
+
+[[entry]]
+canonical = "abbey"
+variants = ["abby"]
+also_literal = ["abby"]
+
+[[entry]]
+canonical = "academy"
+
+[[entry]]
+canonical = "aerodome"
+
+[[entry]]
+canonical = "aged care center"
+variants = [
+  "aged care centre",
+  "aged care",
+  "centre for aged care",
+  "center for aged care",
+  "center for the aged",
+  "centre for the aged",
+  "aged care facilities",
+]
+
+[[entry]]
+canonical = "amphitheatre"
+variants = ["amphitheater"]
+
+[[entry]]
+canonical = "animal hospital"
+variants = ["animal hosp"]
+
+[[entry]]
+canonical = "animal shelter"
+
+[[entry]]
+canonical = "annex"
+variants = ["anex", "annx", "anx"]
+
+[[entry]]
+canonical = "annexe"
+
+[[entry]]
+canonical = "air force base"
+variants = ["afb"]
+
+[[entry]]
+canonical = "air national guard base"
+variants = ["angb"]
+
+[[entry]]
+canonical = "airport"
+variants = ["aprt"]
+ambiguous_with = [{ category = "unit_types_numbered", canonical = "apartment" }]
+
+[[entry]]
+canonical = "apartments"
+variants = ["apts", "appartments"]
+
+[[entry]]
+canonical = "aquarium"
+
+[[entry]]
+canonical = "arcade"
+
+[[entry]]
+canonical = "arms"
+
+[[entry]]
+canonical = "art gallery"
+variants = ["arts gallery"]
+
+[[entry]]
+canonical = "arts center"
+
+[[entry]]
+canonical = "arts centre"
+
+[[entry]]
+canonical = "auditorium"
+
+[[entry]]
+canonical = "bakery"
+
+[[entry]]
+canonical = "ballroom"
+
+[[entry]]
+canonical = "bank"
+
+[[entry]]
+canonical = "bar"
+
+[[entry]]
+canonical = "barn"
+
+[[entry]]
+canonical = "barbecue"
+variants = ["barbeque", "bar be que", "bar be cue", "bbq"]
+
+[[entry]]
+canonical = "barracks"
+variants = ["barrack", "baracks"]
+
+[[entry]]
+canonical = "bay"
+
+[[entry]]
+canonical = "bazaar"
+
+[[entry]]
+canonical = "beach"
+variants = ["bch"]
+
+[[entry]]
+canonical = "beauty salon"
+
+[[entry]]
+canonical = "boarding house"
+variants = ["bhouse", "bh", "board house"]
+
+[[entry]]
+canonical = "boardwalk"
+variants = ["bwk", "bwlk", "board walk"]
+
+[[entry]]
+canonical = "bistro"
+
+[[entry]]
+canonical = "boathouse"
+
+[[entry]]
+canonical = "book store"
+variants = ["bookstore"]
+
+[[entry]]
+canonical = "bowling alley"
+
+[[entry]]
+canonical = "brewery"
+
+[[entry]]
+canonical = "business park"
+variants = ["bus pk", "biz pk", "bus prk", "biz prk"]
+
+[[entry]]
+canonical = "cafe"
+variants = ["café"]
+
+[[entry]]
+canonical = "campus"
+
+[[entry]]
+canonical = "caravan park"
+variants = [
+  "carvn",
+  "cvp",
+  "caravn park",
+  "c van park",
+  "cvan park",
+  "caravan resort",
+  "van park",
+  "caratel",
+  "caravan par",
+  "carav park",
+  "carvn park",
+  "cara park",
+]
+
+[[entry]]
+canonical = "car park"
+variants = ["carpark"]
+ambiguous_with = [{ category = "unit_types_numbered", canonical = "carpark" }]
+
+[[entry]]
+canonical = "car wash"
+variants = ["carwash"]
+
+[[entry]]
+canonical = "casino"
+
+[[entry]]
+canonical = "castle"
+variants = ["cst"]
+ambiguous_with = [
+  { category = "street_names", canonical = "crest" },
+  { category = "street_types", canonical = "crest" },
+]
+
+[[entry]]
+canonical = "cemetery"
+
+[[entry]]
+canonical = "center for the arts"
+variants = ["centre for the arts"]
+
+[[entry]]
+canonical = "chalet"
+
+[[entry]]
+canonical = "chambers"
+
+[[entry]]
+canonical = "chapel"
+
+[[entry]]
+canonical = "chase"
+
+[[entry]]
+canonical = "child care"
+variants = ["childcare"]
+
+[[entry]]
+canonical = "chiropractic"
+
+[[entry]]
+canonical = "church"
+variants = ["chr"]
+
+[[entry]]
+canonical = "cinema"
+
+[[entry]]
+canonical = "cinemas"
+
+[[entry]]
+canonical = "cineplex"
+
+[[entry]]
+canonical = "circus"
+variants = ["crcs", "crc"]
+
+[[entry]]
+canonical = "city hall"
+
+[[entry]]
+canonical = "clinic"
+
+[[entry]]
+canonical = "club"
+variants = ["clb"]
+
+[[entry]]
+canonical = "clubhouse"
+variants = ["club house"]
+
+[[entry]]
+canonical = "clubrooms"
+
+[[entry]]
+canonical = "coffee"
+
+[[entry]]
+canonical = "college"
+
+[[entry]]
+canonical = "committee"
+
+[[entry]]
+canonical = "community center"
+variants = ["communitycentre", "communitycenter", "community centre"]
+
+[[entry]]
+canonical = "community"
+variants = ["cmnty", "cmty"]
+
+[[entry]]
+canonical = "complex"
+
+[[entry]]
+canonical = "concert hall"
+
+[[entry]]
+canonical = "conservatory"
+
+[[entry]]
+canonical = "convalescent center"
+variants = [
+  "convalescent",
+  "convalescent centre",
+  "convalescent home",
+  "convalescent hospital",
+]
+
+[[entry]]
+canonical = "correctional facility"
+
+[[entry]]
+canonical = "cottage"
+variants = ["cott", "cottg"]
+
+[[entry]]
+canonical = "cottages"
+variants = ["cotts", "cottgs"]
+
+[[entry]]
+canonical = "country club"
+variants = ["country clb", "cty clb"]
+
+[[entry]]
+canonical = "courthouse"
+variants = ["court house"]
+
+[[entry]]
+canonical = "creamery"
+
+[[entry]]
+canonical = "crematorium"
+
+[[entry]]
+canonical = "credit union"
+
+[[entry]]
+canonical = "culture center"
+variants = ["culture centre"]
+
+[[entry]]
+canonical = "cultural center"
+variants = ["cultural centre"]
+
+[[entry]]
+canonical = "dam"
+variants = ["dm"]
+
+[[entry]]
+canonical = "dance studio"
+
+[[entry]]
+canonical = "day care"
+
+[[entry]]
+canonical = "deli"
+variants = ["delicatessen"]
+
+[[entry]]
+canonical = "dental"
+
+[[entry]]
+canonical = "dentist"
+
+[[entry]]
+canonical = "dentistry"
+
+[[entry]]
+canonical = "department"
+variants = ["dept"]
+
+[[entry]]
+canonical = "detention"
+variants = ["det", "detn"]
+
+[[entry]]
+canonical = "development"
+
+[[entry]]
+canonical = "diner"
+
+[[entry]]
+canonical = "distillery"
+
+[[entry]]
+canonical = "distributor"
+variants = ["dstr", "distrib", "dstrb"]
+
+[[entry]]
+canonical = "district"
+variants = ["dist"]
+
+[[entry]]
+canonical = "doctors"
+
+[[entry]]
+canonical = "dojo"
+
+[[entry]]
+canonical = "dormitory"
+variants = ["dorm"]
+
+[[entry]]
+canonical = "dormitories"
+variants = ["dorms"]
+
+[[entry]]
+canonical = "elementary school"
+variants = ["primary school", "public school", "ps", "p s"]
+ambiguous_with = [
+  { category = "place_names", canonical = "primary school" },
+  { category = "place_names", canonical = "public school" },
+  { category = "street_names", canonical = "pass" },
+  { category = "street_types", canonical = "pass" },
+]
+
+[[entry]]
+canonical = "embassy"
+
+[[entry]]
+canonical = "estate"
+
+[[entry]]
+canonical = "ex services complex"
+
+[[entry]]
+canonical = "factory"
+variants = ["fcty", "fty", "fy"]
+ambiguous_with = [
+  { category = "street_names", canonical = "fairway" },
+  { category = "street_names", canonical = "ferry" },
+  { category = "street_types", canonical = "fairway" },
+  { category = "street_types", canonical = "ferry" },
+]
+
+[[entry]]
+canonical = "family practice"
+
+[[entry]]
+canonical = "farmer's market"
+variants = ["farmers market"]
+
+[[entry]]
+canonical = "farm"
+variants = ["frm"]
+
+[[entry]]
+canonical = "farmhouse"
+
+[[entry]]
+canonical = "fire department"
+variants = ["fd", "f d"]
+ambiguous_with = [
+  { category = "street_names", canonical = "field" },
+  { category = "street_types", canonical = "field" },
+]
+
+[[entry]]
+canonical = "fire station"
+
+[[entry]]
+canonical = "fitness center"
+variants = ["fitness centre"]
+
+[[entry]]
+canonical = "flats"
+variants = ["flts"]
+
+[[entry]]
+canonical = "foreshore"
+
+[[entry]]
+canonical = "forge"
+
+[[entry]]
+canonical = "fort"
+variants = ["ft"]
+
+[[entry]]
+canonical = "fountain"
+
+[[entry]]
+canonical = "gaol"
+
+[[entry]]
+canonical = "garage"
+
+[[entry]]
+canonical = "garden"
+
+[[entry]]
+canonical = "gallery"
+
+[[entry]]
+canonical = "gas station"
+
+[[entry]]
+canonical = "gate"
+
+[[entry]]
+canonical = "geriatric unit"
+
+[[entry]]
+canonical = "golf course"
+
+[[entry]]
+canonical = "golf club"
+
+[[entry]]
+canonical = "graveyard"
+variants = ["grave yard"]
+
+[[entry]]
+canonical = "green"
+variants = ["grn", "gn"]
+
+[[entry]]
+canonical = "grill"
+
+[[entry]]
+canonical = "ground"
+
+[[entry]]
+canonical = "gym"
+variants = ["gymnasium"]
+
+[[entry]]
+canonical = "hall"
+
+[[entry]]
+canonical = "harbor"
+
+[[entry]]
+canonical = "harbour"
+ambiguous_with = [
+  { category = "street_names", canonical = "harbor" },
+  { category = "street_types", canonical = "harbor" },
+]
+
+[[entry]]
+canonical = "headquarters"
+
+[[entry]]
+canonical = "health center"
+variants = ["health centre"]
+
+[[entry]]
+canonical = "home"
+variants = ["hm", "hme", "hom"]
+
+[[entry]]
+canonical = "homes"
+
+[[entry]]
+canonical = "home for the aged"
+
+[[entry]]
+canonical = "hospital"
+variants = ["hos", "hosp", "hospice", "hosptl", "hsp", "hsptl"]
+
+[[entry]]
+canonical = "hospital for women"
+
+[[entry]]
+canonical = "hostel"
+variants = ["host", "hostl", "hstel", "hstl"]
+
+[[entry]]
+canonical = "hotel"
+variants = ["hot", "hotl", "htel"]
+
+[[entry]]
+canonical = "house"
+
+[[entry]]
+canonical = "houses"
+variants = ["hses"]
+
+[[entry]]
+canonical = "hub"
+
+[[entry]]
+canonical = "ice cream"
+variants = ["icecream"]
+
+[[entry]]
+canonical = "industrial estate"
+variants = ["ind est", "ind.est"]
+
+[[entry]]
+canonical = "industrial park"
+variants = ["ind park"]
+
+[[entry]]
+canonical = "inn"
+
+[[entry]]
+canonical = "institute"
+variants = ["inst"]
+
+[[entry]]
+canonical = "jail"
+
+[[entry]]
+canonical = "jcc"
+variants = ["jewish community center", "jewish community centre"]
+
+[[entry]]
+canonical = "jetty"
+variants = ["jtty", "jty"]
+
+[[entry]]
+canonical = "kennel"
+
+[[entry]]
+canonical = "kindergarten"
+
+[[entry]]
+canonical = "kitchen"
+
+[[entry]]
+canonical = "league"
+
+[[entry]]
+canonical = "library"
+
+[[entry]]
+canonical = "lodge"
+variants = ["ldge", "lodg", "ldg"]
+ambiguous_with = [
+  { category = "street_names", canonical = "landing" },
+  { category = "street_types", canonical = "landing" },
+]
+
+[[entry]]
+canonical = "lot"
+
+[[entry]]
+canonical = "lounge"
+
+[[entry]]
+canonical = "mall"
+variants = ["mll"]
+
+[[entry]]
+canonical = "maison"
+
+[[entry]]
+canonical = "manor"
+variants = ["mnr"]
+
+[[entry]]
+canonical = "manors"
+variants = ["mnrs"]
+
+[[entry]]
+canonical = "marina"
+
+[[entry]]
+canonical = "marketplace"
+variants = ["mktpl", "mktplc"]
+
+[[entry]]
+canonical = "mansion"
+
+[[entry]]
+canonical = "mansions"
+
+[[entry]]
+canonical = "masonic home"
+
+[[entry]]
+canonical = "masonic homes"
+
+[[entry]]
+canonical = "medical"
+variants = ["med"]
+
+[[entry]]
+canonical = "memorial"
+variants = ["mem"]
+also_literal = ["mem"]
+
+[[entry]]
+canonical = "mission"
+variants = ["msn"]
+
+[[entry]]
+canonical = "monastery"
+variants = ["monastry"]
+
+[[entry]]
+canonical = "monument"
+
+[[entry]]
+canonical = "motel"
+variants = ["mot", "motl", "mtel"]
+
+[[entry]]
+canonical = "municipal building"
+variants = [
+  "municipal bldg",
+  "mun building",
+  "mun bldg",
+  "mpal building",
+  "mpal bldg",
+]
+
+[[entry]]
+canonical = "museum"
+variants = ["mus"]
+
+[[entry]]
+canonical = "music hall"
+
+[[entry]]
+canonical = "night club"
+variants = ["nightclub"]
+
+[[entry]]
+canonical = "nursing"
+
+[[entry]]
+canonical = "nursing center"
+variants = ["nursing centre"]
+
+[[entry]]
+canonical = "nursing home"
+variants = [
+  "nh",
+  "nhome",
+  "nrs",
+  "nrsg",
+  "nsg",
+  "nurs",
+  "nrsng hm",
+  "n h",
+  "nrs home",
+  "n home",
+  "nursing hom",
+  "nursing ho",
+  "nursing h",
+]
+also_literal = ["nh"]
+ambiguous_with = [{ category = "toponyms", canonical = "new hampshire" }]
+
+[[entry]]
+canonical = "high school"
+variants = ["hs", "h s"]
+ambiguous_with = [
+  { category = "building_types", canonical = "house" },
+  { category = "unit_types_numbered", canonical = "house" },
+]
+
+[[entry]]
+canonical = "junior high school"
+variants = ["jr high school", "jhs", "j h s", "jr hs", "jr h s"]
+
+[[entry]]
+canonical = "kiosk"
+
+[[entry]]
+canonical = "laboratory"
+
+[[entry]]
+canonical = "lab"
+
+[[entry]]
+canonical = "labs"
+
+[[entry]]
+canonical = "market"
+variants = ["mkt", "mrkt"]
+
+[[entry]]
+canonical = "middle school"
+variants = ["ms", "m s"]
+also_literal = ["ms"]
+ambiguous_with = [
+  { category = "academic_degrees", canonical = "master of science" },
+  { category = "personal_titles", canonical = "ms" },
+  { category = "post_office", canonical = "mailservice" },
+  { category = "toponyms", canonical = "mississippi" },
+]
+
+[[entry]]
+canonical = "movie theater"
+
+[[entry]]
+canonical = "movie theatre"
+
+[[entry]]
+canonical = "national park"
+variants = [
+  "np",
+  "natl park",
+  "natl pk",
+  "natl prk",
+  "nat'l park",
+  "nat'l pk",
+  "nat'l prk",
+]
+
+[[entry]]
+canonical = "national recreation area"
+variants = ["nra", "natl rec area", "nat'l rec area"]
+
+[[entry]]
+canonical = "national wildlife refuge area"
+variants = ["nwra", "natl wildlife refuge area", "nat'l wildlife refuge area"]
+
+[[entry]]
+canonical = "nursery"
+
+[[entry]]
+canonical = "nurses home"
+variants = ["nurse home"]
+
+[[entry]]
+canonical = "office"
+variants = ["ofc"]
+
+[[entry]]
+canonical = "offices"
+variants = ["ofcs"]
+
+[[entry]]
+canonical = "office tower"
+variants = ["ofc twr", "office twr", "ofc tower"]
+
+[[entry]]
+canonical = "office towers"
+variants = ["ofc twrs", "office twrs", "ofc towers"]
+
+[[entry]]
+canonical = "opera house"
+
+[[entry]]
+canonical = "oval"
+
+[[entry]]
+canonical = "parish"
+
+[[entry]]
+canonical = "park"
+variants = ["pk", "prk"]
+ambiguous_with = [
+  { category = "street_names", canonical = "pike" },
+  { category = "street_types", canonical = "pike" },
+]
+
+[[entry]]
+canonical = "parking"
+
+[[entry]]
+canonical = "parking lot"
+
+[[entry]]
+canonical = "pavilion"
+
+[[entry]]
+canonical = "pediatric"
+
+[[entry]]
+canonical = "penitentiary"
+
+[[entry]]
+canonical = "performing arts centre"
+
+[[entry]]
+canonical = "performing arts center"
+
+[[entry]]
+canonical = "pharmacy"
+variants = ["pharm"]
+
+[[entry]]
+canonical = "pier"
+
+[[entry]]
+canonical = "playhouse"
+
+[[entry]]
+canonical = "plaza"
+
+[[entry]]
+canonical = "police department"
+variants = ["pd", "p d"]
+ambiguous_with = [{ category = "level_types_standalone", canonical = "podium" }]
+
+[[entry]]
+canonical = "police station"
+
+[[entry]]
+canonical = "polytechnic"
+
+[[entry]]
+canonical = "port"
+variants = ["pt", "prt"]
+ambiguous_with = [
+  { category = "street_names", canonical = "part" },
+  { category = "street_names", canonical = "point" },
+  { category = "street_types", canonical = "part" },
+  { category = "street_types", canonical = "point" },
+]
+
+[[entry]]
+canonical = "post office"
+variants = ["po", "postoffice"]
+
+[[entry]]
+canonical = "precinct"
+variants = ["pct"]
+
+[[entry]]
+canonical = "pre school"
+variants = ["preschool", "pre-school"]
+
+[[entry]]
+canonical = "pre-kindergarten"
+variants = ["prekindergarten", "pre-k", "prek", "pre k"]
+
+[[entry]]
+canonical = "primary school"
+ambiguous_with = [{ category = "place_names", canonical = "elementary school" }]
+
+[[entry]]
+canonical = "primary care"
+
+[[entry]]
+canonical = "prison"
+
+[[entry]]
+canonical = "pub"
+
+[[entry]]
+canonical = "public market"
+
+[[entry]]
+canonical = "public pool"
+
+[[entry]]
+canonical = "public school"
+variants = ["ps"]
+ambiguous_with = [
+  { category = "place_names", canonical = "elementary school" },
+  { category = "street_names", canonical = "pass" },
+  { category = "street_types", canonical = "pass" },
+]
+
+[[entry]]
+canonical = "raceway"
+
+[[entry]]
+canonical = "racing track"
+
+[[entry]]
+canonical = "racecourse"
+
+[[entry]]
+canonical = "recycling"
+
+[[entry]]
+canonical = "retreat"
+variants = ["rtt"]
+
+[[entry]]
+canonical = "rotary"
+variants = ["rty"]
+
+[[entry]]
+canonical = "reservation"
+variants = ["res", "resrv", "resv", "rsrv", "rserv", "rs"]
+ambiguous_with = [
+  { category = "building_types", canonical = "reserve" },
+  { category = "place_names", canonical = "reserve" },
+  { category = "place_names", canonical = "reservoir" },
+  { category = "street_names", canonical = "reserve" },
+  { category = "street_types", canonical = "reserve" },
+  { category = "unit_types_numbered", canonical = "reserve" },
+]
+
+[[entry]]
+canonical = "reserve"
+variants = ["res", "resrv", "resv", "rsrv", "rserv", "rserve", "rsrve"]
+ambiguous_with = [
+  { category = "place_names", canonical = "reservation" },
+  { category = "place_names", canonical = "reservoir" },
+]
+
+[[entry]]
+canonical = "reservoir"
+variants = ["res"]
+ambiguous_with = [
+  { category = "place_names", canonical = "reservation" },
+  { category = "place_names", canonical = "reserve" },
+  { category = "street_names", canonical = "reserve" },
+  { category = "street_types", canonical = "reserve" },
+]
+
+[[entry]]
+canonical = "resort"
+
+[[entry]]
+canonical = "restaurant"
+
+[[entry]]
+canonical = "retirement home"
+variants = [
+  "retirement village",
+  "ret village",
+  "masonic retirement village",
+  "retirement",
+  "ret vill",
+  "retirement v",
+  "rh",
+  "r h",
+]
+ambiguous_with = [
+  { category = "personal_titles", canonical = "right honorable" },
+]
+
+[[entry]]
+canonical = "roadhouse"
+
+[[entry]]
+canonical = "roller rink"
+
+[[entry]]
+canonical = "room"
+
+[[entry]]
+canonical = "ruins"
+
+[[entry]]
+canonical = "saloon"
+
+[[entry]]
+canonical = "salon"
+
+[[entry]]
+canonical = "sanctuary"
+variants = ["sanct"]
+
+[[entry]]
+canonical = "sauna"
+
+[[entry]]
+canonical = "secondary school"
+
+[[entry]]
+canonical = "service"
+variants = ["svc"]
+ambiguous_with = [{ category = "place_names", canonical = "services" }]
+
+[[entry]]
+canonical = "services"
+variants = ["svcs", "svc"]
+ambiguous_with = [{ category = "place_names", canonical = "service" }]
+
+[[entry]]
+canonical = "shelter"
+
+[[entry]]
+canonical = "sheriff's department"
+variants = ["sherrifs department", "sheriff's dept", "sherrifs dept"]
+
+[[entry]]
+canonical = "sherrif's office"
+variants = ["sherffis office", "sheriff's ofc", "sheriffs ofc"]
+
+[[entry]]
+canonical = "shopping center"
+variants = [
+  "shoppingcenter",
+  "shoppingcentre",
+  "shopping",
+  "shoppingtown",
+  "shopping town",
+  "shopping centre",
+  "shctr",
+  "sh ctr",
+  "s / centre",
+  "shp / centre",
+]
+
+[[entry]]
+canonical = "shop"
+variants = ["shp"]
+
+[[entry]]
+canonical = "showground"
+
+[[entry]]
+canonical = "sisters"
+
+[[entry]]
+canonical = "social club"
+
+[[entry]]
+canonical = "spa"
+
+[[entry]]
+canonical = "sportsground"
+
+[[entry]]
+canonical = "stables"
+
+[[entry]]
+canonical = "stadium"
+
+[[entry]]
+canonical = "station"
+variants = ["sta", "stn"]
+ambiguous_with = [
+  { category = "personal_titles", canonical = "santa" },
+  { category = "street_names", canonical = "santa" },
+]
+
+[[entry]]
+canonical = "steakhouse"
+
+[[entry]]
+canonical = "store"
+variants = ["stor"]
+
+[[entry]]
+canonical = "stores"
+
+[[entry]]
+canonical = "studio"
+
+[[entry]]
+canonical = "studios"
+
+[[entry]]
+canonical = "subdivision"
+
+[[entry]]
+canonical = "supermarket"
+variants = ["super market"]
+
+[[entry]]
+canonical = "swimming pool"
+
+[[entry]]
+canonical = "tavern"
+
+[[entry]]
+canonical = "tea"
+
+[[entry]]
+canonical = "terminal"
+variants = ["term"]
+
+[[entry]]
+canonical = "terrace"
+
+[[entry]]
+canonical = "theater"
+
+[[entry]]
+canonical = "theatre"
+
+[[entry]]
+canonical = "theatres"
+
+[[entry]]
+canonical = "theaters"
+
+[[entry]]
+canonical = "tower"
+variants = ["twr"]
+
+[[entry]]
+canonical = "towers"
+variants = ["twrs"]
+
+[[entry]]
+canonical = "town hall"
+
+[[entry]]
+canonical = "townhouse"
+variants = ["town house"]
+
+[[entry]]
+canonical = "townhouses"
+variants = ["town houses"]
+
+[[entry]]
+canonical = "trailer park"
+variants = ["tlpk"]
+
+[[entry]]
+canonical = "university"
+variants = ["uni", "univ", "univers", "unvrsty"]
+
+[[entry]]
+canonical = "units"
+
+[[entry]]
+canonical = "urgent care"
+
+[[entry]]
+canonical = "vault"
+
+[[entry]]
+canonical = "velodrome"
+
+[[entry]]
+canonical = "vet"
+
+[[entry]]
+canonical = "veterinary"
+
+[[entry]]
+canonical = "veterinarian"
+
+[[entry]]
+canonical = "veterinarians"
+
+[[entry]]
+canonical = "vets"
+
+[[entry]]
+canonical = "villa"
+variants = ["vll", "vla"]
+
+[[entry]]
+canonical = "villas"
+variants = ["vlls", "vlas"]
+
+[[entry]]
+canonical = "village"
+variants = ["vil", "vge", "vill", "villag", "villg", "vlg", "vlge", "vllg"]
+also_literal = ["vill"]
+
+[[entry]]
+canonical = "villages"
+variants = ["vlgs"]
+
+[[entry]]
+canonical = "vineyard"
+
+[[entry]]
+canonical = "wine bar"
+variants = ["winebar"]
+
+[[entry]]
+canonical = "winery"
+
+[[entry]]
+canonical = "yoga"
+
+[[entry]]
+canonical = "youth center"
+variants = ["youth centre"]
+
+[[entry]]
+canonical = "zoo"

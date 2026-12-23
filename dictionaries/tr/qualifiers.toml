@@ -1,0 +1,28 @@
+[meta]
+language = "tr"
+category = "qualifiers"
+sources = ["libpostal"]
+license = "MIT"
+upstream_commit = "25099c506612b34b23b1bfe286ca6321fcf06f35"
+upstream_files = ["resources/dictionaries/tr/qualifiers.txt"]
+
+[[entry]]
+canonical = "il"
+
+[[entry]]
+canonical = "ilçe"
+variants = ["ilce"]
+
+[[entry]]
+canonical = "köyü"
+variants = ["koyu"]
+
+[[entry]]
+canonical = "mahalle"
+variants = ["mah"]
+ambiguous_with = [{ category = "qualifiers", canonical = "mahallesi" }]
+
+[[entry]]
+canonical = "mahallesi"
+variants = ["mah"]
+ambiguous_with = [{ category = "qualifiers", canonical = "mahalle" }]

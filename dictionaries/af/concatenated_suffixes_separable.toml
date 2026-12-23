@@ -1,0 +1,69 @@
+[meta]
+language = "af"
+category = "concatenated_suffixes_separable"
+sources = ["libpostal"]
+license = "MIT"
+upstream_commit = "25099c506612b34b23b1bfe286ca6321fcf06f35"
+upstream_files = [
+  "resources/dictionaries/af/concatenated_suffixes_separable.txt",
+]
+
+[[entry]]
+canonical = "hof"
+variants = ["h."]
+
+[[entry]]
+canonical = "laan"
+variants = ["ln."]
+
+[[entry]]
+canonical = "lange"
+variants = ["l."]
+ambiguous_with = [
+  { category = "concatenated_suffixes_separable", canonical = "lang" },
+]
+
+[[entry]]
+canonical = "lang"
+variants = ["l."]
+ambiguous_with = [
+  { category = "concatenated_suffixes_separable", canonical = "lange" },
+]
+
+[[entry]]
+canonical = "markt"
+variants = ["mkt."]
+
+[[entry]]
+canonical = "pad"
+
+[[entry]]
+canonical = "plein"
+variants = ["pln."]
+
+[[entry]]
+canonical = "singel"
+variants = ["sngl."]
+
+[[entry]]
+canonical = "sloot"
+
+[[entry]]
+canonical = "straat"
+variants = ["str."]
+
+[[entry]]
+canonical = "steenweg"
+variants = ["stwg."]
+
+[[entry]]
+canonical = "verlengde"
+variants = ["verl."]
+
+[[entry]]
+canonical = "vliet"
+variants = ["vlt."]
+
+[[entry]]
+canonical = "weg"
+variants = ["wg."]

@@ -1,0 +1,15 @@
+[meta]
+language = "fi"
+category = "stopwords"
+sources = ["libpostal"]
+license = "MIT"
+upstream_commit = "25099c506612b34b23b1bfe286ca6321fcf06f35"
+upstream_files = [
+  "resources/dictionaries/fi/stopwords.txt",
+  "resources/dictionaries/fi/ambiguous_expansions.txt",
+]
+
+[[entry]]
+canonical = "ja"
+variants = ["&"]
+also_literal = ["&"]

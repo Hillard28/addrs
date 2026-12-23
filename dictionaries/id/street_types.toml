@@ -1,0 +1,37 @@
+[meta]
+language = "id"
+category = "street_types"
+sources = ["libpostal"]
+license = "MIT"
+upstream_commit = "25099c506612b34b23b1bfe286ca6321fcf06f35"
+upstream_files = [
+  "resources/dictionaries/id/street_types.txt",
+  "resources/dictionaries/id/ambiguous_expansions.txt",
+]
+
+[[entry]]
+canonical = "alun-alun"
+variants = ["alun alun", "alunalun"]
+
+[[entry]]
+canonical = "gang"
+variants = ["gg"]
+also_literal = ["gg"]
+
+[[entry]]
+canonical = "jalan"
+variants = ["jln", "jl", "jl."]
+also_literal = ["jl"]
+
+[[entry]]
+canonical = "jalur"
+
+[[entry]]
+canonical = "jembatan"
+
+[[entry]]
+canonical = "lorong"
+variants = ["lrong"]
+
+[[entry]]
+canonical = "terowongan"

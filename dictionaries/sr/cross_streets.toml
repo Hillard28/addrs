@@ -1,0 +1,45 @@
+[meta]
+language = "sr"
+category = "cross_streets"
+sources = ["libpostal"]
+license = "MIT"
+upstream_commit = "25099c506612b34b23b1bfe286ca6321fcf06f35"
+upstream_files = [
+  "resources/dictionaries/sr/cross_streets.txt",
+  "resources/dictionaries/sr/ambiguous_expansions.txt",
+]
+
+[[entry]]
+canonical = "и"
+also_literal = ["и"]
+ambiguous_with = [{ category = "directionals", canonical = "исток" }]
+
+[[entry]]
+canonical = "i"
+also_literal = ["i"]
+ambiguous_with = [{ category = "directionals", canonical = "istok" }]
+
+[[entry]]
+canonical = "између"
+
+[[entry]]
+canonical = "između"
+variants = ["izmedu"]
+
+[[entry]]
+canonical = "угао"
+
+[[entry]]
+canonical = "ugao"
+
+[[entry]]
+canonical = "на"
+
+[[entry]]
+canonical = "na"
+
+[[entry]]
+canonical = "на углу"
+
+[[entry]]
+canonical = "na uglu"

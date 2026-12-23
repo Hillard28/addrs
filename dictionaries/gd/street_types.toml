@@ -1,0 +1,180 @@
+[meta]
+language = "gd"
+category = "street_types"
+sources = ["libpostal"]
+license = "MIT"
+upstream_commit = "25099c506612b34b23b1bfe286ca6321fcf06f35"
+upstream_files = ["resources/dictionaries/gd/street_types.txt"]
+
+[[entry]]
+canonical = "àilean"
+
+[[entry]]
+canonical = "aircèad"
+variants = ["aircead"]
+
+[[entry]]
+canonical = "aitreabhan"
+
+[[entry]]
+canonical = "barraid"
+
+[[entry]]
+canonical = "bealach"
+
+[[entry]]
+canonical = "bogha"
+
+[[entry]]
+canonical = "bothar"
+
+[[entry]]
+canonical = "bràigh"
+variants = ["braigh"]
+
+[[entry]]
+canonical = "bruthach"
+
+[[entry]]
+canonical = "bulabhard"
+
+[[entry]]
+canonical = "cabhsair"
+
+[[entry]]
+canonical = "cadha"
+
+[[entry]]
+canonical = "caigeann"
+
+[[entry]]
+canonical = "caolraid"
+
+[[entry]]
+canonical = "ceann-rathaid"
+variants = ["ceann rathaid", "ceannrathaid"]
+
+[[entry]]
+canonical = "cearcall"
+
+[[entry]]
+canonical = "ceàrn"
+variants = ["cearn"]
+
+[[entry]]
+canonical = "ceàrnag"
+variants = ["cearnag"]
+
+[[entry]]
+canonical = "ceum"
+
+[[entry]]
+canonical = "cidhe"
+
+[[entry]]
+canonical = "clobhsa"
+
+[[entry]]
+canonical = "cnoc"
+
+[[entry]]
+canonical = "corran"
+
+[[entry]]
+canonical = "craobhraid"
+
+[[entry]]
+canonical = "crois"
+
+[[entry]]
+canonical = "croit"
+
+[[entry]]
+canonical = "cuairt-rathad"
+variants = ["cuairt rathad", "cuairtrathad"]
+
+[[entry]]
+canonical = "cùirt"
+variants = ["cuirt"]
+
+[[entry]]
+canonical = "doire"
+
+[[entry]]
+canonical = "frith-rathad"
+variants = ["frith rathad"]
+
+[[entry]]
+canonical = "gàrradh"
+variants = ["garradh"]
+
+[[entry]]
+canonical = "grainnseach"
+
+[[entry]]
+canonical = "iadh-rathad"
+variants = ["iadh rathad", "iadhrathad"]
+
+[[entry]]
+canonical = "loinn"
+
+[[entry]]
+canonical = "malla"
+
+[[entry]]
+canonical = "marclann"
+
+[[entry]]
+canonical = "meadhraid"
+
+[[entry]]
+canonical = "measlann"
+
+[[entry]]
+canonical = "pàirc"
+variants = ["pairc"]
+
+[[entry]]
+canonical = "pairèad"
+variants = ["pairead"]
+
+[[entry]]
+canonical = "promanàd"
+variants = ["promanad"]
+
+[[entry]]
+canonical = "rathad"
+
+[[entry]]
+canonical = "seach-rathad"
+variants = ["seach rathad", "seachrathad"]
+
+[[entry]]
+canonical = "sealladh"
+
+[[entry]]
+canonical = "sgaoil-rathad"
+variants = ["sgaoil rathad", "sgaoilrathad"]
+
+[[entry]]
+canonical = "slighe"
+
+[[entry]]
+canonical = "snaidhm-rathaid"
+variants = ["snaidhm rathaid", "snaidhmrathaid"]
+
+[[entry]]
+canonical = "sràid"
+variants = ["sraid"]
+
+[[entry]]
+canonical = "sreath"
+
+[[entry]]
+canonical = "stairean"
+
+[[entry]]
+canonical = "stuagh"
+
+[[entry]]
+canonical = "uchd"

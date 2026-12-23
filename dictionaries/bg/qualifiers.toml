@@ -1,0 +1,52 @@
+[meta]
+language = "bg"
+category = "qualifiers"
+sources = ["libpostal"]
+license = "MIT"
+upstream_commit = "25099c506612b34b23b1bfe286ca6321fcf06f35"
+upstream_files = [
+  "resources/dictionaries/bg/qualifiers.txt",
+  "resources/dictionaries/bg/ambiguous_expansions.txt",
+]
+
+[[entry]]
+canonical = "блок"
+variants = ["бл"]
+
+[[entry]]
+canonical = "blok"
+variants = ["bl"]
+
+[[entry]]
+canonical = "село"
+variants = ["с"]
+also_literal = ["с"]
+
+[[entry]]
+canonical = "selo"
+variants = ["s"]
+also_literal = ["s"]
+
+[[entry]]
+canonical = "град"
+variants = ["гр"]
+
+[[entry]]
+canonical = "grad"
+variants = ["gr"]
+
+[[entry]]
+canonical = "квартал"
+variants = ["кварт", "кв", "кв-л"]
+
+[[entry]]
+canonical = "kvartal"
+variants = ["kvart", "kv", "kv-l"]
+
+[[entry]]
+canonical = "жилищен комплекс"
+variants = ["ж.к.", "жк", "ж к"]
+
+[[entry]]
+canonical = "zhilishten kompleks"
+variants = ["z.k.", "zk", "z k"]

@@ -1,0 +1,73 @@
+[meta]
+language = "it"
+category = "directionals"
+sources = ["libpostal"]
+license = "MIT"
+upstream_commit = "25099c506612b34b23b1bfe286ca6321fcf06f35"
+upstream_files = [
+  "resources/dictionaries/it/directionals.txt",
+  "resources/dictionaries/it/ambiguous_expansions.txt",
+]
+
+[[entry]]
+canonical = "levante"
+
+[[entry]]
+canonical = "nord"
+variants = ["n"]
+also_literal = ["n"]
+ambiguous_with = [{ category = "number", canonical = "numero" }]
+
+[[entry]]
+canonical = "nord est"
+variants = ["nordest", "ne", "n e"]
+
+[[entry]]
+canonical = "nord ovest"
+variants = ["nordovest", "no", "n o"]
+ambiguous_with = [
+  { category = "number", canonical = "numero" },
+  { category = "toponyms", canonical = "novara" },
+]
+
+[[entry]]
+canonical = "est"
+variants = ["e"]
+also_literal = ["e"]
+ambiguous_with = [
+  { category = "cross_streets", canonical = "e" },
+  { category = "stopwords", canonical = "e" },
+]
+
+[[entry]]
+canonical = "occidentale"
+variants = ["occid.le"]
+
+[[entry]]
+canonical = "orientale"
+variants = ["orrient.le"]
+
+[[entry]]
+canonical = "ovest"
+variants = ["o"]
+also_literal = ["o"]
+
+[[entry]]
+canonical = "sud"
+variants = ["s"]
+also_literal = ["s"]
+ambiguous_with = [
+  { category = "personal_titles", canonical = "san" },
+  { category = "personal_titles", canonical = "santa" },
+  { category = "personal_titles", canonical = "santo" },
+  { category = "street_types", canonical = "strada" },
+]
+
+[[entry]]
+canonical = "sud est"
+variants = ["sudest", "se", "s e"]
+
+[[entry]]
+canonical = "sud ovest"
+variants = ["sudovest", "so", "s o"]
+ambiguous_with = [{ category = "toponyms", canonical = "sondrio" }]

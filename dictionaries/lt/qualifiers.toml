@@ -1,0 +1,33 @@
+[meta]
+language = "lt"
+category = "qualifiers"
+sources = ["libpostal"]
+license = "MIT"
+upstream_commit = "25099c506612b34b23b1bfe286ca6321fcf06f35"
+upstream_files = [
+  "resources/dictionaries/lt/qualifiers.txt",
+  "resources/dictionaries/lt/ambiguous_expansions.txt",
+]
+
+[[entry]]
+canonical = "gyvenvietė"
+variants = ["gyvenv", "gyvenviete"]
+
+[[entry]]
+canonical = "kaimas"
+variants = ["k"]
+also_literal = ["k"]
+
+[[entry]]
+canonical = "miestas"
+variants = ["m"]
+also_literal = ["m"]
+
+[[entry]]
+canonical = "miestelis"
+variants = ["mstl"]
+
+[[entry]]
+canonical = "rajonas"
+variants = ["r"]
+also_literal = ["r"]

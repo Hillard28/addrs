@@ -1,0 +1,31 @@
+[meta]
+language = "sv"
+category = "synonyms"
+sources = ["libpostal"]
+license = "MIT"
+upstream_commit = "25099c506612b34b23b1bfe286ca6321fcf06f35"
+upstream_files = [
+  "resources/dictionaries/sv/synonyms.txt",
+  "resources/dictionaries/sv/ambiguous_expansions.txt",
+]
+
+[[entry]]
+canonical = "gamla"
+variants = ["g:la"]
+
+[[entry]]
+canonical = "lång"
+variants = ["laang"]
+
+[[entry]]
+canonical = "lilla"
+variants = ["l"]
+also_literal = ["l"]
+
+[[entry]]
+canonical = "stora"
+variants = ["st"]
+ambiguous_with = [
+  { category = "personal_titles", canonical = "sankt" },
+  { category = "street_types", canonical = "stig" },
+]

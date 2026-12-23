@@ -1,0 +1,74 @@
+[meta]
+language = "nb"
+category = "directionals"
+sources = ["libpostal"]
+license = "MIT"
+upstream_commit = "25099c506612b34b23b1bfe286ca6321fcf06f35"
+upstream_files = [
+  "resources/dictionaries/nb/directionals.txt",
+  "resources/dictionaries/nb/ambiguous_expansions.txt",
+]
+
+[[entry]]
+canonical = "nordre"
+variants = ["ndr"]
+
+[[entry]]
+canonical = "nord"
+variants = ["n"]
+also_literal = ["n"]
+
+[[entry]]
+canonical = "nordøst"
+variants = ["nø"]
+
+[[entry]]
+canonical = "nordvest"
+variants = ["nv"]
+
+[[entry]]
+canonical = "øst"
+variants = ["ø", "ost", "o"]
+also_literal = ["ø", "o"]
+
+[[entry]]
+canonical = "østre"
+variants = ["ostre"]
+
+[[entry]]
+canonical = "sentrum"
+variants = ["s"]
+also_literal = ["s"]
+ambiguous_with = [{ category = "directionals", canonical = "syd" }]
+
+[[entry]]
+canonical = "søndre"
+variants = ["sondre", "sdr"]
+
+[[entry]]
+canonical = "syd"
+variants = ["s"]
+also_literal = ["s"]
+ambiguous_with = [{ category = "directionals", canonical = "sentrum" }]
+
+[[entry]]
+canonical = "sydøst"
+variants = ["sø"]
+
+[[entry]]
+canonical = "sydvest"
+variants = ["sv"]
+
+[[entry]]
+canonical = "vest"
+variants = ["v"]
+also_literal = ["v"]
+ambiguous_with = [
+  { category = "street_types", canonical = "veg" },
+  { category = "street_types", canonical = "vegen" },
+  { category = "street_types", canonical = "vei" },
+  { category = "street_types", canonical = "veien" },
+]
+
+[[entry]]
+canonical = "vestre"

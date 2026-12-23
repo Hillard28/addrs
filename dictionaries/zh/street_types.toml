@@ -1,0 +1,113 @@
+[meta]
+language = "zh"
+category = "street_types"
+sources = ["libpostal"]
+license = "MIT"
+upstream_commit = "25099c506612b34b23b1bfe286ca6321fcf06f35"
+upstream_files = ["resources/dictionaries/zh/street_types.txt"]
+
+[[entry]]
+canonical = "村道"
+
+[[entry]]
+canonical = "cūn dào"
+variants = ["cun dao", "cūndào", "cundao"]
+
+[[entry]]
+canonical = "大道"
+
+[[entry]]
+canonical = "dàdào"
+variants = ["dadao"]
+
+[[entry]]
+canonical = "大街"
+
+[[entry]]
+canonical = "dàjiē"
+variants = ["dajie"]
+
+[[entry]]
+canonical = "道"
+
+[[entry]]
+canonical = "dào"
+variants = ["dao"]
+
+[[entry]]
+canonical = "大院"
+
+[[entry]]
+canonical = "dà yuàn"
+variants = ["dayuan"]
+
+[[entry]]
+canonical = "国道"
+
+[[entry]]
+canonical = "guódào"
+variants = ["guodao"]
+
+[[entry]]
+canonical = "胡同"
+
+[[entry]]
+canonical = "hútòng"
+variants = ["hutong"]
+
+[[entry]]
+canonical = "街"
+
+[[entry]]
+canonical = "jiē"
+variants = ["jie"]
+
+[[entry]]
+canonical = "路"
+
+[[entry]]
+canonical = "lù"
+variants = ["lu"]
+
+[[entry]]
+canonical = "省道"
+
+[[entry]]
+canonical = "shěng dào"
+variants = ["sheng dao", "shěngdào", "shengdao"]
+
+[[entry]]
+canonical = "县道"
+
+[[entry]]
+canonical = "xiàn dào"
+variants = ["xian dao", "xiàndào", "xiandao"]
+
+[[entry]]
+canonical = "巷"
+
+[[entry]]
+canonical = "xiàng"
+variants = ["xiang"]
+ambiguous_with = [{ category = "qualifiers", canonical = "xiāng" }]
+
+[[entry]]
+canonical = "乡道"
+
+[[entry]]
+canonical = "xiāng dào"
+variants = ["xiang dao", "xiāngdào", "xiangdao"]
+
+[[entry]]
+canonical = "段"
+
+[[entry]]
+canonical = "duàn"
+variants = ["duan"]
+
+[[entry]]
+canonical = "弄"
+
+[[entry]]
+canonical = "nòng"
+variants = ["nong"]

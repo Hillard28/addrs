@@ -1,0 +1,134 @@
+[meta]
+language = "sl"
+category = "synonyms"
+sources = ["libpostal"]
+license = "MIT"
+upstream_commit = "25099c506612b34b23b1bfe286ca6321fcf06f35"
+upstream_files = [
+  "resources/dictionaries/sl/synonyms.txt",
+  "resources/dictionaries/sl/ambiguous_expansions.txt",
+]
+
+[[entry]]
+canonical = "spodnja"
+variants = ["sp"]
+ambiguous_with = [
+  { category = "synonyms", canonical = "spodnje" },
+  { category = "synonyms", canonical = "spodnji" },
+]
+
+[[entry]]
+canonical = "spodnje"
+variants = ["sp"]
+ambiguous_with = [
+  { category = "synonyms", canonical = "spodnja" },
+  { category = "synonyms", canonical = "spodnji" },
+]
+
+[[entry]]
+canonical = "spodnji"
+variants = ["sp"]
+ambiguous_with = [
+  { category = "synonyms", canonical = "spodnja" },
+  { category = "synonyms", canonical = "spodnje" },
+]
+
+[[entry]]
+canonical = "srednja"
+variants = ["sr"]
+ambiguous_with = [
+  { category = "synonyms", canonical = "srednje" },
+  { category = "synonyms", canonical = "srednji" },
+]
+
+[[entry]]
+canonical = "srednje"
+variants = ["sr"]
+ambiguous_with = [
+  { category = "synonyms", canonical = "srednja" },
+  { category = "synonyms", canonical = "srednji" },
+]
+
+[[entry]]
+canonical = "srednji"
+variants = ["sr"]
+ambiguous_with = [
+  { category = "synonyms", canonical = "srednja" },
+  { category = "synonyms", canonical = "srednje" },
+]
+
+[[entry]]
+canonical = "velika"
+variants = ["v"]
+also_literal = ["v"]
+ambiguous_with = [
+  { category = "directionals", canonical = "vzhod" },
+  { category = "near", canonical = "v" },
+  { category = "stopwords", canonical = "v" },
+  { category = "synonyms", canonical = "velike" },
+  { category = "synonyms", canonical = "veliki" },
+  { category = "synonyms", canonical = "veliko" },
+]
+
+[[entry]]
+canonical = "velike"
+variants = ["v"]
+also_literal = ["v"]
+ambiguous_with = [
+  { category = "directionals", canonical = "vzhod" },
+  { category = "near", canonical = "v" },
+  { category = "stopwords", canonical = "v" },
+  { category = "synonyms", canonical = "velika" },
+  { category = "synonyms", canonical = "veliki" },
+  { category = "synonyms", canonical = "veliko" },
+]
+
+[[entry]]
+canonical = "veliki"
+variants = ["v"]
+also_literal = ["v"]
+ambiguous_with = [
+  { category = "directionals", canonical = "vzhod" },
+  { category = "near", canonical = "v" },
+  { category = "stopwords", canonical = "v" },
+  { category = "synonyms", canonical = "velika" },
+  { category = "synonyms", canonical = "velike" },
+  { category = "synonyms", canonical = "veliko" },
+]
+
+[[entry]]
+canonical = "veliko"
+variants = ["v"]
+also_literal = ["v"]
+ambiguous_with = [
+  { category = "directionals", canonical = "vzhod" },
+  { category = "near", canonical = "v" },
+  { category = "stopwords", canonical = "v" },
+  { category = "synonyms", canonical = "velika" },
+  { category = "synonyms", canonical = "velike" },
+  { category = "synonyms", canonical = "veliki" },
+]
+
+[[entry]]
+canonical = "zgornja"
+variants = ["zg"]
+ambiguous_with = [
+  { category = "synonyms", canonical = "zgornje" },
+  { category = "synonyms", canonical = "zgornji" },
+]
+
+[[entry]]
+canonical = "zgornje"
+variants = ["zg"]
+ambiguous_with = [
+  { category = "synonyms", canonical = "zgornja" },
+  { category = "synonyms", canonical = "zgornji" },
+]
+
+[[entry]]
+canonical = "zgornji"
+variants = ["zg"]
+ambiguous_with = [
+  { category = "synonyms", canonical = "zgornja" },
+  { category = "synonyms", canonical = "zgornje" },
+]

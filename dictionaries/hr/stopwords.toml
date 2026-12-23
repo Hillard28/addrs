@@ -1,0 +1,16 @@
+[meta]
+language = "hr"
+category = "stopwords"
+sources = ["libpostal"]
+license = "MIT"
+upstream_commit = "25099c506612b34b23b1bfe286ca6321fcf06f35"
+upstream_files = [
+  "resources/dictionaries/hr/stopwords.txt",
+  "resources/dictionaries/hr/ambiguous_expansions.txt",
+]
+
+[[entry]]
+canonical = "i"
+variants = ["&"]
+also_literal = ["i", "&"]
+ambiguous_with = [{ category = "directionals", canonical = "istok" }]

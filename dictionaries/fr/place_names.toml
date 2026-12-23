@@ -1,0 +1,579 @@
+[meta]
+language = "fr"
+category = "place_names"
+sources = ["libpostal"]
+license = "MIT"
+upstream_commit = "25099c506612b34b23b1bfe286ca6321fcf06f35"
+upstream_files = ["resources/dictionaries/fr/place_names.txt"]
+
+[[entry]]
+canonical = "abbaye"
+variants = ["abe"]
+
+[[entry]]
+canonical = "aéroport"
+variants = ["aeroport"]
+
+[[entry]]
+canonical = "ambassade"
+
+[[entry]]
+canonical = "appartements"
+
+[[entry]]
+canonical = "auditorium"
+
+[[entry]]
+canonical = "auto-école"
+variants = ["auto-ecole", "autoécole", "autoecole", "auto école", "auto ecole"]
+
+[[entry]]
+canonical = "banque"
+
+[[entry]]
+canonical = "bar"
+
+[[entry]]
+canonical = "bastide"
+variants = ["bstd"]
+
+[[entry]]
+canonical = "bâtiment de ferme"
+variants = ["batiment de ferme"]
+
+[[entry]]
+canonical = "béguinage"
+variants = ["beguinage", "begi"]
+
+[[entry]]
+canonical = "béguinages"
+variants = ["beguinages", "begis"]
+
+[[entry]]
+canonical = "bibliothèque"
+variants = ["bibliotheque"]
+
+[[entry]]
+canonical = "boîte de nuit"
+variants = ["boite de nuit"]
+
+[[entry]]
+canonical = "bordel"
+
+[[entry]]
+canonical = "bulle"
+
+[[entry]]
+canonical = "bulle à verre"
+variants = ["bulle a verre"]
+
+[[entry]]
+canonical = "bunker"
+
+[[entry]]
+canonical = "bureau"
+
+[[entry]]
+canonical = "bureau de change"
+
+[[entry]]
+canonical = "bureau de poste"
+
+[[entry]]
+canonical = "bureau parc"
+variants = ["bureau prc"]
+
+[[entry]]
+canonical = "bureaux"
+
+[[entry]]
+canonical = "café"
+variants = ["cafe"]
+
+[[entry]]
+canonical = "camping"
+variants = ["cpg"]
+
+[[entry]]
+canonical = "casino"
+
+[[entry]]
+canonical = "castel"
+variants = ["cst"]
+
+[[entry]]
+canonical = "caserne de pompiers"
+
+[[entry]]
+canonical = "centre artistique"
+
+[[entry]]
+canonical = "centre commercial"
+variants = [
+  "cc",
+  "c.c.",
+  "c.c",
+  "c c",
+  "centre cial",
+  "centre comm",
+  "c cial",
+  "c comm",
+  "ctr cial",
+  "ctr comm",
+]
+
+[[entry]]
+canonical = "centre pour la jeunesse"
+
+[[entry]]
+canonical = "centre de santé"
+variants = ["centre de sante"]
+
+[[entry]]
+canonical = "chapelle"
+variants = ["chp"]
+
+[[entry]]
+canonical = "château"
+variants = ["chateau"]
+
+[[entry]]
+canonical = "chez"
+
+[[entry]]
+canonical = "cimetière"
+variants = ["cimetiere"]
+
+[[entry]]
+canonical = "cinéma"
+variants = ["cinema"]
+
+[[entry]]
+canonical = "clinique"
+
+[[entry]]
+canonical = "club"
+
+[[entry]]
+canonical = "club social"
+
+[[entry]]
+canonical = "commerce"
+
+[[entry]]
+canonical = "cottage"
+variants = ["cott"]
+ambiguous_with = [{ category = "place_names", canonical = "cottages" }]
+
+[[entry]]
+canonical = "cottages"
+variants = ["cott", "cotts"]
+ambiguous_with = [{ category = "place_names", canonical = "cottage" }]
+
+[[entry]]
+canonical = "covoiturage"
+
+[[entry]]
+canonical = "crème glacée"
+variants = ["creme glacee"]
+
+[[entry]]
+canonical = "crématorium"
+variants = ["crematorium"]
+
+[[entry]]
+canonical = "darse"
+variants = ["dars"]
+
+[[entry]]
+canonical = "dentiste"
+
+[[entry]]
+canonical = "département"
+variants = ["dept", "departement"]
+
+[[entry]]
+canonical = "docteurs"
+
+[[entry]]
+canonical = "dortoir"
+
+[[entry]]
+canonical = "dortoirs"
+
+[[entry]]
+canonical = "école"
+variants = ["ecole"]
+
+[[entry]]
+canonical = "école de conduite"
+variants = ["ecole de conduite"]
+
+[[entry]]
+canonical = "école élémentaire"
+variants = ["ecole elementaire"]
+
+[[entry]]
+canonical = "école maternelle"
+variants = ["ecole maternelle"]
+
+[[entry]]
+canonical = "église"
+variants = ["eglise", "egl", "égl"]
+
+[[entry]]
+canonical = "établissement d'enseignement supérieur"
+variants = [
+  "etablissement d'enseignement superieur",
+  "établissement denseignement supérieur",
+  "etablissement denseignement superieur",
+]
+
+[[entry]]
+canonical = "escaliers"
+variants = ["escs"]
+
+[[entry]]
+canonical = "étang"
+variants = ["etang"]
+
+[[entry]]
+canonical = "ferme"
+variants = ["frm"]
+
+[[entry]]
+canonical = "fermes"
+variants = ["frms"]
+
+[[entry]]
+canonical = "fitness"
+
+[[entry]]
+canonical = "fontaine"
+variants = ["fon"]
+
+[[entry]]
+canonical = "fort"
+variants = ["ft"]
+
+[[entry]]
+canonical = "forum"
+variants = ["form"]
+
+[[entry]]
+canonical = "gare"
+
+[[entry]]
+canonical = "gare ferroviaire"
+
+[[entry]]
+canonical = "habitation à loyer modéré"
+variants = ["hlm", "h.l.m", "h l m"]
+
+[[entry]]
+canonical = "halle"
+variants = ["hle"]
+
+[[entry]]
+canonical = "halles"
+variants = ["hles", "hls"]
+
+[[entry]]
+canonical = "hippodrome"
+variants = ["hip"]
+
+[[entry]]
+canonical = "hôpital"
+variants = ["hopital"]
+
+[[entry]]
+canonical = "hôtel"
+variants = ["hotel"]
+
+[[entry]]
+canonical = "hôtel de ville"
+variants = ["hotel de ville"]
+
+[[entry]]
+canonical = "jardin"
+variants = ["jard", "jrd"]
+
+[[entry]]
+canonical = "jardin d'enfants"
+variants = ["jardin denfants"]
+
+[[entry]]
+canonical = "jardins"
+variants = ["jards", "jrds"]
+
+[[entry]]
+canonical = "lavage de voitures"
+
+[[entry]]
+canonical = "location de voitures"
+
+[[entry]]
+canonical = "magasin"
+
+[[entry]]
+canonical = "maison de santé"
+variants = ["maison de sante"]
+
+[[entry]]
+canonical = "maison de retraite"
+
+[[entry]]
+canonical = "maison forestière"
+variants = ["maison forestiere", "mf", "m.f.", "m.f", "m f"]
+
+[[entry]]
+canonical = "manoir"
+variants = ["man"]
+
+[[entry]]
+canonical = "mairie"
+
+[[entry]]
+canonical = "maison"
+
+[[entry]]
+canonical = "marché"
+variants = ["marche", "mar"]
+
+[[entry]]
+canonical = "marché public"
+variants = ["marche public", "mar public"]
+
+[[entry]]
+canonical = "marchés"
+variants = ["marches", "mars"]
+
+[[entry]]
+canonical = "mas"
+
+[[entry]]
+canonical = "médecin"
+variants = ["medecin"]
+
+[[entry]]
+canonical = "mémorial"
+variants = ["memorial"]
+
+[[entry]]
+canonical = "mont"
+variants = ["mt", "mnt", "montagne"]
+
+[[entry]]
+canonical = "moulin"
+variants = ["mln"]
+
+[[entry]]
+canonical = "moulins"
+variants = ["mlns"]
+
+[[entry]]
+canonical = "monument"
+
+[[entry]]
+canonical = "musée"
+variants = ["musee", "mus"]
+
+[[entry]]
+canonical = "nurserie"
+
+[[entry]]
+canonical = "palais"
+variants = ["pal"]
+
+[[entry]]
+canonical = "palais de justice"
+variants = ["pal de justice"]
+
+[[entry]]
+canonical = "parc"
+variants = ["prc"]
+
+[[entry]]
+canonical = "parcs"
+
+[[entry]]
+canonical = "parc industriel"
+
+[[entry]]
+canonical = "parking"
+variants = ["pkg"]
+
+[[entry]]
+canonical = "pavillon"
+variants = ["pav"]
+
+[[entry]]
+canonical = "pavillons"
+variants = ["pavs"]
+
+[[entry]]
+canonical = "péristyle"
+variants = ["peristyle", "psty"]
+
+[[entry]]
+canonical = "pharmacie"
+
+[[entry]]
+canonical = "place de marché"
+variants = ["place de marche"]
+
+[[entry]]
+canonical = "point de recyclage"
+
+[[entry]]
+canonical = "police"
+
+[[entry]]
+canonical = "pont"
+
+[[entry]]
+canonical = "ponts"
+
+[[entry]]
+canonical = "port"
+
+[[entry]]
+canonical = "poterne"
+variants = ["pot", "potrn"]
+
+[[entry]]
+canonical = "préscolaire"
+variants = ["prescolaire"]
+
+[[entry]]
+canonical = "prison"
+
+[[entry]]
+canonical = "refuge"
+
+[[entry]]
+canonical = "résidence"
+variants = ["rés", "residence", "res"]
+ambiguous_with = [{ category = "street_types", canonical = "residence" }]
+
+[[entry]]
+canonical = "résidences"
+variants = ["residences"]
+ambiguous_with = [{ category = "street_types", canonical = "residences" }]
+
+[[entry]]
+canonical = "restaurant"
+
+[[entry]]
+canonical = "restauration rapide"
+
+[[entry]]
+canonical = "ruines"
+
+[[entry]]
+canonical = "salle"
+
+[[entry]]
+canonical = "salle communale"
+
+[[entry]]
+canonical = "salle de gymnastique"
+
+[[entry]]
+canonical = "salle polyvalente"
+
+[[entry]]
+canonical = "sauna"
+
+[[entry]]
+canonical = "stade"
+variants = ["stde"]
+
+[[entry]]
+canonical = "station"
+variants = ["sta"]
+
+[[entry]]
+canonical = "studio"
+
+[[entry]]
+canonical = "supermarché"
+variants = ["supermarche", "super marché", "super marche"]
+
+[[entry]]
+canonical = "terminal de ferry"
+
+[[entry]]
+canonical = "théâtre"
+variants = ["theatre"]
+
+[[entry]]
+canonical = "tour"
+
+[[entry]]
+canonical = "université"
+variants = ["universite", "univ", "uni"]
+
+[[entry]]
+canonical = "vétérinaire"
+variants = ["veterinaire"]
+
+[[entry]]
+canonical = "villa"
+variants = ["vla"]
+
+[[entry]]
+canonical = "villas"
+variants = ["vlas"]
+
+[[entry]]
+canonical = "zone artisanale"
+variants = ["za", "z.a.", "z.a", "z a"]
+ambiguous_with = [{ category = "place_names", canonical = "zone d'activites" }]
+
+[[entry]]
+canonical = "zone d'activites"
+variants = ["zone dactivites", "za", "z.a.", "z.a", "z a"]
+ambiguous_with = [{ category = "place_names", canonical = "zone artisanale" }]
+
+[[entry]]
+canonical = "zone artisanale et commerciale"
+variants = ["zac", "z.a.c.", "z.a.c", "z a c", "zone artisanale commerciale"]
+ambiguous_with = [
+  { category = "place_names", canonical = "zone d'aménagement concerté" },
+]
+
+[[entry]]
+canonical = "zone d'aménagement concerté"
+variants = [
+  "zone d'amenagement concerte",
+  "zone daménagement concerté",
+  "zone damenagement concerte",
+  "zac",
+  "z.a.c.",
+  "z.a.c",
+  "z a c",
+]
+ambiguous_with = [
+  { category = "place_names", canonical = "zone artisanale et commerciale" },
+]
+
+[[entry]]
+canonical = "zone d'aménagement différé"
+variants = [
+  "zone d'amenagement differe",
+  "zone daménagement différé",
+  "zone damenagement differe",
+  "zad",
+  "z.a.d.",
+  "z.a.d",
+  "z a d",
+]
+
+[[entry]]
+canonical = "zone industrielle"
+variants = ["zi", "z.i.", "z.i", "z i"]
+
+[[entry]]
+canonical = "zone a urbaniser en priorité"
+variants = ["zone a urbaniser en priorite", "zup", "z.u.p.", "z.u.p", "z u p"]

@@ -1,0 +1,42 @@
+[meta]
+language = "en"
+category = "unit_directions"
+sources = ["libpostal"]
+license = "MIT"
+upstream_commit = "25099c506612b34b23b1bfe286ca6321fcf06f35"
+upstream_files = [
+  "resources/dictionaries/en/unit_directions.txt",
+  "resources/dictionaries/en/ambiguous_expansions.txt",
+]
+
+[[entry]]
+canonical = "front"
+variants = ["f", "frnt"]
+also_literal = ["f"]
+
+[[entry]]
+canonical = "left"
+variants = ["l"]
+also_literal = ["l"]
+ambiguous_with = [
+  { category = "level_types_numbered", canonical = "level" },
+  { category = "street_types", canonical = "lane" },
+]
+
+[[entry]]
+canonical = "right"
+variants = ["r"]
+also_literal = ["r"]
+ambiguous_with = [
+  { category = "street_types", canonical = "road" },
+  { category = "unit_directions", canonical = "rear" },
+]
+
+[[entry]]
+canonical = "rear"
+variants = ["r"]
+also_literal = ["r"]
+ambiguous_with = [
+  { category = "street_types", canonical = "road" },
+  { category = "unit_directions", canonical = "right" },
+]

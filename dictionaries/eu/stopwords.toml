@@ -1,0 +1,16 @@
+[meta]
+language = "eu"
+category = "stopwords"
+sources = ["libpostal"]
+license = "MIT"
+upstream_commit = "25099c506612b34b23b1bfe286ca6321fcf06f35"
+upstream_files = [
+  "resources/dictionaries/eu/stopwords.txt",
+  "resources/dictionaries/eu/ambiguous_expansions.txt",
+]
+
+[[entry]]
+canonical = "eta"
+variants = ["&"]
+also_literal = ["&"]
+ambiguous_with = [{ category = "cross_streets", canonical = "&" }]

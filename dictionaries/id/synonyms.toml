@@ -1,0 +1,103 @@
+[meta]
+language = "id"
+category = "synonyms"
+sources = ["libpostal"]
+license = "MIT"
+upstream_commit = "25099c506612b34b23b1bfe286ca6321fcf06f35"
+upstream_files = [
+  "resources/dictionaries/id/synonyms.txt",
+  "resources/dictionaries/id/ambiguous_expansions.txt",
+]
+
+[[entry]]
+canonical = "banjar"
+variants = ["bnjr", "bjr"]
+
+[[entry]]
+canonical = "daerah"
+variants = ["drh"]
+
+[[entry]]
+canonical = "danau"
+variants = ["dano"]
+
+[[entry]]
+canonical = "desa"
+variants = ["dsa", "ds"]
+also_literal = ["ds"]
+
+[[entry]]
+canonical = "dusun"
+variants = ["dsun", "dsn"]
+
+[[entry]]
+canonical = "flat"
+variants = ["flt"]
+
+[[entry]]
+canonical = "gampong"
+variants = ["gpg"]
+
+[[entry]]
+canonical = "gunung"
+variants = ["gn"]
+also_literal = ["gn"]
+
+[[entry]]
+canonical = "internasional"
+variants = ["int", "int'l"]
+
+[[entry]]
+canonical = "kabupaten"
+variants = ["kbptn"]
+
+[[entry]]
+canonical = "kali"
+variants = ["kli"]
+
+[[entry]]
+canonical = "kampung"
+variants = ["kpg", "kmpg"]
+
+[[entry]]
+canonical = "kecamatan"
+variants = ["kcmtn"]
+
+[[entry]]
+canonical = "kelurahan"
+variants = ["klrhn"]
+
+[[entry]]
+canonical = "mas"
+variants = ["ms"]
+also_literal = ["ms"]
+
+[[entry]]
+canonical = "mbak"
+variants = ["mba", "mb"]
+also_literal = ["mb"]
+
+[[entry]]
+canonical = "medikal"
+variants = ["med"]
+ambiguous_with = [{ category = "place_names", canonical = "medik" }]
+
+[[entry]]
+canonical = "militer"
+variants = ["mil"]
+
+[[entry]]
+canonical = "nasional"
+variants = ["nasl", "nas'l"]
+
+[[entry]]
+canonical = "sungai"
+variants = ["sngai"]
+
+[[entry]]
+canonical = "tanjung"
+variants = ["tjg"]
+
+[[entry]]
+canonical = "utama"
+variants = ["utm"]

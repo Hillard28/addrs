@@ -1,0 +1,25 @@
+[meta]
+language = "bg"
+category = "place_names"
+sources = ["libpostal"]
+license = "MIT"
+upstream_commit = "25099c506612b34b23b1bfe286ca6321fcf06f35"
+upstream_files = ["resources/dictionaries/bg/place_names.txt"]
+
+[[entry]]
+canonical = "мост"
+
+[[entry]]
+canonical = "most"
+
+[[entry]]
+canonical = "фабрика"
+
+[[entry]]
+canonical = "fabrika"
+
+[[entry]]
+canonical = "училище"
+
+[[entry]]
+canonical = "uchilishte"

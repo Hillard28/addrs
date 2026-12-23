@@ -1,0 +1,449 @@
+[meta]
+language = "de"
+category = "place_names"
+sources = ["libpostal"]
+license = "MIT"
+upstream_commit = "25099c506612b34b23b1bfe286ca6321fcf06f35"
+upstream_files = ["resources/dictionaries/de/place_names.txt"]
+
+[[entry]]
+canonical = "abteilung"
+variants = ["abt"]
+
+[[entry]]
+canonical = "altersheim"
+
+[[entry]]
+canonical = "altstoffsammelzentrum"
+variants = ["asz", "a s z"]
+
+[[entry]]
+canonical = "apotheke"
+
+[[entry]]
+canonical = "arzt"
+
+[[entry]]
+canonical = "allgemeiner deutscher automobil club"
+variants = ["adac", "a d a c"]
+
+[[entry]]
+canonical = "auswartiges amt"
+variants = ["aa", "a a"]
+
+[[entry]]
+canonical = "bahnhof"
+
+[[entry]]
+canonical = "bank"
+
+[[entry]]
+canonical = "bar"
+
+[[entry]]
+canonical = "bauernhof"
+
+[[entry]]
+canonical = "botschaft"
+
+[[entry]]
+canonical = "bücherei"
+variants = ["bucherei", "buecherei"]
+
+[[entry]]
+canonical = "bundesgymnasium"
+variants = ["bg", "b g"]
+
+[[entry]]
+canonical = "bundesrealgymnasium"
+variants = ["brg", "b r g"]
+
+[[entry]]
+canonical = "bunker"
+
+[[entry]]
+canonical = "büro"
+variants = ["buro", "buero"]
+
+[[entry]]
+canonical = "bustenhalter"
+variants = ["bh"]
+
+[[entry]]
+canonical = "busbahnhof"
+
+[[entry]]
+canonical = "café"
+variants = ["cafe"]
+
+[[entry]]
+canonical = "casino"
+
+[[entry]]
+canonical = "denkmal"
+variants = ["dkm"]
+
+[[entry]]
+canonical = "deutsche bahn"
+variants = ["db", "d b"]
+
+[[entry]]
+canonical = "deutscher alpenverein"
+variants = ["dav", "d a v"]
+
+[[entry]]
+canonical = "einkaufszentrum"
+
+[[entry]]
+canonical = "eisdiele"
+
+[[entry]]
+canonical = "fabrik"
+variants = ["fb"]
+
+[[entry]]
+canonical = "fachhochschule"
+variants = ["fh"]
+ambiguous_with = [{ category = "street_types", canonical = "forsthaus" }]
+
+[[entry]]
+canonical = "fähranlegestelle"
+variants = ["fahranlegestelle", "faehranlegestelle"]
+
+[[entry]]
+canonical = "fahrschule"
+
+[[entry]]
+canonical = "flughafen"
+
+[[entry]]
+canonical = "freiwillige feuerwehr"
+variants = ["ff"]
+
+[[entry]]
+canonical = "feuerwehr"
+
+[[entry]]
+canonical = "gasthaus"
+variants = ["gh"]
+
+[[entry]]
+canonical = "gaststätte"
+variants = ["gaststatte", "gaststaette"]
+
+[[entry]]
+canonical = "gasthof"
+variants = ["ghf"]
+
+[[entry]]
+canonical = "gefängnis"
+variants = ["gefangnis", "gefaengnis"]
+
+[[entry]]
+canonical = "gemeinschaftszentrum"
+
+[[entry]]
+canonical = "gemeindezentrum"
+
+[[entry]]
+canonical = "geschäft"
+variants = ["geschaft", "geschaeft"]
+
+[[entry]]
+canonical = "geselligkeitsverein"
+
+[[entry]]
+canonical = "gesundheitszentrum"
+
+[[entry]]
+canonical = "gericht"
+
+[[entry]]
+canonical = "grundschule"
+
+[[entry]]
+canonical = "hafen"
+
+[[entry]]
+canonical = "halle"
+
+[[entry]]
+canonical = "haus"
+
+[[entry]]
+canonical = "handelsakademie"
+variants = ["hak"]
+
+[[entry]]
+canonical = "handelsschule"
+variants = ["hasch"]
+
+[[entry]]
+canonical = "hauptbahnhof"
+variants = ["hbf"]
+
+[[entry]]
+canonical = "hochschule"
+
+[[entry]]
+canonical = "höhle"
+variants = ["hohle"]
+
+[[entry]]
+canonical = "höhere technische lehranstalt"
+variants = [
+  "htl",
+  "hohere technische lehranstalt",
+  "hoehere technische lehranstalt",
+  "h t l",
+]
+
+[[entry]]
+canonical = "hörsäle"
+variants = ["horsale", "hoersaele"]
+
+[[entry]]
+canonical = "hotel"
+
+[[entry]]
+canonical = "hütte"
+variants = ["hutte", "huette", "htt"]
+
+[[entry]]
+canonical = "imbiss"
+
+[[entry]]
+canonical = "jagdhaus"
+
+[[entry]]
+canonical = "jagdhutte"
+variants = ["jhtt"]
+
+[[entry]]
+canonical = "jugendzentrum"
+
+[[entry]]
+canonical = "jungenherberge"
+variants = ["jh", "j h"]
+
+[[entry]]
+canonical = "kaffee"
+
+[[entry]]
+canonical = "kampfsport"
+
+[[entry]]
+canonical = "kantine"
+
+[[entry]]
+canonical = "kapelle"
+variants = ["kap", "kpl"]
+
+[[entry]]
+canonical = "kindergarten"
+
+[[entry]]
+canonical = "kinderkrippe"
+
+[[entry]]
+canonical = "kino"
+
+[[entry]]
+canonical = "kirche"
+
+[[entry]]
+canonical = "kläranlage"
+variants = ["ka", "klaranlage", "klaeranlage"]
+
+[[entry]]
+canonical = "kneipe"
+
+[[entry]]
+canonical = "konzentrationslager"
+variants = ["kz", "kl"]
+ambiguous_with = [
+  { category = "synonyms", canonical = "kleine" },
+  { category = "synonyms", canonical = "kleiner" },
+  { category = "synonyms", canonical = "kleines" },
+]
+
+[[entry]]
+canonical = "krankenhaus"
+
+[[entry]]
+canonical = "kulturzentrum"
+
+[[entry]]
+canonical = "magistratsabteilung"
+variants = ["ma"]
+
+[[entry]]
+canonical = "markt"
+variants = ["mkt"]
+
+[[entry]]
+canonical = "marktplatz"
+variants = ["markt platz", "markt pl", "mkt pl", "marktpl"]
+
+[[entry]]
+canonical = "nachtklub"
+
+[[entry]]
+canonical = "nationalpark"
+variants = ["np", "national park"]
+
+[[entry]]
+canonical = "naturschutzgebiet"
+variants = ["nsg"]
+
+[[entry]]
+canonical = "neue mittelschule"
+variants = ["nms"]
+
+[[entry]]
+canonical = "öffentlicher markt"
+variants = [
+  "öffentlicher mkt",
+  "offentlicher markt",
+  "offentlicher mkt",
+  "oeffentlicher markt",
+  "oeffentlicher mkt",
+]
+
+[[entry]]
+canonical = "padagogische hochschule"
+variants = ["ph"]
+
+[[entry]]
+canonical = "park"
+
+[[entry]]
+canonical = "parkplatz"
+
+[[entry]]
+canonical = "pflegeheim"
+
+[[entry]]
+canonical = "polizei"
+
+[[entry]]
+canonical = "postamt"
+
+[[entry]]
+canonical = "rathaus"
+
+[[entry]]
+canonical = "recyclingeinrichtung"
+
+[[entry]]
+canonical = "resevoir"
+variants = ["res"]
+
+[[entry]]
+canonical = "restaurant"
+
+[[entry]]
+canonical = "ruine"
+
+[[entry]]
+canonical = "ruinen"
+
+[[entry]]
+canonical = "sauna"
+
+[[entry]]
+canonical = "schloss"
+variants = ["schl"]
+
+[[entry]]
+canonical = "schnellimbiss"
+
+[[entry]]
+canonical = "schule"
+
+[[entry]]
+canonical = "schutzhütte"
+variants = ["schutzhutte", "schutzhuette"]
+
+[[entry]]
+canonical = "spital"
+
+[[entry]]
+canonical = "sportplatz"
+variants = ["sport platz", "sport pl", "sportpl"]
+
+[[entry]]
+canonical = "springbrunnen"
+
+[[entry]]
+canonical = "stadion"
+
+[[entry]]
+canonical = "steinbruch"
+variants = ["stb"]
+
+[[entry]]
+canonical = "studentenwohnheim"
+
+[[entry]]
+canonical = "studio"
+
+[[entry]]
+canonical = "supermarkt"
+variants = ["super markt", "supermkt", "super mkt"]
+
+[[entry]]
+canonical = "technische universität"
+variants = ["tu", "t u", "technische universitat", "technische universitaet"]
+
+[[entry]]
+canonical = "theater"
+
+[[entry]]
+canonical = "tierarzt"
+
+[[entry]]
+canonical = "truppenubüngsplatz"
+variants = ["tüpl", "tupl", "truppenubungsplatz", "truppenubuengsplatz"]
+
+[[entry]]
+canonical = "turnhalle"
+
+[[entry]]
+canonical = "universität"
+variants = ["uni", "universitat", "universitaet"]
+
+[[entry]]
+canonical = "universitätsbibliothek"
+variants = ["ub", "u b", "universitatsbibliothek", "universitaetsbibliothek"]
+
+[[entry]]
+canonical = "verein"
+
+[[entry]]
+canonical = "volksschule"
+variants = ["vs"]
+
+[[entry]]
+canonical = "vorschule"
+
+[[entry]]
+canonical = "wald"
+
+[[entry]]
+canonical = "warenhäuser"
+variants = ["warenhauser", "warenhaeuser"]
+
+[[entry]]
+canonical = "wasserfall"
+variants = ["wsf", "wssf"]
+
+[[entry]]
+canonical = "wechselstube"
+
+[[entry]]
+canonical = "wirtshaus"
+variants = ["wh"]
+
+[[entry]]
+canonical = "zahnarzt"

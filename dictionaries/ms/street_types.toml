@@ -1,0 +1,142 @@
+[meta]
+language = "ms"
+category = "street_types"
+sources = ["libpostal"]
+license = "MIT"
+upstream_commit = "25099c506612b34b23b1bfe286ca6321fcf06f35"
+upstream_files = ["resources/dictionaries/ms/street_types.txt"]
+
+[[entry]]
+canonical = "awang"
+variants = ["awg"]
+
+[[entry]]
+canonical = "bulatan"
+
+[[entry]]
+canonical = "cerunan"
+variants = ["crn"]
+
+[[entry]]
+canonical = "changkat"
+variants = ["ckt"]
+
+[[entry]]
+canonical = "dalaman"
+variants = ["dlm"]
+
+[[entry]]
+canonical = "dataran"
+variants = ["dtr"]
+
+[[entry]]
+canonical = "dayang"
+variants = ["dyg"]
+
+[[entry]]
+canonical = "denai"
+
+[[entry]]
+canonical = "haji"
+variants = ["hj"]
+
+[[entry]]
+canonical = "halaman"
+variants = ["hlm"]
+
+[[entry]]
+canonical = "hilir"
+variants = ["hlr"]
+
+[[entry]]
+canonical = "jalan"
+variants = ["jln", "jl"]
+
+[[entry]]
+canonical = "kampung"
+variants = ["kampong", "kg"]
+
+[[entry]]
+canonical = "laluan"
+
+[[entry]]
+canonical = "laman"
+variants = ["lmn"]
+
+[[entry]]
+canonical = "langgak"
+variants = ["lgk"]
+
+[[entry]]
+canonical = "lapangan"
+
+[[entry]]
+canonical = "lebuh"
+variants = ["lbh", "luh"]
+
+[[entry]]
+canonical = "lebuhraya"
+variants = ["lebuh raya", "lbh raya", "l/raya", "lbr"]
+
+[[entry]]
+canonical = "lengkok"
+variants = ["lkk"]
+
+[[entry]]
+canonical = "lingkaran"
+variants = ["lkr"]
+
+[[entry]]
+canonical = "lintang"
+variants = ["ltg"]
+
+[[entry]]
+canonical = "lorong"
+variants = ["lrg"]
+
+[[entry]]
+canonical = "medan"
+variants = ["mdn"]
+
+[[entry]]
+canonical = "pengiran"
+variants = ["pg"]
+
+[[entry]]
+canonical = "persiaran"
+variants = ["psn", "psrn"]
+
+[[entry]]
+canonical = "rapat"
+
+[[entry]]
+canonical = "simpangan"
+variants = ["spn"]
+
+[[entry]]
+canonical = "simpang"
+variants = ["spg"]
+
+[[entry]]
+canonical = "sisiran"
+variants = ["ssr"]
+
+[[entry]]
+canonical = "solok"
+variants = ["slk"]
+
+[[entry]]
+canonical = "sungai"
+variants = ["sngai", "sg"]
+
+[[entry]]
+canonical = "taman"
+variants = ["tmn"]
+
+[[entry]]
+canonical = "tepian"
+variants = ["tpn"]
+
+[[entry]]
+canonical = "tingkat"
+variants = ["tkt"]

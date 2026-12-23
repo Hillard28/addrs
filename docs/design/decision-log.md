@@ -613,7 +613,7 @@ the checks (#63), the libpostal conversion (#65), the compiled outputs
 (#67) and datagen's abbreviation variations follow one contract. The plan's
 Dictionaries, Dictionary checks and Dictionary outputs rows left the
 details open. A survey of libpostal's `resources/dictionaries` at commit
-25099c50 (833 files, 62 folders) shaped them.
+25099c50 (833 files, 61 folders) shaped them.
 
 Decision (full text in [the dictionary spec](../spec/dictionaries.md)):
 

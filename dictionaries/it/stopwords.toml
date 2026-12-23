@@ -1,0 +1,163 @@
+[meta]
+language = "it"
+category = "stopwords"
+sources = ["libpostal"]
+license = "MIT"
+upstream_commit = "25099c506612b34b23b1bfe286ca6321fcf06f35"
+upstream_files = [
+  "resources/dictionaries/it/stopwords.txt",
+  "resources/dictionaries/it/ambiguous_expansions.txt",
+]
+
+[[entry]]
+canonical = "a"
+
+[[entry]]
+canonical = "agli"
+
+[[entry]]
+canonical = "al"
+ambiguous_with = [{ category = "toponyms", canonical = "alessandria" }]
+
+[[entry]]
+canonical = "alla"
+
+[[entry]]
+canonical = "alle"
+
+[[entry]]
+canonical = "allo"
+
+[[entry]]
+canonical = "ai"
+
+[[entry]]
+canonical = "con"
+ambiguous_with = [{ category = "street_types", canonical = "contrà" }]
+
+[[entry]]
+canonical = "de"
+
+[[entry]]
+canonical = "da"
+
+[[entry]]
+canonical = "dagli"
+
+[[entry]]
+canonical = "dai"
+
+[[entry]]
+canonical = "dal"
+
+[[entry]]
+canonical = "dalla"
+
+[[entry]]
+canonical = "dalle"
+
+[[entry]]
+canonical = "dall'"
+
+[[entry]]
+canonical = "dei"
+
+[[entry]]
+canonical = "degli"
+
+[[entry]]
+canonical = "del"
+
+[[entry]]
+canonical = "della"
+variants = ["d.la", "dla"]
+
+[[entry]]
+canonical = "delle"
+variants = ["d.le", "dle"]
+
+[[entry]]
+canonical = "dello"
+variants = ["d.lo", "dlo"]
+
+[[entry]]
+canonical = "dell'"
+
+[[entry]]
+canonical = "dentro"
+variants = ["d.tro", "dtro"]
+
+[[entry]]
+canonical = "di"
+
+[[entry]]
+canonical = "d'"
+
+[[entry]]
+canonical = "e"
+variants = ["&"]
+also_literal = ["e", "&"]
+ambiguous_with = [
+  { category = "cross_streets", canonical = "&" },
+  { category = "directionals", canonical = "est" },
+]
+
+[[entry]]
+canonical = "fuori"
+
+[[entry]]
+canonical = "gli"
+
+[[entry]]
+canonical = "i"
+
+[[entry]]
+canonical = "il"
+
+[[entry]]
+canonical = "in"
+
+[[entry]]
+canonical = "la"
+
+[[entry]]
+canonical = "negli"
+
+[[entry]]
+canonical = "nel"
+
+[[entry]]
+canonical = "nella"
+
+[[entry]]
+canonical = "nelle"
+
+[[entry]]
+canonical = "nello"
+
+[[entry]]
+canonical = "nei"
+
+[[entry]]
+canonical = "per"
+
+[[entry]]
+canonical = "su"
+
+[[entry]]
+canonical = "sui"
+
+[[entry]]
+canonical = "sul"
+
+[[entry]]
+canonical = "sugli"
+
+[[entry]]
+canonical = "sulla"
+
+[[entry]]
+canonical = "sulle"
+
+[[entry]]
+canonical = "sullo"

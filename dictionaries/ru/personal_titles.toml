@@ -1,0 +1,29 @@
+[meta]
+language = "ru"
+category = "personal_titles"
+sources = ["libpostal"]
+license = "MIT"
+upstream_commit = "25099c506612b34b23b1bfe286ca6321fcf06f35"
+upstream_files = ["resources/dictionaries/ru/personal_titles.txt"]
+
+[[entry]]
+canonical = "академика"
+
+[[entry]]
+canonical = "akademika"
+
+[[entry]]
+canonical = "генерала"
+variants = ["ген"]
+
+[[entry]]
+canonical = "generala"
+variants = ["gen"]
+
+[[entry]]
+canonical = "святой"
+variants = ["св"]
+
+[[entry]]
+canonical = "svyatoy"
+variants = ["sv"]

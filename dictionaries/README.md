@@ -14,6 +14,12 @@ cargo nextest run -p addrs-dict --features build
 Without `--features build`, the second command skips the dictionary checks and
 still passes.
 
+Most files were converted from libpostal once, by
+`cargo xtask convert-libpostal-dicts`, and are edited by hand since then. When
+you first edit such a file, change its `sources` to `["libpostal", "addrs"]`
+(the license stays `MIT`); a test fails otherwise. Never edit
+`libpostal-conversion.toml`, the record of the conversion.
+
 To compile them, `cargo xtask build-dicts --out-dir <dir>` writes the lookup
 files (`en.fst`) and the Parquet table.
 

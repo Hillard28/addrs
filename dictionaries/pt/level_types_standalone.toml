@@ -1,0 +1,44 @@
+[meta]
+language = "pt"
+category = "level_types_standalone"
+sources = ["libpostal"]
+license = "MIT"
+upstream_commit = "25099c506612b34b23b1bfe286ca6321fcf06f35"
+upstream_files = ["resources/dictionaries/pt/level_types_standalone.txt"]
+
+[[entry]]
+canonical = "andar terréo"
+variants = ["at", "a.t", "a t", "andar terreo"]
+
+[[entry]]
+canonical = "baixos"
+variants = ["bxs"]
+
+[[entry]]
+canonical = "rés-do-chão"
+variants = [
+  "res-do-chao",
+  "rés do chão",
+  "res do chao",
+  "résdochão",
+  "resdochao",
+  "rc",
+  "r / c",
+  "r.c",
+  "r c",
+  "rdc",
+  "r / d / c",
+  "r/r / chão",
+  "r / chao",
+  "r-d-c",
+  "r d c",
+  "r.d.c",
+]
+
+[[entry]]
+canonical = "pavimento terréo"
+variants = ["pt", "p.t", "p t", "pavimento terreo"]
+
+[[entry]]
+canonical = "terréo"
+variants = ["terreo"]

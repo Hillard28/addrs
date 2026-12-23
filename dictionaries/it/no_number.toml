@@ -1,0 +1,18 @@
+[meta]
+language = "it"
+category = "no_number"
+sources = ["libpostal"]
+license = "MIT"
+upstream_commit = "25099c506612b34b23b1bfe286ca6321fcf06f35"
+upstream_files = ["resources/dictionaries/it/no_number.txt"]
+
+[[entry]]
+canonical = "senza numero civico"
+variants = ["snc", "s.n.c.", "s n c"]
+ambiguous_with = [
+  { category = "company_types", canonical = "società in nome collettivo" },
+]
+
+[[entry]]
+canonical = "senza numero"
+variants = ["sn"]

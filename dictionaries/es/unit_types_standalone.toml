@@ -1,0 +1,37 @@
+[meta]
+language = "es"
+category = "unit_types_standalone"
+sources = ["libpostal"]
+license = "MIT"
+upstream_commit = "25099c506612b34b23b1bfe286ca6321fcf06f35"
+upstream_files = ["resources/dictionaries/es/unit_types_standalone.txt"]
+
+[[entry]]
+canonical = "ático"
+variants = ["át", "atico", "at", "atco"]
+
+[[entry]]
+canonical = "ático de lujo"
+variants = [
+  "át de lujo",
+  "atico de lujo",
+  "at de lujo",
+  "ático lujo",
+  "át lujo",
+  "atico lujo",
+  "at lujo",
+  "atco lujo",
+]
+
+[[entry]]
+canonical = "cobertizo"
+variants = ["cbtizfrente", "fren"]
+ambiguous_with = [{ category = "unit_directions", canonical = "frente" }]
+
+[[entry]]
+canonical = "sobreático"
+variants = ["sobreatico"]
+
+[[entry]]
+canonical = "trasera"
+variants = ["trs", "tras"]

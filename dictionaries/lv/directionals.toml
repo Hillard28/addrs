@@ -1,0 +1,30 @@
+[meta]
+language = "lv"
+category = "directionals"
+sources = ["libpostal"]
+license = "MIT"
+upstream_commit = "25099c506612b34b23b1bfe286ca6321fcf06f35"
+upstream_files = [
+  "resources/dictionaries/lv/directionals.txt",
+  "resources/dictionaries/lv/ambiguous_expansions.txt",
+]
+
+[[entry]]
+canonical = "ziemeļu"
+variants = ["ziemelu", "z"]
+also_literal = ["z"]
+
+[[entry]]
+canonical = "dienvidu"
+variants = ["d"]
+also_literal = ["d"]
+
+[[entry]]
+canonical = "austrumu"
+variants = ["a"]
+also_literal = ["a"]
+
+[[entry]]
+canonical = "rietumu"
+variants = ["r"]
+also_literal = ["r"]

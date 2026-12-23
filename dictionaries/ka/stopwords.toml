@@ -1,0 +1,15 @@
+[meta]
+language = "ka"
+category = "stopwords"
+sources = ["libpostal"]
+license = "MIT"
+upstream_commit = "25099c506612b34b23b1bfe286ca6321fcf06f35"
+upstream_files = [
+  "resources/dictionaries/ka/stopwords.txt",
+  "resources/dictionaries/ka/ambiguous_expansions.txt",
+]
+
+[[entry]]
+canonical = "და"
+variants = ["&"]
+also_literal = ["&"]

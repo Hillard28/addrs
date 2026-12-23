@@ -1,0 +1,108 @@
+[meta]
+language = "fr"
+category = "stopwords"
+sources = ["libpostal"]
+license = "MIT"
+upstream_commit = "25099c506612b34b23b1bfe286ca6321fcf06f35"
+upstream_files = [
+  "resources/dictionaries/fr/stopwords.txt",
+  "resources/dictionaries/fr/ambiguous_expansions.txt",
+]
+
+[[entry]]
+canonical = "à"
+variants = ["a"]
+also_literal = ["a"]
+ambiguous_with = [{ category = "near", canonical = "a" }]
+
+[[entry]]
+canonical = "à côté"
+variants = ["a cote"]
+ambiguous_with = [{ category = "near", canonical = "à coté" }]
+
+[[entry]]
+canonical = "à côté de"
+variants = ["a cote de"]
+ambiguous_with = [{ category = "near", canonical = "à coté de" }]
+
+[[entry]]
+canonical = "au"
+ambiguous_with = [{ category = "street_types", canonical = "quai" }]
+
+[[entry]]
+canonical = "au niveau du"
+
+[[entry]]
+canonical = "aux"
+
+[[entry]]
+canonical = "avec"
+
+[[entry]]
+canonical = "chez"
+
+[[entry]]
+canonical = "dans"
+
+[[entry]]
+canonical = "de"
+
+[[entry]]
+canonical = "derriere"
+
+[[entry]]
+canonical = "devant"
+
+[[entry]]
+canonical = "des"
+
+[[entry]]
+canonical = "du"
+
+[[entry]]
+canonical = "en"
+ambiguous_with = [{ category = "synonyms", canonical = "enceinte" }]
+
+[[entry]]
+canonical = "en face de"
+
+[[entry]]
+canonical = "entre"
+
+[[entry]]
+canonical = "et"
+variants = ["&"]
+also_literal = ["&"]
+ambiguous_with = [{ category = "level_types_numbered", canonical = "étage" }]
+
+[[entry]]
+canonical = "l'"
+
+[[entry]]
+canonical = "la"
+
+[[entry]]
+canonical = "le"
+
+[[entry]]
+canonical = "les"
+
+[[entry]]
+canonical = "pour"
+ambiguous_with = [{ category = "street_types", canonical = "pourtour" }]
+
+[[entry]]
+canonical = "pres"
+ambiguous_with = [{ category = "personal_titles", canonical = "professeures" }]
+
+[[entry]]
+canonical = "sous"
+
+[[entry]]
+canonical = "sur"
+
+[[entry]]
+canonical = "un"
+
+[[entry]]
+canonical = "une"

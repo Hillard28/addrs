@@ -1,0 +1,34 @@
+[meta]
+language = "hr"
+category = "directionals"
+sources = ["libpostal"]
+license = "MIT"
+upstream_commit = "25099c506612b34b23b1bfe286ca6321fcf06f35"
+upstream_files = [
+  "resources/dictionaries/hr/directionals.txt",
+  "resources/dictionaries/hr/ambiguous_expansions.txt",
+]
+
+[[entry]]
+canonical = "istok"
+variants = ["i"]
+also_literal = ["i"]
+ambiguous_with = [
+  { category = "cross_streets", canonical = "i" },
+  { category = "stopwords", canonical = "i" },
+]
+
+[[entry]]
+canonical = "jug"
+variants = ["j"]
+also_literal = ["j"]
+
+[[entry]]
+canonical = "sjever"
+variants = ["s"]
+also_literal = ["s"]
+
+[[entry]]
+canonical = "zapad"
+variants = ["z"]
+also_literal = ["z"]
