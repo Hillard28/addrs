@@ -2,10 +2,9 @@
 
 #![forbid(unsafe_code)]
 
-mod adopt;
-
 use std::path::PathBuf;
 
+use addrs_datagen::adopt;
 use anyhow::{Context as _, bail};
 use clap::{Args, Parser, Subcommand};
 

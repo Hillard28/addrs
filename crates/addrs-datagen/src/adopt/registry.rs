@@ -7,7 +7,7 @@ use std::path::Path;
 use serde::{Deserialize, Serialize};
 use toml::value::Datetime;
 
-use super::paths;
+use crate::relpath;
 
 /// SPDX identifiers accepted in a `license` expression. Each one has been
 /// checked against the SPDX License List (<https://spdx.org/licenses/>).
@@ -234,7 +234,7 @@ fn check_entry(entry: &Entry) -> Vec<String> {
             problems.push(format!("notice {n}: `files` is empty"));
         }
         for file in &notice.files {
-            if let Err(reason) = paths::validate(file) {
+            if let Err(reason) = relpath::validate(file) {
                 problems.push(format!("notice {n}: file {file:?} {reason}"));
             }
         }

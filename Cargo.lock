@@ -41,9 +41,11 @@ name = "addrs-datagen"
 version = "0.0.0"
 dependencies = [
  "anyhow",
+ "arrow",
  "clap",
  "dotenvy",
  "insta",
+ "parquet",
  "proptest",
  "rayon",
  "serde",

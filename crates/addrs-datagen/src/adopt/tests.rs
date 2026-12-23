@@ -94,7 +94,7 @@ impl Fixture {
 
     /// Adds a data file and lists it in the manifest with its real hash.
     fn add_listed_file(&self, rel: &str, contents: &[u8]) {
-        let path = folder_join(&self.dataset(), rel);
+        let path = relpath::join(&self.dataset(), rel);
         fs::create_dir_all(path.parent().expect("parent")).expect("mkdir");
         fs::write(&path, contents).expect("write");
         self.list_file(rel, contents);
