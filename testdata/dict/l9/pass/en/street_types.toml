@@ -1,0 +1,11 @@
+[meta]
+language = "en"
+category = "street_types"
+sources = ["libpostal"]
+license = "MIT"
+upstream_commit = "0123456789abcdef0123456789abcdef01234567"
+upstream_files = ["resources/dictionaries/en/street_types.txt"]
+
+[[entry]]
+canonical = "avenue"
+variants = ["ave"]

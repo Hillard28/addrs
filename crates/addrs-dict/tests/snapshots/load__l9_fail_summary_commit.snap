@@ -1,0 +1,6 @@
+---
+source: crates/addrs-dict/tests/load.rs
+expression: invalid
+---
+1 problem in the dictionaries
+libpostal-conversion.toml: L9: `libpostal_commit` "01234567" is not 40 lowercase hexadecimal characters

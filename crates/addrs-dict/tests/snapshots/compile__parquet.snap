@@ -1,0 +1,41 @@
+---
+source: crates/addrs-dict/tests/compile.rs
+expression: out
+---
+language: Utf8, not null
+category: Utf8, not null
+canonical: Utf8, not null
+phrase: Utf8, not null
+is_canonical: Boolean, not null
+match_form: Utf8, not null
+also_literal: Boolean, not null
+ambiguous_with: List(non-null Struct("language": non-null Utf8, "category": non-null Utf8, "canonical": non-null Utf8)), not null
+sources: List(non-null Utf8), not null
+license: Utf8, not null
+file: Utf8, not null
+all/chains.toml | all | chains | ing | ing | true | ing | false | [] | ["addrs"] | MIT OR Apache-2.0
+de/personal_titles.toml | de | personal_titles | ingenieur | ingenieur | true | ingenieur | false | ["all/chains: ing"] | ["addrs"] | MIT OR Apache-2.0
+de/personal_titles.toml | de | personal_titles | ingenieur | ing | false | ing | false | ["all/chains: ing"] | ["addrs"] | MIT OR Apache-2.0
+de/street_types.toml | de | street_types | straße | straße | true | strasse | false | [] | ["libpostal"] | MIT
+de/street_types.toml | de | street_types | straße | strasse | false | strasse | false | [] | ["libpostal"] | MIT
+de/street_types.toml | de | street_types | straße | str | false | str | false | [] | ["libpostal"] | MIT
+de/street_types.toml | de | street_types | platz | platz | true | platz | false | [] | ["libpostal"] | MIT
+de/street_types.toml | de | street_types | platz | pl | false | pl | false | [] | ["libpostal"] | MIT
+en/number.toml | en | number | number | number | true | number | false | [] | ["libpostal", "addrs"] | MIT
+en/number.toml | en | number | number | № | false | no | false | [] | ["libpostal", "addrs"] | MIT
+en/number.toml | en | number | number | no | false | no | true | [] | ["libpostal", "addrs"] | MIT
+en/personal_titles.toml | en | personal_titles | saint | saint | true | saint | false | ["en/street_types: street"] | ["addrs"] | MIT OR Apache-2.0
+en/personal_titles.toml | en | personal_titles | saint | st | false | st | false | ["en/street_types: street"] | ["addrs"] | MIT OR Apache-2.0
+en/place_names.toml | en | place_names | avenue | avenue | true | avenue | false | [] | ["addrs"] | MIT OR Apache-2.0
+en/place_names.toml | en | place_names | avenue | ave | false | ave | false | [] | ["addrs"] | MIT OR Apache-2.0
+en/post_office.toml | en | post_office | post office box | post office box | true | post office box | false | [] | ["addrs"] | MIT OR Apache-2.0
+en/post_office.toml | en | post_office | post office box | p.o. box | false | p.o. box | false | [] | ["addrs"] | MIT OR Apache-2.0
+en/post_office.toml | en | post_office | post office box | po box | false | po box | false | [] | ["addrs"] | MIT OR Apache-2.0
+en/street_types.toml | en | street_types | avenue | avenue | true | avenue | false | [] | ["libpostal"] | MIT
+en/street_types.toml | en | street_types | avenue | av | false | av | false | [] | ["libpostal"] | MIT
+en/street_types.toml | en | street_types | avenue | ave | false | ave | false | [] | ["libpostal"] | MIT
+en/street_types.toml | en | street_types | street | street | true | street | false | ["en/personal_titles: saint"] | ["libpostal"] | MIT
+en/street_types.toml | en | street_types | street | st | false | st | true | ["en/personal_titles: saint"] | ["libpostal"] | MIT
+en/street_types.toml | en | street_types | street | str | false | str | false | ["en/personal_titles: saint"] | ["libpostal"] | MIT
+tr/street_types.toml | tr | street_types | sokağı | sokağı | true | sokaği | false | [] | ["addrs"] | MIT OR Apache-2.0
+tr/street_types.toml | tr | street_types | sokağı | sok | false | sok | false | [] | ["addrs"] | MIT OR Apache-2.0

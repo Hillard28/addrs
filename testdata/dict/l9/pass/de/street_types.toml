@@ -1,0 +1,10 @@
+[meta]
+language = "de"
+category = "street_types"
+sources = ["libpostal", "addrs"]
+license = "MIT"
+upstream_commit = "0123456789abcdef0123456789abcdef01234567"
+upstream_files = ["resources/dictionaries/de/street_types.txt"]
+
+[[entry]]
+canonical = "weg"

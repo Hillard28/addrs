@@ -11,6 +11,7 @@ publish = false
 workspace = true
 
 [dependencies]
+addrs-dict = { workspace = true, features = ["build"] }
 anyhow.workspace = true
 clap.workspace = true
 dotenvy.workspace = true

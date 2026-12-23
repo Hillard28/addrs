@@ -9,11 +9,38 @@ repository.workspace = true
 [lints]
 workspace = true
 
+[features]
+default = []
+# Reading and checking the TOML dictionaries, and compiling them to lookup
+# files and Parquet. Off by default: users only read lookup files, and should
+# not get Arrow and Parquet with them.
+build = ["dep:arrow", "dep:icu_normalizer", "dep:parquet", "dep:sha2"]
+
 [dependencies]
 addrs-core.workspace = true
-icu_normalizer = { workspace = true, features = ["compiled_data"] }
+arrow = { workspace = true, optional = true }
+fst.workspace = true
+icu_normalizer = { workspace = true, features = ["compiled_data"], optional = true }
+parquet = { workspace = true, features = ["arrow", "zstd"], optional = true }
+sha2 = { workspace = true, optional = true }
 thiserror.workspace = true
 toml.workspace = true
 
 [dev-dependencies]
+criterion.workspace = true
 insta.workspace = true
+proptest.workspace = true
+
+# These need `build`, which `cargo nextest run -p addrs-dict` leaves off.
+[[test]]
+name = "load"
+required-features = ["build"]
+
+[[test]]
+name = "compile"
+required-features = ["build"]
+
+[[bench]]
+name = "open"
+harness = false
+required-features = ["build"]

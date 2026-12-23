@@ -17,6 +17,58 @@ Affects: plan sections, specs, crates or issues it touches.
 
 <!-- Entries go below this line. -->
 
+## 2026-12-22 — Lookup files name their match form version; one libpostal commit; the dictionary build behind a feature
+
+Context: building the lookup files (#67) showed three gaps in the dictionary
+spec. A file says nothing about the normalization its keys were made with. Its
+header holds one libpostal commit, but no check made the files of a directory
+agree on one. And `addrs-dict`, which users get, would have brought Arrow and
+Parquet along.
+
+Decision (full text in [the dictionary spec](../spec/dictionaries.md)):
+
+- **`match_form_version`** is a required header field. The number is
+  `MATCH_FORM_VERSION` in `addrs-core`, beside `normalize`, starting at 1. It
+  is raised whenever the match form of any text changes, also through an
+  ICU4X or Unicode upgrade. A reader refuses a file with another version, and
+  the error names both.
+- **A test guards the number.** It hashes the match form of every code point,
+  each one's canonical decomposition, combining class and whitespace property,
+  and a few texts for the rules no single character shows. The hashes are
+  listed by version, and the hash of an existing version never changes.
+- **L9: one libpostal commit** for every file under `dictionaries/` and for
+  `libpostal-conversion.toml`. Newer entries from libpostal mean converting
+  the whole set again at one commit, not file by file.
+- **The `build` feature of `addrs-dict`** holds the TOML loader, the checks,
+  the compiler and the Parquet export. `xtask` turns it on. Without it, the
+  crate only reads lookup files. The `clippy` and `test` jobs also run on
+  `addrs-dict` alone, because the workspace runs always have the feature on.
+- **`fst` 0.4.7** (Unlicense or MIT, no dependencies of its own), without its
+  optional feature.
+- **Checks when a file is opened.** Every position in the tables is checked,
+  and that each key's value in the FST is the key's position. The FST's
+  checksum is a step of its own that a caller can leave out for bytes it has
+  already checked.
+- **Known limit.** A crafted file with a correct checksum can still make the
+  `fst` crate panic. A bundle's SHA-256 helps only if its manifest is trusted,
+  and a panic must never reach DuckDB, so the extension catches panics when it
+  loads a model (#11).
+
+Reason: without the version, an older file would open normally and some
+lookups would silently find nothing. Hashing single characters alone would
+miss some Unicode upgrades: a new letter composed of older ones is its own
+match form before and after, and only its parts written in sequence change.
+The decompositions show that. A build error instead of L9 was rejected,
+because the mistake would then show long after the edit that made it. Walking
+every key when a file is opened costs more than the checksum, but without it a
+wrong value would look like a phrase that is not in the dictionary.
+
+Affects: [docs/spec/dictionaries.md](../spec/dictionaries.md) (Terms, L9,
+Compiled outputs, Converting libpostal's dictionaries),
+[plan.md](plan.md#normalization-expansion-and-language-detection) (Dictionary
+outputs row; `addrs-dict` in the crate table); `addrs-core`, `addrs-dict`,
+`xtask`; `ci.yml`, `macos.yml`; #11, #65, #67, #73.
+
 ## 2026-12-22 — Stage outputs: revisions for code, digests for data, clean runs for the gate
 
 Context: #62 asked how a `datagen` stage knows its inputs are unchanged,

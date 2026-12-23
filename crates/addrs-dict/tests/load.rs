@@ -7,8 +7,9 @@ use addrs_dict::{Category, Dictionaries, Invalid, LoadError, Reference, Rule, So
 
 /// Checked by taplo in CI, not by `load`.
 const TAPLO_RULE: &str = "f1";
-/// Fixtures of what is not checked, which belong to no rule.
-const SKIPPED: &str = "skipped";
+/// Fixtures that belong to no rule: what is not checked, and what
+/// `compile.rs` compiles.
+const OTHERS: [&str; 2] = ["skipped", "build"];
 
 fn workspace() -> PathBuf {
     Path::new(env!("CARGO_MANIFEST_DIR")).join("../..")
@@ -44,7 +45,7 @@ fn every_rule_has_fixtures() {
     let expected: BTreeSet<String> = Rule::ALL
         .iter()
         .map(|&rule| folder(rule))
-        .chain([TAPLO_RULE, SKIPPED].map(str::to_owned))
+        .chain([TAPLO_RULE].into_iter().chain(OTHERS).map(str::to_owned))
         .collect();
     assert_eq!(found, expected);
 }
@@ -67,6 +68,23 @@ fn failing_fixtures_break_their_rule_only() {
         insta::assert_snapshot!(name.as_str(), invalid);
         for problem in &invalid.problems {
             assert_eq!(problem.rule, rule, "{problem}");
+        }
+    }
+}
+
+/// Without a conversion summary, the files are compared with the first one.
+/// A summary that does not give a commit is a problem of its own.
+#[test]
+fn one_libpostal_commit_with_and_without_a_summary() {
+    for tree in [
+        "fail_without_summary",
+        "fail_summary_field",
+        "fail_summary_commit",
+    ] {
+        let invalid = load_invalid(&format!("l9/{tree}"));
+        insta::assert_snapshot!(format!("l9_{tree}"), invalid);
+        for problem in &invalid.problems {
+            assert_eq!(problem.rule, Rule::L9, "{problem}");
         }
     }
 }

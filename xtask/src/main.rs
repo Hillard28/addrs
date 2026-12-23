@@ -2,9 +2,11 @@
 
 #![forbid(unsafe_code)]
 
+mod dicts;
 mod eval_data;
 
 use std::path::{Path, PathBuf};
+use std::time::Instant;
 
 use anyhow::Context as _;
 use clap::{Args, Parser, Subcommand};
@@ -26,6 +28,22 @@ enum Task {
     /// Senzing model and test set) into $ADDRS_EVAL_DIR, checked against the
     /// hashes in configs/eval-data.toml.
     FetchEvalData(FetchEvalData),
+
+    /// Check the dictionaries and compile them: a lookup file per language
+    /// (en.fst) and one Parquet table.
+    BuildDicts(BuildDicts),
+}
+
+#[derive(Debug, Args)]
+struct BuildDicts {
+    /// The folder to write to. Replaced as a whole, so it must be new,
+    /// empty, or hold only the files of an earlier build.
+    #[arg(long, value_name = "DIR")]
+    out_dir: PathBuf,
+
+    /// The TOML dictionaries [default: dictionaries in the workspace].
+    #[arg(long, value_name = "DIR")]
+    dictionaries: Option<PathBuf>,
 }
 
 #[derive(Debug, Args)]
@@ -58,7 +76,29 @@ fn main() -> anyhow::Result<()> {
     load_dotenv()?;
     match Cli::parse().task {
         Task::FetchEvalData(args) => fetch_eval_data(args),
+        Task::BuildDicts(args) => build_dicts(args),
     }
+}
+
+fn build_dicts(args: BuildDicts) -> anyhow::Result<()> {
+    let dictionaries = args
+        .dictionaries
+        .unwrap_or_else(|| workspace_root().join("dictionaries"));
+    let start = Instant::now();
+    let summary = dicts::run(&dictionaries, &args.out_dir)?;
+    for (name, bytes) in &summary.files {
+        eprintln!("{bytes:>12} bytes  {name}");
+    }
+    eprintln!(
+        "done: {} dictionaries compiled in {:.2} s; {} lookup files, {} bytes together, and {} in {}",
+        summary.dictionaries,
+        start.elapsed().as_secs_f64(),
+        summary.lookup_files,
+        summary.lookup_bytes,
+        addrs_dict::PARQUET_FILE,
+        args.out_dir.display()
+    );
+    Ok(())
 }
 
 fn fetch_eval_data(args: FetchEvalData) -> anyhow::Result<()> {
@@ -145,7 +185,9 @@ mod cli_tests {
             "/src/libpostal",
         ])
         .expect("flags parse");
-        let Task::FetchEvalData(args) = cli.task;
+        let Task::FetchEvalData(args) = cli.task else {
+            panic!("another task: {:?}", cli.task);
+        };
         assert_eq!(args.eval_dir, PathBuf::from("/flag/eval"));
         assert_eq!(args.libpostal_src, Some(PathBuf::from("/src/libpostal")));
         assert!(!args.pin && !args.repin);

@@ -1,0 +1,13 @@
+# № and no are one key. It is also literal, because one of them is.
+[meta]
+language = "en"
+category = "number"
+sources = ["libpostal", "addrs"]
+license = "MIT"
+upstream_commit = "0123456789abcdef0123456789abcdef01234567"
+upstream_files = ["resources/dictionaries/en/number.txt"]
+
+[[entry]]
+canonical = "number"
+variants = ["№", "no"]
+also_literal = ["no"]

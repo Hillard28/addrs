@@ -1,0 +1,16 @@
+# straße and strasse are one key.
+[meta]
+language = "de"
+category = "street_types"
+sources = ["libpostal"]
+license = "MIT"
+upstream_commit = "0123456789abcdef0123456789abcdef01234567"
+upstream_files = ["resources/dictionaries/de/street_types.txt"]
+
+[[entry]]
+canonical = "straße"
+variants = ["strasse", "str"]
+
+[[entry]]
+canonical = "platz"
+variants = ["pl"]

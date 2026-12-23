@@ -9,7 +9,10 @@ use crate::category::Category;
 use crate::problem::{LoadError, Problem, Rule};
 
 /// The only files allowed next to the language folders.
-const TOP_LEVEL_FILES: &[&str] = &["README.md", "libpostal-conversion.toml"];
+const TOP_LEVEL_FILES: &[&str] = &["README.md", CONVERSION_SUMMARY];
+
+/// What the conversion of libpostal's dictionaries read and wrote.
+pub(crate) const CONVERSION_SUMMARY: &str = "libpostal-conversion.toml";
 
 /// A dictionary file with a valid path.
 pub(crate) struct Found {
@@ -22,11 +25,13 @@ pub(crate) struct Found {
 }
 
 pub(crate) struct Layout {
-    /// Sorted by path.
+    /// In the order the file system lists them.
     pub files: Vec<Found>,
     /// TOML files and folders in a language's folder that are not read,
     /// because of their name or place: the folder and the path.
     pub unread: Vec<(String, String)>,
+    /// Where the conversion summary is, if there is one.
+    pub summary: Option<PathBuf>,
 }
 
 /// Lists the dictionary files under `root`. Symlinks are not followed.
@@ -43,12 +48,15 @@ pub(crate) fn walk(root: &Path, problems: &mut Vec<Problem>) -> Result<Layout, L
     let mut layout = Layout {
         files: Vec::new(),
         unread: Vec::new(),
+        summary: None,
     };
     for (directory, kind) in list(root)? {
         if !kind.is_dir() {
             if !kind.is_file() || !TOP_LEVEL_FILES.contains(&directory.as_str()) {
                 let message = format!("only {} may be here", TOP_LEVEL_FILES.join(" and "));
                 report(&directory, Rule::L1, message);
+            } else if directory == CONVERSION_SUMMARY {
+                layout.summary = Some(root.join(directory));
             }
             continue;
         }
@@ -88,7 +96,6 @@ pub(crate) fn walk(root: &Path, problems: &mut Vec<Problem>) -> Result<Layout, L
             }
         }
     }
-    layout.files.sort_by(|a, b| a.path.cmp(&b.path));
     Ok(layout)
 }
 

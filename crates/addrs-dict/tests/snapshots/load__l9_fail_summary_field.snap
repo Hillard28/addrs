@@ -1,0 +1,6 @@
+---
+source: crates/addrs-dict/tests/load.rs
+expression: invalid
+---
+1 problem in the dictionaries
+libpostal-conversion.toml: L9: the libpostal commit can't be read: `libpostal_commit` is missing or not a string
