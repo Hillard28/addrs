@@ -1,0 +1,18 @@
+---
+source: crates/addrs-translit/tests/kana.rs
+expression: compared
+---
+[
+    (
+        5604,
+        8372,
+    ),
+    (
+        5604,
+        7656,
+    ),
+    (
+        3003,
+        4032,
+    ),
+]

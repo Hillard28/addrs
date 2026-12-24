@@ -54,7 +54,7 @@ fn constants_are_in_order_and_consistent() {
 #[test]
 fn every_icu4x_transform_builds() {
     let ids = CYRILLIC_BGN.iter().map(|&(_, id)| id);
-    let other = [Script::Greek, Script::Kana, Script::Devanagari];
+    let other = [Script::Greek, Script::Devanagari];
     let other = other.map(|script| route(script, None, None).expect("has a route").name());
     for id in ids.chain([CYRILLIC_GENERIC]).chain(other) {
         Transliterator::new(id).unwrap_or_else(|e| panic!("{id}: {e}"));
@@ -365,8 +365,8 @@ proptest! {
 #[test]
 fn a_letter_left_over_means_no_form() {
     for (text, language) in [
-        ("ビルディング", "ja"),
-        ("シティ", "ja"),
+        ("アィヌㇷ゚", "ja"),
+        ("ゝや", "ja"),
         ("этаж 2", "uk"),
         ("улица Ленина 5", "be"),
     ] {

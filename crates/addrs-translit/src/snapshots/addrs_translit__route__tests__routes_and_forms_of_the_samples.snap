@@ -57,16 +57,16 @@ Hani zh-Hant 香港中環皇后大道 | none | none
 Hani ja 東京都新宿区 | none | none
 Hani ja 大阪市 | none | none
 Hani ja 京都 | none | none
-Hrkt ja トウキョウ | Icu4x(ja-Latn-t-ja-hrkt-m0-bgn) | tōkyō
-Hrkt ja しんじゅく | Icu4x(ja-Latn-t-ja-hrkt-m0-bgn) | shinjuku
-Hrkt ja オオサカ | Icu4x(ja-Latn-t-ja-hrkt-m0-bgn) | oosaka
-Hrkt ja さっぽろ | Icu4x(ja-Latn-t-ja-hrkt-m0-bgn) | sapporo
-Hrkt ja ヨコハマ | Icu4x(ja-Latn-t-ja-hrkt-m0-bgn) | yokohama
-Hrkt ja にほんばし | Icu4x(ja-Latn-t-ja-hrkt-m0-bgn) | nihombashi
-Hrkt ja ギンザ | Icu4x(ja-Latn-t-ja-hrkt-m0-bgn) | ginza
-Hrkt ja ちゅうおうく | Icu4x(ja-Latn-t-ja-hrkt-m0-bgn) | chūōku
-Hrkt ja マンション | Icu4x(ja-Latn-t-ja-hrkt-m0-bgn) | manshon
-Hrkt ja ビル | Icu4x(ja-Latn-t-ja-hrkt-m0-bgn) | biru
+Hrkt ja トウキョウ | Table(kana) | tōkyō
+Hrkt ja しんじゅく | Table(kana) | shinjuku
+Hrkt ja オオサカ | Table(kana) | oosaka
+Hrkt ja さっぽろ | Table(kana) | sapporo
+Hrkt ja ヨコハマ | Table(kana) | yokohama
+Hrkt ja にほんばし | Table(kana) | nihombashi
+Hrkt ja ギンザ | Table(kana) | ginza
+Hrkt ja ちゅうおうく | Table(kana) | chūōku
+Hrkt ja マンション | Table(kana) | manshon
+Hrkt ja ビル | Table(kana) | biru
 Hang ko 서울특별시 | none | none
 Hang ko 강남구 테헤란로 152 | none | none
 Hang ko 부산광역시 | none | none

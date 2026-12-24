@@ -1,0 +1,837 @@
+# SPDX-License-Identifier: Unicode-3.0
+#
+# Hiragana and katakana to Latin, in the BGN/PCGN system (modified Hepburn).
+# From the CLDR transform `ja-Latn-t-ja-hrkt-m0-bgn`, as compiled into ICU4X.
+# Copyright © 2020-2024 Unicode, Inc. Licensed under the Unicode License V3,
+# whose text is in NOTICE.
+#
+# What differs from CLDR is marked "Ours". The reasons are in the decision log,
+# "Kana table: every kana gets a form; six differences from ICU4X".
+#
+# A change of script is usually the start of a new word, so the conditions of
+# hiragana only see hiragana, and those of katakana only katakana. `ー` is used
+# with both.
+source = "CLDR, ja-Latn-t-ja-hrkt-m0-bgn, from icu_experimental 0.7.0 (ICU4X 2.4 data), with our additions"
+license = "Unicode-3.0"
+form = "nfc"
+widen_halfwidth_kana = true
+
+[classes]
+# All kana with a vowel, small ones too.
+vowel_kana = """\
+  あいうえおかきくけこがぎぐげごさしすせそざじずぜぞたちつてとだぢづでどなにぬねのはひふへほばびぶべぼぱぴぷぺぽまみむめもやゆよらりるれろわゐゑをゔぁぃぅぇぉゃゅょゎゕゖ\
+  アイウエオカキクケコガギグゲゴサシスセソザジズゼゾタチツテトダヂヅデドナニヌネノハヒフヘホバビブベボパピプペポマミムメモヤユヨラリルレロワヰヱヲヴヷヸヹヺァィゥェォャュョヮヵヶ"""
+# Kana without one, `ー` itself, and voicing marks that stand alone.
+other_kana = "んンっッーゝゞヽヾゟヿ\u3099\u309A゛゜"
+# A `ウ` after these makes the vowel long.
+hira_long_with_u = "おこごそぞとどのほぼぽもよろょゅ"
+kata_long_with_u = "オコゴソゾトドノホボポモヨロョュ"
+# `ン` is m before these.
+hira_bpm = "ばびぶべぼぱぴぷぺぽまみむめも"
+kata_bpm = "バビブベボパピプペポマミムメモ"
+# `ン` gets an apostrophe before these. The small ones are ours.
+hira_vowel_or_y = "あいうえおやゆよぁぃぅぇぉゃゅょ"
+kata_vowel_or_y = "アイウエオヤユヨァィゥェォャュョ"
+# What `ッ` doubles, by consonant. CLDR has only k, s, t and p.
+hira_k = "かきくけこ"
+kata_k = "カキクケコ"
+hira_g = "がぎぐげご"
+kata_g = "ガギグゲゴ"
+hira_s = "さしすせそ"
+kata_s = "サシスセソ"
+hira_z = "ざずぜぞづ"
+kata_z = "ザズゼゾヅ"
+hira_j = "じぢ"
+kata_j = "ジヂ"
+hira_t = "たちつてと"
+kata_t = "タチツテト"
+hira_d = "だでど"
+kata_d = "ダデド"
+hira_n = "なにぬねの"
+kata_n = "ナニヌネノ"
+hira_h = "はひへほ"
+kata_h = "ハヒヘホ"
+hira_f = "ふ"
+kata_f = "フ"
+hira_b = "ばびぶべぼ"
+kata_b = "バビブベボ"
+hira_p = "ぱぴぷぺぽ"
+kata_p = "パピプペポ"
+hira_v = "ゔ"
+kata_v = "ヴヷヸヹヺ"
+hira_m = "まみむめも"
+kata_m = "マミムメモ"
+hira_y = "やゆよ"
+kata_y = "ヤユヨ"
+hira_r = "らりるれろ"
+kata_r = "ラリルレロ"
+hira_w = "わ"
+kata_w = "ワ"
+# Kana that an iteration mark can repeat, by what `ゝ` makes of them (ours).
+repeat_a = "あア"
+repeat_i = "いイ"
+repeat_u = "うウ"
+repeat_e = "えエ"
+repeat_o = "おオ"
+repeat_ka = "かがカガ"
+repeat_ki = "きぎキギ"
+repeat_ku = "くぐクグ"
+repeat_ke = "けげケゲ"
+repeat_ko = "こごコゴ"
+repeat_sa = "さざサザ"
+repeat_shi = "しじシジ"
+repeat_su = "すずスズ"
+repeat_se = "せぜセゼ"
+repeat_so = "そぞソゾ"
+repeat_ta = "ただタダ"
+repeat_chi = "ちぢチヂ"
+repeat_tsu = "つづツヅ"
+repeat_te = "てでテデ"
+repeat_to = "とどトド"
+repeat_na = "なナ"
+repeat_ni = "にニ"
+repeat_nu = "ぬヌ"
+repeat_ne = "ねネ"
+repeat_no = "のノ"
+repeat_ha = "はばハバ"
+repeat_hi = "ひびヒビ"
+repeat_fu = "ふぶフブ"
+repeat_he = "へべヘベ"
+repeat_ho = "ほぼホボ"
+repeat_ma = "まマ"
+repeat_mi = "みミ"
+repeat_mu = "むム"
+repeat_me = "めメ"
+repeat_mo = "もモ"
+repeat_ya = "やヤ"
+repeat_yu = "ゆユ"
+repeat_yo = "よヨ"
+repeat_ra = "らラ"
+repeat_ri = "りリ"
+repeat_ru = "るル"
+repeat_re = "れレ"
+repeat_ro = "ろロ"
+repeat_wa = "わワ"
+
+# The long-vowel mark. After a kana without a vowel it is dropped. After
+# anything else it was typed as a hyphen (ours): `ギンザ5ー7ー1`.
+[[rules]]
+before = "vowel_kana"
+letters = { "ー" = "\u0304" }
+
+[[rules]]
+before = "other_kana"
+letters = { "ー" = "" }
+
+# `コウ` is kō, and `コウー` too.
+[[rules]]
+before = "hira_long_with_u"
+letters = { "う" = "\u0304", "うー" = "\u0304" }
+
+[[rules]]
+before = "kata_long_with_u"
+letters = { "ウ" = "\u0304", "ウー" = "\u0304" }
+
+[[rules]]
+after = "hira_bpm"
+letters = { "ん" = "m" }
+
+[[rules]]
+after = "kata_bpm"
+letters = { "ン" = "m" }
+
+[[rules]]
+after = "hira_vowel_or_y"
+letters = { "ん" = "n’" }
+
+[[rules]]
+after = "kata_vowel_or_y"
+letters = { "ン" = "n’" }
+
+[[rules]]
+after = "hira_k"
+letters = { "っ" = "k" }
+
+[[rules]]
+after = "kata_k"
+letters = { "ッ" = "k" }
+
+[[rules]]
+after = "hira_g"
+letters = { "っ" = "g" }
+
+[[rules]]
+after = "kata_g"
+letters = { "ッ" = "g" }
+
+[[rules]]
+after = "hira_s"
+letters = { "っ" = "s" }
+
+[[rules]]
+after = "kata_s"
+letters = { "ッ" = "s" }
+
+[[rules]]
+after = "hira_z"
+letters = { "っ" = "z" }
+
+[[rules]]
+after = "kata_z"
+letters = { "ッ" = "z" }
+
+[[rules]]
+after = "hira_j"
+letters = { "っ" = "j" }
+
+[[rules]]
+after = "kata_j"
+letters = { "ッ" = "j" }
+
+[[rules]]
+after = "hira_t"
+letters = { "っ" = "t" }
+
+[[rules]]
+after = "kata_t"
+letters = { "ッ" = "t" }
+
+[[rules]]
+after = "hira_d"
+letters = { "っ" = "d" }
+
+[[rules]]
+after = "kata_d"
+letters = { "ッ" = "d" }
+
+[[rules]]
+after = "hira_n"
+letters = { "っ" = "n" }
+
+[[rules]]
+after = "kata_n"
+letters = { "ッ" = "n" }
+
+[[rules]]
+after = "hira_h"
+letters = { "っ" = "h" }
+
+[[rules]]
+after = "kata_h"
+letters = { "ッ" = "h" }
+
+[[rules]]
+after = "hira_f"
+letters = { "っ" = "f" }
+
+[[rules]]
+after = "kata_f"
+letters = { "ッ" = "f" }
+
+[[rules]]
+after = "hira_b"
+letters = { "っ" = "b" }
+
+[[rules]]
+after = "kata_b"
+letters = { "ッ" = "b" }
+
+[[rules]]
+after = "hira_p"
+letters = { "っ" = "p" }
+
+[[rules]]
+after = "kata_p"
+letters = { "ッ" = "p" }
+
+[[rules]]
+after = "hira_v"
+letters = { "っ" = "v" }
+
+[[rules]]
+after = "kata_v"
+letters = { "ッ" = "v" }
+
+[[rules]]
+after = "hira_m"
+letters = { "っ" = "m" }
+
+[[rules]]
+after = "kata_m"
+letters = { "ッ" = "m" }
+
+[[rules]]
+after = "hira_y"
+letters = { "っ" = "y" }
+
+[[rules]]
+after = "kata_y"
+letters = { "ッ" = "y" }
+
+[[rules]]
+after = "hira_r"
+letters = { "っ" = "r" }
+
+[[rules]]
+after = "kata_r"
+letters = { "ッ" = "r" }
+
+[[rules]]
+after = "hira_w"
+letters = { "っ" = "w" }
+
+[[rules]]
+after = "kata_w"
+letters = { "ッ" = "w" }
+
+# Ours: iteration marks, of either script. `ゞ` is the voiced one: `いすゞ` is
+# isuzu.
+[[rules]]
+before = "repeat_a"
+letters = { "ゝ" = "a", "ヽ" = "a" }
+
+[[rules]]
+before = "repeat_i"
+letters = { "ゝ" = "i", "ヽ" = "i" }
+
+[[rules]]
+before = "repeat_u"
+letters = { "ゝ" = "u", "ヽ" = "u" }
+
+[[rules]]
+before = "repeat_e"
+letters = { "ゝ" = "e", "ヽ" = "e" }
+
+[[rules]]
+before = "repeat_o"
+letters = { "ゝ" = "o", "ヽ" = "o" }
+
+[[rules]]
+before = "repeat_ka"
+letters = { "ゝ" = "ka", "ヽ" = "ka", "ゞ" = "ga", "ヾ" = "ga" }
+
+[[rules]]
+before = "repeat_ki"
+letters = { "ゝ" = "ki", "ヽ" = "ki", "ゞ" = "gi", "ヾ" = "gi" }
+
+[[rules]]
+before = "repeat_ku"
+letters = { "ゝ" = "ku", "ヽ" = "ku", "ゞ" = "gu", "ヾ" = "gu" }
+
+[[rules]]
+before = "repeat_ke"
+letters = { "ゝ" = "ke", "ヽ" = "ke", "ゞ" = "ge", "ヾ" = "ge" }
+
+[[rules]]
+before = "repeat_ko"
+letters = { "ゝ" = "ko", "ヽ" = "ko", "ゞ" = "go", "ヾ" = "go" }
+
+[[rules]]
+before = "repeat_sa"
+letters = { "ゝ" = "sa", "ヽ" = "sa", "ゞ" = "za", "ヾ" = "za" }
+
+[[rules]]
+before = "repeat_shi"
+letters = { "ゝ" = "shi", "ヽ" = "shi", "ゞ" = "ji", "ヾ" = "ji" }
+
+[[rules]]
+before = "repeat_su"
+letters = { "ゝ" = "su", "ヽ" = "su", "ゞ" = "zu", "ヾ" = "zu" }
+
+[[rules]]
+before = "repeat_se"
+letters = { "ゝ" = "se", "ヽ" = "se", "ゞ" = "ze", "ヾ" = "ze" }
+
+[[rules]]
+before = "repeat_so"
+letters = { "ゝ" = "so", "ヽ" = "so", "ゞ" = "zo", "ヾ" = "zo" }
+
+[[rules]]
+before = "repeat_ta"
+letters = { "ゝ" = "ta", "ヽ" = "ta", "ゞ" = "da", "ヾ" = "da" }
+
+[[rules]]
+before = "repeat_chi"
+letters = { "ゝ" = "chi", "ヽ" = "chi", "ゞ" = "ji", "ヾ" = "ji" }
+
+[[rules]]
+before = "repeat_tsu"
+letters = { "ゝ" = "tsu", "ヽ" = "tsu", "ゞ" = "zu", "ヾ" = "zu" }
+
+[[rules]]
+before = "repeat_te"
+letters = { "ゝ" = "te", "ヽ" = "te", "ゞ" = "de", "ヾ" = "de" }
+
+[[rules]]
+before = "repeat_to"
+letters = { "ゝ" = "to", "ヽ" = "to", "ゞ" = "do", "ヾ" = "do" }
+
+[[rules]]
+before = "repeat_na"
+letters = { "ゝ" = "na", "ヽ" = "na" }
+
+[[rules]]
+before = "repeat_ni"
+letters = { "ゝ" = "ni", "ヽ" = "ni" }
+
+[[rules]]
+before = "repeat_nu"
+letters = { "ゝ" = "nu", "ヽ" = "nu" }
+
+[[rules]]
+before = "repeat_ne"
+letters = { "ゝ" = "ne", "ヽ" = "ne" }
+
+[[rules]]
+before = "repeat_no"
+letters = { "ゝ" = "no", "ヽ" = "no" }
+
+[[rules]]
+before = "repeat_ha"
+letters = { "ゝ" = "ha", "ヽ" = "ha", "ゞ" = "ba", "ヾ" = "ba" }
+
+[[rules]]
+before = "repeat_hi"
+letters = { "ゝ" = "hi", "ヽ" = "hi", "ゞ" = "bi", "ヾ" = "bi" }
+
+[[rules]]
+before = "repeat_fu"
+letters = { "ゝ" = "fu", "ヽ" = "fu", "ゞ" = "bu", "ヾ" = "bu" }
+
+[[rules]]
+before = "repeat_he"
+letters = { "ゝ" = "he", "ヽ" = "he", "ゞ" = "be", "ヾ" = "be" }
+
+[[rules]]
+before = "repeat_ho"
+letters = { "ゝ" = "ho", "ヽ" = "ho", "ゞ" = "bo", "ヾ" = "bo" }
+
+[[rules]]
+before = "repeat_ma"
+letters = { "ゝ" = "ma", "ヽ" = "ma" }
+
+[[rules]]
+before = "repeat_mi"
+letters = { "ゝ" = "mi", "ヽ" = "mi" }
+
+[[rules]]
+before = "repeat_mu"
+letters = { "ゝ" = "mu", "ヽ" = "mu" }
+
+[[rules]]
+before = "repeat_me"
+letters = { "ゝ" = "me", "ヽ" = "me" }
+
+[[rules]]
+before = "repeat_mo"
+letters = { "ゝ" = "mo", "ヽ" = "mo" }
+
+[[rules]]
+before = "repeat_ya"
+letters = { "ゝ" = "ya", "ヽ" = "ya" }
+
+[[rules]]
+before = "repeat_yu"
+letters = { "ゝ" = "yu", "ヽ" = "yu" }
+
+[[rules]]
+before = "repeat_yo"
+letters = { "ゝ" = "yo", "ヽ" = "yo" }
+
+[[rules]]
+before = "repeat_ra"
+letters = { "ゝ" = "ra", "ヽ" = "ra" }
+
+[[rules]]
+before = "repeat_ri"
+letters = { "ゝ" = "ri", "ヽ" = "ri" }
+
+[[rules]]
+before = "repeat_ru"
+letters = { "ゝ" = "ru", "ヽ" = "ru" }
+
+[[rules]]
+before = "repeat_re"
+letters = { "ゝ" = "re", "ヽ" = "re" }
+
+[[rules]]
+before = "repeat_ro"
+letters = { "ゝ" = "ro", "ヽ" = "ro" }
+
+[[rules]]
+before = "repeat_wa"
+letters = { "ゝ" = "wa", "ヽ" = "wa" }
+
+[letters]
+"ー" = "-"
+
+# Hiragana.
+"あ" = "a"
+"い" = "i"
+"う" = "u"
+"え" = "e"
+"お" = "o"
+"か" = "ka"
+"き" = "ki"
+"く" = "ku"
+"け" = "ke"
+"こ" = "ko"
+"が" = "ga"
+"ぎ" = "gi"
+"ぐ" = "gu"
+"げ" = "ge"
+"ご" = "go"
+"さ" = "sa"
+"し" = "shi"
+"す" = "su"
+"せ" = "se"
+"そ" = "so"
+"ざ" = "za"
+"じ" = "ji"
+"ず" = "zu"
+"ぜ" = "ze"
+"ぞ" = "zo"
+"た" = "ta"
+"ち" = "chi"
+"つ" = "tsu"
+"て" = "te"
+"と" = "to"
+"だ" = "da"
+"ぢ" = "ji"
+"づ" = "zu"
+"で" = "de"
+"ど" = "do"
+"な" = "na"
+"に" = "ni"
+"ぬ" = "nu"
+"ね" = "ne"
+"の" = "no"
+"は" = "ha"
+"ひ" = "hi"
+"ふ" = "fu"
+"へ" = "he"
+"ほ" = "ho"
+"ば" = "ba"
+"び" = "bi"
+"ぶ" = "bu"
+"べ" = "be"
+"ぼ" = "bo"
+"ぱ" = "pa"
+"ぴ" = "pi"
+"ぷ" = "pu"
+"ぺ" = "pe"
+"ぽ" = "po"
+"ま" = "ma"
+"み" = "mi"
+"む" = "mu"
+"め" = "me"
+"も" = "mo"
+"や" = "ya"
+"ゆ" = "yu"
+"よ" = "yo"
+"ら" = "ra"
+"り" = "ri"
+"る" = "ru"
+"れ" = "re"
+"ろ" = "ro"
+"わ" = "wa"
+"ゐ" = "i"
+"ゑ" = "e"
+"を" = "o"
+"ん" = "n"
+# Ours: CLDR has v, for its combinations.
+"ゔ" = "vu"
+# With a small ya, yu or yo. Those with ぢ are ours.
+"きゃ" = "kya"
+"きゅ" = "kyu"
+"きょ" = "kyo"
+"ぎゃ" = "gya"
+"ぎゅ" = "gyu"
+"ぎょ" = "gyo"
+"しゃ" = "sha"
+"しゅ" = "shu"
+"しょ" = "sho"
+"じゃ" = "ja"
+"じゅ" = "ju"
+"じょ" = "jo"
+"ちゃ" = "cha"
+"ちゅ" = "chu"
+"ちょ" = "cho"
+"ぢゃ" = "ja"
+"ぢゅ" = "ju"
+"ぢょ" = "jo"
+"にゃ" = "nya"
+"にゅ" = "nyu"
+"にょ" = "nyo"
+"ひゃ" = "hya"
+"ひゅ" = "hyu"
+"ひょ" = "hyo"
+"びゃ" = "bya"
+"びゅ" = "byu"
+"びょ" = "byo"
+"ぴゃ" = "pya"
+"ぴゅ" = "pyu"
+"ぴょ" = "pyo"
+"みゃ" = "mya"
+"みゅ" = "myu"
+"みょ" = "myo"
+"りゃ" = "rya"
+"りゅ" = "ryu"
+"りょ" = "ryo"
+# Ours: the other combinations, as in extended Hepburn.
+"いぇ" = "ye"
+"うぁ" = "wa"
+"うぃ" = "wi"
+"うぇ" = "we"
+"うぉ" = "wo"
+"うゅ" = "wyu"
+"ゔぁ" = "va"
+"ゔぃ" = "vi"
+"ゔぇ" = "ve"
+"ゔぉ" = "vo"
+"ゔゃ" = "vya"
+"ゔゅ" = "vyu"
+"ゔょ" = "vyo"
+"きぇ" = "kye"
+"ぎぇ" = "gye"
+"くぁ" = "kwa"
+"くぃ" = "kwi"
+"くぇ" = "kwe"
+"くぉ" = "kwo"
+"くゎ" = "kwa"
+"ぐぁ" = "gwa"
+"ぐぃ" = "gwi"
+"ぐぇ" = "gwe"
+"ぐぉ" = "gwo"
+"ぐゎ" = "gwa"
+"しぇ" = "she"
+"じぇ" = "je"
+"すぃ" = "si"
+"ずぃ" = "zi"
+"ちぇ" = "che"
+"ぢぇ" = "je"
+"つぁ" = "tsa"
+"つぃ" = "tsi"
+"つぇ" = "tse"
+"つぉ" = "tso"
+"つゅ" = "tsyu"
+"てぃ" = "ti"
+"とぅ" = "tu"
+"てゅ" = "tyu"
+"でぃ" = "di"
+"どぅ" = "du"
+"でゅ" = "dyu"
+"にぇ" = "nye"
+"ひぇ" = "hye"
+"びぇ" = "bye"
+"ぴぇ" = "pye"
+"みぇ" = "mye"
+"りぇ" = "rye"
+"ふぁ" = "fa"
+"ふぃ" = "fi"
+"ふぇ" = "fe"
+"ふぉ" = "fo"
+"ふゃ" = "fya"
+"ふゅ" = "fyu"
+"ふょ" = "fyo"
+# Ours: small kana that are in no combination.
+"ぁ" = "a"
+"ぃ" = "i"
+"ぅ" = "u"
+"ぇ" = "e"
+"ぉ" = "o"
+"ゃ" = "ya"
+"ゅ" = "yu"
+"ょ" = "yo"
+"ゎ" = "wa"
+"ゕ" = "ka"
+"ゖ" = "ga"
+"っ" = ""
+
+# Katakana.
+"ア" = "a"
+"イ" = "i"
+"ウ" = "u"
+"エ" = "e"
+"オ" = "o"
+"カ" = "ka"
+"キ" = "ki"
+"ク" = "ku"
+"ケ" = "ke"
+"コ" = "ko"
+"ガ" = "ga"
+"ギ" = "gi"
+"グ" = "gu"
+"ゲ" = "ge"
+"ゴ" = "go"
+"サ" = "sa"
+"シ" = "shi"
+"ス" = "su"
+"セ" = "se"
+"ソ" = "so"
+"ザ" = "za"
+"ジ" = "ji"
+"ズ" = "zu"
+"ゼ" = "ze"
+"ゾ" = "zo"
+"タ" = "ta"
+"チ" = "chi"
+"ツ" = "tsu"
+"テ" = "te"
+"ト" = "to"
+"ダ" = "da"
+"ヂ" = "ji"
+"ヅ" = "zu"
+"デ" = "de"
+"ド" = "do"
+"ナ" = "na"
+"ニ" = "ni"
+"ヌ" = "nu"
+"ネ" = "ne"
+"ノ" = "no"
+"ハ" = "ha"
+"ヒ" = "hi"
+"フ" = "fu"
+"ヘ" = "he"
+"ホ" = "ho"
+"バ" = "ba"
+"ビ" = "bi"
+"ブ" = "bu"
+"ベ" = "be"
+"ボ" = "bo"
+"パ" = "pa"
+"ピ" = "pi"
+"プ" = "pu"
+"ペ" = "pe"
+"ポ" = "po"
+"マ" = "ma"
+"ミ" = "mi"
+"ム" = "mu"
+"メ" = "me"
+"モ" = "mo"
+"ヤ" = "ya"
+"ユ" = "yu"
+"ヨ" = "yo"
+"ラ" = "ra"
+"リ" = "ri"
+"ル" = "ru"
+"レ" = "re"
+"ロ" = "ro"
+"ワ" = "wa"
+"ヰ" = "i"
+"ヱ" = "e"
+"ヲ" = "o"
+"ン" = "n"
+# Ours: CLDR has v, for its combinations.
+"ヴ" = "vu"
+# Ours.
+"ヷ" = "va"
+"ヸ" = "vi"
+"ヹ" = "ve"
+"ヺ" = "vo"
+# With a small ya, yu or yo. Those with ヂ are ours.
+"キャ" = "kya"
+"キュ" = "kyu"
+"キョ" = "kyo"
+"ギャ" = "gya"
+"ギュ" = "gyu"
+"ギョ" = "gyo"
+"シャ" = "sha"
+"シュ" = "shu"
+"ショ" = "sho"
+"ジャ" = "ja"
+"ジュ" = "ju"
+"ジョ" = "jo"
+"チャ" = "cha"
+"チュ" = "chu"
+"チョ" = "cho"
+"ヂャ" = "ja"
+"ヂュ" = "ju"
+"ヂョ" = "jo"
+"ニャ" = "nya"
+"ニュ" = "nyu"
+"ニョ" = "nyo"
+"ヒャ" = "hya"
+"ヒュ" = "hyu"
+"ヒョ" = "hyo"
+"ビャ" = "bya"
+"ビュ" = "byu"
+"ビョ" = "byo"
+"ピャ" = "pya"
+"ピュ" = "pyu"
+"ピョ" = "pyo"
+"ミャ" = "mya"
+"ミュ" = "myu"
+"ミョ" = "myo"
+"リャ" = "rya"
+"リュ" = "ryu"
+"リョ" = "ryo"
+# Ours: the other combinations, as in extended Hepburn.
+"イェ" = "ye"
+"ウァ" = "wa"
+"ウィ" = "wi"
+"ウェ" = "we"
+"ウォ" = "wo"
+"ウュ" = "wyu"
+"ヴァ" = "va"
+"ヴィ" = "vi"
+"ヴェ" = "ve"
+"ヴォ" = "vo"
+"ヴャ" = "vya"
+"ヴュ" = "vyu"
+"ヴョ" = "vyo"
+"キェ" = "kye"
+"ギェ" = "gye"
+"クァ" = "kwa"
+"クィ" = "kwi"
+"クェ" = "kwe"
+"クォ" = "kwo"
+"クヮ" = "kwa"
+"グァ" = "gwa"
+"グィ" = "gwi"
+"グェ" = "gwe"
+"グォ" = "gwo"
+"グヮ" = "gwa"
+"シェ" = "she"
+"ジェ" = "je"
+"スィ" = "si"
+"ズィ" = "zi"
+"チェ" = "che"
+"ヂェ" = "je"
+"ツァ" = "tsa"
+"ツィ" = "tsi"
+"ツェ" = "tse"
+"ツォ" = "tso"
+"ツュ" = "tsyu"
+"ティ" = "ti"
+"トゥ" = "tu"
+"テュ" = "tyu"
+"ディ" = "di"
+"ドゥ" = "du"
+"デュ" = "dyu"
+"ニェ" = "nye"
+"ヒェ" = "hye"
+"ビェ" = "bye"
+"ピェ" = "pye"
+"ミェ" = "mye"
+"リェ" = "rye"
+"ファ" = "fa"
+"フィ" = "fi"
+"フェ" = "fe"
+"フォ" = "fo"
+"フャ" = "fya"
+"フュ" = "fyu"
+"フョ" = "fyo"
+# Ours: small kana that are in no combination. `ヶ` is ga in place names.
+"ァ" = "a"
+"ィ" = "i"
+"ゥ" = "u"
+"ェ" = "e"
+"ォ" = "o"
+"ャ" = "ya"
+"ュ" = "yu"
+"ョ" = "yo"
+"ヮ" = "wa"
+"ヵ" = "ka"
+"ヶ" = "ga"
+"ッ" = ""

@@ -56,6 +56,13 @@ class "twice" is not used
 rules entry 1: before names an unknown class "vowel"
 rules entry 1: before names an unknown class "end"
 
+## widening
+widen_halfwidth_kana is not true or false
+
+## halfwidth kana that are widened
+class "ka": 'ｶ' is halfwidth, so never there
+key "ｷﾞ" has halfwidth kana, so never applies
+
 ## a rule that never applies
 key "a" has a rule that never applies: an earlier one has the same conditions
 

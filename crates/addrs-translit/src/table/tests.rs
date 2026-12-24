@@ -26,6 +26,49 @@ fn compiler_and_reader_agree_on_the_constants() {
 }
 
 #[test]
+fn widens_what_nfkc_does_and_nothing_else() {
+    let nfkc = ComposingNormalizerBorrowed::new_nfkc();
+    for c in '\0'..=char::MAX {
+        let expected = match c {
+            '\u{FF61}'..='\u{FF9F}' => nfkc.normalize(&c.to_string()).into_owned(),
+            _ => c.to_string(),
+        };
+        assert_eq!(widened(c).to_string(), expected);
+    }
+}
+
+/// Before the form, so that a letter and its voicing mark are one key.
+#[test]
+fn halfwidth_kana_are_widened_if_the_table_says_so() {
+    let compile = |form: &str, key: &str| {
+        let text = format!(
+            "source = \"x\"\nlicense = \"MIT\"\nform = \"{form}\"\nwiden_halfwidth_kana = true\n\
+             [classes]\nku = \"ク\"\n\
+             [[rules]]\nafter = \"ku\"\nletters = {{ \"ッ\" = \"k\" }}\n\
+             [letters]\n\"{key}\" = \"ga\"\n\"ク\" = \"ku\""
+        );
+        Table::compile("widens", &text).expect("compiles")
+    };
+    for table in [compile("nfc", "ガ"), compile("nfd", "カ\u{3099}")] {
+        for text in ["ｶﾞ", "カﾞ", "ｶ\u{3099}", "ガ"] {
+            assert_eq!(table.transliterate(text), "ga", "{text}");
+        }
+        assert_eq!(table.transliterate("ｯｸ 12½ ＡＢ ｱ｡"), "kku 12½ ＡＢ ア。");
+        // Around the run too.
+        let mut out = String::new();
+        let run = RunText {
+            before: "",
+            text: "ッ",
+            after: "ｸ",
+        };
+        table.apply(&run, &mut out);
+        assert_eq!(out, "k");
+    }
+    // Any other table leaves them alone.
+    assert_eq!(nfd_table().transliterate("ｶﾞ"), "ｶﾞ");
+}
+
+#[test]
 fn every_shipped_table_opens() {
     assert_eq!(tables().len(), embedded::TABLES.len());
 }
@@ -167,6 +210,17 @@ fn compile_errors() {
             format!("{HEAD}[[rules]]\nbefore = [\"vowel\", \"!end\"]\nletters = {{ a = \"b\" }}"),
         ),
         (
+            "widening",
+            format!("{HEAD}widen_halfwidth_kana = \"yes\"\n[letters]\na = \"b\""),
+        ),
+        (
+            "halfwidth kana that are widened",
+            format!(
+                "{HEAD}widen_halfwidth_kana = true\n[classes]\nka = \"カｶ\"\n\
+                 [[rules]]\nafter = \"ka\"\nletters = {{ \"ｷﾞ\" = \"gi\", \"キ\" = \"ki\" }}"
+            ),
+        ),
+        (
             "a rule that never applies",
             format!(
                 "{HEAD}[[rules]]\nbefore = \"start\"\nletters = {{ a = \"b\" }}\n\
@@ -221,6 +275,7 @@ struct Naive {
 /// position.
 struct Reference {
     is_nfd: bool,
+    widens_kana: bool,
     classes: toml::Table,
     rules: Vec<Naive>,
 }
@@ -258,6 +313,7 @@ impl Reference {
         rules.sort_by_key(|rule| std::cmp::Reverse(rule.key.len()));
         Self {
             is_nfd: toml["form"].as_str() == Some("nfd"),
+            widens_kana: toml.contains_key("widen_halfwidth_kana"),
             classes: toml["classes"].as_table().expect("is a table").clone(),
             rules,
         }
@@ -280,10 +336,16 @@ impl Reference {
     fn transliterate(&self, text: &str) -> String {
         let nfc = ComposingNormalizerBorrowed::new_nfc();
         let nfd = DecomposingNormalizerBorrowed::new_nfd();
+        let nfkc = ComposingNormalizerBorrowed::new_nfkc();
+        let widen = |c: char| match c {
+            '｡'..='ﾟ' if self.widens_kana => nfkc.normalize(&c.to_string()).into_owned(),
+            _ => c.to_string(),
+        };
+        let text: String = text.chars().map(widen).collect();
         let text = if self.is_nfd {
-            nfd.normalize(text)
+            nfd.normalize(&text)
         } else {
-            nfc.normalize(text)
+            nfc.normalize(&text)
         };
         let text: Vec<char> = text.chars().collect();
         let mut out = String::new();
@@ -334,11 +396,22 @@ proptest! {
         }
     }
 
+    /// The shipped tables, of which only kana has one so far.
+    #[test]
+    fn shipped_tables_agree_with_the_reference(
+        text in prop_oneof![any_text(), "[ぁ-ゟァ-ヿ｡-ﾟ\u{3099}\u{309A}5 -]{0,24}"],
+    ) {
+        static KANA: LazyLock<Reference> =
+            LazyLock::new(|| Reference::new(include_str!("../../tables/kana.toml")));
+        let [kana] = tables() else { panic!("add the new table here") };
+        prop_assert_eq!(kana.transliterate(&text), KANA.transliterate(&text));
+    }
+
     #[test]
     fn composed_and_decomposed_text_agree(text in prop_oneof![table_text(), any_text()]) {
         let nfc = ComposingNormalizerBorrowed::new_nfc().normalize(&text).into_owned();
         let nfd = DecomposingNormalizerBorrowed::new_nfd().normalize(&text).into_owned();
-        for table in [test_table(), nfd_table()] {
+        for table in [test_table(), nfd_table()].into_iter().chain(tables()) {
             let expected = table.transliterate(&text);
             prop_assert_eq!(&table.transliterate(&nfc), &expected);
             prop_assert_eq!(&table.transliterate(&nfd), &expected);

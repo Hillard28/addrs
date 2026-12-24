@@ -29,6 +29,17 @@ const NEGATED: u32 = 0x8000_0000;
 /// would take quadratic time.
 const MAX_MARKS: usize = 30;
 
+/// What U+FF61 to U+FF9F become if a table widens halfwidth kana: the same as
+/// in NFKC. The last two are the voicing marks, which NFC joins to the kana
+/// before them.
+const WIDENED: [char; 63] = [
+    '。', '「', '」', '、', '・', 'ヲ', 'ァ', 'ィ', 'ゥ', 'ェ', 'ォ', 'ャ', 'ュ', 'ョ', 'ッ', 'ー',
+    'ア', 'イ', 'ウ', 'エ', 'オ', 'カ', 'キ', 'ク', 'ケ', 'コ', 'サ', 'シ', 'ス', 'セ', 'ソ', 'タ',
+    'チ', 'ツ', 'テ', 'ト', 'ナ', 'ニ', 'ヌ', 'ネ', 'ノ', 'ハ', 'ヒ', 'フ', 'ヘ', 'ホ', 'マ', 'ミ',
+    'ム', 'メ', 'モ', 'ヤ', 'ユ', 'ヨ', 'ラ', 'リ', 'ル', 'レ', 'ロ', 'ワ', 'ン', '\u{3099}',
+    '\u{309A}',
+];
+
 /// The compiled files of `tables/`, by name: `TABLES: &[(&str, &[u8])]`.
 mod embedded {
     include!(concat!(env!("OUT_DIR"), "/tables.rs"));
@@ -50,6 +61,7 @@ pub struct Table {
     source: String,
     license: String,
     form: Form,
+    widens_kana: bool,
     /// Each in order.
     classes: Vec<Vec<char>>,
     outputs: String,
@@ -96,9 +108,11 @@ impl Table {
     /// Opens what `compile` wrote. `None` if the bytes are something else.
     fn open(name: Cow<'static, str>, bytes: Cow<'static, [u8]>) -> Option<Self> {
         let mut read = Read { bytes: &bytes };
-        let form = match read.number()? {
-            0 => Form::Nfc,
-            1 => Form::Nfd,
+        let (form, widens_kana) = match read.number()? {
+            0 => (Form::Nfc, false),
+            1 => (Form::Nfd, false),
+            2 => (Form::Nfc, true),
+            3 => (Form::Nfd, true),
             _ => return None,
         };
         let source = read.text()?;
@@ -131,6 +145,7 @@ impl Table {
             source,
             license,
             form,
+            widens_kana,
             classes,
             outputs,
             rules,
@@ -162,9 +177,15 @@ impl Table {
 
     /// Appends the run, transliterated. A character without a rule stays.
     pub(crate) fn apply(&self, run: &RunText<'_>, out: &mut String) {
+        // Before the form, which joins `カ` and its voicing mark to `ガ`.
+        let text = if self.widens_kana && run.text.chars().any(|c| widened(c) != c) {
+            Cow::Owned(run.text.chars().map(widened).collect())
+        } else {
+            Cow::Borrowed(run.text)
+        };
         let text = match self.form {
-            Form::Nfc => ComposingNormalizerBorrowed::new_nfc().normalize(run.text),
-            Form::Nfd => DecomposingNormalizerBorrowed::new_nfd().normalize(run.text),
+            Form::Nfc => ComposingNormalizerBorrowed::new_nfc().normalize(&text),
+            Form::Nfd => DecomposingNormalizerBorrowed::new_nfd().normalize(&text),
         };
         let mut at = 0;
         while let Some(rest) = text.get(at..)
@@ -241,6 +262,7 @@ impl Table {
     /// A character of the text around the run, which is in NFC, in the form
     /// of the table.
     fn in_form(&self, c: char) -> Vec<char> {
+        let c = if self.widens_kana { widened(c) } else { c };
         match self.form {
             Form::Nfc => vec![c],
             Form::Nfd => DecomposingNormalizerBorrowed::new_nfd()
@@ -263,6 +285,14 @@ impl Table {
             holds != (test & NEGATED != 0)
         })
     }
+}
+
+/// A halfwidth kana, or its punctuation or voicing mark, in full width. Any
+/// other character as it is.
+fn widened(c: char) -> char {
+    let index = u32::from(c).checked_sub(0xFF61);
+    let wide = index.and_then(|index| WIDENED.get(usize::try_from(index).ok()?));
+    wide.copied().unwrap_or(c)
 }
 
 fn neighbor(mut chars: impl Iterator<Item = char>, skip_marks: bool) -> Option<char> {
