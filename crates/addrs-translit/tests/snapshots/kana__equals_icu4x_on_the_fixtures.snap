@@ -1,0 +1,14 @@
+---
+source: crates/addrs-translit/tests/kana.rs
+expression: out
+---
+トウキョウ tōkyō
+しんじゅく shinjuku
+オオサカ oosaka
+さっぽろ sapporo
+ヨコハマ yokohama
+にほんばし nihombashi
+ギンザ ginza
+ちゅうおうく chūōku
+マンション manshon
+ビル biru

@@ -5,7 +5,7 @@
 //! The bytes, with every integer a little-endian `u32`, and every text and
 //! list with its length in front:
 //!
-//! 1. the form: 0 for NFC, 1 for NFD
+//! 1. the form: 0 for NFC, 1 for NFD, plus 2 if halfwidth kana are widened
 //! 2. the source, and the license
 //! 3. the classes: a list of lists of characters, each in order
 //! 4. all outputs in one text
@@ -56,6 +56,7 @@ struct Rule {
 
 struct Reader {
     is_nfd: bool,
+    widens_kana: bool,
     /// By name, in the order of their index.
     classes: BTreeMap<String, Vec<char>>,
     used: Vec<bool>,
@@ -73,12 +74,21 @@ pub fn compile(text: &str) -> Result<Vec<u8>, CompileError> {
         })?;
     let mut reader = Reader {
         is_nfd: false,
+        widens_kana: false,
         classes: BTreeMap::new(),
         used: Vec::new(),
         keys: BTreeMap::new(),
         problems: Vec::new(),
     };
-    let known = ["source", "license", "form", "classes", "letters", "rules"];
+    let known = [
+        "source",
+        "license",
+        "form",
+        "widen_halfwidth_kana",
+        "classes",
+        "letters",
+        "rules",
+    ];
     reader.refuse_unknown(&toml, &known, "the table");
     let source = reader.text(&toml, "source");
     let license = reader.text(&toml, "license");
@@ -88,6 +98,11 @@ pub fn compile(text: &str) -> Result<Vec<u8>, CompileError> {
         // Missing: already a problem.
         "" => {}
         other => reader.problem(format!("form is {other:?}, not \"nfc\" or \"nfd\"")),
+    }
+    match toml.get("widen_halfwidth_kana") {
+        None => {}
+        Some(Value::Boolean(widens)) => reader.widens_kana = *widens,
+        Some(_) => reader.problem("widen_halfwidth_kana is not true or false".to_owned()),
     }
     reader.read_classes(&toml);
     reader.read_rules(&toml);
@@ -162,6 +177,11 @@ impl Reader {
                 if !self.is_normalized(c.encode_utf8(&mut [0; 4])) {
                     let form = self.form();
                     self.problem(format!("class {name:?}: {c:?} is not in {form}"));
+                }
+                if self.widens_kana && is_halfwidth_kana(c) {
+                    self.problem(format!(
+                        "class {name:?}: {c:?} is halfwidth, so never there"
+                    ));
                 }
             }
             let count = chars.len();
@@ -262,6 +282,9 @@ impl Reader {
                 let form = self.form();
                 self.problem(format!("key {key:?} is not in {form}"));
             }
+            if self.widens_kana && key.contains(is_halfwidth_kana) {
+                self.problem(format!("key {key:?} has halfwidth kana, so never applies"));
+            }
             let rule = Rule {
                 before: before.to_vec(),
                 after: after.to_vec(),
@@ -331,7 +354,10 @@ impl Reader {
         }
 
         let mut out = Vec::new();
-        put(&mut out, u32::from(self.is_nfd));
+        put(
+            &mut out,
+            u32::from(self.is_nfd) | u32::from(self.widens_kana) << 1,
+        );
         put_bytes(&mut out, source.as_bytes());
         put_bytes(&mut out, license.as_bytes());
         put(&mut out, to_u32(self.classes.len()));
@@ -347,6 +373,11 @@ impl Reader {
         put_bytes(&mut out, &keys.into_inner()?);
         Ok(out)
     }
+}
+
+/// The halfwidth kana, with their punctuation and voicing marks.
+fn is_halfwidth_kana(c: char) -> bool {
+    ('\u{FF61}'..='\u{FF9F}').contains(&c)
 }
 
 /// Every count here is far below the limit: a table is a small file.

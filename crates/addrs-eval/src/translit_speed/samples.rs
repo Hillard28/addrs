@@ -164,8 +164,8 @@ mod tests {
             [
                 ("c1", "ru-Latn-t-ru-m0-bgn", "russian-latin-bgn"),
                 ("c2", "und-Latn-t-und-cyrl", "cyrillic-latin"),
-                ("k1", "ja-Latn-t-ja-hrkt-m0-bgn", "hiragana-latin"),
-                ("k2", "ja-Latn-t-ja-hrkt-m0-bgn", "katakana-latin-bgn"),
+                ("k1", "kana", "hiragana-latin"),
+                ("k2", "kana", "katakana-latin-bgn"),
             ]
         );
     }

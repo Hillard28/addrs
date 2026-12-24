@@ -139,8 +139,8 @@ impl fmt::Debug for Transform {
 ///   does not have. Nobody writes an address that is transliterated only in
 ///   part, so `新宿区ギンザビル` gives nothing, although kana has a route.
 /// - a letter of another script is left over, because no rule covers it: ICU4X
-///   makes `birudeィngu` of `ビルディング`. Marks, digits and punctuation that
-///   are left over do not matter.
+///   makes `эtazh 2` of `этаж 2` in Ukrainian. Marks, digits and punctuation
+///   that are left over do not matter.
 ///
 /// Han in a text that also has kana is Japanese, whatever `language` and
 /// `country` say, and has no route.
@@ -301,7 +301,7 @@ fn transliterate_with(text: &str, route: impl Fn(Script) -> Option<Transform>) -
 /// | Greek | UNGEGN |
 /// | Han | Pinyin, for language `zh`, or for country CN or TW unless the language is `ja`, `ko` or `yue`. Never for Hong Kong or Macau, given as the country or in the tag: place names there have Cantonese spellings. **No table yet**, so nothing |
 /// | Hangul | **No rules yet**, so nothing |
-/// | Kana | BGN/PCGN |
+/// | Kana | BGN/PCGN, with a table of our own |
 /// | Devanagari | ISO 15919 |
 /// | Arabic, Hebrew, Thai, Lao, Khmer, Myanmar | None |
 ///
@@ -316,7 +316,7 @@ pub fn route(script: Script, language: Option<&str>, country: Option<&str>) -> O
             None => CYRILLIC_GENERIC,
         }),
         Script::Greek => icu4x("und-Latn-t-und-grek-m0-ungegn"),
-        Script::Kana => icu4x("ja-Latn-t-ja-hrkt-m0-bgn"),
+        Script::Kana => table("kana"),
         Script::Devanagari => icu4x("und-Latn-t-und-deva"),
         Script::Han if place.is_chinese() => table("han"),
         Script::Han

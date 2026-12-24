@@ -7,7 +7,7 @@
 
 use std::sync::LazyLock;
 
-use addrs_translit::{Table, transliterate};
+use addrs_translit::{Table, tables, transliterate};
 use icu_normalizer::{ComposingNormalizerBorrowed, DecomposingNormalizerBorrowed};
 use icu_properties::CodePointMapData;
 use icu_properties::props::{GeneralCategory, GeneralCategoryGroup, Script};
@@ -64,7 +64,7 @@ fuzz_target!(|input: (u8, &str)| {
     assert_eq!(transliterate(&composed, language, country), form);
     assert_eq!(transliterate(&decomposed, language, country), form);
 
-    for table in &*TABLES {
+    for table in TABLES.iter().chain(tables()) {
         let form = table.transliterate(text);
         assert!(nfc.is_normalized(&form));
         assert_eq!(table.transliterate(&composed), form);

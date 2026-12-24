@@ -1,0 +1,23 @@
+---
+source: crates/addrs-translit/tests/kana.rs
+expression: out.trim_end()
+---
+ッア "a"  ッイ "i"  ッウ "u"  ッエ "e"  ッオ "o"
+ッカ "kka"  ッキ "kki"  ック "kku"  ッケ "kke"  ッコ "kko"
+ッガ "gga"  ッギ "ggi"  ッグ "ggu"  ッゲ "gge"  ッゴ "ggo"
+ッサ "ssa"  ッシ "sshi"  ッス "ssu"  ッセ "sse"  ッソ "sso"
+ッザ "zza"  ッジ "jji"  ッズ "zzu"  ッゼ "zze"  ッゾ "zzo"
+ッタ "tta"  ッチ "tchi"  ッツ "ttsu"  ッテ "tte"  ット "tto"
+ッダ "dda"  ッヂ "jji"  ッヅ "zzu"  ッデ "dde"  ッド "ddo"
+ッナ "nna"  ッニ "nni"  ッヌ "nnu"  ッネ "nne"  ッノ "nno"
+ッハ "hha"  ッヒ "hhi"  ッフ "ffu"  ッヘ "hhe"  ッホ "hho"
+ッバ "bba"  ッビ "bbi"  ッブ "bbu"  ッベ "bbe"  ッボ "bbo"
+ッパ "ppa"  ッピ "ppi"  ップ "ppu"  ッペ "ppe"  ッポ "ppo"
+ッマ "mma"  ッミ "mmi"  ッム "mmu"  ッメ "mme"  ッモ "mmo"
+ッヤ "yya"  ッユ "yyu"  ッヨ "yyo"
+ッラ "rra"  ッリ "rri"  ッル "rru"  ッレ "rre"  ッロ "rro"
+ッワ "wwa"  ッヰ "i"  ッヱ "e"  ッヲ "o"  ッン "n"
+ッヴ "vvu"  ッヷ "vva"  ッヸ "vvi"  ッヹ "vve"  ッヺ "vvo"
+ッァ "a"  ッィ "i"  ッゥ "u"  ッェ "e"  ッォ "o"  ッャ "ya"  ッュ "yu"  ッョ "yo"  ッヮ "wa"
+ッッ ""  ッヵ "ka"  ッヶ "ga"  ッー ""  ッ・ "・"  ッ  " "  ッ5 "5"
+ッキャ "kkya"  ッシュ "sshu"  ッジョ "jjo"  ッチェ "tche"  ッティ "tti"  ッドゥ "ddu"  ッファ "ffa"  ッヴィ "vvi"

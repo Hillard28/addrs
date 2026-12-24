@@ -26,6 +26,7 @@ letters = { "ε" = "ye" }
 | `source` | Where the rules come from. Required |
 | `license` | The license of the file, as an SPDX expression. Required. A table made from CLDR's rules is `Unicode-3.0`, and starts with the license header that names it |
 | `form` | `nfc` or `nfd`: the form the text is put in before it is matched. All keys and classes are in this form. Required |
+| `widen_halfwidth_kana` | `true` puts halfwidth kana in full width before the text is put in `form`. See below. Without it they stay as they are |
 | `[classes]` | Named sets of characters, for the conditions |
 | `[letters]` | Each key, of 1 to 16 characters, and what it becomes, which can be empty |
 | `[[rules]]` | Letters that apply only under a condition: `letters` as above, with `before`, `after` or both |
@@ -65,6 +66,11 @@ table that writes another one needs it added there.
 
 ## Halfwidth kana
 
-`ｷﾞ` is two characters, and neither NFC nor NFD makes `ギ` of it. A kana table
-lists the halfwidth letters as keys of their own (`"ｷ" = "ki"`, `"ｷﾞ" = "gi"`)
-and in its classes. NFKC is not a way out: it would also change `12½`.
+`ｷﾞ` is two characters, and neither NFC nor NFD makes `ギ` of it. With
+`widen_halfwidth_kana = true`, U+FF61 to U+FF9F are first replaced by the same
+characters in full width, so `ｷﾞ`, `キﾞ` and `ギ` are all the key `ギ`. The table
+has no halfwidth keys or classes then. Nothing else changes: NFKC on the whole
+text would also change `12½`.
+
+Keys of their own would not do, because a condition sees one character, and the
+one next to it can be the voicing mark: in `ｶﾞｰ` it does not show the vowel.

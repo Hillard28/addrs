@@ -38,7 +38,7 @@ Microseconds per sample: minimum / median / maximum over the script's samples. l
 | --- | --- | --- |
 | Cyrillic | `ICU4X ru-Latn-t-ru-m0-bgn`, `ICU4X uk-Latn-t-uk-m0-bgn`, `ICU4X bg-Latn-t-bg-m0-bgn`, `ICU4X sr-Latn-t-sr-m0-bgn` | `russian-latin-bgn`, `ukrainian-latin-bgn`, `bulgarian-latin-bgn`, `serbian-latin-bgn` |
 | Greek | `ICU4X und-Latn-t-und-grek-m0-ungegn` | `greek-latin-ungegn` |
-| Kana | `ICU4X ja-Latn-t-ja-hrkt-m0-bgn` | `katakana-latin-bgn`, `hiragana-latin` |
+| Kana | `our table kana` | `katakana-latin-bgn`, `hiragana-latin` |
 | Devanagari | `ICU4X und-Latn-t-und-deva` | `devanagari-latin` |
 
 ## Samples
@@ -67,16 +67,16 @@ Microseconds per sample: minimum / median / maximum over the script's samples. l
 | grek-08 | el | 7 | `ICU4X und-Latn-t-und-grek-m0-ungegn` | 1400 | 1050 | 1.3× | Chalkída | libpostal grek-08 |
 | grek-09 | el | 19 | `ICU4X und-Latn-t-und-grek-m0-ungegn` | 3800 | 2850 | 1.3× | plateía Syntágmatos | libpostal grek-09 |
 | grek-10 | el | 7 | `ICU4X und-Latn-t-und-grek-m0-ungegn` | 1400 | 1050 | 1.3× | Ki̱fisiá | libpostal grek-10 |
-| hrkt-01 | ja | 5 | `ICU4X ja-Latn-t-ja-hrkt-m0-bgn` | 1500 | 750 | 2.0× | tōkyō | libpostal hrkt-01 |
-| hrkt-02 | ja | 5 | `ICU4X ja-Latn-t-ja-hrkt-m0-bgn` | 1500 | 750 | 2.0× | shinjuku | libpostal hrkt-02 |
-| hrkt-03 | ja | 4 | `ICU4X ja-Latn-t-ja-hrkt-m0-bgn` | 1200 | 600 | 2.0× | oosaka | libpostal hrkt-03 |
-| hrkt-04 | ja | 4 | `ICU4X ja-Latn-t-ja-hrkt-m0-bgn` | 1200 | 600 | 2.0× | sapporo | libpostal hrkt-04 |
-| hrkt-05 | ja | 4 | `ICU4X ja-Latn-t-ja-hrkt-m0-bgn` | 1200 | 600 | 2.0× | yokohama | libpostal hrkt-05 |
-| hrkt-06 | ja | 5 | `ICU4X ja-Latn-t-ja-hrkt-m0-bgn` | 1500 | 750 | 2.0× | nihombashi | libpostal hrkt-06 |
-| hrkt-07 | ja | 3 | `ICU4X ja-Latn-t-ja-hrkt-m0-bgn` | 900 | 450 | 2.0× | ginza | libpostal hrkt-07 |
-| hrkt-08 | ja | 6 | `ICU4X ja-Latn-t-ja-hrkt-m0-bgn` | 1800 | 900 | 2.0× | chūōku | libpostal hrkt-08 |
-| hrkt-09 | ja | 5 | `ICU4X ja-Latn-t-ja-hrkt-m0-bgn` | 1500 | 750 | 2.0× | manshon | libpostal hrkt-09 |
-| hrkt-10 | ja | 2 | `ICU4X ja-Latn-t-ja-hrkt-m0-bgn` | 600 | 300 | 2.0× | biru | libpostal hrkt-10 |
+| hrkt-01 | ja | 5 | `our table kana` | 1500 | 750 | 2.0× | tōkyō | libpostal hrkt-01 |
+| hrkt-02 | ja | 5 | `our table kana` | 1500 | 750 | 2.0× | shinjuku | libpostal hrkt-02 |
+| hrkt-03 | ja | 4 | `our table kana` | 1200 | 600 | 2.0× | oosaka | libpostal hrkt-03 |
+| hrkt-04 | ja | 4 | `our table kana` | 1200 | 600 | 2.0× | sapporo | libpostal hrkt-04 |
+| hrkt-05 | ja | 4 | `our table kana` | 1200 | 600 | 2.0× | yokohama | libpostal hrkt-05 |
+| hrkt-06 | ja | 5 | `our table kana` | 1500 | 750 | 2.0× | nihombashi | libpostal hrkt-06 |
+| hrkt-07 | ja | 3 | `our table kana` | 900 | 450 | 2.0× | ginza | libpostal hrkt-07 |
+| hrkt-08 | ja | 6 | `our table kana` | 1800 | 900 | 2.0× | chūōku | libpostal hrkt-08 |
+| hrkt-09 | ja | 5 | `our table kana` | 1500 | 750 | 2.0× | manshon | libpostal hrkt-09 |
+| hrkt-10 | ja | 2 | `our table kana` | 600 | 300 | 2.0× | biru | libpostal hrkt-10 |
 | deva-01 | hi | 9 | `ICU4X und-Latn-t-und-deva` | 1350 | 1350 | 1.0× | na'ī dillī | libpostal deva-01 |
 | deva-02 | hi | 5 | `ICU4X und-Latn-t-und-deva` | 750 | 750 | 1.0× | mumba'ī | libpostal deva-02 |
 | deva-03 | hi | 19 | `ICU4X und-Latn-t-und-deva` | 2850 | 2850 | 1.0× | mahātmā gāndhī mārga | libpostal deva-03 |

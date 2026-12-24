@@ -17,6 +17,77 @@ Affects: plan sections, specs, crates or issues it touches.
 
 <!-- Entries go below this line. -->
 
+## 2026-12-24 — Kana table: every kana gets a form; six differences from ICU4X
+
+Context: #47 replaces ICU4X's `ja-Latn-t-ja-hrkt-m0-bgn` in expansion with
+`crates/addrs-translit/tables/kana.toml`. ICU4X leaves the kana in place in
+2,603 of the 8,281 pairs of katakana, and a text with a kana left has no
+transliterated form. That is every loanword with a small vowel (`カフェ`,
+`ビルディング`), and every `ッ` before a consonant other than k, s, t and p
+(`ビッグ`, `ベッド`).
+
+Decision: the table equals ICU4X, BGN/PCGN for both kana, except for these six
+differences.
+
+1. **Combinations with a small kana** in the usual extended Hepburn spelling:
+   `birudingu`, `shiti`, `famirī`, `vira`, `cherī`, `dyuo`, `wingu`.
+2. **`ッ` doubles every consonant** (`biggu`, `beddo`, `kizzu`, `sutaffu`); `t`
+   before `チ`, as in ICU4X. Before a vowel, `ン` or the end of a word it is
+   dropped.
+3. **`ヴ` is `vu`**, where ICU4X has `v` (`ravu`, `rūvuru`). `ヂャ` is `ja`, and
+   `ヷ ヸ ヹ ヺ` are `va vi ve vo`.
+4. **Small kana in no combination** are read like the large ones (`haa`). `ヵ` is
+   `ka`, and `ヶ` is `ga`, as in place names. **Iteration marks** repeat the kana
+   before them: `いすゞ` is `isuzu`.
+5. **`ー` with no kana before it is `-`.** It was typed as a hyphen: ICU4X makes
+   `ginza571` of `ギンザ5ー7ー1`, which is another address. The digits stay as
+   typed, so `ハイツ１ー２０３` is `haitsu１-２０３`. After a kana without a vowel
+   (`ッ`, `ン`), and after another `ー`, it is dropped, as in ICU4X.
+6. **A full-width kana with a halfwidth voicing mark** is one letter: `カﾞ` is
+   `ga`.
+
+**Halfwidth kana are put in full width by the engine**, before NFC, if the table
+says `widen_halfwidth_kana = true`. This replaces "keys of their own" in
+[Transliteration tables](#2026-12-23--transliteration-tables-toml-compiled-into-the-crate-one-routing-interface).
+
+**Conditions stay within one script**, as in ICU4X: `レストランやまだ` is
+`resutoranyamada`, not `resutoran’yamada`, because a change of script is usually
+a new word.
+
+Known limits:
+
+- `ー` typed as a hyphen in a text with kanji (`銀座5ー7ー1`), which has no
+  transliterated form, or in a Latin run (`ギンザB5ー7` gives `ginzaB5ー7`). It has
+  to count as a hyphen before transliteration (#143).
+- Long vowels are ICU4X's: `oosaka`, `yuurakuchō`, `marunōchi` (#145).
+- `ゟ`, `ヿ`, the small kana for Ainu (`ㇷ゚`), and an iteration mark with nothing to
+  repeat have no rule, so the text has no form.
+- In text that lost its voicing marks to spaces, `ー` can follow a space
+  (`カ ーテ ンホテル`), and becomes a hyphen there too. ICU4X drops it. Neither gives
+  a useful form.
+
+Reason: on names and addresses of places in Japan from Overture 2026-11-18.0 that
+have kana and no kanji, these many have a transliterated form:
+
+| | Distinct | With ICU4X | With the table |
+| --- | ---: | ---: | ---: |
+| Names | 279,412 | 213,765 (76.5 %) | 279,353 (99.98 %) |
+| Addresses | 22,860 | 19,795 (86.6 %) | 22,859 (all but one) |
+
+Of the 59 names without a form, 56 have another script without a route, such as
+Hangul or Thai. `ゝ`, `ゞ`, `ヽ` or `ヾ` are in 44 of the names and 15 of the
+addresses (`いすゞビル`, `ニューすゝきのビル`), so they have rules.
+
+In halfwidth, the voicing mark is a character of its own, so a condition can't
+see which letter it is on. `ｶﾞｰ`, `ｺﾞｳ`, `ｯｶﾞ` and `ﾝﾊﾞ` would each have to be a key,
+about 180 for the voiced letters alone. ICU4X widens them too. The long vowels are
+left alone because no rule is always right: `ゆう` is long in `ゆうらくちょう`, but
+`つう` is not in `まつうら` (Matsuura).
+
+Affects: [plan.md](plan.md#normalization-expansion-and-language-detection)
+(Transliteration row, unchanged); `addrs-translit` (table, engine, `route`),
+`NOTICE`, `fuzz/`; #45, #46, #48 (same engine), #133, #143, #145.
+
 ## 2026-12-23 — Expansion: order, limit, and what is never silent
 
 Context: #75 builds `expand` in `addrs-expand` on the phrase lookup, the
@@ -259,8 +330,11 @@ Decision:
   look at the source text around the key, while ICU4X's look at text before
   the key that is already Latin. A case that can't be written our way is a
   listed difference in the issue of its script.
-- **Halfwidth kana** are keys of their own. NFC and NFD leave them alone, and
-  NFKC on the whole text would change `12½`.
+- **Halfwidth kana** are put in full width by the engine, if the table asks for
+  it (`widen_halfwidth_kana`). Only U+FF61 to U+FF9F, before NFC or NFD, which
+  leave them alone. NFKC on the whole text would change `12½`. (Changed in #47.
+  They were to be keys of their own; see
+  [the kana table](#2026-12-24--kana-table-every-kana-gets-a-form-six-differences-from-icu4x).)
 - **`transliterate(text, language, country)` works on whole texts**, never
   token by token: the tokenizer splits kana and Han into single characters, so
   `きょうと` would become `ki ょ u to`, and `长安` could not be matched as a

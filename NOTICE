@@ -23,6 +23,11 @@ addrs-core contains a table of ASCII spellings
 those of CLDR's Latin-ASCII transliteration rules, taken from ICU4X's compiled
 data; comments in the table mark the ones that are our own.
 
+addrs-translit contains a romanization table for kana
+(crates/addrs-translit/tables/kana.toml). It is made from CLDR's
+transliteration rules, taken from ICU4X's compiled data; comments in the table
+mark what is our own.
+
 All of these are licensed under the Unicode License V3, as distributed with
 ICU4X:
 
