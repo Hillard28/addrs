@@ -173,6 +173,25 @@ fn transliterated_text_matches_what_people_type() {
     assert!(mixed.iter().all(|v| !v.contains("oconnell")));
 }
 
+/// Each apostrophe that people type, although the Ukrainian transform writes
+/// `’` as `ʺ` and leaves the others as they are.
+#[test]
+fn ukrainian_apostrophes_match() {
+    for apostrophe in ["'", "’", "ʼ"] {
+        let cyrillic = format!("вул. Кам{apostrophe}янецька 5");
+        assert!(
+            share(&["uk"], &cyrillic, "vul. Kam'yanetska 5"),
+            "{cyrillic}"
+        );
+        let latin = format!("vul. Kam{apostrophe}yanetska 5");
+        assert!(share(&["uk"], &cyrillic, &latin), "{latin}");
+    }
+    insta::assert_snapshot!(render(
+        &["uk"],
+        &["вул. Кам’янецька 5", "вул. Кам’янецька 5, “Дружба”"]
+    ));
+}
+
 /// The routing gets the whole tag and the country.
 #[test]
 fn country_and_region() {
@@ -376,6 +395,15 @@ fn with_the_dictionaries_of_the_repository() {
         ("ru", "ul. Bolshaya 5", "ulitsa bolshaya 5"),
         ("ru", "пл. Ленина", "ploshchad lenina"),
         ("ru", "pl. Lenina", "ploshchad lenina"),
+        ("uk", "вул. Кам'янецька 5", "vulytsya kam'yanetska 5"),
+        ("uk", "вул. Кам’янецька 5", "vulytsya kam'yanetska 5"),
+        ("uk", "вул. Камʼянецька 5", "vulytsya kam'yanetska 5"),
+        ("uk", "vul. Kam'yanetska 5", "vulytsya kam'yanetska 5"),
+        (
+            "uk",
+            "вул. Кам’янецька 5, “Дружба”",
+            "vulytsya kam'yanetska 5, \"druzhba\"",
+        ),
         ("zh", "中山路12号", "中山路12号"),
     ] {
         let options = Options {

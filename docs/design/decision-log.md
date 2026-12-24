@@ -40,8 +40,14 @@ Decision:
   and from that `ulitsa lenina`.
 - **Marks that transliteration adds** are left out in an extra form: `ʹ` and
   `ʺ` for the soft and the hard sign, `’` (Bulgarian soft sign, `shin’ichi`)
-  and `·` (`Sovet·skaya`). Marks that the text itself has stay.
-  `addrs_translit::transliterate_both` gives both spellings.
+  and `·` (`Sovet·skaya`). `addrs_translit::transliterate_both` gives both
+  spellings. Marks that the text itself has stay in this form as they were
+  typed, even where the transform changes them: Ukrainian and Belarusian write
+  the apostrophe `’` as `ʺ`, so `Кам’янецька` gives `kamʺyanetsʹka`, and
+  `kam’yanetska` without marks. For this, private-use characters stand in for
+  the text's own marks while it is transliterated. Whenever marks were added,
+  there is such a form, unless nothing else is left of the text. Only in a text
+  with nearly all 6,400 private-use characters would its own marks go too.
 - **Order.** First the combination with the first choice of every phrase, then
   those one step away from it, then two, earlier phrases changing first. The
   choices of a phrase are in the order of the
