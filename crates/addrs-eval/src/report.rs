@@ -131,7 +131,7 @@ impl Speed {
         Self {
             records: sorted.len() as u64,
             parse_seconds,
-            records_per_second: (total > 0).then(|| sorted.len() as f64 / parse_seconds),
+            records_per_second: (total > 0).then_some(sorted.len() as f64 / parse_seconds),
             median_microseconds: rank(0.5),
             p99_microseconds: rank(0.99),
         }
