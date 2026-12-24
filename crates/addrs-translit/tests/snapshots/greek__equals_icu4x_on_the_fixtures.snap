@@ -1,0 +1,14 @@
+---
+source: crates/addrs-translit/tests/greek.rs
+expression: out
+---
+Αθήνα | Athí̱na
+Θεσσαλονίκη | Thessaloníki̱
+οδός Ερμού 12 | odós Ermoú 12
+Πειραιάς | Peiraiás
+Λεωφόρος Βασιλίσσης Σοφίας 5 | Leo̱fóros Vasilíssi̱s Sofías 5
+Ηράκλειο | I̱rákleio
+Πάτρα | Pátra
+Χαλκίδα | Chalkída
+πλατεία Συντάγματος | plateía Syntágmatos
+Κηφισιά | Ki̱fisiá

@@ -14,16 +14,16 @@ Cyrl uk Київ, вулиця Хрещатик 22 | Table(cyrillic-uk) | Kyyiv,
 Cyrl uk Харків | Table(cyrillic-uk) | Kharkiv
 Cyrl bg София, булевард Витоша 15 | Table(cyrillic-bg) | Sofiya, bulevard Vitosha 15
 Cyrl sr Београд, Кнеза Михаила 10 | Table(cyrillic-sr) | Beograd, Kneza Mihaila 10
-Grek el Αθήνα | Icu4x(und-Latn-t-und-grek-m0-ungegn) | Athí̱na
-Grek el Θεσσαλονίκη | Icu4x(und-Latn-t-und-grek-m0-ungegn) | Thessaloníki̱
-Grek el οδός Ερμού 12 | Icu4x(und-Latn-t-und-grek-m0-ungegn) | odós Ermoú 12
-Grek el Πειραιάς | Icu4x(und-Latn-t-und-grek-m0-ungegn) | Peiraiás
-Grek el Λεωφόρος Βασιλίσσης Σοφίας 5 | Icu4x(und-Latn-t-und-grek-m0-ungegn) | Leo̱fóros Vasilíssi̱s Sofías 5
-Grek el Ηράκλειο | Icu4x(und-Latn-t-und-grek-m0-ungegn) | I̱rákleio
-Grek el Πάτρα | Icu4x(und-Latn-t-und-grek-m0-ungegn) | Pátra
-Grek el Χαλκίδα | Icu4x(und-Latn-t-und-grek-m0-ungegn) | Chalkída
-Grek el πλατεία Συντάγματος | Icu4x(und-Latn-t-und-grek-m0-ungegn) | plateía Syntágmatos
-Grek el Κηφισιά | Icu4x(und-Latn-t-und-grek-m0-ungegn) | Ki̱fisiá
+Grek el Αθήνα | Table(greek) | Athí̱na
+Grek el Θεσσαλονίκη | Table(greek) | Thessaloníki̱
+Grek el οδός Ερμού 12 | Table(greek) | odós Ermoú 12
+Grek el Πειραιάς | Table(greek) | Peiraiás
+Grek el Λεωφόρος Βασιλίσσης Σοφίας 5 | Table(greek) | Leo̱fóros Vasilíssi̱s Sofías 5
+Grek el Ηράκλειο | Table(greek) | I̱rákleio
+Grek el Πάτρα | Table(greek) | Pátra
+Grek el Χαλκίδα | Table(greek) | Chalkída
+Grek el πλατεία Συντάγματος | Table(greek) | plateía Syntágmatos
+Grek el Κηφισιά | Table(greek) | Ki̱fisiá
 Arab ar القاهرة | none | none
 Arab ar شارع التحرير | none | none
 Arab ar الرياض | none | none

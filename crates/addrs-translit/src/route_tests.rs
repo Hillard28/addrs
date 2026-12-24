@@ -56,10 +56,10 @@ fn constants_are_in_order_and_consistent() {
 
 #[test]
 fn every_icu4x_transform_builds() {
-    for script in [Script::Greek, Script::Devanagari] {
-        let id = route(script, None, None).expect("has a route").name();
-        Transliterator::new(id).unwrap_or_else(|e| panic!("{id}: {e}"));
-    }
+    let id = route(Script::Devanagari, None, None)
+        .expect("has a route")
+        .name();
+    Transliterator::new(id).unwrap_or_else(|e| panic!("{id}: {e}"));
 }
 
 fn cyrillic(language: Option<&str>, country: Option<&str>) -> &'static str {
@@ -300,8 +300,8 @@ fn without_the_marks_that_were_added() {
             Some("Kam’yanets, “Druzhba”"),
         ),
         ("Сям’я", "be", "Syamʺya", Some("Syam’ya")),
-        // `·` is a Greek semicolon, which becomes `:`. No mark is added.
-        ("Αθήνα· 5", "el", "Athí\u{331}na: 5", None),
+        // A Greek semicolon is a mark of the text, which stays.
+        ("Αθήνα· 5", "el", "Athí\u{331}na· 5", None),
         // Both kinds next to each other.
         ("Синьо’", "bg", "Sin’o’", Some("Sino’")),
         // Nothing would be left.
