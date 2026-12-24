@@ -294,6 +294,8 @@ fn a_roman_numeral_keeps_the_reading() {
         ("sr", "цара Душана ІІ, Хан", "cara Dušana II, Han"),
         ("mk", "Цар Самоил І", "Car Samoil I"),
         ("mn", "Хан І", "Han I"),
+        ("ky", "Жибек Жолу 5", "Jibek Jolu 5"),
+        ("ky", "Жибек Жолу 5 І", "Jibek Jolu 5 I"),
         (
             "bg",
             "ул. Цар Борис І, България",

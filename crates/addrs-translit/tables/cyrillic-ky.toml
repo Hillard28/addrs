@@ -8,7 +8,7 @@
 # What differs from CLDR is marked "Ours". The reasons are in the decision log,
 # "Cyrillic tables: one generic table that covers every letter; differences from
 # ICU4X".
-source = "CLDR, ky-Latn-t-ky-m0-bgn, from icu_experimental 0.7.0 (ICU4X 2.4 data)"
+source = "CLDR, ky-Latn-t-ky-m0-bgn, from icu_experimental 0.7.0 (ICU4X 2.4 data), with our additions"
 license = "Unicode-3.0"
 form = "nfc"
 
@@ -108,3 +108,7 @@ after = "small"
 "шч" = "sh·ch"
 "Шч" = "Sh·ch"
 "ШЧ" = "SH·CH"
+# Ours: the Roman numeral (`Петра І`), typed as the Ukrainian letter. Without it,
+# the whole text would be read with the generic table.
+"і" = "i"
+"І" = "I"

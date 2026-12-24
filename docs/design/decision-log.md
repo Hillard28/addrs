@@ -35,7 +35,7 @@ Decision:
   part has such a letter. `cyrillic.toml` has every letter of the other tables,
   which a test checks, so the fallback always gives a form.
 - **A Roman numeral does not switch the reading.** `І`, typed as the Ukrainian
-  letter (`Краља Петра І`), is in the tables for bg, mk, mn and sr too.
+  letter (`Краља Петра І`), is in the tables for bg, ky, mk, mn and sr too.
 - **uk and bg follow CLDR's older BGN/PCGN rules.** BGN/PCGN has since adopted the
   national systems, for Bulgarian in 2013 and for Ukrainian in 2019. Those
   spellings (`Kyiv`, `Sofia`, `Tarnovo`) are #149.
@@ -51,8 +51,8 @@ Differences from ICU4X:
    `Королёва` gives `koroleva` through the form without accents.
 4. **A mute `ъ` at the end of a Bulgarian word is dropped** (`Клубъ`), as CLDR's
    rule says. That rule never applies in ICU4X either.
-5. **`І` in bg, mk, mn and sr, `ѝ` in bg, `ѐ` and `ѝ` in mk** have a form. ICU4X
-   leaves them.
+5. **`І` in bg, ky, mk, mn and sr, `ѝ` in bg, `ѐ` and `ѝ` in mk** have a form.
+   ICU4X leaves them.
 6. **Conditions see the text**, not what it has become. This matters only where
    two of `е ё ы э` follow another letter in Russian: `аеы` is `aye·y`, not `ayey`.
 7. **Capitals**: ICU4X has `KH·eppi` for `Хэппи`, `YAdzguur` for `Язгуур`, `CHölööt`
