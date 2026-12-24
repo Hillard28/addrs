@@ -282,6 +282,27 @@ fn invisible_characters() {
 
 /// Two numbers that touch are not one: `12½` is not 121/2.
 #[test]
+fn joined_initials_are_told() {
+    for (text, expected) in [
+        ("N.W. Main", true),
+        ("N.W", true),
+        ("NW Main", false),
+        // Phrases that have the periods, or need none left out inside.
+        ("C.R. 5", false),
+        ("P.O. Box 5", false),
+        ("St. Paul", false),
+        // Part of a longer phrase.
+        ("P.O Box 5", true),
+    ] {
+        let tokens = tokenize(text);
+        let normalized = normalize_tokens(text, &tokens);
+        let phrase = find_phrases(of_language("en"), &tokens, &normalized).next();
+        let phrase = phrase.expect("has a phrase");
+        assert_eq!(phrase.joins_initials(), expected, "{text}");
+    }
+}
+
+#[test]
 fn numbers_are_not_joined() {
     let lookups = open(&one_entry(&["121/2", "1/2 mile"]));
     let count = |text: &str| {

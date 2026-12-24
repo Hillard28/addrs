@@ -1,0 +1,11 @@
+---
+source: crates/addrs-expand/tests/expand.rs
+expression: "render(&[\"es\"], &[\"C/Mayor 5\", \"C/ Ocho\", \"C/Mayor s/n\"])"
+---
+C/Mayor 5
+    calle mayor 5
+C/ Ocho
+    calle ocho
+C/Mayor s/n
+    calle mayor sin número
+    calle mayor sin numero

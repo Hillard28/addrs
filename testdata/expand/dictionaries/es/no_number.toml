@@ -1,0 +1,9 @@
+[meta]
+language = "es"
+category = "no_number"
+sources = ["addrs"]
+license = "MIT OR Apache-2.0"
+
+[[entry]]
+canonical = "sin número"
+variants = ["s / n"]

@@ -1,0 +1,20 @@
+---
+source: crates/addrs-expand/tests/expand.rs
+expression: "render(&[\"ru\"],\n&[\"пл. Ленина\", \"pl. Lenina\", \"ул. Большая 5\",\n\"ул. Советская 5\"])"
+---
+пл. Ленина
+    площадь ленина
+    ploshchadʹ lenina
+    ploshchad\' lenina
+    ploshchad lenina
+pl. Lenina
+    ploshchad lenina
+ул. Большая 5
+    улица большая 5
+    ulitsa bolʹshaya 5
+    ulitsa bol\'shaya 5
+    ulitsa bolshaya 5
+ул. Советская 5
+    улица советская 5
+    ulitsa sovet·skaya 5
+    ulitsa sovetskaya 5

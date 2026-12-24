@@ -59,6 +59,10 @@ only half in Latin. So a table must cover every letter of its script that
 addresses use. The result is put in NFC, so a key can become a
 combining mark that goes on the letter before it: `"ー" = "\u0304"`.
 
+Expansion also gives the result without the marks that a table writes between
+letters, such as `ʹ` for `ь`. They are listed in `MARKS` in `src/route.rs`. A
+table that writes another one needs it added there.
+
 ## Halfwidth kana
 
 `ｷﾞ` is two characters, and neither NFC nor NFD makes `ギ` of it. A kana table

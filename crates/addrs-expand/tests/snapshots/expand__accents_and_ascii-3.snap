@@ -1,0 +1,7 @@
+---
+source: crates/addrs-expand/tests/expand.rs
+expression: "render(&[\"pt\"], &[\"Rua Marco Polo\"])"
+---
+Rua Marco Polo
+    rua março polo
+    rua marco polo

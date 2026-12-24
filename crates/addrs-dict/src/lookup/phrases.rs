@@ -141,6 +141,7 @@ impl<'a, D: AsRef<[u8]>, const N: usize> Iterator for Phrases<'a, D, N> {
                 }),
                 tokens: start..end,
                 stored,
+                is_joined,
             });
         }
         None
@@ -156,6 +157,7 @@ pub struct Phrase<'a, D, const N: usize> {
     keys: [Keys; N],
     tokens: Range<usize>,
     stored: StoredRange,
+    is_joined: bool,
 }
 
 impl<'a, D: AsRef<[u8]>, const N: usize> Phrase<'a, D, N> {
@@ -167,6 +169,13 @@ impl<'a, D: AsRef<[u8]>, const N: usize> Phrase<'a, D, N> {
     /// The part of the stored string that these tokens cover.
     pub fn stored(&self) -> StoredRange {
         self.stored.clone()
+    }
+
+    /// Whether it is only found because initials were read without their
+    /// periods: `J.R.` as `jr`. Such initials can also be a person's, so
+    /// expansion keeps the text as written too.
+    pub fn joins_initials(&self) -> bool {
+        self.is_joined
     }
 
     /// What the phrase can stand for: at least one reading, each entry once.

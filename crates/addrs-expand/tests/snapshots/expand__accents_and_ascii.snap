@@ -1,0 +1,15 @@
+---
+source: crates/addrs-expand/tests/expand.rs
+expression: "render(&[\"de\"], &[\"König Straße 5\", \"Koenig Str. 5\", \"Konig Strasse 5\"])"
+---
+König Straße 5
+    könig straße 5
+    koenig strasse 5
+    konig strasse 5
+    konig straße 5
+Koenig Str. 5
+    koenig straße 5
+    koenig strasse 5
+Konig Strasse 5
+    konig straße 5
+    konig strasse 5

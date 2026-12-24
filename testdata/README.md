@@ -14,3 +14,7 @@ fixtures can be added to a revision at any time. `check_stage` in
 `addrs_datagen::stage::testing` compares and enforces this; run a stage's test
 with `ADDRS_ACCEPT_STAGE_OUTPUT=1` to write expected output that doesn't exist
 yet, then review it.
+
+`expand/dictionaries/` holds the small dictionaries that
+`crates/addrs-expand/tests/expand.rs` expands addresses with. The entries are
+made up for the tests.

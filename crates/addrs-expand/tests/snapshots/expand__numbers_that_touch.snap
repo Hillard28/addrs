@@ -1,0 +1,15 @@
+---
+source: crates/addrs-expand/tests/expand.rs
+expression: "render(&[\"en\"], &[\"12½ Main Ave\", \"12² Ave\", \"3① Ave\", \"12 1/2 Ave\"])"
+---
+12½ Main Ave
+    12 ½ main avenue
+    12 1/2 main avenue
+12² Ave
+    12 ² avenue
+    12 2 avenue
+3① Ave
+    3 ① avenue
+    3 1 avenue
+12 1/2 Ave
+    12 1/2 avenue

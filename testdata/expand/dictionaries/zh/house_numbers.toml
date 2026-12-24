@@ -1,0 +1,9 @@
+[meta]
+language = "zh"
+category = "house_numbers"
+sources = ["addrs"]
+license = "MIT OR Apache-2.0"
+
+[[entry]]
+canonical = "號"
+variants = ["号"]

@@ -1,0 +1,12 @@
+---
+source: crates/addrs-expand/tests/expand.rs
+expression: "render(&[\"en\"], &[\"J.R. Smith\", \"JR Smith\", \"5 N.W. Ave\"])"
+---
+J.R. Smith
+    junior smith
+    j.r. smith
+JR Smith
+    junior smith
+5 N.W. Ave
+    5 northwest avenue
+    5 n.w. avenue

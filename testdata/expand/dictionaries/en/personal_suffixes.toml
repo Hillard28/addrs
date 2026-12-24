@@ -1,0 +1,9 @@
+[meta]
+language = "en"
+category = "personal_suffixes"
+sources = ["addrs"]
+license = "MIT OR Apache-2.0"
+
+[[entry]]
+canonical = "junior"
+variants = ["jr"]

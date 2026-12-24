@@ -1,0 +1,13 @@
+[meta]
+language = "fr"
+category = "street_types"
+sources = ["addrs"]
+license = "MIT OR Apache-2.0"
+
+[[entry]]
+canonical = "rue"
+variants = ["r"]
+
+[[entry]]
+canonical = "avenue"
+variants = ["av"]

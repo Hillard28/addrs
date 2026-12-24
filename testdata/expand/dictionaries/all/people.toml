@@ -1,0 +1,9 @@
+[meta]
+language = "all"
+category = "people"
+sources = ["addrs"]
+license = "MIT OR Apache-2.0"
+
+[[entry]]
+canonical = "martin luther king junior"
+variants = ["mlk"]

@@ -1,5 +1,6 @@
 //! Picks what transliterates a script, and runs it on whole texts.
 
+use std::collections::HashSet;
 use std::fmt;
 
 use icu_normalizer::ComposingNormalizerBorrowed;
@@ -48,6 +49,11 @@ const CYRILLIC_COUNTRIES: &[(&str, &str)] = &[
     ("RU", "ru"),
     ("UA", "uk"),
 ];
+
+/// The marks that transforms write between letters: `ʹ` and `ʺ` for the soft
+/// and the hard sign, `’` for the Bulgarian soft sign and in `shin’ichi`, and
+/// `·` where two letters could be read as one (`Sovet·skaya`, not a ц).
+const MARKS: [char; 4] = ['ʹ', 'ʺ', '’', '·'];
 
 /// Turns text in one script into Latin. It can be shared between threads and
 /// is cheap to copy.
@@ -155,6 +161,100 @@ impl fmt::Debug for Transform {
 /// ```
 pub fn transliterate(text: &str, language: Option<&str>, country: Option<&str>) -> Option<String> {
     transliterate_with(text, |script| route(script, language, country))
+}
+
+/// A text in Latin letters, in both spellings that people use.
+#[derive(Debug, Clone, PartialEq, Eq)]
+pub struct Latin {
+    /// What [`transliterate`] gives: `Bolʹshaya`, `Sovet·skaya`.
+    pub text: String,
+    /// The same without the marks that transliteration added between letters:
+    /// `Bolshaya`, `Sovetskaya`. `None` only if it added none, or if nothing
+    /// else would be left (`ь`).
+    pub without_marks: Option<String>,
+}
+
+/// Transliterates `text` as [`transliterate`] does, and also gives the result
+/// without the marks that transliteration added: `ʹ` and `ʺ` for the soft and
+/// the hard sign, `’` and `·`. Hardly anyone types those. Marks that the text
+/// itself has stay as they were typed, and so do accents. That includes the
+/// apostrophe `’` that the Ukrainian and Belarusian transforms write as `ʺ`:
+/// `Кам’янець` gives `Kamʺyanetsʹ`, and `Kam’yanets` without marks.
+///
+/// ```
+/// use addrs_translit::transliterate_both;
+///
+/// let latin = transliterate_both("Большая, O’Connell", Some("ru"), None).unwrap();
+/// assert_eq!(latin.text, "Bolʹshaya, O’Connell");
+/// assert_eq!(latin.without_marks.as_deref(), Some("Bolshaya, O’Connell"));
+/// ```
+pub fn transliterate_both(
+    text: &str,
+    language: Option<&str>,
+    country: Option<&str>,
+) -> Option<Latin> {
+    transliterate_both_with(text, |script| route(script, language, country))
+}
+
+fn transliterate_both_with(
+    text: &str,
+    route: impl Fn(Script) -> Option<Transform>,
+) -> Option<Latin> {
+    let latin = transliterate_with(text, &route)?;
+    Some(Latin {
+        without_marks: without_added_marks(text, &latin, route),
+        text: latin,
+    })
+}
+
+/// `latin`, the transliterated `text`, without the marks that are not in
+/// `text`. `None` if there are none, or if nothing would be left.
+///
+/// Marks that the text itself has are hidden from the transforms: another
+/// character that no rule knows stands in for each of them. A transform can
+/// change such a mark (`’` to `ʺ`), so they can't be told apart in `latin`.
+fn without_added_marks(
+    text: &str,
+    latin: &str,
+    route: impl Fn(Script) -> Option<Transform>,
+) -> Option<String> {
+    // NFC first: it makes a `ʹ` of U+0374, and a `·` of U+0387.
+    let text = ComposingNormalizerBorrowed::new_nfc().normalize(text);
+    let has_more = |mark: char| latin.matches(mark).count() > text.matches(mark).count();
+    if !MARKS.into_iter().any(has_more) {
+        return None;
+    }
+    let with_own_marks = || {
+        let stand_ins = stand_ins(&text)?;
+        let hidden = transliterate_with(&swap(&text, MARKS, stand_ins), route)?;
+        Some(swap(&hidden.replace(MARKS, ""), stand_ins, MARKS))
+    };
+    let unmarked = if text.contains(MARKS) {
+        // Without stand-ins, the text's own marks go too: better than no form.
+        with_own_marks().unwrap_or_else(|| latin.replace(MARKS, ""))
+    } else {
+        latin.replace(MARKS, "")
+    };
+    let unmarked = to_nfc(unmarked);
+    (!unmarked.trim().is_empty()).then_some(unmarked)
+}
+
+/// Four private-use characters that are not in `text`. `None` only if it has
+/// nearly all of the 6,400 there are.
+fn stand_ins(text: &str) -> Option<[char; 4]> {
+    let private = '\u{E000}'..='\u{F8FF}';
+    let used: HashSet<char> = text.chars().filter(|c| private.contains(c)).collect();
+    let mut free = private.filter(|c| !used.contains(c));
+    Some([free.next()?, free.next()?, free.next()?, free.next()?])
+}
+
+/// Replaces each of `from` with the one at the same place in `to`.
+fn swap(text: &str, from: [char; 4], to: [char; 4]) -> String {
+    let swap = |c| match from.iter().position(|&other| other == c) {
+        Some(at) => to[at],
+        None => c,
+    };
+    text.chars().map(swap).collect()
 }
 
 fn transliterate_with(text: &str, route: impl Fn(Script) -> Option<Transform>) -> Option<String> {

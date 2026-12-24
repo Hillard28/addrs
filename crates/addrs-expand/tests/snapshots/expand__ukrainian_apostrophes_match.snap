@@ -1,0 +1,18 @@
+---
+source: crates/addrs-expand/tests/expand.rs
+expression: "render(&[\"uk\"],\n&[\"вул. Кам’янецька 5\",\n\"вул. Кам’янецька 5, “Дружба”\"])"
+---
+вул. Кам’янецька 5
+    вулиця кам’янецька 5
+    вулиця кам\'янецька 5
+    vulytsya kamʺyanetsʹka 5
+    vulytsya kam\"yanets\'ka 5
+    vulytsya kam’yanetska 5
+    vulytsya kam\'yanetska 5
+вул. Кам’янецька 5, “Дружба”
+    вулиця кам’янецька 5, “дружба”
+    вулиця кам\'янецька 5, \"дружба\"
+    vulytsya kamʺyanetsʹka 5, “druzhba”
+    vulytsya kam\"yanets\'ka 5, \"druzhba\"
+    vulytsya kam’yanetska 5, “druzhba”
+    vulytsya kam\'yanetska 5, \"druzhba\"

@@ -1,0 +1,13 @@
+[meta]
+language = "nb"
+category = "street_types"
+sources = ["addrs"]
+license = "MIT OR Apache-2.0"
+
+[[entry]]
+canonical = "gate"
+variants = ["gt"]
+
+[[entry]]
+canonical = "veg"
+variants = ["vg"]

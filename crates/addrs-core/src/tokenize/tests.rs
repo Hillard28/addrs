@@ -410,6 +410,16 @@ fn any_text() -> impl Strategy<Value = String> {
     ]
 }
 
+#[test]
+fn scripts_without_spaces() {
+    for c in ['路', '々', 'き', 'ー', 'ﾋ', 'ถ', 'ั', 'ລ', 'ផ', 'မ'] {
+        assert!(is_unspaced(c), "{c}");
+    }
+    for c in ['a', '5', ' ', 'é', 'ж', '동', 'क', 'ع', '½', ',', '\u{301}'] {
+        assert!(!is_unspaced(c), "{c}");
+    }
+}
+
 proptest! {
     #![proptest_config(ProptestConfig::with_cases(2048))]
 

@@ -1,0 +1,18 @@
+---
+source: crates/addrs-expand/tests/expand.rs
+expression: "render(&[\"en\"],\n&[\"St.Louis\", \"1/F Main Ave\", \"A&B\", \"(Main Ave), 5\", \"Main Ave,5\",\n\"Main-Avenue/5\",])"
+---
+St.Louis
+    street louis
+    saint louis
+    st.louis
+1/F Main Ave
+    1 floor main avenue
+A&B
+    a and b
+(Main Ave), 5
+    (main avenue), 5
+Main Ave,5
+    main avenue,5
+Main-Avenue/5
+    main-avenue/5

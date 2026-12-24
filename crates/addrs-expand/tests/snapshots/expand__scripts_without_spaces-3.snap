@@ -1,0 +1,6 @@
+---
+source: crates/addrs-expand/tests/expand.rs
+expression: "render(&[\"th\"], &[\"ถ.สุขุมวิท 5\"])"
+---
+ถ.ส\u{e38}ข\u{e38}มว\u{e34}ท 5
+    ถนนส\u{e38}ข\u{e38}มว\u{e34}ท 5

@@ -1,0 +1,14 @@
+---
+source: crates/addrs-expand/tests/expand.rs
+expression: "render(&[\"sv\"], &[\"van Gogh\", \"Van 2\"])"
+---
+van Gogh
+    våning gogh
+    vaaning gogh
+    vaning gogh
+    van gogh
+Van 2
+    våning 2
+    vaaning 2
+    vaning 2
+    van 2

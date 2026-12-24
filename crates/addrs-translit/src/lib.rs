@@ -1,7 +1,8 @@
 //! Transliteration to Latin for addrs: tables of our own, and the routing
 //! that picks one by script, language and country.
 //!
-//! [`transliterate`] is what expansion calls. Behind it, [`route`] picks a
+//! [`transliterate_both`] is what expansion calls: it gives what
+//! [`transliterate`] gives, also without the marks it adds. Behind it, [`route`] picks a
 //! [`Transform`] for each script of the text. What a transform runs is
 //! hidden: a table from `tables/`, a Rust function, or ICU4X until the script
 //! has a table of its own.
@@ -23,7 +24,7 @@ mod script;
 mod table;
 
 pub use icu4x::{Error, ICU4X, Transliterator};
-pub use route::{Transform, TransformKind, route, transliterate};
+pub use route::{Latin, Transform, TransformKind, route, transliterate, transliterate_both};
 pub use script::{Script, UnknownScript};
 #[cfg(any(test, feature = "build"))]
 pub use table::CompileError;

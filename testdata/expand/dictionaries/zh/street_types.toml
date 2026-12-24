@@ -1,0 +1,12 @@
+[meta]
+language = "zh"
+category = "street_types"
+sources = ["addrs"]
+license = "MIT OR Apache-2.0"
+
+[[entry]]
+canonical = "路"
+
+[[entry]]
+canonical = "大道"
+variants = ["大路"]

@@ -237,6 +237,130 @@ fn whole_texts() {
     assert_eq!(ja("ギンザ 12½").as_deref(), Some("ginza 12½"));
 }
 
+#[test]
+fn without_the_marks_that_were_added() {
+    let both = |text: &str, language| {
+        let latin = transliterate_both(text, Some(language), None).expect("has a form");
+        assert_eq!(
+            Some(&latin.text),
+            transliterate(text, Some(language), None).as_ref()
+        );
+        (latin.text, latin.without_marks)
+    };
+    for (text, language, marked, unmarked) in [
+        ("пл. Большая", "ru", "pl. Bolʹshaya", Some("pl. Bolshaya")),
+        ("подъезд 2", "ru", "podʺyezd 2", Some("podyezd 2")),
+        ("Советская", "ru", "Sovet·skaya", Some("Sovetskaya")),
+        ("Братська", "uk", "Brat·sʹka", Some("Bratska")),
+        ("Синьо", "bg", "Sin’o", Some("Sino")),
+        ("しんいち", "ja", "shin’ichi", Some("shinichi")),
+        // Accents are not such marks.
+        ("きょうと", "ja", "kyōto", None),
+        ("Москва", "ru", "Moskva", None),
+        // What the text itself has stays.
+        ("O'Connell, Москва", "ru", "O'Connell, Moskva", None),
+        ("O’Connell, Москва", "ru", "O’Connell, Moskva", None),
+        (
+            "O’Connell, Paral·lel 5ʹ 3ʺ, Большая",
+            "ru",
+            "O’Connell, Paral·lel 5ʹ 3ʺ, Bolʹshaya",
+            Some("O’Connell, Paral·lel 5ʹ 3ʺ, Bolshaya"),
+        ),
+        // U+0374 and U+0387 are these marks in NFC.
+        (
+            "5\u{374}\u{387} Казань",
+            "ru",
+            "5ʹ· Kazanʹ",
+            Some("5ʹ· Kazan"),
+        ),
+        // Characters that look like the marks do not get in the way.
+        (
+            "O’Connell ”, Казань",
+            "ru",
+            "O’Connell ”, Kazanʹ",
+            Some("O’Connell ”, Kazan"),
+        ),
+        // Nor do private-use characters, which stand in for the text's marks.
+        (
+            "’\u{E000}\u{E002}, Казань",
+            "ru",
+            "’\u{E000}\u{E002}, Kazanʹ",
+            Some("’\u{E000}\u{E002}, Kazan"),
+        ),
+        // Transforms that change a mark of the text: it stays as typed.
+        ("Кам’янець", "uk", "Kamʺyanetsʹ", Some("Kam’yanets")),
+        ("Сім’я", "uk", "Simʺya", Some("Sim’ya")),
+        ("Кам'янець", "uk", "Kam'yanetsʹ", Some("Kam'yanets")),
+        ("Камʼянець", "uk", "Kamʼyanetsʹ", Some("Kamʼyanets")),
+        (
+            "Кам’янець, “Дружба”",
+            "uk",
+            "Kamʺyanetsʹ, “Druzhba”",
+            Some("Kam’yanets, “Druzhba”"),
+        ),
+        ("Сям’я", "be", "Syamʺya", Some("Syam’ya")),
+        // `·` is a Greek semicolon, which becomes `:`. No mark is added.
+        ("Αθήνα· 5", "el", "Athí\u{331}na: 5", None),
+        // Both kinds next to each other.
+        ("Синьо’", "bg", "Sin’o’", Some("Sino’")),
+        // Nothing would be left.
+        ("ь", "ru", "ʹ", None),
+    ] {
+        assert_eq!(
+            both(text, language),
+            (marked.to_owned(), unmarked.map(str::to_owned)),
+            "{text}"
+        );
+    }
+    assert_eq!(transliterate_both("Main’s St", Some("ru"), None), None);
+}
+
+/// A text with every private-use character has no room for stand-ins. Its own
+/// marks go then too, but it still has a form.
+#[test]
+fn without_marks_if_nothing_can_stand_in() {
+    let private: String = ('\u{E000}'..='\u{F8FF}').collect();
+    let text = format!("O’Connell {private}, Казань");
+    let latin = transliterate_both(&text, Some("ru"), None).expect("has a form");
+    let expected = format!("OConnell {private}, Kazan");
+    assert_eq!(latin.without_marks, Some(expected));
+}
+
+proptest! {
+    /// There is a form without marks whenever some were added, and it has
+    /// exactly those of the text.
+    #[test]
+    fn the_marks_that_stay_are_those_of_the_text(
+        pieces in prop::collection::vec(
+            prop_oneof![
+                3 => prop::sample::select(vec![
+                    "ь", "ъ", "е", "м", "я", "т", "с", "й", "ы", "а", "σ", "α", "し", "ん", "い",
+                ]),
+                2 => prop::sample::select(vec![
+                    "’", "ʹ", "ʺ", "·", "\u{374}", "\u{387}", "'", "”", "ˀ", "\u{E000}", " ", "O", "5",
+                ]),
+            ],
+            0..12,
+        ),
+        language in prop::sample::select(vec!["be", "bg", "kk", "mn", "ru", "uk", "tt", "ja"]),
+    ) {
+        let text = to_nfc(pieces.concat());
+        if let Some(latin) = transliterate_both(&text, Some(language), None) {
+            let count = |text: &str, mark: char| text.matches(mark).count();
+            let is_added = MARKS.iter().any(|&m| count(&latin.text, m) > count(&text, m));
+            match latin.without_marks {
+                Some(unmarked) => {
+                    prop_assert!(is_added);
+                    for mark in MARKS {
+                        prop_assert_eq!(count(&unmarked, mark), count(&text, mark));
+                    }
+                }
+                None => prop_assert!(!is_added || latin.text.replace(MARKS, "").trim().is_empty()),
+            }
+        }
+    }
+}
+
 /// A letter that no rule covers would leave the text half transliterated.
 #[test]
 fn a_letter_left_over_means_no_form() {
