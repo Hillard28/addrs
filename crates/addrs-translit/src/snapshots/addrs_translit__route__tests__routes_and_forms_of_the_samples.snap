@@ -2,18 +2,18 @@
 source: crates/addrs-translit/src/route_tests.rs
 expression: out
 ---
-Cyrl ru Москва | Icu4x(ru-Latn-t-ru-m0-bgn) | Moskva
-Cyrl ru Санкт-Петербург | Icu4x(ru-Latn-t-ru-m0-bgn) | Sankt-Peterburg
-Cyrl ru улица Ленина, дом 5 | Icu4x(ru-Latn-t-ru-m0-bgn) | ulitsa Lenina, dom 5
-Cyrl ru Новосибирск | Icu4x(ru-Latn-t-ru-m0-bgn) | Novosibirsk
-Cyrl ru проспект Мира 12, кв. 34 | Icu4x(ru-Latn-t-ru-m0-bgn) | prospekt Mira 12, kv. 34
-Cyrl ru Нижний Новгород | Icu4x(ru-Latn-t-ru-m0-bgn) | Nizhniy Novgorod
-Cyrl ru Щёлково, Садовая улица 7 | Icu4x(ru-Latn-t-ru-m0-bgn) | Shchëlkovo, Sadovaya ulitsa 7
-Cyrl ru Екатеринбург | Icu4x(ru-Latn-t-ru-m0-bgn) | Yekaterinburg
-Cyrl uk Київ, вулиця Хрещатик 22 | Icu4x(uk-Latn-t-uk-m0-bgn) | Kyyiv, vulytsya Khreshchatyk 22
-Cyrl uk Харків | Icu4x(uk-Latn-t-uk-m0-bgn) | Kharkiv
-Cyrl bg София, булевард Витоша 15 | Icu4x(bg-Latn-t-bg-m0-bgn) | Sofiya, bulevard Vitosha 15
-Cyrl sr Београд, Кнеза Михаила 10 | Icu4x(sr-Latn-t-sr-m0-bgn) | Beograd, Kneza Mihaila 10
+Cyrl ru Москва | Table(cyrillic) | Moskva
+Cyrl ru Санкт-Петербург | Table(cyrillic) | Sankt-Peterburg
+Cyrl ru улица Ленина, дом 5 | Table(cyrillic) | ulitsa Lenina, dom 5
+Cyrl ru Новосибирск | Table(cyrillic) | Novosibirsk
+Cyrl ru проспект Мира 12, кв. 34 | Table(cyrillic) | prospekt Mira 12, kv. 34
+Cyrl ru Нижний Новгород | Table(cyrillic) | Nizhniy Novgorod
+Cyrl ru Щёлково, Садовая улица 7 | Table(cyrillic) | Shchëlkovo, Sadovaya ulitsa 7
+Cyrl ru Екатеринбург | Table(cyrillic) | Yekaterinburg
+Cyrl uk Київ, вулиця Хрещатик 22 | Table(cyrillic-uk) | Kyyiv, vulytsya Khreshchatyk 22
+Cyrl uk Харків | Table(cyrillic-uk) | Kharkiv
+Cyrl bg София, булевард Витоша 15 | Table(cyrillic-bg) | Sofiya, bulevard Vitosha 15
+Cyrl sr Београд, Кнеза Михаила 10 | Table(cyrillic-sr) | Beograd, Kneza Mihaila 10
 Grek el Αθήνα | Icu4x(und-Latn-t-und-grek-m0-ungegn) | Athí̱na
 Grek el Θεσσαλονίκη | Icu4x(und-Latn-t-und-grek-m0-ungegn) | Thessaloníki̱
 Grek el οδός Ερμού 12 | Icu4x(und-Latn-t-und-grek-m0-ungegn) | odós Ermoú 12

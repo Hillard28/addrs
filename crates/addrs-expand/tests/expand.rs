@@ -201,16 +201,17 @@ fn country_and_region() {
             country,
             ..Options::default()
         };
-        let all = EXPANDER.expand("Жуковского 5", &options).into_variants();
+        let all = EXPANDER.expand("Горица 5", &options).into_variants();
         all.into_iter().find(|v| v.starts_with(|c: char| c < 'Ͱ'))
     };
-    let russian = Some("zhukovskogo 5".to_owned());
-    assert_eq!(first_latin(&["ru"], None), russian);
-    assert_eq!(first_latin(&["en"], Some("RU")), russian);
-    assert_eq!(first_latin(&["en-RU"], None), russian);
-    assert_eq!(first_latin(&[], Some("RU")), russian);
+    let serbian = Some("gorica 5".to_owned());
+    assert_eq!(first_latin(&["sr"], None), serbian);
+    assert_eq!(first_latin(&["en"], Some("RS")), serbian);
+    assert_eq!(first_latin(&["en-RS"], None), serbian);
+    assert_eq!(first_latin(&[], Some("RS")), serbian);
     // The generic table.
-    assert_ne!(first_latin(&["en"], None), russian);
+    let generic = Some("goritsa 5".to_owned());
+    assert_eq!(first_latin(&["en"], None), generic);
 }
 
 #[test]
@@ -399,6 +400,9 @@ fn with_the_dictionaries_of_the_repository() {
         ("uk", "вул. Кам’янецька 5", "vulytsya kam'yanetska 5"),
         ("uk", "вул. Камʼянецька 5", "vulytsya kam'yanetska 5"),
         ("uk", "vul. Kam'yanetska 5", "vulytsya kam'yanetska 5"),
+        ("be", "улица Ленина 5", "ulitsa lenina 5"),
+        ("uk", "улица Shell этаж", "ulitsa shell etazh"),
+        ("sr", "Краља Петра І 5", "kralja petra i 5"),
         (
             "uk",
             "вул. Кам’янецька 5, “Дружба”",
@@ -460,5 +464,41 @@ proptest! {
         let more = EXPANDER.expand(&address, &Options { limit: limit + 5, ..options });
         prop_assert!(more.variants().starts_with(variants));
         prop_assert!(expansions.is_truncated() || more == expansions);
+    }
+}
+
+/// Four phrases of the Russian and Ukrainian dictionaries are transliterated
+/// ones with a `ʹ`. What the Ukrainian table makes of their Cyrillic form is
+/// that phrase, with and without the mark.
+#[test]
+fn the_soft_sign_matches_the_dictionaries() {
+    let expander = Expander::new(common::lookups("dictionaries")).expect("has `all`");
+    for (language, cyrillic, phrase) in [
+        ("ru", "абонементних скринька", "abonementnykh skrynʹka"),
+        ("uk", "абонементних скринька", "abonementnykh skrynʹka"),
+        ("uk", "цокольний поверх", "tsokolʹnyy poverkh"),
+        ("uk", "близько", "blyzʹko"),
+    ] {
+        let latin = addrs_translit::transliterate_both(cyrillic, Some("uk"), None);
+        let latin = latin.expect("has a form");
+        assert_eq!(latin.text, phrase);
+        let without_marks = latin.without_marks.expect("has a mark");
+        let options = Options {
+            languages: &[language],
+            ..Options::default()
+        };
+        // Only the dictionary leads from the text without the mark to the
+        // phrase with it.
+        let expansions = expander.expand(&without_marks, &options);
+        assert!(
+            expansions
+                .variants()
+                .iter()
+                .any(|variant| variant == phrase),
+            "{language} {without_marks}: {:?}",
+            expansions.variants()
+        );
+        let with_mark = expander.expand(phrase, &options);
+        assert!(with_mark.variants().iter().any(|variant| variant == phrase));
     }
 }

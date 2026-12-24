@@ -83,16 +83,18 @@ pub(crate) fn to_nfc(text: String) -> String {
     }
 }
 
-/// Whether `text` has a letter of a script other than Latin. Marks, digits
-/// and punctuation do not count, nor do letters of no script of their own,
-/// such as `ʹ`.
+/// Whether `text` has a letter of a script other than Latin.
 pub(crate) fn has_letter_outside_latin(text: &str) -> bool {
-    let categories = CodePointMapData::<props::GeneralCategory>::new();
-    text.chars().any(|c| {
-        !c.is_ascii()
-            && script_of(c).is_some_and(|script| script != RunScript::Latin)
-            && props::GeneralCategoryGroup::Letter.contains(categories.get(c))
-    })
+    text.chars().any(is_letter_outside_latin)
+}
+
+/// Whether `c` is a letter of a script other than Latin. Marks, digits and
+/// punctuation are not, nor are letters of no script of their own, such as `ʹ`.
+pub(crate) fn is_letter_outside_latin(c: char) -> bool {
+    !c.is_ascii()
+        && script_of(c).is_some_and(|script| script != RunScript::Latin)
+        && props::GeneralCategoryGroup::Letter
+            .contains(CodePointMapData::<props::GeneralCategory>::new().get(c))
 }
 
 /// `None` for a character of no script of its own.

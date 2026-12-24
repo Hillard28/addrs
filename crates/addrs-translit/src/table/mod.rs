@@ -10,6 +10,7 @@ use std::borrow::Cow;
 use std::fmt;
 use std::sync::LazyLock;
 
+use fst::Streamer as _;
 use fst::raw::{Fst, Output};
 use icu_normalizer::{ComposingNormalizerBorrowed, DecomposingNormalizerBorrowed};
 use icu_properties::props::{GeneralCategory, GeneralCategoryGroup};
@@ -18,7 +19,7 @@ use icu_properties::{CodePointMapData, CodePointMapDataBorrowed};
 #[cfg(any(test, feature = "build"))]
 pub use compile::CompileError;
 
-use crate::runs::RunText;
+use crate::runs::{RunText, is_letter_outside_latin};
 
 /// As in `compile`, which `build.rs` has too.
 const EDGE: u32 = 0x7FFF_FFFF;
@@ -69,6 +70,8 @@ pub struct Table {
     /// The rules of a key, in the order they are tried.
     lists: Vec<Vec<u32>>,
     keys: Fst<Cow<'static, [u8]>>,
+    /// The keys of one character, in order.
+    singles: Vec<char>,
 }
 
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
@@ -140,6 +143,8 @@ impl Table {
             Cow::Borrowed(bytes) => Cow::Borrowed(bytes.get(start..)?),
             Cow::Owned(mut bytes) => Cow::Owned(bytes.split_off(start)),
         };
+        let keys = Fst::new(keys).ok()?;
+        let singles = singles(&keys);
         Some(Self {
             name,
             source,
@@ -150,7 +155,8 @@ impl Table {
             outputs,
             rules,
             lists,
-            keys: Fst::new(keys).ok()?,
+            keys,
+            singles,
         })
     }
 
@@ -167,6 +173,14 @@ impl Table {
     /// The license of the table, as an SPDX expression.
     pub fn license(&self) -> &str {
         &self.license
+    }
+
+    /// Whether every letter of `text`, which is in NFC, is a key by itself. For
+    /// a table in NFC, and text in its script.
+    pub(crate) fn has_letters_of(&self, text: &str) -> bool {
+        text.chars().all(|c| {
+            c.is_ascii() || self.singles.binary_search(&c).is_ok() || !is_letter_outside_latin(c)
+        })
     }
 
     /// Transliterates a text that is all in the table's script, apart from
@@ -285,6 +299,19 @@ impl Table {
             holds != (test & NEGATED != 0)
         })
     }
+}
+
+/// The keys of one character, in order.
+fn singles(keys: &Fst<Cow<'static, [u8]>>) -> Vec<char> {
+    let mut singles = Vec::new();
+    let mut stream = keys.stream();
+    while let Some((key, _)) = stream.next() {
+        let mut chars = std::str::from_utf8(key).unwrap_or("").chars();
+        if let (Some(c), None) = (chars.next(), chars.next()) {
+            singles.push(c);
+        }
+    }
+    singles
 }
 
 /// A halfwidth kana, or its punctuation or voicing mark, in full width. Any
