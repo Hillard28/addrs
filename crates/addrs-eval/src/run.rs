@@ -177,7 +177,7 @@ pub fn score_model(records: &[Record], output: &WorkerOutput) -> anyhow::Result<
         predictions.push(prediction);
     }
     let scores = score_set(records, &predictions);
-    let share = (!records.is_empty()).then(|| unplaced_ids.len() as f64 / records.len() as f64);
+    let share = (!records.is_empty()).then_some(unplaced_ids.len() as f64 / records.len() as f64);
     Ok(ModelReport {
         id: String::new(),
         name: String::new(),
