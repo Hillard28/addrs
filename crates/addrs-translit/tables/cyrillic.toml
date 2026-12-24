@@ -1,0 +1,314 @@
+# SPDX-License-Identifier: Unicode-3.0
+#
+# Cyrillic to Latin, in the BGN/PCGN system for Russian: for Russian, for
+# languages without a table of their own, and for text in an unknown language.
+# It also reads a whole text with a letter that the table of its language lacks,
+# so it has to cover every letter of the other Cyrillic tables.
+# From the CLDR transform `ru-Latn-t-ru-m0-bgn`, and for letters that Russian
+# lacks those for be, bg, kk, mk, sr and uk, as compiled into ICU4X. Copyright ©
+# 2020-2024 Unicode, Inc. Licensed under the Unicode License V3, whose text is
+# in NOTICE.
+#
+# What differs from CLDR is marked "Ours". The reasons are in the decision log,
+# "Cyrillic tables: one generic table that covers every letter; differences from
+# ICU4X".
+#
+# The letters that none of CLDR's transforms has come from the tables that
+# BGN/PCGN publishes for their languages, each named below with its year:
+# https://www.gov.uk/government/publications/romanization-systems
+source = "CLDR, ru-Latn-t-ru-m0-bgn and those for be, bg, kk, mk, sr and uk, from icu_experimental 0.7.0 (ICU4X 2.4 data), with our additions"
+license = "Unicode-3.0"
+form = "nfc"
+
+[classes]
+# After a capital, these say that only its first Latin letter is one: `Ж` is Zh.
+small = "абвгдеёжзийклмнопрстуфхцчшщъыьэюяґѓғђєѕіїјқќљњңөћүұһџәѣѫѝӡҟҧҭҵҽҿҩԥҝҹҙҡҫӑӗӳӏӕӣӯҳҷҗӝӟӥӧӵўҕҥѐ"
+large = "АБВГДЕЁЖЗИЙКЛМНОПРСТУФХЦЧШЩЪЫЬЭЮЯҐЃҒЂЄЅІЇЈҚЌЉЊҢӨЋҮҰҺЏӘѢѪЍӠҞҦҬҴҼҾҨԤҜҸҘҠҪӐӖӲӀӔӢӮҲҶҖӜӞӤӦӴЎҔҤЀ"
+vowels = "аеёиоуыэюяАЕЁИОУЫЭЮЯѐѝєіїөүұәѣӑӗӳӕӣӯӥӧЀЍЄІЇӨҮҰӘѢӐӖӲӔӢӮӤӦ"
+# `е` and `ё` have a y after these, after vowels and at the start of a word.
+hard_soft_y = "йъьЙЪЬ"
+consonants = """\
+  бвгджзклмнпрстфхцчшщъьґѓғђѕјқќљњңћһџѫӡҟҧҭҵҽҿҩԥҝҹҙҡҫӏҳҷҗӝӟӵўҕҥ\
+  БВГДЖЗКЛМНПРСТФХЦЧШЩЪЬҐЃҒЂЅЈҚЌЉЊҢЋҺЏѪӠҞҦҬҴҼҾҨԤҜҸҘҠҪӀҲҶҖӜӞӴЎҔҤ"""
+a_u_y_e = "ауыэАУЫЭ"
+a_u_e = "ауэАУЭ"
+
+[[rules]]
+before = ["start", "vowels", "hard_soft_y"]
+letters = { "е" = "ye", "ё" = "yë", "ѐ" = "yè" }
+
+[[rules]]
+before = ["start", "vowels", "hard_soft_y"]
+after = "large"
+letters = { "Е" = "YE", "Ё" = "YË", "Ѐ" = "YÈ" }
+
+[[rules]]
+before = ["start", "vowels", "hard_soft_y"]
+letters = { "Е" = "Ye", "Ѐ" = "Yè" }
+
+[[rules]]
+before = ["vowels", "hard_soft_y"]
+letters = { "Ё" = "Yë" }
+
+[[rules]]
+before = "start"
+after = "small"
+letters = { "Ё" = "Yë" }
+
+# Kept apart from the letter before: `ы` after a vowel, `э` after a consonant.
+[[rules]]
+before = "vowels"
+letters = { "ы" = "·y", "Ы" = "·Y" }
+
+[[rules]]
+before = "consonants"
+letters = { "э" = "·e", "Э" = "·E" }
+
+# And from the one after, so that `йа` is not `я`.
+[[rules]]
+after = "a_u_y_e"
+letters = { "й" = "y·", "Й" = "Y·" }
+
+[[rules]]
+after = "a_u_e"
+letters = { "ы" = "y·", "Ы" = "Y·" }
+
+# Belarusian has `ў` only after a vowel, Uzbek hardly ever.
+[[rules]]
+before = "vowels"
+letters = { "ў" = "w", "Ў" = "W" }
+
+[[rules]]
+after = "small"
+[rules.letters]
+"Ж" = "Zh"
+"Х" = "Kh"
+"Ц" = "Ts"
+"Ч" = "Ch"
+"Ш" = "Sh"
+"Щ" = "Shch"
+"Ю" = "Yu"
+"Я" = "Ya"
+"Ғ" = "Gh"
+"Є" = "Ye"
+"Ѕ" = "Dz"
+"Ї" = "Yi"
+"Љ" = "Lj"
+"Њ" = "Nj"
+"Ң" = "Ng"
+"Џ" = "Dž"
+"Ѣ" = "Ye"
+"Ӡ" = "Dz"
+"Ҵ" = "Ts’"
+"Ҽ" = "C͟h"
+"Ҿ" = "C͟h’"
+"Ҩ" = "Yw"
+"Ӝ" = "Dzh"
+"Ӵ" = "Tsh"
+"Ҕ" = "Gh"
+"Ҥ" = "Ng"
+
+[letters]
+"а" = "a"
+"А" = "A"
+"б" = "b"
+"Б" = "B"
+"в" = "v"
+"В" = "V"
+"г" = "g"
+"Г" = "G"
+"д" = "d"
+"Д" = "D"
+"е" = "e"
+"Е" = "E"
+"ё" = "ë"
+"Ё" = "Ë"
+"ж" = "zh"
+"Ж" = "ZH"
+"з" = "z"
+"З" = "Z"
+"и" = "i"
+"И" = "I"
+"й" = "y"
+"Й" = "Y"
+"к" = "k"
+"К" = "K"
+"л" = "l"
+"Л" = "L"
+"м" = "m"
+"М" = "M"
+"н" = "n"
+"Н" = "N"
+"о" = "o"
+"О" = "O"
+"п" = "p"
+"П" = "P"
+"р" = "r"
+"Р" = "R"
+"с" = "s"
+"С" = "S"
+"т" = "t"
+"Т" = "T"
+"у" = "u"
+"У" = "U"
+"ф" = "f"
+"Ф" = "F"
+"х" = "kh"
+"Х" = "KH"
+"ц" = "ts"
+"Ц" = "TS"
+"ч" = "ch"
+"Ч" = "CH"
+"ш" = "sh"
+"Ш" = "SH"
+"щ" = "shch"
+"Щ" = "SHCH"
+"ъ" = "ʺ"
+"Ъ" = "ʺ"
+"ы" = "y"
+"Ы" = "Y"
+"ь" = "ʹ"
+"Ь" = "ʹ"
+"э" = "e"
+"Э" = "E"
+"ю" = "yu"
+"Ю" = "YU"
+"я" = "ya"
+"Я" = "YA"
+# Kept apart from one letter with the same spelling.
+"тс" = "t·s"
+"Тс" = "T·s"
+"ТС" = "T·S"
+"шч" = "sh·ch"
+"Шч" = "Sh·ch"
+"ШЧ" = "SH·CH"
+# Letters of the other tables, as they are there. `ә`, `ғ`, `қ`, `ң`, `ө`, `ү`, `ұ`
+# and `һ` are from Kazakh.
+"ґ" = "g"
+"Ґ" = "G"
+"ѓ" = "ǵ"
+"Ѓ" = "Ǵ"
+"ғ" = "gh"
+"Ғ" = "GH"
+"ђ" = "đ"
+"Ђ" = "Đ"
+"є" = "ye"
+"Є" = "YE"
+"ѕ" = "dz"
+"Ѕ" = "DZ"
+"і" = "i"
+"І" = "I"
+"ї" = "yi"
+"Ї" = "YI"
+"ј" = "j"
+"Ј" = "J"
+"қ" = "q"
+"Қ" = "Q"
+"ќ" = "ḱ"
+"Ќ" = "Ḱ"
+"љ" = "lj"
+"Љ" = "LJ"
+"њ" = "nj"
+"Њ" = "NJ"
+"ң" = "ng"
+"Ң" = "NG"
+"ө" = "ö"
+"Ө" = "Ö"
+"ћ" = "ć"
+"Ћ" = "Ć"
+"ү" = "ü"
+"Ү" = "Ü"
+"ұ" = "u"
+"Ұ" = "U"
+"һ" = "h"
+"Һ" = "H"
+"џ" = "dž"
+"Џ" = "DŽ"
+"ә" = "ä"
+"Ә" = "Ä"
+"ѣ" = "ye"
+"Ѣ" = "YE"
+"ѫ" = "ŭ"
+"Ѫ" = "Ŭ"
+"ѝ" = "ì"
+"Ѝ" = "Ì"
+# Ours: `е` with a grave, as in the Macedonian table.
+"ѐ" = "è"
+"Ѐ" = "È"
+# Ours, from the published tables.
+# Abkhaz (2011).
+"ӡ" = "dz"
+"Ӡ" = "DZ"
+"ҟ" = "q’"
+"Ҟ" = "Q’"
+"ҧ" = "p"
+"Ҧ" = "P"
+"ҭ" = "t"
+"Ҭ" = "T"
+"ҵ" = "ts’"
+"Ҵ" = "TS’"
+"ҽ" = "c͟h"
+"Ҽ" = "C͟H"
+"ҿ" = "c͟h’"
+"Ҿ" = "C͟H’"
+"ҩ" = "yw"
+"Ҩ" = "YW"
+# Another shape of `ҧ`, which the table does not have.
+"ԥ" = "p"
+"Ԥ" = "P"
+# Azerbaijani (1993).
+"ҝ" = "g"
+"Ҝ" = "G"
+"ҹ" = "c"
+"Ҹ" = "C"
+# Bashkir (2007), and for `ҫ` also Chuvash.
+"ҙ" = "ź"
+"Ҙ" = "Ź"
+"ҡ" = "q"
+"Ҡ" = "Q"
+"ҫ" = "ś"
+"Ҫ" = "Ś"
+# Chuvash (2011).
+"ӑ" = "ă"
+"Ӑ" = "Ă"
+"ӗ" = "ĕ"
+"Ӗ" = "Ĕ"
+"ӳ" = "ü"
+"Ӳ" = "Ü"
+# Kabardian (2011) and Adyghe (2012). Chechen has j.
+"ӏ" = "’"
+"Ӏ" = "’"
+# Ossetian (2009).
+"ӕ" = "æ"
+"Ӕ" = "Æ"
+# Tajik (1994). `ҷ` is ch’ in Abkhaz.
+"ӣ" = "í"
+"Ӣ" = "Í"
+"ӯ" = "ŭ"
+"Ӯ" = "Ŭ"
+"ҳ" = "h"
+"Ҳ" = "H"
+"ҷ" = "j"
+"Ҷ" = "J"
+# Turkmen (2000). Tatar has c.
+"җ" = "j"
+"Җ" = "J"
+# Udmurt (2011).
+"ӝ" = "dzh"
+"Ӝ" = "DZH"
+"ӟ" = "j"
+"Ӟ" = "J"
+"ӥ" = "ï"
+"Ӥ" = "Ï"
+"ӧ" = "ö"
+"Ӧ" = "Ö"
+"ӵ" = "tsh"
+"Ӵ" = "TSH"
+# Uzbek (2000). The Belarusian `ў`, after a vowel, is above.
+"ў" = "o‘"
+"Ў" = "O‘"
+# Yakut (2012). `ҕ` is the same in Abkhaz.
+"ҕ" = "gh"
+"Ҕ" = "GH"
+"ҥ" = "ng"
+"Ҥ" = "NG"

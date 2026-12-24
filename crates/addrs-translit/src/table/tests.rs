@@ -73,6 +73,28 @@ fn every_shipped_table_opens() {
     assert_eq!(tables().len(), embedded::TABLES.len());
 }
 
+/// So the generic table can read any text that switches to it.
+#[test]
+fn the_generic_cyrillic_table_has_every_letter_of_the_others() {
+    let (generic, others): (Vec<&Table>, Vec<&Table>) = tables()
+        .iter()
+        .filter(|table| table.name().starts_with("cyrillic"))
+        .partition(|table| table.name() == "cyrillic");
+    assert_eq!((generic.len(), others.len()), (1, 8));
+    for table in others {
+        for &c in table.singles.iter().filter(|c| c.is_alphabetic()) {
+            assert!(generic[0].singles.contains(&c), "{}: {c}", table.name());
+        }
+        // Both cases, and no letter only inside a longer key.
+        let keys = table.keys.stream().into_str_keys().expect("are text");
+        for c in keys.iter().flat_map(|key| key.chars()) {
+            assert!(table.singles.contains(&c), "{}: {c}", table.name());
+            let upper = c.to_uppercase().next().expect("is one letter");
+            assert!(table.singles.contains(&upper), "{}: {c}", table.name());
+        }
+    }
+}
+
 #[test]
 fn keeps_name_source_and_license() {
     let table = test_table();
@@ -396,15 +418,25 @@ proptest! {
         }
     }
 
-    /// The shipped tables, of which only kana has one so far.
     #[test]
     fn shipped_tables_agree_with_the_reference(
-        text in prop_oneof![any_text(), "[ぁ-ゟァ-ヿ｡-ﾟ\u{3099}\u{309A}5 -]{0,24}"],
+        text in prop_oneof![
+            any_text(),
+            "[ぁ-ゟァ-ヿ｡-ﾟ\u{3099}\u{309A}5 -]{0,24}",
+            "[\u{400}-\u{45F}\u{490}-\u{4FF}’\u{301}5 -]{0,24}",
+            "[аеёиоуыэйъьАЕЁЫЭЙЪЖШтсшчЎў ]{0,24}",
+        ],
     ) {
-        static KANA: LazyLock<Reference> =
-            LazyLock::new(|| Reference::new(include_str!("../../tables/kana.toml")));
-        let [kana] = tables() else { panic!("add the new table here") };
-        prop_assert_eq!(kana.transliterate(&text), KANA.transliterate(&text));
+        static REFERENCES: LazyLock<Vec<Reference>> = LazyLock::new(|| {
+            let source = |table: &Table| {
+                let path = format!("{}/tables/{}.toml", env!("CARGO_MANIFEST_DIR"), table.name());
+                std::fs::read_to_string(path).expect("reads")
+            };
+            tables().iter().map(|table| Reference::new(&source(table))).collect()
+        });
+        for (table, reference) in tables().iter().zip(REFERENCES.iter()) {
+            prop_assert_eq!(table.transliterate(&text), reference.transliterate(&text), "{}", table.name());
+        }
     }
 
     #[test]

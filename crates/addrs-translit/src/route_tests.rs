@@ -43,33 +43,34 @@ fn everything_public_is_send_and_sync() {
 #[test]
 fn constants_are_in_order_and_consistent() {
     assert!(CYRILLIC_LANGUAGES.is_sorted_by(|a, b| a < b));
-    for (language, _) in CYRILLIC_BGN {
+    for (language, table) in CYRILLIC_TABLES {
         assert!(CYRILLIC_LANGUAGES.contains(language), "{language}");
+        assert!(find_table(table).is_some(), "{table}");
     }
+    assert!(find_table(CYRILLIC_GENERIC).is_some());
     for (country, language) in CYRILLIC_COUNTRIES {
-        assert!(find(CYRILLIC_BGN, language).is_some(), "{country}");
+        let has_table = find(CYRILLIC_TABLES, language).is_some();
+        assert!(has_table || *language == "ru", "{country}");
     }
 }
 
 #[test]
 fn every_icu4x_transform_builds() {
-    let ids = CYRILLIC_BGN.iter().map(|&(_, id)| id);
-    let other = [Script::Greek, Script::Devanagari];
-    let other = other.map(|script| route(script, None, None).expect("has a route").name());
-    for id in ids.chain([CYRILLIC_GENERIC]).chain(other) {
+    for script in [Script::Greek, Script::Devanagari] {
+        let id = route(script, None, None).expect("has a route").name();
         Transliterator::new(id).unwrap_or_else(|e| panic!("{id}: {e}"));
     }
 }
 
 fn cyrillic(language: Option<&str>, country: Option<&str>) -> &'static str {
     let transform = route(Script::Cyrillic, language, country).expect("always has a route");
-    assert_eq!(transform.kind(), TransformKind::Icu4x);
+    assert_eq!(transform.kind(), TransformKind::Table);
     transform.name()
 }
 
 #[test]
 fn cyrillic_routes() {
-    let bgn = |language: &str| find(CYRILLIC_BGN, language).expect("is there");
+    let bgn = |language: &str| find(CYRILLIC_TABLES, language).unwrap_or(CYRILLIC_GENERIC);
     // The language's own, whatever the country.
     for language in ["be", "bg", "kk", "ky", "mk", "mn", "ru", "sr", "uk"] {
         for country in [None, Some("RU"), Some("KZ"), Some("US")] {
@@ -367,8 +368,8 @@ fn a_letter_left_over_means_no_form() {
     for (text, language) in [
         ("アィヌㇷ゚", "ja"),
         ("ゝや", "ja"),
-        ("этаж 2", "uk"),
-        ("улица Ленина 5", "be"),
+        ("Йӹлме", "ru"),
+        ("этаж ӹ", "uk"),
     ] {
         assert_eq!(transliterate(text, Some(language), None), None, "{text}");
     }

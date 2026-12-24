@@ -28,8 +28,18 @@ addrs-translit contains a romanization table for kana
 transliteration rules, taken from ICU4X's compiled data; comments in the table
 mark what is our own.
 
-All of these are licensed under the Unicode License V3, as distributed with
-ICU4X:
+addrs-translit contains romanization tables for Cyrillic
+(crates/addrs-translit/tables/cyrillic.toml and cyrillic-*.toml). They are made
+from CLDR's transliteration rules, taken from ICU4X's compiled data; comments in
+the tables mark what is our own. The values of some letters that CLDR's rules do
+not have were looked up in the BGN/PCGN tables that the UK Permanent Committee on
+Geographical Names publishes
+(https://www.gov.uk/government/publications/romanization-systems, Crown
+copyright, Open Government Licence v3.0,
+https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/).
+
+All of the CLDR data is licensed under the Unicode License V3, as distributed
+with ICU4X:
 
 UNICODE LICENSE V3
 

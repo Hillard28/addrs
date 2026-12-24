@@ -57,12 +57,21 @@ comes last. If none holds, the next shorter key is tried. A character that no
 key covers stays as it is. If that is a letter, the whole text has no
 transliterated form: `transliterate` gives `None` rather than a text that is
 only half in Latin. So a table must cover every letter of its script that
-addresses use. The result is put in NFC, so a key can become a
+addresses use, except for the tables of Cyrillic languages (see below). The result is put in NFC, so a key can become a
 combining mark that goes on the letter before it: `"ー" = "\u0304"`.
 
 Expansion also gives the result without the marks that a table writes between
 letters, such as `ʹ` for `ь`. They are listed in `MARKS` in `src/route.rs`. A
 table that writes another one needs it added there.
+
+## Cyrillic
+
+`cyrillic-<language>.toml` has only the letters of its language, and those that
+its texts borrow, such as `І` for a Roman numeral. If a text has any other
+Cyrillic letter, `cyrillic.toml` reads the whole text instead, in all its parts:
+`улица Ленина 5` in Belarusian is Russian, and half of it with the Belarusian
+table would give `ulitsa Lyenina`. So `cyrillic.toml` has to have every letter
+that any of the others has. A test checks that.
 
 ## Halfwidth kana
 

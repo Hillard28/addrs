@@ -23,21 +23,22 @@ const CYRILLIC_LANGUAGES: &[&str] = &[
     "xrm", "xrn", "xwo", "yai", "ykg", "ykh", "ynk", "yrk", "ysr", "yug", "yux", "zko", "zkz",
 ];
 
-/// ICU4X's BGN/PCGN transform of the Cyrillic languages that have one.
-const CYRILLIC_BGN: &[(&str, &str)] = &[
-    ("be", "be-Latn-t-be-m0-bgn"),
-    ("bg", "bg-Latn-t-bg-m0-bgn"),
-    ("kk", "kk-Latn-t-kk-m0-bgn"),
-    ("ky", "ky-Latn-t-ky-m0-bgn"),
-    ("mk", "mk-Latn-t-mk-m0-bgn"),
-    ("mn", "mn-Latn-t-mn-m0-bgn"),
-    ("ru", "ru-Latn-t-ru-m0-bgn"),
-    ("sr", "sr-Latn-t-sr-m0-bgn"),
-    ("uk", "uk-Latn-t-uk-m0-bgn"),
+/// The tables of the Cyrillic languages that have one of their own. Russian has
+/// not: the generic one follows its rules.
+const CYRILLIC_TABLES: &[(&str, &str)] = &[
+    ("be", "cyrillic-be"),
+    ("bg", "cyrillic-bg"),
+    ("kk", "cyrillic-kk"),
+    ("ky", "cyrillic-ky"),
+    ("mk", "cyrillic-mk"),
+    ("mn", "cyrillic-mn"),
+    ("sr", "cyrillic-sr"),
+    ("uk", "cyrillic-uk"),
 ];
 
-/// ICU4X's transform for all other Cyrillic text.
-const CYRILLIC_GENERIC: &str = "und-Latn-t-und-cyrl";
+/// The table for all other Cyrillic text, and for a whole text with a letter
+/// that the table of its language lacks. It covers every letter they have.
+const CYRILLIC_GENERIC: &str = "cyrillic";
 
 /// The language of Cyrillic text in a country, where one is clear. Belarus,
 /// Kazakhstan and Kyrgyzstan write both Russian and their own language in it.
@@ -51,9 +52,10 @@ const CYRILLIC_COUNTRIES: &[(&str, &str)] = &[
 ];
 
 /// The marks that transforms write between letters: `ʹ` and `ʺ` for the soft
-/// and the hard sign, `’` for the Bulgarian soft sign and in `shin’ichi`, and
-/// `·` where two letters could be read as one (`Sovet·skaya`, not a ц).
-const MARKS: [char; 4] = ['ʹ', 'ʺ', '’', '·'];
+/// and the hard sign, `’` for the Bulgarian soft sign and in `shin’ichi`, `‘`
+/// in the Uzbek `ko‘cha`, and `·` where two letters could be read as one
+/// (`Sovet·skaya`, not a ц).
+const MARKS: [char; 5] = ['ʹ', 'ʺ', '’', '‘', '·'];
 
 /// Turns text in one script into Latin. It can be shared between threads and
 /// is cheap to copy.
@@ -78,6 +80,12 @@ enum Runs {
     /// nor `Sync`, so it is built anew for every call, in about 1 µs.
     Icu4x(&'static str),
     Table(&'static Table),
+    /// The table of a language, or the generic one for a text with a letter
+    /// that it lacks.
+    TableOr {
+        own: &'static Table,
+        generic: &'static Table,
+    },
     #[cfg_attr(not(test), expect(dead_code, reason = "for Hangul, #20"))]
     Rules {
         name: &'static str,
@@ -89,16 +97,17 @@ impl Transform {
     pub fn kind(&self) -> TransformKind {
         match self.0 {
             Runs::Icu4x(_) => TransformKind::Icu4x,
-            Runs::Table(_) => TransformKind::Table,
+            Runs::Table(_) | Runs::TableOr { .. } => TransformKind::Table,
             Runs::Rules { .. } => TransformKind::Rules,
         }
     }
 
-    /// ICU4X's BCP 47 transform ID, or the name of the table or the rules.
+    /// ICU4X's BCP 47 transform ID, or the name of the table or the rules. For
+    /// a language whose table lacks some letters, that is still its own table.
     pub fn name(&self) -> &'static str {
         match self.0 {
             Runs::Icu4x(name) | Runs::Rules { name, .. } => name,
-            Runs::Table(table) => table.name(),
+            Runs::Table(table) | Runs::TableOr { own: table, .. } => table.name(),
         }
     }
 
@@ -108,7 +117,20 @@ impl Transform {
     /// and for no result instead of a half-finished one, use
     /// [`transliterate`].
     pub fn transliterate(&self, text: &str) -> String {
-        whole(text, |run, out| self.apply(run, out))
+        whole(text, |run, out| self.for_text([run.text]).apply(run, out))
+    }
+
+    /// What reads a text with these parts, in NFC, in the transform's script.
+    /// Half a text with one table and half with another is a spelling that
+    /// nobody uses, so one letter that a language lacks decides for all parts.
+    fn for_text<'a>(self, parts: impl IntoIterator<Item = &'a str>) -> Self {
+        match self.0 {
+            Runs::TableOr { own, generic } => {
+                let has_all = parts.into_iter().all(|part| own.has_letters_of(part));
+                Self(Runs::Table(if has_all { own } else { generic }))
+            }
+            _ => self,
+        }
     }
 
     fn apply(&self, run: &RunText<'_>, out: &mut String) {
@@ -118,7 +140,7 @@ impl Transform {
                 Ok(transliterator) => out.push_str(&transliterator.transliterate(run.text)),
                 Err(_) => out.push_str(run.text),
             },
-            Runs::Table(table) => table.apply(run, out),
+            Runs::Table(table) | Runs::TableOr { own: table, .. } => table.apply(run, out),
             Runs::Rules { apply, .. } => apply(run, out),
         }
     }
@@ -138,9 +160,13 @@ impl fmt::Debug for Transform {
 /// - any of it is in a script without a [`route`], also one that [`Script`]
 ///   does not have. Nobody writes an address that is transliterated only in
 ///   part, so `新宿区ギンザビル` gives nothing, although kana has a route.
-/// - a letter of another script is left over, because no rule covers it: ICU4X
-///   makes `эtazh 2` of `этаж 2` in Ukrainian. Marks, digits and punctuation
-///   that are left over do not matter.
+/// - a letter of another script is left over, because no rule covers it, such as
+///   the Mari `ӹ`. Marks, digits and punctuation that are left over do not
+///   matter.
+///
+/// A Cyrillic text with a letter that its language does not have, such as `этаж
+/// 2` in Ukrainian, is in another language, mostly Russian. The generic table
+/// reads all of it then.
 ///
 /// Han in a text that also has kana is Japanese, whatever `language` and
 /// `country` say, and has no route.
@@ -176,8 +202,8 @@ pub struct Latin {
 
 /// Transliterates `text` as [`transliterate`] does, and also gives the result
 /// without the marks that transliteration added: `ʹ` and `ʺ` for the soft and
-/// the hard sign, `’` and `·`. Hardly anyone types those. Marks that the text
-/// itself has stay as they were typed, and so do accents. That includes the
+/// the hard sign, `’`, `‘` and `·`. Hardly anyone types those. Marks that the
+/// text itself has stay as they were typed, and so do accents. That includes the
 /// apostrophe `’` that the Ukrainian and Belarusian transforms write as `ʺ`:
 /// `Кам’янець` gives `Kamʺyanetsʹ`, and `Kam’yanets` without marks.
 ///
@@ -239,17 +265,18 @@ fn without_added_marks(
     (!unmarked.trim().is_empty()).then_some(unmarked)
 }
 
-/// Four private-use characters that are not in `text`. `None` only if it has
+/// Five private-use characters that are not in `text`. `None` only if it has
 /// nearly all of the 6,400 there are.
-fn stand_ins(text: &str) -> Option<[char; 4]> {
+fn stand_ins(text: &str) -> Option<[char; 5]> {
     let private = '\u{E000}'..='\u{F8FF}';
     let used: HashSet<char> = text.chars().filter(|c| private.contains(c)).collect();
     let mut free = private.filter(|c| !used.contains(c));
-    Some([free.next()?, free.next()?, free.next()?, free.next()?])
+    let mut next = || free.next();
+    Some([next()?, next()?, next()?, next()?, next()?])
 }
 
 /// Replaces each of `from` with the one at the same place in `to`.
-fn swap(text: &str, from: [char; 4], to: [char; 4]) -> String {
+fn swap(text: &str, from: [char; 5], to: [char; 5]) -> String {
     let swap = |c| match from.iter().position(|&other| other == c) {
         Some(at) => to[at],
         None => c,
@@ -267,20 +294,32 @@ fn transliterate_with(text: &str, route: impl Fn(Script) -> Option<Transform>) -
         .iter()
         .any(|run| run.script == RunScript::Known(Script::Kana));
     let mut out = String::with_capacity(text.len());
-    for run in runs {
+    // Once per script, not per run: `улица Shell этаж` has two in Cyrillic.
+    let mut picked: Vec<(Script, Transform)> = Vec::new();
+    for run in &runs {
         let run_text = text.get(run.range.clone())?;
         match run.script {
             RunScript::Latin => out.push_str(run_text),
             RunScript::Other => return None,
             RunScript::Known(Script::Han) if has_kana => return None,
-            RunScript::Known(script) => route(script)?.apply(
-                &RunText {
+            RunScript::Known(script) => {
+                let transform = match picked.iter().find(|(known, _)| *known == script) {
+                    Some(&(_, transform)) => transform,
+                    None => {
+                        let same = runs.iter().filter(|other| other.script == run.script);
+                        let parts = same.filter_map(|other| text.get(other.range.clone()));
+                        let transform = route(script)?.for_text(parts);
+                        picked.push((script, transform));
+                        transform
+                    }
+                };
+                let run_text = RunText {
                     before: text.get(..run.range.start)?,
                     text: run_text,
                     after: text.get(run.range.end..)?,
-                },
-                &mut out,
-            ),
+                };
+                transform.apply(&run_text, &mut out);
+            }
         }
     }
     let out = to_nfc(out);
@@ -297,7 +336,7 @@ fn transliterate_with(text: &str, route: impl Fn(Script) -> Option<Transform>) -
 ///
 /// | Script | Transform |
 /// | --- | --- |
-/// | Cyrillic | The BGN/PCGN one of the language, for be, bg, kk, ky, mk, mn, ru, sr and uk. For another language written in Cyrillic, a generic one. With no language, or one not written in Cyrillic, that of the country, for BG, MK, MN, RS, RU and UA, and otherwise the generic one |
+/// | Cyrillic | BGN/PCGN, with tables of our own. That of the language, for be, bg, kk, ky, mk, mn, sr and uk. For Russian and any other language written in Cyrillic, the generic one, which follows the Russian rules. With no language, or one not written in Cyrillic, that of the country, for BG, MK, MN, RS and UA, and otherwise the generic one. The generic one also reads a text with a letter that the table of the language lacks |
 /// | Greek | UNGEGN |
 /// | Han | Pinyin, for language `zh`, or for country CN or TW unless the language is `ja`, `ko` or `yue`. Never for Hong Kong or Macau, given as the country or in the tag: place names there have Cantonese spellings. **No table yet**, so nothing |
 /// | Hangul | **No rules yet**, so nothing |
@@ -311,10 +350,16 @@ pub fn route(script: Script, language: Option<&str>, country: Option<&str>) -> O
     let place = Place::new(language, country);
     let icu4x = |id| Some(Transform(Runs::Icu4x(id)));
     match script {
-        Script::Cyrillic => icu4x(match place.cyrillic_language() {
-            Some(language) => find(CYRILLIC_BGN, language).unwrap_or(CYRILLIC_GENERIC),
-            None => CYRILLIC_GENERIC,
-        }),
+        Script::Cyrillic => {
+            let own = place.cyrillic_language();
+            match own.and_then(|language| find(CYRILLIC_TABLES, language)) {
+                Some(own) => Some(Transform(Runs::TableOr {
+                    own: find_table(own)?,
+                    generic: find_table(CYRILLIC_GENERIC)?,
+                })),
+                None => table(CYRILLIC_GENERIC),
+            }
+        }
         Script::Greek => icu4x("und-Latn-t-und-grek-m0-ungegn"),
         Script::Kana => table("kana"),
         Script::Devanagari => icu4x("und-Latn-t-und-deva"),
@@ -331,9 +376,12 @@ pub fn route(script: Script, language: Option<&str>, country: Option<&str>) -> O
 }
 
 /// The table in `tables/<name>.toml`, if there is one.
+fn find_table(name: &str) -> Option<&'static Table> {
+    tables().iter().find(|table| table.name() == name)
+}
+
 fn table(name: &str) -> Option<Transform> {
-    let table = tables().iter().find(|table| table.name() == name)?;
-    Some(Transform(Runs::Table(table)))
+    Some(Transform(Runs::Table(find_table(name)?)))
 }
 
 /// What a language tag and a country say, apart from capitals.

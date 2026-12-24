@@ -1,0 +1,94 @@
+# SPDX-License-Identifier: Unicode-3.0
+#
+# Macedonian to Latin, in the BGN/PCGN system.
+# From the CLDR transform `mk-Latn-t-mk-m0-bgn`, as compiled into ICU4X.
+# Copyright © 2020-2024 Unicode, Inc. Licensed under the Unicode License V3,
+# whose text is in NOTICE.
+#
+# What differs from CLDR is marked "Ours". The reasons are in the decision log,
+# "Cyrillic tables: one generic table that covers every letter; differences from
+# ICU4X".
+source = "CLDR, mk-Latn-t-mk-m0-bgn, from icu_experimental 0.7.0 (ICU4X 2.4 data), with our additions"
+license = "Unicode-3.0"
+form = "nfc"
+
+[classes]
+# After a capital, these say that only its first Latin letter is one: `Ж` is Zh.
+small = "абвгдѓежзѕијклљмнњопрстќуфхцчџш’"
+
+[[rules]]
+after = "small"
+letters = { "Ѕ" = "Dz", "Љ" = "Lj", "Њ" = "Nj", "Џ" = "Dž" }
+
+[letters]
+"а" = "a"
+"А" = "A"
+"б" = "b"
+"Б" = "B"
+"в" = "v"
+"В" = "V"
+"г" = "g"
+"Г" = "G"
+"д" = "d"
+"Д" = "D"
+"ѓ" = "ǵ"
+"Ѓ" = "Ǵ"
+"е" = "e"
+"Е" = "E"
+"ж" = "ž"
+"Ж" = "Ž"
+"з" = "z"
+"З" = "Z"
+"ѕ" = "dz"
+"Ѕ" = "DZ"
+"и" = "i"
+"И" = "I"
+"ј" = "j"
+"Ј" = "J"
+"к" = "k"
+"К" = "K"
+"л" = "l"
+"Л" = "L"
+"љ" = "lj"
+"Љ" = "LJ"
+"м" = "m"
+"М" = "M"
+"н" = "n"
+"Н" = "N"
+"њ" = "nj"
+"Њ" = "NJ"
+"о" = "o"
+"О" = "O"
+"п" = "p"
+"П" = "P"
+"р" = "r"
+"Р" = "R"
+"с" = "s"
+"С" = "S"
+"т" = "t"
+"Т" = "T"
+"ќ" = "ḱ"
+"Ќ" = "Ḱ"
+"у" = "u"
+"У" = "U"
+"ф" = "f"
+"Ф" = "F"
+"х" = "h"
+"Х" = "H"
+"ц" = "c"
+"Ц" = "C"
+"ч" = "č"
+"Ч" = "Č"
+"џ" = "dž"
+"Џ" = "DŽ"
+"ш" = "š"
+"Ш" = "Š"
+# Ours: words told apart by a grave (`сѐ`, `ѝ`). ICU4X leaves them.
+"ѐ" = "è"
+"Ѐ" = "È"
+"ѝ" = "ì"
+"Ѝ" = "Ì"
+# Ours: the Roman numeral (`Петра І`), typed as the Ukrainian letter. Without it,
+# the whole text would be read with the generic table.
+"і" = "i"
+"І" = "I"

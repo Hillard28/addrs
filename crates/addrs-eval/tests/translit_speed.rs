@@ -102,8 +102,8 @@ fn times_the_scripts_with_a_route_and_writes_reports() {
     assert_eq!(json["release_build"], !cfg!(debug_assertions));
     assert_eq!(samples[0]["id"], "cyrl-01");
     assert_eq!(samples[0]["addrs_output"], "Moskva");
-    assert_eq!(samples[0]["addrs_engine"], "icu4x");
-    assert_eq!(samples[0]["addrs_transform"], "ru-Latn-t-ru-m0-bgn");
+    assert_eq!(samples[0]["addrs_engine"], "table");
+    assert_eq!(samples[0]["addrs_transform"], "cyrillic");
     assert_eq!(json["icu4x"], addrs_translit::ICU4X);
     assert_eq!(samples[0]["libpostal_transform"], "russian-latin-bgn");
     assert!(

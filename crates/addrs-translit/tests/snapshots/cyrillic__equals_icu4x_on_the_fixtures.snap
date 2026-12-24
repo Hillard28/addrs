@@ -1,0 +1,16 @@
+---
+source: crates/addrs-translit/tests/cyrillic.rs
+expression: out
+---
+ru Москва | Moskva
+ru Санкт-Петербург | Sankt-Peterburg
+ru улица Ленина, дом 5 | ulitsa Lenina, dom 5
+ru Новосибирск | Novosibirsk
+ru проспект Мира 12, кв. 34 | prospekt Mira 12, kv. 34
+ru Нижний Новгород | Nizhniy Novgorod
+ru Щёлково, Садовая улица 7 | Shchëlkovo, Sadovaya ulitsa 7
+ru Екатеринбург | Yekaterinburg
+uk Київ, вулиця Хрещатик 22 | Kyyiv, vulytsya Khreshchatyk 22
+uk Харків | Kharkiv
+bg София, булевард Витоша 15 | Sofiya, bulevard Vitosha 15
+sr Београд, Кнеза Михаила 10 | Beograd, Kneza Mihaila 10

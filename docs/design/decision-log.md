@@ -17,6 +17,119 @@ Affects: plan sections, specs, crates or issues it touches.
 
 <!-- Entries go below this line. -->
 
+## 2026-12-24 — Cyrillic tables: one generic table that covers every letter; differences from ICU4X
+
+Context: #45 replaces ICU4X's Cyrillic transforms in expansion with nine tables
+in `crates/addrs-translit/tables/`. ICU4X leaves letters that a language does not
+have, and a text with one left has no transliterated form. That is most Russian
+text in Belarus: `и` is not a Belarusian letter.
+
+Decision:
+
+- **Nine tables.** `cyrillic.toml` is the generic one. It follows CLDR's rules for
+  Russian, so Russian has no table of its own. be, bg, kk, ky, mk, mn, sr and uk
+  have one each, with only the letters of the language.
+- **Fallback.** If a text has a Cyrillic letter that the table of its language
+  lacks, the generic table reads the whole text. This is decided once per text,
+  from all its Cyrillic parts: in `улица Shell этаж` in Ukrainian, only the second
+  part has such a letter. `cyrillic.toml` has every letter of the other tables,
+  which a test checks, so the fallback always gives a form.
+- **A Roman numeral does not switch the reading.** `І`, typed as the Ukrainian
+  letter (`Краља Петра І`), is in the tables for bg, mk, mn and sr too.
+- **uk and bg follow CLDR's older BGN/PCGN rules.** BGN/PCGN has since adopted the
+  national systems, for Bulgarian in 2013 and for Ukrainian in 2019. Those
+  spellings (`Kyiv`, `Sofia`, `Tarnovo`) are #149.
+
+Differences from ICU4X:
+
+1. **The generic table is BGN/PCGN** (`Pervomayskaya`), where ICU4X's
+   `und-Latn-t-und-cyrl` has `Pervomajskaâ`.
+2. **The fallback**: `этаж 2` in Ukrainian is `etazh 2`, not `эtazh 2`.
+3. **`й` is y in bg, kk and ky**, as CLDR's rules say. In ICU4X these rules never
+   apply, because it takes `й` apart first: `Nikolaĭ`, and `Nīkolaī̆` in Kazakh.
+   `ё` has the same problem in kk and ky, but stays `ë` as in ICU4X, not `yo`:
+   `Королёва` gives `koroleva` through the form without accents.
+4. **A mute `ъ` at the end of a Bulgarian word is dropped** (`Клубъ`), as CLDR's
+   rule says. That rule never applies in ICU4X either.
+5. **`І` in bg, mk, mn and sr, `ѝ` in bg, `ѐ` and `ѝ` in mk** have a form. ICU4X
+   leaves them.
+6. **Conditions see the text**, not what it has become. This matters only where
+   two of `е ё ы э` follow another letter in Russian: `аеы` is `aye·y`, not `ayey`.
+7. **Capitals**: ICU4X has `KH·eppi` for `Хэппи`, `YAdzguur` for `Язгуур`, `CHölööt`
+   for `Чөлөөт`, and `SushiEm` for `СушиЕм`. The tables have `Kh·eppi`,
+   `Yadzguur`, `Chölööt` and `SushiYem`.
+8. **Latin text next to Cyrillic is left alone.** ICU4X makes `ʺ` of the `’` in
+   `Men’s` if the text also has Ukrainian or Belarusian in it, and `Nano·Estetik`
+   of `NanoЭстетик`. The tables have `Men’s` and `NanoEstetik`.
+
+**Macedonian `ѓ` and `ќ` are `ǵ` and `ḱ`**, as in ICU4X's output, although CLDR's
+rules say đ and ć (g and k before `е` and `и`) and fail for the same reason as
+`й`. The BGN/PCGN table for Macedonian of 2013 also has ǵ and ḱ. Of places in
+North Macedonia, 45 write `Ѓорче` as `Gjorče` or `Gorče` (or with a c), one as
+`Djorče`, and none as `Đorče` or `Dorče`.
+
+**Letters that none of CLDR's transforms has** are in the generic table, from the
+tables that BGN/PCGN publishes for Abkhaz, Adyghe, Azerbaijani, Bashkir, Chuvash,
+Kabardian, Ossetian, Tajik, Turkmen, Udmurt, Uzbek and Yakut. No other letter is
+from those: they are newer than CLDR's rules and differ from them. Where two
+languages differ, the table has one value and says so: `ҷ` is j (Tajik, not ch’ as
+in Abkhaz), `җ` is j (Turkmen, not c as in Tatar), `ӏ` is ’ (Kabardian, not j as in
+Chechen). `ў` is w after a vowel, for Belarusian, and `o‘` elsewhere, for Uzbek:
+`кўча` is `ko‘cha`. The mark `‘` is left out in the form without marks, like `’`.
+
+Known limits:
+
+- Russian text without a foreign letter keeps the reading of the language given:
+  `улица Ленина` in Ukrainian is `ulytsa Lenyna`.
+- Some borrowed Bulgarian names end in an `ъ` that is not mute, such as `Алатлъ`,
+  which becomes `Alatl`. About 300 of the 165,672 texts have an `ъ` at the end of a
+  word, most of them in the old spelling (`Балканъ`, `Клубъ`).
+- The generic table reads Kazakh, Kyrgyz and Mongolian words by the Russian rules
+  when only the country is known or a letter switches the text.
+- Letters without a value in any of these sources have no rule, such as the Mari
+  `ӹ`, and `ѳ`, which some type for the Mongolian `ө`.
+
+Reason: on distinct names and addresses of places from Overture 2026-11-18.0 that
+have Cyrillic, in the main language of the country, these many had no form:
+
+| Country | Texts | With ICU4X | With the tables |
+| --- | ---: | ---: | ---: |
+| Belarus | 46,703 | 24,556 (52.6 %) | 8 |
+| Ukraine | 293,398 | 20,319 (6.9 %) | 54 |
+| Bulgaria | 165,672 | 353 | 14 |
+| Serbia | 26,432 | 165 | 0 |
+| North Macedonia | 16,973 | 62 | 0 |
+| Russia | 776,975 | 92 | 97 |
+| Mongolia | 16,234 | 10 | 23 |
+| Kazakhstan | 52,464 | 5 | 10 |
+| Kyrgyzstan | 7,680 | 1 | 6 |
+
+Those left nearly all have another script without a route. ICU4X alone, as counted
+here, passes those over, so the last four rows are not worse than before.
+
+Reading only the foreign letters with the generic table was rejected: `улица
+Ленина 5` in Belarusian would be `ulitsa Lyenina 5`, which nobody writes. Of the
+texts that switch, 0.5 % in Belarus and 1.5 % in Ukraine also have a letter that
+Russian lacks.
+
+`й` costs a spelling: `nikolaĭ` also gave `nikolai`, through the form without
+accents. In places in Bulgaria, `nikolay` is written 178 times and `nikolai` 14
+times. In Kazakhstan and Kyrgyzstan neither occurs. So all words with `й` in the
+Cyrillic texts were looked up in the Latin ones, spelled with y and with i:
+
+| Country | Words where y is ahead | Words where i is ahead | `й` or `ё` in texts |
+| --- | ---: | ---: | ---: |
+| Bulgaria | 301 | 162 | 15,869 of 165,672 (`й` only) |
+| Kazakhstan | 319 | 217 | 14,853 of 52,464 |
+| Kyrgyzstan | 48 | 31 | 2,037 of 7,680 |
+
+The words with i include foreign ones that are not transliterated (`nails`,
+`point`). In Kazakhstan some names do prefer it (`abylai` 113, `abylay` 26).
+
+Affects: [plan.md](plan.md#normalization-expansion-and-language-detection)
+(Transliteration row, unchanged); `addrs-translit` (tables, `route`), `NOTICE`;
+#46, #48 (same engine), #90, #133, #149.
+
 ## 2026-12-24 — Kana table: every kana gets a form; six differences from ICU4X
 
 Context: #47 replaces ICU4X's `ja-Latn-t-ja-hrkt-m0-bgn` in expansion with
@@ -358,6 +471,9 @@ Decision:
   `ru`, UA `uk`, BG `bg`, RS `sr`, MK `mk`, MN `mn`. All other countries get the
   generic one. "Written in Cyrillic" means that CLDR's likely subtags give
   `Cyrl` for the language, or that the tag says so (`uz-Cyrl`).
+  (Changed in #45: Russian uses the generic one, which also reads a text with a
+  letter that the language's table lacks. See
+  [the Cyrillic tables](#2026-12-24--cyrillic-tables-one-generic-table-that-covers-every-letter-differences-from-icu4x).)
 - **The region of the tag** stands in for a country that is not given.
 - **ICU4X until the tables are there.** Cyrillic, Greek, kana and Devanagari
   use the same ICU4X transforms as before, Han and Hangul nothing. ICU4X's
