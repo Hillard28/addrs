@@ -6,6 +6,8 @@
 //! [`Transform`] for each script of the text. What a transform runs is
 //! hidden: a table from `tables/`, or a Rust function.
 //!
+//! For Devanagari, `schwa` first takes out the vowels that nobody says.
+//!
 //! `tables/README.md` describes the format of the tables. `build.rs` compiles
 //! them, so a table with a mistake is a build error.
 //!
@@ -19,6 +21,7 @@
 mod icu4x;
 mod route;
 mod runs;
+mod schwa;
 mod script;
 mod table;
 

@@ -17,6 +17,136 @@ Affects: plan sections, specs, crates or issues it touches.
 
 <!-- Entries go below this line. -->
 
+## 2026-12-25 — Silent vowels in Devanagari: a step before the table
+
+Context: #24. A consonant without a vowel sign has the vowel `a`, and Hindi,
+Marathi and Nepali do not say many of them. The table writes them all, as the
+standard and ICU4X do: `मार्ग` was `mārga`, and `जयपुर` was `jayapura`. libpostal's
+only transform for the script does the same, so it finds neither `Marg` nor
+`Jaypur`.
+
+Decision: `crates/addrs-translit/src/schwa.rs` writes a virama where a vowel is
+silent (`जय्पुर्`), and the table then reads that. The table is unchanged and is
+still compared with ICU4X by itself.
+
+For each word, which ends at anything but a letter or a mark, so also at a digit
+(`मार्ग५` is `mārg5`):
+
+1. **Exceptions.** 23 whole words are read as a list says: `वाराणसी`, `केरल`,
+   `भारतीय`, `पोखरा`. A word is in it only if its usual Latin name can't be reached
+   without that.
+2. **Endings.** The second part of a compound is read as a word of its own:
+   `राम|नगर` is `rāmnagar`, not `rāmangar`. The endings are `नगर`, `नगरी`, `पुरा`,
+   `पुरी`, `गढ़`, `गढ़ी`, `गढी`, `शहर`, `पालिका`, `महल`, `भवन`, `सदन`, `सभा`, `पति`, `पती`,
+   `मति`, `मती`, `चरण`, and for English words `मेंट`, `मेन्ट`, `मेण्ट`, `हाउस`, `हाऊस`,
+   `पोर्ट`.
+   There is no `पुर`: it would make `bhaktpur` of `भक्तपुर`.
+3. **The last vowel is silent**, except in a word of one letter, in `-iya` and
+   `-īya`, in `-ālaya` except in Marathi (see below), and after a cluster that ends in
+
+   | Last letter | Keeps its vowel after | Examples |
+   | --- | --- | --- |
+   | `य` | any consonant | `rājya`, `ācārya` |
+   | `र`, `ल`, `व` | any but `र` and `ल` | `kṣētra`, `śukla`, `viśva`; not `pūrv`, `mall` |
+   | `न`, `ण`, `म`, `ञ` | any but `र`, `ल` and a nasal | `kr̥ṣṇa`, `ratna`, `viśēṣajña`; not `dharm`, `film`, `janm` |
+
+   So it is silent after every other cluster: `mārg`, `pārk`, `vārḍ`, `buddh`.
+4. **A vowel inside a word is silent** between vowel and consonant on the left and
+   consonant and vowel on the right, from right to left: `lakhnaū`. It stays before
+   `य`, and after `व` unless a stop of the throat or the lips follows (`क` to `घ`,
+   `प` to `भ`): `amrāvatī`, but `śivpur` and `dēvghar`.
+
+**Languages.** Sanskrit (`sa`) reads every vowel, so it has the table alone. Nepali
+also keeps the vowel after `ह`, and before a consonant with `ि` or `ी`: `śaharī`.
+That is for `ne`, and in Nepal when there is no language or one not written in
+Devanagari. All others share one set of rules, but for `-ālaya` in Marathi (`mr`).
+
+**`-ालय`** (`विद्यालय`, `कार्यालय`, `हिमालय`) is one pattern, so it was counted by
+itself: words in Latin names that fit one of the Devanagari words in `-ालय`, once
+per name (Overture 2026-11-18.0).
+
+| | `-alaya` | `-alay` |
+| --- | ---: | ---: |
+| Hindi-speaking states, names of businesses and buildings | 3,556 | 1,604 |
+| Nepal, names of businesses and buildings | 502 | 14 |
+| Maharashtra, names of businesses and buildings | 2,316 | 2,319 |
+| Hindi-speaking states, divisions | 0 | 0 |
+| Nepal, divisions | 15 | 0 |
+| Maharashtra, divisions | 1 | 1 |
+
+So Hindi and Nepali keep the last vowel: `vidyālaya`. In Marathi neither spelling
+wins, and it stays silent as in other words: `vidyālay`. The exception for `मेघालय`
+is needed only there. The addresses of the same places in Maharashtra, which are
+often in English, have `-alaya` 1,443 times and `-alay` 1,112 times.
+
+**One form.** The full spelling (`mārga`) is no longer a variant. #154 can bring it
+back when a transform can give more than one result (#149).
+
+**Where the lists come from.** The exceptions and endings were chosen from general
+knowledge: lists of 381 states, cities and common address words, written by hand
+and then read with the rules. Overture data was used only to check them and to
+decide the rules, and nothing extracted from it is in the repository. Some of the
+words, `लोकसभा` among them, had been seen in an earlier list of words that the rules
+get wrong.
+
+**Counts.** Words of a Devanagari name and a Latin name of the same place whose
+consonants agree. Divisions are names of places in India and Nepal. The last two
+rows are names of businesses and buildings that have both scripts in one name. Those
+of India are read as Hindi, also where they are Marathi. They were used to decide
+only which clusters keep the last vowel (Overture 2026-11-18.0).
+
+| Words | | Ignoring the spellings of #154 | | Share a variant in `expand` | |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| | Number | Before | Now | Before | Now |
+| Hindi, divisions | 14,488 | 39 % | 90 % | 26 % | 57 % |
+| Marathi, divisions | 1,673 | 42 % | 87 % | 31 % | 62 % |
+| Nepali, divisions | 4,086 | 54 % | 90 % | 39 % | 65 % |
+| India, names | 3,598 | 36 % | 89 % | 25 % | 57 % |
+| Nepal, names | 1,099 | 56 % | 89 % | 39 % | 61 % |
+
+The first pair of columns takes `ch` for `c`, `sh` for `ś`, `w` for `v`, `oo` for `ū`
+and the like as equal, so it measures the vowels alone. The second is what
+`expand` does today. Whole names that share a variant: Hindi 3,254 to 7,785 of
+22,151, Marathi 423 to 903 of 2,085, Nepali 1,497 to 2,554 of 6,252.
+
+With the last vowel alone, Hindi would be at 61 %, Marathi at 68 % and Nepali at
+78 % in the first pair of columns. The hand-written samples of #4 that match go
+from 4 to 7 of 10. Of 62,570 distinct names, addresses and localities, 57,951 come
+out differently. None lost its form, and none has too many variants.
+
+**What gets worse.** Some words are written with the vowel, always or by some. The
+numbers are pairs of words, as in the table: those that agree now and did not
+before, and those that did and no longer do.
+
+| Words | Gained | Lost | Common words among the lost |
+| --- | ---: | ---: | --- |
+| Hindi, divisions | 7,965 | 619 | `sarvodaya`, `panchavati`, `tihari`, `kesariya`, `vasundhara`, `bagamati` |
+| Marathi, divisions | 879 | 131 | `sarvodaya`, `panchavati`, `bauddha`, `chintamani`, `murali`, `bhosari`, `anjani`, `takali` |
+| Nepali, divisions | 1,652 | 193 | `marga`, `shiva`, `adarsha`, `buddha`, `devabhumi`, `amaravati`, `bagamati` |
+| India, names | 2,059 | 142 | `datta`, `buddha`, `aushadhi`, `patanjali`, `chaurasiya`, `samuha`, `vivekananda` |
+| Nepal, names | 428 | 74 | `marga`, `shiva`, `yoga`, `shubha`, `jagadamba`, `sadhana`, `upadhyaya`, `janma` |
+
+Known limits:
+
+- A silent vowel after a cluster inside a word stays, except before one of the
+  endings: `dharmaśālā`, `karmacārī`, `pōsṭamāsṭar`.
+- Compounds with other second parts can lose the wrong vowel: `auṣdhālaya` for
+  `औषधालय`, which is `औषध` and `आलय`.
+- An exception with a case ending is read by the rules: `दोलखामा` is `dōlkhāmā`.
+- `खर्क`, common in Nepal, is `khark`. People write `kharka`. The same rule gives
+  `mārg` and `pārk`.
+- `jaypur` is not `Jaipur`. Of 90 such words that are written in one of the two
+  ways, 46 have `ay` and 44 have `ai`, so this is left to #154.
+
+Reason: a table's conditions see one character on each side, and whether a vowel
+inside a word is silent depends on more. Changing the source text keeps the table
+equal to the standard and testable against ICU4X. A rule for the last vowel alone
+would have been possible in the table, but leaves out half of the gain.
+
+Affects: [plan.md](plan.md#normalization-expansion-and-language-detection)
+(Transliteration row); `addrs-translit` (`schwa`, `route`), `fuzz/`; #48 (the speed
+run on the desktop includes this step), #90, #149, #154.
+
 ## 2026-12-25 — Devanagari table: ISO 15919, and where it differs from ICU4X
 
 Context: #48 replaces ICU4X's `und-Latn-t-und-deva` in expansion with
@@ -59,7 +189,9 @@ them: `ॱ ॳ ॴ ॵ ॶ ॷ ॸ ॹ ॺ ॻ ॼ ॾ ॿ`.
 
 Known limits:
 
-- Vowels that are not pronounced stay, as in ICU4X: `jayapura`, `mārga` (#24).
+- Vowels that are not pronounced stay, as in ICU4X: `jayapura`, `mārga`. (Changed in
+  #24: the table is the same, but a step before it takes them out. See
+  [silent vowels](#2026-12-25--silent-vowels-in-devanagari-a-step-before-the-table).)
 - One table gives one spelling, that of the standard. People write `ch` for `c`,
   and `sh` for `ś` and `ṣ` (#154).
 - `।` after Latin text stays as typed (`Hardware ।`), because it belongs to no

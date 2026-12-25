@@ -1,13 +1,16 @@
 //! The Devanagari table against ICU4X, its reference, and where it differs on
 //! purpose. The differences are listed in the decision log, "Devanagari table:
 //! ISO 15919, and where it differs from ICU4X".
+//!
+//! This is the table alone, which reads every vowel, as for Sanskrit. What other
+//! languages leave out is in `silent_vowels.rs`.
 
 mod common;
 
 use std::fmt::Write as _;
 
 use addrs_translit::{
-    Script, Transform, TransformKind, Transliterator, route, transliterate, transliterate_both,
+    Script, Table, Transliterator, route, tables, transliterate, transliterate_both,
 };
 use icu_normalizer::{ComposingNormalizerBorrowed, DecomposingNormalizerBorrowed};
 use proptest::prelude::*;
@@ -54,11 +57,11 @@ const JOINED: &[(&str, &str)] = &[
     ("ेा", "ो"),
 ];
 
-fn table() -> Transform {
-    let table = route(Script::Devanagari, Some("hi"), None).expect("has a route");
-    assert_eq!(table.kind(), TransformKind::Table);
-    assert_eq!(table.name(), "devanagari");
-    table
+fn table() -> &'static Table {
+    let mut tables = tables().iter();
+    tables
+        .find(|table| table.name() == "devanagari")
+        .expect("is there")
 }
 
 fn icu4x() -> Transliterator {
@@ -110,8 +113,20 @@ fn reference(icu4x: &Transliterator, text: &str) -> String {
     nfc(&latin)
 }
 
+/// The form of the table, through the routing.
 fn form(text: &str) -> String {
-    transliterate(text, Some("hi"), None).unwrap_or_else(|| panic!("no form: {text}"))
+    transliterate(text, Some("sa"), None).unwrap_or_else(|| panic!("no form: {text}"))
+}
+
+/// Sanskrit has the table alone.
+#[test]
+fn sanskrit_reads_every_vowel() {
+    let sanskrit = route(Script::Devanagari, Some("sa"), None).expect("has a route");
+    for text in ["जयपुर", "मार्ग५", "रामनगर", "वाराणसी"]
+    {
+        assert_eq!(sanskrit.transliterate(text), table().transliterate(text));
+    }
+    assert_eq!(form("जयपुर मार्ग"), "jayapura mārga");
 }
 
 #[test]
@@ -336,7 +351,7 @@ fn the_standard() {
         assert_eq!(form(&nfd(text)), nfc(expected), "{text}, decomposed");
     }
     // The apostrophe of the avagraha is a mark that people leave out.
-    let latin = transliterate_both("सोऽहम्", Some("hi"), None).expect("has a form");
+    let latin = transliterate_both("सोऽहम्", Some("sa"), None).expect("has a form");
     assert_eq!(latin.without_marks.as_deref(), Some("sōham"));
 }
 
@@ -408,7 +423,7 @@ proptest! {
         let latin = table().transliterate(&text);
         prop_assert!(!latin.contains(is_ours), "{}: {}", text, latin);
         if text.contains(|c| is_ours(c) && c.is_alphabetic()) {
-            prop_assert_eq!(transliterate(&text, Some("hi"), None), Some(nfc(&latin)));
+            prop_assert_eq!(transliterate(&text, Some("sa"), None), Some(nfc(&latin)));
         }
     }
 
