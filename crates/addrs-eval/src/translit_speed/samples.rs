@@ -111,6 +111,7 @@ pub fn timed(samples: &[Sample]) -> Vec<Timed> {
 /// | Greek | `greek-latin-ungegn` |
 /// | Kana | `hiragana-latin` if the text holds hiragana (libpostal has no BGN/PCGN hiragana transform), else `katakana-latin-bgn` |
 /// | Devanagari | `devanagari-latin` |
+/// | Han | `han-latin`, but none for a text with `重庆`: libpostal's rule for it is broken, and gives `重庆` unchanged and `qìngqìngshì` for `重庆市` |
 pub fn libpostal_transform(script: Script, lang: &str, text: &str) -> Option<&'static str> {
     let primary = lang.split(['-', '_']).next().unwrap_or(lang);
     match script {
@@ -130,6 +131,8 @@ pub fn libpostal_transform(script: Script, lang: &str, text: &str) -> Option<&'s
         Script::Kana if text.chars().any(is_hiragana) => Some("hiragana-latin"),
         Script::Kana => Some("katakana-latin-bgn"),
         Script::Devanagari => Some("devanagari-latin"),
+        Script::Han if text.contains("重庆") => None,
+        Script::Han => Some("han-latin"),
         _ => None,
     }
 }
@@ -148,12 +151,13 @@ mod tests {
         c2\tCyrl\ttt\tКазан\tKazan\n\
         k1\tHrkt\tja\tしんじゅく\tshinjuku\n\
         k2\tHrkt\tja\tギンザ\tginza\n\
-        h1\tHani\tzh\t北京\tbeijing\n";
+        h1\tHani\tzh\t北京\tbeijing\n\
+        h2\tHani\tzh\t重庆\tchongqing\n";
 
     #[test]
     fn reads_and_picks_transforms() {
         let samples = parse_samples(FILE).expect("parses");
-        assert_eq!(samples.len(), 5);
+        assert_eq!(samples.len(), 6);
         let timed = timed(&samples);
         let picked: Vec<(&str, &str, &str)> = timed
             .iter()
@@ -166,6 +170,7 @@ mod tests {
                 ("c2", "cyrillic", "cyrillic-latin"),
                 ("k1", "kana", "hiragana-latin"),
                 ("k2", "kana", "katakana-latin-bgn"),
+                ("h1", "han", "han-latin"),
             ]
         );
     }
@@ -183,9 +188,11 @@ mod tests {
     #[test]
     fn every_script_with_a_route_has_a_libpostal_match() {
         for script in Script::ALL {
+            // Han has a route only for Chinese.
+            let language = if script == Script::Han { "zh" } else { "und" };
             assert_eq!(
-                route(script, None, None).is_some(),
-                libpostal_transform(script, "und", "テスト").is_some(),
+                route(script, Some(language), None).is_some(),
+                libpostal_transform(script, language, "テスト").is_some(),
                 "{script}"
             );
         }

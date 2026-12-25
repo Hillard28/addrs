@@ -209,12 +209,43 @@ fn chinese_or_not() {
     }
 }
 
-/// Until #19 and #20.
 #[test]
-fn han_and_hangul_have_no_route_yet() {
-    assert!(route(Script::Han, Some("zh"), Some("CN")).is_none());
+fn han_gets_pinyin_only_if_it_is_chinese() {
+    let transform = route(Script::Han, Some("zh"), Some("CN")).expect("has a route");
+    assert_eq!(transform.kind(), TransformKind::Table);
+    assert_eq!(transform.name(), "han");
+    for (language, country) in [
+        (Some("zh"), None),
+        (None, Some("TW")),
+        (Some("en"), Some("CN")),
+    ] {
+        let form = transliterate("北京市", language, country);
+        assert_eq!(
+            form.as_deref(),
+            Some("běi jīng shì"),
+            "{language:?} {country:?}"
+        );
+    }
+    for (language, country) in [
+        (None, None),
+        (Some("ja"), None),
+        (Some("ja"), Some("JP")),
+        (Some("ko"), Some("KR")),
+        (Some("yue"), Some("CN")),
+        (Some("zh-HK"), None),
+        (Some("zh"), Some("MO")),
+    ] {
+        assert!(route(Script::Han, language, country).is_none());
+        assert_eq!(transliterate("北京市", language, country), None);
+    }
+    // With kana it is Japanese, whatever the caller says.
+    assert_eq!(transliterate("東京タワー", Some("zh"), Some("CN")), None);
+}
+
+/// Until #20.
+#[test]
+fn hangul_has_no_route_yet() {
     assert!(route(Script::Hangul, Some("ko"), Some("KR")).is_none());
-    assert_eq!(transliterate("北京市", Some("zh"), None), None);
     assert_eq!(transliterate("종로", Some("ko"), None), None);
 }
 
@@ -450,7 +481,7 @@ fn letters_outside_latin(text: &str) -> String {
     text.chars().filter(is_foreign).collect()
 }
 
-/// Han next to kana is never Chinese, even if Han has a route.
+/// Han next to kana is never Chinese, although Han has a route.
 #[test]
 fn han_with_kana_has_no_form() {
     let to_x = Transform(Runs::Rules {

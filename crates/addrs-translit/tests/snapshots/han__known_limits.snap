@@ -1,0 +1,18 @@
+---
+source: crates/addrs-translit/tests/han.rs
+expression: "lines(&[\"重工路\", \"黄圩镇\", \"收藏\", \"石油车行\", \"东涌路\",\n\"佐々木\", \"中山ㄧ路\",])"
+---
+重工路
+    chóng gōng lù
+黄圩镇
+    huáng wéi zhèn
+收藏
+    shōu zàng
+石油车行
+    shí yóu chē xíng
+东涌路
+    dōng yǒng lù
+佐々木
+    (no form)
+中山ㄧ路
+    (no form)

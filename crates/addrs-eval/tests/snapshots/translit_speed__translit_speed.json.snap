@@ -12,7 +12,7 @@ expression: "report.to_json().expect(\"json\")"
   "libpostal_data": "libpostal-default",
   "libpostal_load_seconds": 0.4,
   "samples_file": "testdata/translit/samples.tsv",
-  "samples_left_out": 62,
+  "samples_left_out": 53,
   "timing": {
     "batch_micros": 5000,
     "rounds": 21
@@ -85,6 +85,37 @@ expression: "report.to_json().expect(\"json\")"
         "min": 12.5,
         "median": 14.0,
         "max": 24.0
+      }
+    },
+    {
+      "script": "Hani",
+      "name": "Han",
+      "samples": 9,
+      "chars": 47,
+      "addrs_transforms": [
+        "addrs table han"
+      ],
+      "libpostal_transforms": [
+        "han-latin"
+      ],
+      "addrs_ns_per_char": 150.0,
+      "libpostal_ns_per_char": 150.0,
+      "ratio": 1.0,
+      "verdict": "meets",
+      "addrs_micros_per_sample": {
+        "min": 0.3,
+        "median": 0.9,
+        "max": 1.35
+      },
+      "libpostal_micros_per_sample": {
+        "min": 0.3,
+        "median": 0.9,
+        "max": 1.35
+      },
+      "libpostal_expand_micros_per_sample": {
+        "min": 11.0,
+        "median": 13.0,
+        "max": 14.5
       }
     },
     {
@@ -480,6 +511,141 @@ expression: "report.to_json().expect(\"json\")"
       "libpostal_output": "libpostal grek-10",
       "libpostal_nanos": 1050.0,
       "libpostal_expand_nanos": 13500.0,
+      "libpostal_expansions": 2
+    },
+    {
+      "id": "hani-01",
+      "script": "Hani",
+      "lang": "zh-Hans",
+      "chars": 3,
+      "addrs_engine": "table",
+      "addrs_transform": "han",
+      "addrs_output": "běi jīng shì",
+      "addrs_nanos": 450.0,
+      "libpostal_transform": "han-latin",
+      "libpostal_output": "libpostal hani-01",
+      "libpostal_nanos": 450.0,
+      "libpostal_expand_nanos": 11500.0,
+      "libpostal_expansions": 2
+    },
+    {
+      "id": "hani-02",
+      "script": "Hani",
+      "lang": "zh-Hans",
+      "chars": 7,
+      "addrs_engine": "table",
+      "addrs_transform": "han",
+      "addrs_output": "shàng hǎi shì pǔ dōng xīn qū",
+      "addrs_nanos": 1050.0,
+      "libpostal_transform": "han-latin",
+      "libpostal_output": "libpostal hani-02",
+      "libpostal_nanos": 1050.0,
+      "libpostal_expand_nanos": 13500.0,
+      "libpostal_expansions": 2
+    },
+    {
+      "id": "hani-03",
+      "script": "Hani",
+      "lang": "zh-Hans",
+      "chars": 9,
+      "addrs_engine": "table",
+      "addrs_transform": "han",
+      "addrs_output": "cháo yáng qū jiàn guó lù 88 hào",
+      "addrs_nanos": 1350.0,
+      "libpostal_transform": "han-latin",
+      "libpostal_output": "libpostal hani-03",
+      "libpostal_nanos": 1350.0,
+      "libpostal_expand_nanos": 14500.0,
+      "libpostal_expansions": 2
+    },
+    {
+      "id": "hani-04",
+      "script": "Hani",
+      "lang": "zh-Hans",
+      "chars": 6,
+      "addrs_engine": "table",
+      "addrs_transform": "han",
+      "addrs_output": "guǎng zhōu shì tiān hé qū",
+      "addrs_nanos": 900.0,
+      "libpostal_transform": "han-latin",
+      "libpostal_output": "libpostal hani-04",
+      "libpostal_nanos": 900.0,
+      "libpostal_expand_nanos": 13000.0,
+      "libpostal_expansions": 2
+    },
+    {
+      "id": "hani-05",
+      "script": "Hani",
+      "lang": "zh-Hans",
+      "chars": 2,
+      "addrs_engine": "table",
+      "addrs_transform": "han",
+      "addrs_output": "shēn zhèn",
+      "addrs_nanos": 300.0,
+      "libpostal_transform": "han-latin",
+      "libpostal_output": "libpostal hani-05",
+      "libpostal_nanos": 300.0,
+      "libpostal_expand_nanos": 11000.0,
+      "libpostal_expansions": 2
+    },
+    {
+      "id": "hani-07",
+      "script": "Hani",
+      "lang": "zh-Hans",
+      "chars": 3,
+      "addrs_engine": "table",
+      "addrs_transform": "han",
+      "addrs_output": "cháng ān jiē",
+      "addrs_nanos": 450.0,
+      "libpostal_transform": "han-latin",
+      "libpostal_output": "libpostal hani-07",
+      "libpostal_nanos": 450.0,
+      "libpostal_expand_nanos": 11500.0,
+      "libpostal_expansions": 2
+    },
+    {
+      "id": "hani-08",
+      "script": "Hani",
+      "lang": "zh-Hant",
+      "chars": 6,
+      "addrs_engine": "table",
+      "addrs_transform": "han",
+      "addrs_output": "tái běi shì zhōng zhèng qū",
+      "addrs_nanos": 900.0,
+      "libpostal_transform": "han-latin",
+      "libpostal_output": "libpostal hani-08",
+      "libpostal_nanos": 900.0,
+      "libpostal_expand_nanos": 13000.0,
+      "libpostal_expansions": 2
+    },
+    {
+      "id": "hani-09",
+      "script": "Hani",
+      "lang": "zh-Hant",
+      "chars": 3,
+      "addrs_engine": "table",
+      "addrs_transform": "han",
+      "addrs_output": "gāo xióng shì",
+      "addrs_nanos": 450.0,
+      "libpostal_transform": "han-latin",
+      "libpostal_output": "libpostal hani-09",
+      "libpostal_nanos": 450.0,
+      "libpostal_expand_nanos": 11500.0,
+      "libpostal_expansions": 2
+    },
+    {
+      "id": "hani-10",
+      "script": "Hani",
+      "lang": "zh-Hant",
+      "chars": 8,
+      "addrs_engine": "table",
+      "addrs_transform": "han",
+      "addrs_output": "xiāng gǎng zhōng huán huáng hòu dà dào",
+      "addrs_nanos": 1200.0,
+      "libpostal_transform": "han-latin",
+      "libpostal_output": "libpostal hani-10",
+      "libpostal_nanos": 1200.0,
+      "libpostal_expand_nanos": 14000.0,
       "libpostal_expansions": 2
     },
     {

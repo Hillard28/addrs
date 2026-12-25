@@ -27,8 +27,10 @@ letters = { "ε" = "ye" }
 | `license` | The license of the file, as an SPDX expression. Required. A table made from CLDR's rules is `Unicode-3.0`, and starts with the license header that names it |
 | `form` | `nfc` or `nfd`: the form the text is put in before it is matched. All keys and classes are in this form. Required |
 | `widen_halfwidth_kana` | `true` puts halfwidth kana in full width before the text is put in `form`. See below. Without it they stay as they are |
+| `spaced` | `true` puts spaces around what each key becomes. See below. Without it nothing is added |
 | `[classes]` | Named sets of characters, for the conditions |
 | `[letters]` | Each key, of 1 to 16 characters, and what it becomes, which can be empty |
+| `[readings]` | The other way round, for a script with many characters and few readings: `"yī" = "一壹弌"`. Each character is a key of its own. One that is there twice, or also in `[letters]`, is an error |
 | `[[rules]]` | Letters that apply only under a condition: `letters` as above, with `before`, `after` or both |
 
 ## Conditions
@@ -64,6 +66,28 @@ letter before it: `"ー" = "\u0304"`.
 Expansion also gives the result without the marks that a table writes between
 letters, such as `ʹ` for `ь`. They are listed in `MARKS` in `src/route.rs`. A
 table that writes another one needs it added there.
+
+## Spaces
+
+With `spaced = true`, there is a space between what a key becomes and
+
+- before it: a letter, a mark or a number (also what another key becomes), a
+  closing bracket or quotation mark, `#`, or one of `, . : ; ! ?` and `、 。`, also
+  in full width
+- after it: a letter, a number, or an opening bracket or quotation mark
+
+if they touch in the source text. So `建国路88号` is `jiàn guó lù 88 hào`, and
+`（朝阳）区` is `（cháo yáng） qū`. Nothing is added next to `-`, `/` and other signs.
+This also looks at the text around the part in the table's script: `上海A座` is
+`shàng hǎi A zuò`.
+
+## Han
+
+`han.toml` has CLDR's readings in `[readings]`, as
+`cargo run --release -p addrs-translit --example han_readings` prints them, and all
+of our own in `[letters]`, single characters and words. A character with a reading
+of our own is taken out of `[readings]`. A test compares both parts with ICU4X, and
+fails if an entry in `[letters]` changes nothing.
 
 ## Cyrillic
 

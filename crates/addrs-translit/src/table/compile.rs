@@ -5,7 +5,8 @@
 //! The bytes, with every integer a little-endian `u32`, and every text and
 //! list with its length in front:
 //!
-//! 1. the form: 0 for NFC, 1 for NFD, plus 2 if halfwidth kana are widened
+//! 1. the form: 0 for NFC, 1 for NFD, plus 2 if halfwidth kana are widened, plus
+//!    4 if what the keys become is spaced
 //! 2. the source, and the license
 //! 3. the classes: a list of lists of characters, each in order
 //! 4. all outputs in one text
@@ -18,7 +19,7 @@
 //! A test is the index of a class or [`EDGE`], plus [`NEGATED`] if the
 //! character must not be in the class.
 
-use std::collections::BTreeMap;
+use std::collections::{BTreeMap, BTreeSet};
 use std::fmt;
 
 use icu_normalizer::{ComposingNormalizerBorrowed, DecomposingNormalizerBorrowed};
@@ -57,6 +58,7 @@ struct Rule {
 struct Reader {
     is_nfd: bool,
     widens_kana: bool,
+    is_spaced: bool,
     /// By name, in the order of their index.
     classes: BTreeMap<String, Vec<char>>,
     used: Vec<bool>,
@@ -75,6 +77,7 @@ pub fn compile(text: &str) -> Result<Vec<u8>, CompileError> {
     let mut reader = Reader {
         is_nfd: false,
         widens_kana: false,
+        is_spaced: false,
         classes: BTreeMap::new(),
         used: Vec::new(),
         keys: BTreeMap::new(),
@@ -85,7 +88,9 @@ pub fn compile(text: &str) -> Result<Vec<u8>, CompileError> {
         "license",
         "form",
         "widen_halfwidth_kana",
+        "spaced",
         "classes",
+        "readings",
         "letters",
         "rules",
     ];
@@ -99,17 +104,19 @@ pub fn compile(text: &str) -> Result<Vec<u8>, CompileError> {
         "" => {}
         other => reader.problem(format!("form is {other:?}, not \"nfc\" or \"nfd\"")),
     }
-    match toml.get("widen_halfwidth_kana") {
-        None => {}
-        Some(Value::Boolean(widens)) => reader.widens_kana = *widens,
-        Some(_) => reader.problem("widen_halfwidth_kana is not true or false".to_owned()),
-    }
+    reader.widens_kana = reader.flag(&toml, "widen_halfwidth_kana");
+    reader.is_spaced = reader.flag(&toml, "spaced");
     reader.read_classes(&toml);
     reader.read_rules(&toml);
     // After the rules: a letter is what is left if none of its rules holds.
     match toml.get("letters") {
         Some(Value::Table(letters)) => reader.read_letters(letters, &[], &[], false),
         Some(_) => reader.problem("letters is not a table".to_owned()),
+        None => {}
+    }
+    match toml.get("readings") {
+        Some(Value::Table(readings)) => reader.read_readings(readings),
+        Some(_) => reader.problem("readings is not a table".to_owned()),
         None => {}
     }
     reader.check();
@@ -143,6 +150,18 @@ impl Reader {
             _ => {
                 self.problem(format!("{field} is missing, empty or not a text"));
                 String::new()
+            }
+        }
+    }
+
+    /// `false` if it is not there.
+    fn flag(&mut self, toml: &Toml, field: &str) -> bool {
+        match toml.get(field) {
+            None => false,
+            Some(Value::Boolean(flag)) => *flag,
+            Some(_) => {
+                self.problem(format!("{field} is not true or false"));
+                false
             }
         }
     }
@@ -307,6 +326,34 @@ impl Reader {
         }
     }
 
+    /// The other way round than the letters: what several characters become,
+    /// and then those characters. After the letters, which have none of them.
+    fn read_readings(&mut self, readings: &Toml) {
+        let mut seen = BTreeSet::new();
+        for (to, chars) in readings {
+            let chars = chars.as_str().unwrap_or("");
+            if chars.is_empty() {
+                self.problem(format!("reading {to:?} has no characters, or not a text"));
+            }
+            for c in chars.chars() {
+                let key = c.to_string();
+                if !seen.insert(c) {
+                    self.problem(format!("{key:?} is in readings twice"));
+                    continue;
+                }
+                if self.keys.get(&key).is_some_and(|rules| {
+                    let mut rules = rules.iter();
+                    rules.any(|rule| rule.before.is_empty() && rule.after.is_empty())
+                }) {
+                    self.problem(format!("{key:?} is in readings and in letters"));
+                    continue;
+                }
+                let letters = Toml::from_iter([(key, Value::String(to.clone()))]);
+                self.read_letters(&letters, &[], &[], false);
+            }
+        }
+    }
+
     fn check(&mut self) {
         let unused = self.classes.keys().zip(&self.used);
         let unused: Vec<String> = unused
@@ -356,7 +403,9 @@ impl Reader {
         let mut out = Vec::new();
         put(
             &mut out,
-            u32::from(self.is_nfd) | u32::from(self.widens_kana) << 1,
+            u32::from(self.is_nfd)
+                | u32::from(self.widens_kana) << 1
+                | u32::from(self.is_spaced) << 2,
         );
         put_bytes(&mut out, source.as_bytes());
         put_bytes(&mut out, license.as_bytes());

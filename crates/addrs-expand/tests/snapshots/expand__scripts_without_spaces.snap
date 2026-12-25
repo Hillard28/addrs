@@ -4,5 +4,9 @@ expression: "render(&[\"zh\"], &[\"中山路12号\", \"人民大路5号 3室\"])
 ---
 中山路12号
     中山路12號
+    zhōng shān lù 12 hào
+    zhong shan lu 12 hao
 人民大路5号 3室
     人民大道5號 3室
+    rén mín dà dào 5 hào 3 shì
+    ren min da dao 5 hao 3 shi

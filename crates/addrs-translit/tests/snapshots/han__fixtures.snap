@@ -1,0 +1,25 @@
+---
+source: crates/addrs-translit/tests/han.rs
+expression: out
+---
+北京市
+    běi jīng shì
+上海市浦东新区
+    shàng hǎi shì pǔ dōng xīn qū
+朝阳区建国路88号
+    cháo yáng qū jiàn guó lù 88 hào
+    ICU4X, names: cháo yáng qū jiàn guó lù88 hào
+广州市天河区
+    guǎng zhōu shì tiān hé qū
+深圳
+    shēn zhèn
+重庆
+    chóng qìng
+长安街
+    cháng ān jiē
+臺北市中正區
+    tái běi shì zhōng zhèng qū
+高雄市
+    gāo xióng shì
+香港中環皇后大道
+    xiāng gǎng zhōng huán huáng hòu dà dào

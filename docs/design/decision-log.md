@@ -17,6 +17,86 @@ Affects: plan sections, specs, crates or issues it touches.
 
 <!-- Entries go below this line. -->
 
+## 2026-12-25 — Han table: CLDR's readings, with our own for addresses
+
+Context: #19 gives Chinese addresses a transliterated form, with
+`crates/addrs-translit/tables/han.toml`. When it applies was decided in
+[Transliteration tables](#2026-12-23--transliteration-tables-toml-compiled-into-the-crate-one-routing-interface):
+never for Japanese, Hong Kong or Macau.
+
+Decision:
+
+1. **CLDR's readings** are those of its general Han-Latin rules
+   (`und-Latn-t-und-hans` in ICU4X, Unicode-3.0), one for each of 44,545
+   characters, Simplified and Traditional. `examples/han_readings.rs` prints them,
+   and a test compares them with ICU4X.
+2. **Our own readings** take their place for 26 characters (`长` cháng, `都` dū,
+   `重` chóng, `幢` zhuàng, `弄` lòng), and there are 104 words, counting Simplified
+   and Traditional apart (`厦门` xià mén, `银行` yín háng, `单县` shàn xiàn). They are
+   in `[letters]`, and CLDR's in `[readings]`. A character in both, or twice in
+   `[readings]`, is a build error. A test fails if an entry of ours no longer
+   differs from ICU4X, or if a word is what its characters give anyway.
+3. **No surname rule.** CLDR's variant for names reads the first character of a
+   text as a surname (`区` as ōu, `华` as huà). A place name does not start with one
+   more often than not.
+4. **Syllables are written apart** (`běi jīng shì`), as in ICU4X, until #157 joins
+   them into words. A table says so with `spaced = true`.
+5. **Spaces next to numbers, letters and punctuation**, where ICU4X has them only
+   in part: `jiàn guó lù 88 hào`, not `jiàn guó lù88 hào`. The rules are in
+   `crates/addrs-translit/tables/README.md`.
+
+**How our readings were chosen.** From general knowledge: a list of about 700 common
+address words, provinces, cities, districts of Taiwan and well-known places with an
+irregular reading was written down with its readings, and what CLDR's rules gave
+otherwise became an entry. Overture was not a source of entries, only a check of
+the result. The list is not blind, though: before it was written, mismatches between
+CLDR and the pinyin in Overture had been seen, among them `长`, `都`, `地`, `佛`, `埔`,
+`勒`, `咀`, `藏`, `重`, `兴`, `任`, `仔`, `什`, `卜`, `翟`, `更`, `单县`, `泌阳`, `浚县`,
+`枞阳`, `涡阳`, `蚌埠`, `乐清`, `无为`, `犍为`, `闵行` and `畜牧`. So the counts below
+flatter it a little.
+
+Whole names that are the same as the pinyin in Overture 2026-11-18.0, without tones
+and spaces, each name with its pinyin counted once:
+
+| | Divisions (34,633) | Roads (3,331) |
+| --- | ---: | ---: |
+| CLDR's readings | 94.0 % | 89.5 % |
+| With our characters | 96.0 % | 90.8 % |
+| With our words too | 96.1 % | 90.8 % |
+
+**libpostal**'s `han-latin` has CLDR's general rules too, and joins all syllables:
+`cháoyángqūjiànguólù88hào`, and `zhǎngānjiē` for `长安街`. Its rule for `重庆` is
+broken: that text comes out unchanged, and `重庆市` as `qìngqìngshì`. So
+`translit-speed` leaves out samples with `重庆`.
+
+Known limits:
+
+- **One reading for a character** outside the words. `重` is zhòng in `重工`, `重型`
+  and `重点`. `厦` is xià in `厦禾路`. `堡` can be bǎo, bǔ or pù, `圩` wéi or xū, `陂` pí
+  (`黄陂`) or bēi, `泊` pō or bó, `涌` yǒng or chōng, `朝` cháo or zhāo. `藏` is cáng in
+  `收藏`, `行` háng in `车行`, `埔` bù in `大埔县`, and `长` zhǎng in `校长`.
+- **Names that are also part of other words** have an entry only with `县`, `市` or
+  `区`: `东阿县`, `乐亭县`, `江干区`, `丽水市`, `天台县`, `大城县`, `六合区`, `六安市`.
+  `山东阿` would match `东阿`. `华山` has none, because of `九华山`.
+- **Taiwan's own standard** reads some characters otherwise (`弄` nòng, `幢` chuáng,
+  `柏` bó). There is one table for both.
+- `々` has no reading, so the text has no form. ICU4X writes `⓶`, a placeholder of its
+  own rules. The same goes for `ㄧ` (Bopomofo), which is typed for `一` 303 times in
+  902,730 addresses of places in China and Taiwan, and for a few rare characters.
+- Until words are joined, hardly any form is what people type: 5.7 % of the divisions
+  and 12.4 % of the roads above.
+
+**The first call takes longer, in every language**, because all tables are opened
+then: about 1.7 ms instead of 0.23 ms on the laptop, for Russian text as well.
+
+Reason: the names variant of CLDR has better readings for a few characters (`长`), but
+only in Simplified, so `長安` was `zhǎng ān`. `長` is 5,210 times in the addresses of
+places in Taiwan. Its rule for surnames does more harm than good in addresses.
+
+Affects: [plan.md](plan.md#normalization-expansion-and-language-detection)
+(Transliteration row, unchanged); `addrs-translit` (table, engine, `route`),
+`addrs-eval` (`translit-speed`), `NOTICE`, `fuzz/`; #20, #23, #75, #90, #157.
+
 ## 2026-12-25 — Silent vowels in Devanagari: a step before the table
 
 Context: #24. A consonant without a vowel sign has the vowel `a`, and Hindi,

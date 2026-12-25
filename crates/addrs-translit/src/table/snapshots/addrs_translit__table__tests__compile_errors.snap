@@ -63,6 +63,25 @@ widen_halfwidth_kana is not true or false
 class "ka": 'ｶ' is halfwidth, so never there
 key "ｷﾞ" has halfwidth kana, so never applies
 
+## spaced
+spaced is not true or false
+
+## a character twice in readings
+"a" is in readings twice
+"x" is in readings twice
+
+## a character in readings and letters
+"a" is in readings and in letters
+
+## readings of no characters, or not in the form
+reading "b" has no characters, or not a text
+reading "c" has no characters, or not a text
+key "Å" is not in NFC
+
+## readings that are not a table
+readings is not a table
+the table has no letters
+
 ## a rule that never applies
 key "a" has a rule that never applies: an earlier one has the same conditions
 
