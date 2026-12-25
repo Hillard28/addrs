@@ -30,7 +30,7 @@ replaces the form with every syllable apart.
 1. **Generic words** (`市 区 县 镇 乡 村 路 街 大道 街道 社区 …`, Simplified and
    Traditional) end a name, and are words of their own.
 2. **Another generic word directly after one** makes the first part of the name:
-   `zhōngguāncūn dàjiē`, `zhōngshānlù jiēdào`. Not so after a province, city,
+   `zhàocūn zhèn`, `zhōngshānlù jiēdào`. Not so after a province, city,
    county or district with a name of two characters or more, if more text follows:
    `sūzhōu shì zhènhú jiēdào`. Words that often start a name, such as `公园` and
    `花园`, never join what is before them.
@@ -38,11 +38,12 @@ replaces the form with every syllable apart.
    are words: `qìngchūn dōng lù`, `zhōngshān běi yī lù`. After one character they
    are part of the name: `chéngdōng lù`.
 4. **`村`** after one character is joined (`zhàocūn`: 36 of 46 names in the tuning
-   half). Before a direction and a road it is part of the name: `zhōngguāncūn nán
-   dàjiē`. That gains one name of the tuning half and loses none. In the addresses
-   of places in China and Taiwan it is right 56 times (53 of them `中关村`), and wrong
-   22 times, where a village comes before the road. It does not hold for `镇`:
-   `yángshè zhèn dōng jiē`.
+   half). After two or more it is a word, also before a direction and a road:
+   `lóngtián cūn běi èr lù`. `中关村` is a fixed name, never split, like `景德镇`:
+   `zhōngguāncūn nán dàjiē`, `zhōngguāncūn ruǎnjiànyuán`. A rule that made any `村`
+   part of the name before a direction and a road was tried and dropped. In the
+   addresses of places in China and Taiwan it was right 56 times, but 53 of these
+   are `中关村`. For all other villages it was right 3 times and wrong 22 times.
 5. **`道`, `里` and `线`** count only after two characters, and only where the Han
    text ends or a number follows: `jièyuán xī dào`, but `xīncūn jiēdào` and
    `sānlǐtún lù`.
@@ -74,13 +75,14 @@ this is the other. #19 had looked at some names of both halves.
 | --- | ---: | ---: |
 | Every syllable apart | 995 (5.7 %) | 207 (12.2 %) |
 | Everything joined, as libpostal does | 1,099 (6.3 %) | 44 (2.6 %) |
-| These rules | 15,605 (89.9 %) | 1,087 (64.3 %) |
-| These rules, `Donglu` and `Dong Lu` counted as the same | 89.9 % | 71.1 % |
+| These rules | 15,605 (89.9 %) | 1,086 (64.3 %) |
+| These rules, `Donglu` and `Dong Lu` counted as the same | 89.9 % | 71.0 % |
 | Letters are right, whatever the spaces | 96.2 % | 92.3 % |
 
 On the tuning half it is 89.5 % and 61.9 %. The first count on the other half gave
 15,604 and 1,087. Two mistakes were fixed after it, found by the test against the
 dictionary and in the tuning half: `大街` and `高新区` without a name before them.
+Leaving out the rule for `村` (4.) cost one road.
 
 Of the names in the other half that are missed although their letters are right,
 908 divisions and 206 roads are typed with every syllable apart.
@@ -99,10 +101,8 @@ Known limits:
 - **Words outside the list** are joined to what is next to them: `běimèngzhōngxīn
   shèqū`, `yǔzhōngshān lù` for `与中山路`.
 - **A generic word inside a name** ends it, if it is not at its start: `谢旗营镇` is
-  `xiè qí yíng zhèn`, `西乡塘区` `xī xiāng táng qū`. `中关村` alone is `zhōngguān cūn`.
+  `xiè qí yíng zhèn`, `西乡塘区` `xī xiāng táng qū`.
 - **A city with a name of one character** is not split from what follows: `芒市`, `冷市`.
-- **A village before a road that starts with a direction** is read as the name of
-  the road: `龍田村北二路`.
 - **A reading that matches across two words** also hides the break: `学校长安校区` is
   read with `校长` (`xuéxiàozhǎng’ānxiào qū`).
 - **`Donglu`, `Da Dao` and `Da Jie`** don't match until the dictionary has them (#141).

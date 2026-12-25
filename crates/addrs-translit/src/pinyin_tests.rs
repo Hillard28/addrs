@@ -66,8 +66,6 @@ fn a_generic_word_can_be_part_of_a_name() {
         // Its name has one character.
         "沙市|区",
         "珠市口|西|大街",
-        "景德镇|市|珠山|区",
-        "景德镇",
     ]);
 }
 
@@ -100,10 +98,33 @@ fn directions_and_numerals_before_a_road() {
         "朝阳门|外|大街",
         "芥园|西|道",
         "海德|一|道",
-        // A village before a direction is part of the name, a town is not.
+        // After a village or a town.
+        "龍田|村|北|二|路",
+        "黄村|东|大街",
+        "杨舍|镇|东|街",
+    ]);
+}
+
+#[test]
+fn fixed_names() {
+    let firsts = FIXED_NAMES.map(|name| name.chars().next());
+    assert!(
+        firsts
+            .iter()
+            .all(|first| matches!(first, Some('中' | '景')))
+    );
+    check(&[
+        "中关村",
+        "中關村|南|大街",
         "中关村|南|大街",
         "中关村|南|一|街",
-        "杨舍|镇|东|街",
+        "中关村|大街",
+        "中关村|街道",
+        "中关村|软件园",
+        "海淀|区|中关村|东|路",
+        "景德镇",
+        "景德镇|市|珠山|区",
+        "景德镇|陶溪川",
     ]);
 }
 
@@ -174,10 +195,6 @@ fn known_limits() {
         // A generic word inside a name.
         "谢|旗|营|镇",
         "西|乡|塘|区",
-        // Typed as one word.
-        "中关|村",
-        // A village, and a road named after a direction.
-        "龍田村|北|二|路",
     ]);
 }
 

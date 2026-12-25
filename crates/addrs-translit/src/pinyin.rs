@@ -6,7 +6,7 @@
 //! word](GENERICS) is a name, and both are words:
 //!
 //! 1. If another generic word follows directly, the first one is part of the
-//!    name: `中关村|大街`. Not so after a province, city, county or district with a
+//!    name: `中山路|街道`. Not so after a province, city, county or district with a
 //!    name of two characters or more, because the next name can start with a
 //!    generic word: `苏州|市|镇湖|街道`.
 //! 2. A direction or a numeral between a name of two characters or more and a
@@ -95,6 +95,10 @@ const UNITS_AFTER_DIGITS: [&str; 7] = ["巷", "弄", "路", "街", "里", "村",
 
 /// Units that can come directly after `号`: `3号楼`, `5号院`.
 const UNITS_AFTER_UNIT: [&str; 5] = ["楼", "樓", "院", "室", "座"];
+
+/// Names that end like a generic word and are one word, whatever follows:
+/// `中关村|软件园`, and `景德镇` also without `市`.
+const FIXED_NAMES: [&str; 4] = ["中关村", "中關村", "景德镇", "景德鎮"];
 
 /// The ethnic groups that have an autonomous area or a township. Those without
 /// `族` count only before `自治区` and the like: `新疆|维吾尔|自治区`.
@@ -232,6 +236,17 @@ impl<'a> Stretch<'a> {
         // Where the numerals directly before `at` start.
         let mut numeral = at;
         while let Some(&c) = self.chars.get(at) {
+            // Only their first characters, because this is for every character.
+            let fixed = match c {
+                '中' | '景' => self.len_of(&FIXED_NAMES, at),
+                _ => 0,
+            };
+            if fixed > 0 {
+                at += fixed;
+                self.start(at);
+                numeral = at;
+                continue;
+            }
             if let Some(len) = self.unit(name, numeral, at) {
                 self.start(numeral);
                 self.start(at);
@@ -378,10 +393,6 @@ impl<'a> Stretch<'a> {
         if len == 0 {
             return false;
         }
-        // The city, also without `市`.
-        if self.has(name, "景德镇") && end == name + 3 {
-            return true;
-        }
         if let Some(next) = self.generic(name, end)
             && next.kind != Kind::Place
         {
@@ -402,7 +413,7 @@ impl<'a> Stretch<'a> {
             ['乡' | '鄉'] if next == '族' => true,
             // `珠市口`.
             ['市'] => len == 1,
-            ['村'] => (len == 1 && !self.is_end(end)) || self.is_road_with_direction(end),
+            ['村'] => len == 1 && !self.is_end(end),
             ['路' | '街' | '巷'] => {
                 let first = self.get(name).unwrap_or(next);
                 len == 1 && !self.is_end(end) && !is_direction(first) && !is_side(first)
@@ -411,22 +422,19 @@ impl<'a> Stretch<'a> {
         }
     }
 
-    /// Whether `南大街` or `南一街` is at `at`.
-    fn is_road_with_direction(&self, at: usize) -> bool {
-        let is_road = |at: usize| {
-            self.generic(at.saturating_sub(2), at)
-                .is_some_and(|g| g.kind == Kind::Road)
-        };
-        self.get(at).is_some_and(is_direction)
-            && (is_road(at + 1) || (self.get(at + 1).is_some_and(is_numeral) && is_road(at + 2)))
-    }
-
     /// Splits off the directions, the numeral or the ethnic groups that a name
     /// ends in.
     fn split_name(&mut self, name: usize, end: usize, generic: &Generic) {
         let mut end = end;
         match generic.kind {
             Kind::Road => {
+                // The road `北二路` of a village: `龍田|村|北|二|路`.
+                let name = match self.chars.get(name.saturating_sub(1)..end) {
+                    Some(&['村', first, last]) if is_direction(first) && is_numeral(last) => {
+                        name - 1
+                    }
+                    _ => name,
+                };
                 let is_street = matches!(generic.chars.as_slice(), ['街' | '巷'] | ['大', '街']);
                 for _ in 0..2 {
                     let Some(last) = self.get(end.saturating_sub(1)) else {
