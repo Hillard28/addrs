@@ -104,7 +104,8 @@ fn is_acute(c: char) -> bool {
 /// Not among them: the quotation marks `‚ ‹ ›`, and `ꞌ ʾ ʿ`, which are letters.
 ///
 /// The plain-ASCII form has to write each of them as `'` too, except the
-/// backtick, which is ASCII, and the geresh, which is Hebrew.
+/// backtick, which is ASCII, and the geresh, which is Hebrew. And the tokenizer
+/// has to keep each of them inside a word, between two letters.
 fn is_apostrophe(c: char) -> bool {
     matches!(
         c,

@@ -525,6 +525,40 @@ fn with_the_dictionaries_of_the_repository() {
     }
 }
 
+/// A letter before a character typed for an apostrophe is not a word: the `O`
+/// of ``O`Connell`` is not an "office".
+#[test]
+fn a_typed_apostrophe_keeps_the_word_whole() {
+    let expander = Expander::new(common::lookups("dictionaries")).expect("has `all`");
+    let variants = |address| {
+        let options = Options {
+            languages: &["en"],
+            ..Options::default()
+        };
+        expander.expand(address, &options).variants().to_vec()
+    };
+    assert_eq!(
+        variants("O`Connell St"),
+        ["o`connell street", "o`connell saint"]
+    );
+    for address in [
+        "O'Connell St",
+        "O’Connell St",
+        "O´Connell St",
+        "O′Connell St",
+    ] {
+        let variants = variants(address);
+        assert!(
+            variants.iter().any(|v| v == "o'connell street"),
+            "{variants:?}"
+        );
+        assert!(
+            !variants.iter().any(|v| v.contains("office")),
+            "{variants:?}"
+        );
+    }
+}
+
 /// The lookup files of `dictionaries/` for Chinese.
 static CHINESE: LazyLock<Fixture> = LazyLock::new(|| {
     let lookups = common::lookups("dictionaries").into_iter();

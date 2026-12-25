@@ -10,10 +10,10 @@ Intʼl
     [Intʼl] tokens 0..1, characters 0..5
         synonyms: international
 Int`l
-    [Int`l] tokens 0..3, characters 0..5
+    [Int`l] tokens 0..1, characters 0..5
         synonyms: international
 Int´l
-    [Int´l] tokens 0..3, characters 0..5
+    [Int´l] tokens 0..1, characters 0..5
         synonyms: international
 
 # fr

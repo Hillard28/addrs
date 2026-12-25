@@ -1,0 +1,60 @@
+---
+source: crates/addrs-core/src/tokenize/tests.rs
+expression: "render(&[\"O`Connell St\", \"L´Hospitalet\", \"O\\u{1FEF}Connell O\\u{1FFD}Connell\",\n\"O‛Connell O′Connell\", \"Ｏ｀Ｃｏｎｎｅｌｌ\", \"12 rue d`Artois\",\n\"Caixa d´A\\u{301}gua\", \"Q`eqchi`es\", \"П′ятигори Кам`янець\",\n\"ג`ורג` 16\", \"가`나\", \"`Ajman ´Arid ‛t ′t ｀t\",\n\"VIA NICOLA CAMILLO`\", \"Peru´ Luire‛ Cafe′ Cafe｀\", \"`Main` St\",\n\"´Main´ St\", \"O ´ Leary, d´ Onyar\", \"O``Connell O´´Connell O`´Connell\",\n\"5`10 5´10 5′10 5`B B`5\", \"18°54′6″ N\", \"Ⅳ'Ⅳ Ⅳ`Ⅳ Ⅳ´Ⅳ\",\n\"O\\u{AD}`\\u{AD}Connell\", \"O´\\u{301}Connell\", \"St.d`Or\", \"N.W`s\",\n\"#L`Alba #`5\", \"東`a\", \"Glencoe`Road\",])"
+---
+O`Connell St
+    [O`Connell]word [St]word
+L´Hospitalet
+    [L´Hospitalet]word
+O`Connell O´Connell
+    [O`Connell]word [O´Connell]word
+O‛Connell O′Connell
+    [O‛Connell]word [O′Connell]word
+Ｏ｀Ｃｏｎｎｅｌｌ
+    [Ｏ｀Ｃｏｎｎｅｌｌ]word
+12 rue d`Artois
+    [12]num [rue]word [d`Artois]word
+Caixa d´A\u{301}gua
+    [Caixa]word [d´A\u{301}gua]word
+Q`eqchi`es
+    [Q`eqchi`es]word
+П′ятигори Кам`янець
+    [П′ятигори]word [Кам`янець]word
+ג`ורג` 16
+    [ג`ורג]word [`]sym [16]num
+가`나
+    [가`나]word
+`Ajman ´Arid ‛t ′t ｀t
+    [`]sym [Ajman]word [´]sym [Arid]word [‛]punct [t]word [′]punct [t]word [｀]sym [t]word
+VIA NICOLA CAMILLO`
+    [VIA]word [NICOLA]word [CAMILLO]word [`]sym
+Peru´ Luire‛ Cafe′ Cafe｀
+    [Peru]word [´]sym [Luire]word [‛]punct [Cafe]word [′]punct [Cafe]word [｀]sym
+`Main` St
+    [`]sym [Main]word [`]sym [St]word
+´Main´ St
+    [´]sym [Main]word [´]sym [St]word
+O ´ Leary, d´ Onyar
+    [O]word [´]sym [Leary]word [,]punct [d]word [´]sym [Onyar]word
+O``Connell O´´Connell O`´Connell
+    [O]word [`]sym [`]sym [Connell]word [O]word [´]sym [´]sym [Connell]word [O]word [`]sym [´]sym [Connell]word
+5`10 5´10 5′10 5`B B`5
+    [5]num [`]sym [10]num [5]num [´]sym [10]num [5]num [′]punct [10]num [5]num [`]sym [B]word [B]word [`]sym [5]num
+18°54′6″ N
+    [18]num [°]sym [54]num [′]punct [6]num [″]punct [N]word
+Ⅳ'Ⅳ Ⅳ`Ⅳ Ⅳ´Ⅳ
+    [Ⅳ]num [']punct [Ⅳ]num [Ⅳ]num [`]sym [Ⅳ]num [Ⅳ]num [´]sym [Ⅳ]num
+O\u{ad}`\u{ad}Connell
+    [O\u{ad}`\u{ad}Connell]word
+O´\u{301}Connell
+    [O´\u{301}Connell]word
+St.d`Or
+    [St]word [.]punct [d`Or]word
+N.W`s
+    [N]word [.]punct [W`s]word
+#L`Alba #`5
+    [#L`Alba]word [#]punct [`]sym [5]num
+東`a
+    [東]ideo [`]sym [a]word
+Glencoe`Road
+    [Glencoe`Road]word

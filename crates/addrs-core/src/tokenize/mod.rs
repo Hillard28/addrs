@@ -8,7 +8,12 @@
 //! # Rules
 //!
 //! Text is cut at the word boundaries of [UAX #29], keeping only those that
-//! are also grapheme cluster boundaries. Then:
+//! are also grapheme cluster boundaries. UAX #29 keeps `'`, `‘` and `’` inside
+//! a word when they stand between two letters: `O'Brien`. The backtick, `´`,
+//! `‛` and `′`, which are typed for them, follow the same rule: ``O`Brien``
+//! and `L´Hospitalet` are one token. At the start or the end of a word,
+//! doubled, or next to a digit, each of them is its own token: `` `Main` `` is
+//! three. Then:
 //!
 //! 1. **Whitespace.** A run of whitespace is one token.
 //! 2. **Han, Hiragana and Katakana** ([`is_han_or_kana`]) are one token per
@@ -37,10 +42,12 @@
 //!    `5/12 Smith St` can be unit 5, number 12.
 //!
 //! Digits are decimal digits of any script, and full-width digits, letters,
-//! periods, slashes, hyphens and number signs follow the same rules as ASCII.
+//! periods, slashes, hyphens, backticks and number signs follow the same rules
+//! as ASCII.
 //!
 //! Known limit: `Unit 3 1/2 Smith St` reads `1/2` as a fraction, although
-//! it can be unit 3, then unit 1, number 2.
+//! it can be unit 3, then unit 1, number 2. And a mark that separates two
+//! words without a space is read as an apostrophe: ``Glencoe`Road``.
 //!
 //! Thai, Lao, Khmer and Burmese runs are not split into words yet: each run
 //! is one token.
@@ -51,6 +58,7 @@ mod chars;
 #[cfg(test)]
 mod tests;
 
+use std::borrow::Cow;
 use std::ops::Range;
 
 use icu_segmenter::options::WordBreakInvariantOptions;
@@ -180,7 +188,7 @@ fn split(text: &str, clusters: &[Cluster<'_>]) -> Vec<Range<usize>> {
             let offset = first.bytes.start;
             let run_text = text.get(offset..clusters[end - 1].bytes.end).unwrap_or("");
             let (mut from, mut at) = (start, start);
-            for boundary in segmenter.segment_str(run_text) {
+            for boundary in segmenter.segment_str(&with_mid_letters(run_text)) {
                 while at < end && clusters[at].bytes.end <= offset + boundary {
                     at += 1;
                 }
@@ -199,6 +207,18 @@ fn split(text: &str, clusters: &[Cluster<'_>]) -> Vec<Range<usize>> {
         start = end;
     }
     pieces
+}
+
+/// `text` with each character that is typed for an apostrophe, but that UAX #29
+/// does not join letters across, replaced by one that it does. Every
+/// replacement has as many bytes as the character, so boundaries are the same
+/// in both.
+fn with_mid_letters(text: &str) -> Cow<'_, str> {
+    if !text.contains(|c| chars::mid_letter_for(c).is_some()) {
+        return Cow::Borrowed(text);
+    }
+    let replaced = text.chars().map(|c| chars::mid_letter_for(c).unwrap_or(c));
+    Cow::Owned(replaced.collect())
 }
 
 /// Splits one UAX #29 word segment at periods, number separators and between
