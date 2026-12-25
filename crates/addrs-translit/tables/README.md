@@ -74,6 +74,12 @@ Cyrillic letter, `cyrillic.toml` reads the whole text instead, in all its parts:
 table would give `ulitsa Lyenina`. So `cyrillic.toml` has to have every letter
 that any of the others has. A test checks that.
 
+## Devanagari
+
+`devanagari.toml` reads every vowel, as the standard does. For all languages but
+Sanskrit, `src/schwa.rs` first writes a virama where a vowel is silent, so the
+table reads `मार्ग्` and gives `mārg`. A change to what is silent belongs there.
+
 ## Halfwidth kana
 
 `ｷﾞ` is two characters, and neither NFC nor NFD makes `ギ` of it. With

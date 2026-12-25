@@ -1,0 +1,15 @@
+---
+source: crates/addrs-translit/tests/silent_vowels.rs
+expression: out
+---
+hi धर्मशाला | dharmaśālā | dharmshala
+hi कर्मचारी | karmacārī | karmchari
+hi रायबरेली | rāyabrēlī | raebareli
+hi केशवराज | kēśvarāj | keshavraj
+hi पोस्टमास्टर | pōsṭamāsṭar | postmaster
+hi वाराणसीनगर | vārāṇsīnagar | varanasinagar
+mr महाबळेश्वरला | mahābḷēśvarlā | mahabaleshwarla
+mr चिंतामणी | cintāmṇī | chintamani
+ne खर्क | khark | kharka
+ne बुद्ध | buddh | buddha
+ne दोलखामा | dōlkhāmā | dolakhama

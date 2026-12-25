@@ -6,6 +6,7 @@ use std::fmt;
 use icu_normalizer::ComposingNormalizerBorrowed;
 
 use crate::runs::{RunScript, RunText, has_letter_outside_latin, runs, to_nfc, whole};
+use crate::schwa::{Reading, silence};
 use crate::{Script, Table, Transliterator, tables};
 
 /// Languages whose usual script is Cyrillic: those for which CLDR's likely
@@ -51,6 +52,27 @@ const CYRILLIC_COUNTRIES: &[(&str, &str)] = &[
     ("UA", "uk"),
 ];
 
+/// Languages whose usual script is Devanagari, by the same data, in order.
+#[rustfmt::skip]
+const DEVANAGARI_LANGUAGES: &[&str] = &[
+    "agi", "ahr", "anp", "anq", "anr", "aph", "asr", "awa", "bap", "bee", "bfb", "bfy", "bfz",
+    "bgc", "bgd", "bgq", "bgw", "bha", "bhb", "bhd", "bhi", "bhj", "bho", "bht", "bhu", "bix",
+    "biy", "bjj", "bmj", "bns", "bpx", "bra", "brd", "brx", "btv", "byh", "byw", "cdh", "cdj",
+    "cdm", "cdn", "chx", "cih", "ctn", "daq", "dhi", "dhw", "doi", "drq", "dry", "dty", "duh",
+    "dus", "dwz", "emg", "emu", "fmu", "gbk", "gbm", "gdx", "ghe", "goj", "gok", "gon", "gra",
+    "gvr", "gyo", "hi", "hif", "hlb", "hne", "hoc", "hoj", "hoy", "hut", "jee", "jml", "jnl",
+    "jns", "jul", "kex", "kfb", "kfk", "kfp", "kfq", "kfr", "kfs", "kfu", "kfx", "kfy", "kgj",
+    "khn", "kif", "kip", "kjl", "kjo", "kkt", "kle", "klr", "kmj", "knn", "kok", "kra", "kru",
+    "ksz", "kte", "kwx", "kyv", "kyw", "kzq", "lae", "lbf", "lbm", "lbr", "lhm", "lif", "lmh",
+    "loy", "luu", "mag", "mai", "mgp", "mjl", "mjt", "mjz", "mkb", "mke", "mr", "mrr", "mtr",
+    "mut", "mwr", "nao", "ncd", "ne", "new", "nll", "nlx", "nmm", "noe", "noi", "nwx", "ola",
+    "oon", "pch", "pci", "pgg", "phd", "phw", "pum", "pwr", "raa", "rab", "raf", "raj", "rav",
+    "rji", "rjs", "rtw", "rwr", "sa", "sck", "scp", "sgj", "sjp", "skj", "soi", "srx", "suz",
+    "swv", "syw", "taj", "tcn", "tdb", "tdg", "tdh", "tge", "the", "thf", "thl", "thq", "thr",
+    "ths", "tij", "tkb", "tkt", "ttz", "vah", "vas", "vav", "vay", "vjk", "wbr", "wly", "wme",
+    "wtm", "xnr", "xsr", "ybh", "ybi",
+];
+
 /// The marks that transforms write between letters: `ʹ` and `ʺ` for the soft
 /// and the hard sign, `’` for the Bulgarian soft sign and in `shin’ichi`, `‘`
 /// in the Uzbek `ko‘cha`, and `·` where two letters could be read as one
@@ -87,6 +109,11 @@ enum Runs {
         own: &'static Table,
         generic: &'static Table,
     },
+    /// The table for Devanagari, for text without the vowels that nobody says.
+    Spoken {
+        table: &'static Table,
+        reading: Reading,
+    },
     #[cfg_attr(not(test), expect(dead_code, reason = "for Hangul, #20"))]
     Rules {
         name: &'static str,
@@ -98,7 +125,7 @@ impl Transform {
     pub fn kind(&self) -> TransformKind {
         match self.0 {
             Runs::Icu4x(_) => TransformKind::Icu4x,
-            Runs::Table(_) | Runs::TableOr { .. } => TransformKind::Table,
+            Runs::Table(_) | Runs::TableOr { .. } | Runs::Spoken { .. } => TransformKind::Table,
             Runs::Rules { .. } => TransformKind::Rules,
         }
     }
@@ -108,7 +135,9 @@ impl Transform {
     pub fn name(&self) -> &'static str {
         match self.0 {
             Runs::Icu4x(name) | Runs::Rules { name, .. } => name,
-            Runs::Table(table) | Runs::TableOr { own: table, .. } => table.name(),
+            Runs::Table(table) | Runs::TableOr { own: table, .. } | Runs::Spoken { table, .. } => {
+                table.name()
+            }
         }
     }
 
@@ -142,6 +171,16 @@ impl Transform {
                 Err(_) => out.push_str(run.text),
             },
             Runs::Table(table) | Runs::TableOr { own: table, .. } => table.apply(run, out),
+            Runs::Spoken { table, reading } => {
+                let text = silence(run.text, reading);
+                table.apply(
+                    &RunText {
+                        text: &text,
+                        ..*run
+                    },
+                    out,
+                );
+            }
             Runs::Rules { apply, .. } => apply(run, out),
         }
     }
@@ -342,7 +381,7 @@ fn transliterate_with(text: &str, route: impl Fn(Script) -> Option<Transform>) -
 /// | Han | Pinyin, for language `zh`, or for country CN or TW unless the language is `ja`, `ko` or `yue`. Never for Hong Kong or Macau, given as the country or in the tag: place names there have Cantonese spellings. **No table yet**, so nothing |
 /// | Hangul | **No rules yet**, so nothing |
 /// | Kana | BGN/PCGN, with a table of our own |
-/// | Devanagari | ISO 15919, with a table of our own |
+/// | Devanagari | ISO 15919, with a table of our own, but without each `a` that people do not say: `mārg`, not `mārga`. For Nepali, and in Nepal with no language or one not written in Devanagari, a few more are kept. Sanskrit keeps them all |
 /// | Arabic, Hebrew, Thai, Lao, Khmer, Myanmar | None |
 ///
 /// The language `zh` alone does not make a text Chinese if it also has kana:
@@ -362,7 +401,13 @@ pub fn route(script: Script, language: Option<&str>, country: Option<&str>) -> O
         }
         Script::Greek => table("greek"),
         Script::Kana => table("kana"),
-        Script::Devanagari => table("devanagari"),
+        Script::Devanagari => {
+            let table = find_table("devanagari")?;
+            Some(Transform(match place.devanagari_reading() {
+                Some(reading) => Runs::Spoken { table, reading },
+                None => Runs::Table(table),
+            }))
+        }
         Script::Han if place.is_chinese() => table("han"),
         Script::Han
         | Script::Hangul
@@ -390,6 +435,8 @@ struct Place {
     language: String,
     /// Whether the tag names the script `Cyrl`.
     is_cyrillic: bool,
+    /// Whether the tag names the script `Deva`.
+    is_devanagari: bool,
     /// The region of the tag. Empty for none.
     region: String,
     /// The country, or else the region of the tag. Empty for none.
@@ -403,7 +450,8 @@ impl Place {
         if language == "und" {
             language.clear();
         }
-        let (mut is_cyrillic, mut region) = (false, String::new());
+        let (mut is_cyrillic, mut is_devanagari) = (false, false);
+        let mut region = String::new();
         // What follows a single letter is an extension.
         for subtag in subtags.take_while(|subtag| subtag.len() > 1) {
             match subtag.len() {
@@ -412,7 +460,10 @@ impl Place {
                 3 if language == "zh" && subtag.eq_ignore_ascii_case("yue") => {
                     language = "yue".to_owned();
                 }
-                4 => is_cyrillic |= subtag.eq_ignore_ascii_case("Cyrl"),
+                4 => {
+                    is_cyrillic |= subtag.eq_ignore_ascii_case("Cyrl");
+                    is_devanagari |= subtag.eq_ignore_ascii_case("Deva");
+                }
                 _ => {}
             }
         }
@@ -423,6 +474,7 @@ impl Place {
         Self {
             language,
             is_cyrillic,
+            is_devanagari,
             region,
             country,
         }
@@ -435,6 +487,25 @@ impl Place {
             return Some(language);
         }
         find(CYRILLIC_COUNTRIES, &self.country)
+    }
+
+    /// Which vowels people say in Devanagari text. `None` for Sanskrit, which
+    /// says them all.
+    fn devanagari_reading(&self) -> Option<Reading> {
+        let language = self.language.as_str();
+        let is_nepali = match language {
+            "sa" => return None,
+            "ne" => true,
+            _ if self.is_devanagari || DEVANAGARI_LANGUAGES.binary_search(&language).is_ok() => {
+                false
+            }
+            _ => self.country == "NP",
+        };
+        Some(if is_nepali {
+            Reading::Nepali
+        } else {
+            Reading::Common
+        })
     }
 
     /// Whether Han text gets pinyin.

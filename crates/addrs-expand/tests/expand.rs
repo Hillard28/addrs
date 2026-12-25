@@ -179,15 +179,42 @@ fn punctuation_after_greek_stays_as_typed() {
 fn devanagari_has_no_added_apostrophes() {
     for (devanagari, latin) in [
         ("नई दिल्ली", "nai dilli"),
-        ("न्यू रोड ५", "nyu roda 5"),
+        ("न्यू रोड ५", "nyu rod 5"),
         ("मुंबई, Sector ५", "mumbai, sector 5"),
         ("फाेटाे", "photo"),
-        ("पंजाब", "panjaba"),
+        ("पंजाब", "panjab"),
     ] {
         let forms = expand_in(&["hi"], devanagari).into_variants();
         assert!(forms.iter().any(|v| v == latin), "{devanagari}: {forms:?}");
         assert!(!forms.iter().any(|v| v.contains('\'')), "{forms:?}");
     }
+}
+
+/// People leave out the vowels that they do not say.
+#[test]
+fn devanagari_matches_what_people_type() {
+    for (language, devanagari, latin) in [
+        ("hi", "महात्मा गांधी मार्ग ५", "Mahatma Gandhi Marg 5"),
+        ("hi", "लखनऊ", "Lakhnau"),
+        ("hi", "रामनगर", "Ramnagar"),
+        (
+            "hi",
+            "सरदार पटेल भवन, वाराणसी",
+            "Sardar Patel Bhavan, Varanasi",
+        ),
+        ("mr", "सोलापूर", "Solapur"),
+        ("ne", "पोखरा महानगरपालिका", "Pokhara Mahanagarpalika"),
+    ] {
+        let forms = expand_in(&[language], devanagari).into_variants();
+        let latin = expand_in(&[language], latin).into_variants();
+        assert!(
+            latin.iter().any(|v| forms.contains(v)),
+            "{devanagari}: {forms:?}"
+        );
+    }
+    // One form, not two.
+    let forms = expand_in(&["hi"], "मार्ग").into_variants();
+    assert!(!forms.iter().any(|v| v == "marga"), "{forms:?}");
 }
 
 /// People leave out the soft and the hard sign, and the dot of `Sovet·skaya`.

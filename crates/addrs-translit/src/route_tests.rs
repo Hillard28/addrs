@@ -43,6 +43,10 @@ fn everything_public_is_send_and_sync() {
 #[test]
 fn constants_are_in_order_and_consistent() {
     assert!(CYRILLIC_LANGUAGES.is_sorted_by(|a, b| a < b));
+    assert!(DEVANAGARI_LANGUAGES.is_sorted_by(|a, b| a < b));
+    for language in ["hi", "mr", "ne", "sa"] {
+        assert!(DEVANAGARI_LANGUAGES.contains(&language), "{language}");
+    }
     for (language, table) in CYRILLIC_TABLES {
         assert!(CYRILLIC_LANGUAGES.contains(language), "{language}");
         assert!(find_table(table).is_some(), "{table}");
@@ -123,6 +127,43 @@ fn cyrillic_routes() {
     // The region of the tag stands in for a country that is not given.
     assert_eq!(cyrillic(Some("en-RU"), None), bgn("ru"));
     assert_eq!(cyrillic(Some("en-RU"), Some("UA")), bgn("uk"));
+}
+
+#[test]
+fn devanagari_routes() {
+    let reading = |language, country| Place::new(language, country).devanagari_reading();
+    let (common, nepali) = (Some(Reading::Common), Some(Reading::Nepali));
+    for country in [None, Some("IN"), Some("NP"), Some("US")] {
+        // The language's own, whatever the country.
+        for language in ["ne", "ne-NP", "NE_Deva"] {
+            assert_eq!(reading(Some(language), country), nepali, "{language}");
+        }
+        for language in ["hi", "hi-IN", "mr", "mai", "bho", "sd-Deva"] {
+            assert_eq!(reading(Some(language), country), common, "{language}");
+        }
+        assert_eq!(reading(Some("sa"), country), None);
+        assert_eq!(reading(Some("sa-IN"), country), None);
+    }
+    // No language, or one not written in Devanagari.
+    for language in [None, Some(""), Some("und"), Some("en"), Some("sd")] {
+        assert_eq!(reading(language, Some("np")), nepali, "{language:?}");
+        for country in [None, Some("IN"), Some("US")] {
+            assert_eq!(reading(language, country), common, "{language:?}");
+        }
+    }
+    // The region of the tag stands in for a country that is not given.
+    assert_eq!(reading(Some("en-NP"), None), nepali);
+    assert_eq!(reading(Some("en-NP"), Some("IN")), common);
+
+    for (language, country, name) in [("ne", None, "saharī"), ("hi", Some("NP"), "sahrī")] {
+        let form = transliterate("सहरी", Some(language), country);
+        assert_eq!(form.as_deref(), Some(name));
+    }
+    for language in ["hi", "ne", "sa"] {
+        let transform = route(Script::Devanagari, Some(language), None).expect("has a route");
+        assert_eq!(transform.kind(), TransformKind::Table);
+        assert_eq!(transform.name(), "devanagari");
+    }
 }
 
 #[test]

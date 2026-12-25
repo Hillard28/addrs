@@ -78,11 +78,11 @@ Microseconds per sample: minimum / median / maximum over the script's samples. l
 | hrkt-10 | ja | 2 | `addrs table kana` | 600 | 300 | 2.0× | biru | libpostal hrkt-10 |
 | deva-01 | hi | 9 | `addrs table devanagari` | 1350 | 1350 | 1.0× | naī dillī | libpostal deva-01 |
 | deva-02 | hi | 5 | `addrs table devanagari` | 750 | 750 | 1.0× | mumbaī | libpostal deva-02 |
-| deva-03 | hi | 19 | `addrs table devanagari` | 2850 | 2850 | 1.0× | mahātmā gāndhī mārga | libpostal deva-03 |
-| deva-04 | hi | 5 | `addrs table devanagari` | 750 | 750 | 1.0× | jayapura | libpostal deva-04 |
-| deva-05 | hi | 4 | `addrs table devanagari` | 600 | 600 | 1.0× | lakhanaū | libpostal deva-05 |
-| deva-06 | hi | 10 | `addrs table devanagari` | 1500 | 1500 | 1.0× | galī nambara 4 | libpostal deva-06 |
+| deva-03 | hi | 19 | `addrs table devanagari` | 2850 | 2850 | 1.0× | mahātmā gāndhī mārg | libpostal deva-03 |
+| deva-04 | hi | 5 | `addrs table devanagari` | 750 | 750 | 1.0× | jaypur | libpostal deva-04 |
+| deva-05 | hi | 4 | `addrs table devanagari` | 600 | 600 | 1.0× | lakhnaū | libpostal deva-05 |
+| deva-06 | hi | 10 | `addrs table devanagari` | 1500 | 1500 | 1.0× | galī nambar 4 | libpostal deva-06 |
 | deva-07 | mr | 4 | `addrs table devanagari` | 600 | 600 | 1.0× | puṇē | libpostal deva-07 |
-| deva-08 | ne | 8 | `addrs table devanagari` | 1200 | 1200 | 1.0× | kāṭhamāḍauṁ | libpostal deva-08 |
+| deva-08 | ne | 8 | `addrs table devanagari` | 1200 | 1200 | 1.0× | kāṭhmāḍauṁ | libpostal deva-08 |
 | deva-09 | hi | 7 | `addrs table devanagari` | 1050 | 1050 | 1.0× | vārāṇasī | libpostal deva-09 |
-| deva-10 | hi | 16 | `addrs table devanagari` | 2400 | 2400 | 1.0× | sēkṭara 15, nōēḍā | libpostal deva-10 |
+| deva-10 | hi | 16 | `addrs table devanagari` | 2400 | 2400 | 1.0× | sēkṭar 15, nōēḍā | libpostal deva-10 |
