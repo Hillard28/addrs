@@ -66,7 +66,7 @@ pub struct Transform(Runs);
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Hash)]
 #[non_exhaustive]
 pub enum TransformKind {
-    /// ICU4X's transform.
+    /// ICU4X's transform. No script uses it now.
     Icu4x,
     /// A table of this crate.
     Table,
@@ -78,6 +78,7 @@ pub enum TransformKind {
 enum Runs {
     /// By its BCP 47 transform ID. ICU4X's transliterator is neither `Send`
     /// nor `Sync`, so it is built anew for every call, in about 1 µs.
+    #[cfg_attr(not(test), expect(dead_code, reason = "no script uses it, #133"))]
     Icu4x(&'static str),
     Table(&'static Table),
     /// The table of a language, or the generic one for a text with a letter
@@ -135,7 +136,7 @@ impl Transform {
 
     fn apply(&self, run: &RunText<'_>, out: &mut String) {
         match self.0 {
-            // Every ID here builds, which a test checks.
+            // No route has one, so this is never an ID that does not build.
             Runs::Icu4x(id) => match Transliterator::new(id) {
                 Ok(transliterator) => out.push_str(&transliterator.transliterate(run.text)),
                 Err(_) => out.push_str(run.text),
@@ -341,14 +342,13 @@ fn transliterate_with(text: &str, route: impl Fn(Script) -> Option<Transform>) -
 /// | Han | Pinyin, for language `zh`, or for country CN or TW unless the language is `ja`, `ko` or `yue`. Never for Hong Kong or Macau, given as the country or in the tag: place names there have Cantonese spellings. **No table yet**, so nothing |
 /// | Hangul | **No rules yet**, so nothing |
 /// | Kana | BGN/PCGN, with a table of our own |
-/// | Devanagari | ISO 15919 |
+/// | Devanagari | ISO 15919, with a table of our own |
 /// | Arabic, Hebrew, Thai, Lao, Khmer, Myanmar | None |
 ///
 /// The language `zh` alone does not make a text Chinese if it also has kana:
 /// [`transliterate`] sees that, `route` does not.
 pub fn route(script: Script, language: Option<&str>, country: Option<&str>) -> Option<Transform> {
     let place = Place::new(language, country);
-    let icu4x = |id| Some(Transform(Runs::Icu4x(id)));
     match script {
         Script::Cyrillic => {
             let own = place.cyrillic_language();
@@ -362,7 +362,7 @@ pub fn route(script: Script, language: Option<&str>, country: Option<&str>) -> O
         }
         Script::Greek => table("greek"),
         Script::Kana => table("kana"),
-        Script::Devanagari => icu4x("und-Latn-t-und-deva"),
+        Script::Devanagari => table("devanagari"),
         Script::Han if place.is_chinese() => table("han"),
         Script::Han
         | Script::Hangul

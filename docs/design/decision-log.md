@@ -17,6 +17,71 @@ Affects: plan sections, specs, crates or issues it touches.
 
 <!-- Entries go below this line. -->
 
+## 2026-12-25 — Devanagari table: ISO 15919, and where it differs from ICU4X
+
+Context: #48 replaces ICU4X's `und-Latn-t-und-deva` in expansion with
+`crates/addrs-translit/tables/devanagari.toml`, one table for Hindi, Marathi,
+Nepali and every other language written in it. ICU4X writes an apostrophe where
+its text would otherwise not be reversible, so `नई दिल्ली` is `na'ī dillī`.
+libpostal's matching transform has no such apostrophe in the fixtures.
+
+Decision: the table equals ICU4X, except for the differences below. The counts
+are of 62,570 distinct names, addresses and localities of places with
+Devanagari letters (Overture 2026-11-18.0). In all, 13,728 of them come out
+differently. A text can have several of the differences.
+
+1. **No apostrophe that only makes the text reversible**: `naī dillī`, `nyū`,
+   `ammā`, `om`. 10,232 texts. In 185 of them ICU4X also puts a mark (U+0314) on
+   the vowel after it: `डीह` is `ḍ'̔īha`.
+2. **The anusvara before `च छ ज झ ञ` is `ñ`**, as before other consonants it is
+   their nasal: `pañjāba`, where ICU4X has `pan̄jāba`. 3,607 texts. `ñ` is what
+   [ISO 15919](https://en.wikipedia.org/wiki/ISO_15919) has. This follows the
+   standard but adds no match: without accents both are `panjaba`.
+3. **A vowel typed as two signs is read as the one it looks like**: `ाे` as `ो`,
+   `ाॅ` as `ॉ`, `अा` as `आ`, `अॅ` as `ॲ`. `phōṭō`, not `phāēṭāē`. 425 texts.
+4. **A nukta on a letter that has no form with one is dropped**: `म़` is `ma`, not
+   `mạ`. Also one typed after a vowel sign, or twice. 56 texts.
+5. **Zero-width joiners are dropped**: `sṭēśana`, where ICU4X leaves the joiner
+   in. 41 texts. A joiner between a consonant and a vowel sign, a virama or a
+   nukta does not bring the `a` back.
+6. **Rare signs.** A vowel sign without a letter before it has no mark (ICU4X
+   has U+0314). `ऽ` is `’`, which the form without marks leaves out. `ॕ` is read
+   as `ॅ`, which it is typed for, and `ऄ` is `a`. About 25 texts.
+
+Digits (`०` to `९`), `॰` and `।` are 0 to 9 and a period, as in ICU4X.
+
+189 of the 62,570 texts have no transliterated form, with ICU4X and with the
+table, and they are the same texts. The cause is always another script without a
+route. 168 have a letter of one, most often Arabic or Bengali, and 21 have only
+its signs or digits, nearly all ornaments such as `꧁` and `༒`. These letters of the
+Devanagari block have no rule, as in ICU4X, and none of the texts has one of
+them: `ॱ ॳ ॴ ॵ ॶ ॷ ॸ ॹ ॺ ॻ ॼ ॾ ॿ`.
+
+Known limits:
+
+- Vowels that are not pronounced stay, as in ICU4X: `jayapura`, `mārga` (#24).
+- One table gives one spelling, that of the standard. People write `ch` for `c`,
+  and `sh` for `ś` and `ṣ` (#154).
+- `।` after Latin text stays as typed (`Hardware ।`), because it belongs to no
+  script and so to the Latin part. 24 texts.
+- Three nuktas or joiners in a row can lose the `a` of the consonant before them,
+  and a nukta typed after `ं` hides the consonant that decides its nasal. Two
+  texts have three in a row, and both come out right. One has a nukta after `ं`.
+- Marks without a rule (`ऀ ऺ ऻ ॎ ॏ ॖ ॗ`) stay in the text: 3 texts, typos for
+  others.
+
+**ICU4X stays in the routing code, unused**, until #133 removes it: no script
+has a route to it now.
+
+Reason: an apostrophe that nobody types is in one of six texts, also in the
+forms without accents and in ASCII, so those could not match what people write.
+Reading two signs as one is safe, because no word has two vowel signs on one
+consonant.
+
+Affects: [plan.md](plan.md#normalization-expansion-and-language-detection)
+(Transliteration row, unchanged); `addrs-translit` (table, `route`),
+`addrs-eval` (`translit-speed` report), `NOTICE`; #24, #90, #133, #154.
+
 ## 2026-12-24 — Greek table: the UN system, and where it differs from ICU4X
 
 Context: #46 replaces ICU4X's `und-Latn-t-und-grek-m0-ungegn` in expansion with

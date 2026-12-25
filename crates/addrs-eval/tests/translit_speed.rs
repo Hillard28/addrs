@@ -104,7 +104,8 @@ fn times_the_scripts_with_a_route_and_writes_reports() {
     assert_eq!(samples[0]["addrs_output"], "Moskva");
     assert_eq!(samples[0]["addrs_engine"], "table");
     assert_eq!(samples[0]["addrs_transform"], "cyrillic");
-    assert_eq!(json["icu4x"], addrs_translit::ICU4X);
+    // No sample runs an ICU4X transform.
+    assert!(json["icu4x"].is_null());
     assert_eq!(samples[0]["libpostal_transform"], "russian-latin-bgn");
     assert!(
         samples
@@ -136,7 +137,7 @@ fn context() -> Context {
         tool: "addrs-eval 0.0.0".into(),
         release_build: true,
         cpu: Some("Test CPU".into()),
-        icu4x: Some(addrs_translit::ICU4X.into()),
+        icu4x: None,
         libpostal: Some("libpostal 1.1.4 (test build)".into()),
         libpostal_data: "libpostal-default".into(),
         samples_file: "testdata/translit/samples.tsv".into(),
@@ -188,20 +189,17 @@ fn report_snapshots() {
     insta::assert_snapshot!("translit_speed.md", report.to_markdown());
     insta::assert_snapshot!("translit_speed.json", report.to_json().expect("json"));
 
+    // The version is only there if an ICU4X transform is timed.
+    assert!(!report.to_markdown().contains("- ICU4X:"));
+    assert_eq!(icu4x_version(&timed), None);
     let debug = Report {
         release_build: false,
-        icu4x: None,
+        icu4x: Some(addrs_translit::ICU4X.into()),
         ..report
     };
     let debug = debug.to_markdown();
     assert!(debug.contains("Debug build"));
-    // The version is only there while an ICU4X transform is timed.
-    assert!(!debug.contains("- ICU4X:"));
-    assert_eq!(
-        icu4x_version(&timed).as_deref(),
-        Some(addrs_translit::ICU4X)
-    );
-    assert_eq!(icu4x_version(&[]), None);
+    assert!(debug.contains(&format!("- ICU4X: {}", addrs_translit::ICU4X)));
 }
 
 #[test]

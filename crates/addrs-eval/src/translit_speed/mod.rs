@@ -102,8 +102,8 @@ pub fn run(opts: &Options, worker: &impl Worker) -> anyhow::Result<Summary> {
     write_report(&report, &opts.out_dir)
 }
 
-/// Times each sample through addrs-translit, the way expansion runs it: an
-/// ICU4X transform is built for every call.
+/// Times each sample through addrs-translit, the way expansion runs it. An
+/// ICU4X transform, which no script uses now, is built for every call.
 pub fn time_addrs(timed: &[Timed], timing: Timing) -> Vec<AddrsResult> {
     timed
         .iter()

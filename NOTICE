@@ -43,6 +43,11 @@ addrs-translit contains a romanization table for Greek
 transliteration rules, taken from ICU4X's compiled data; comments in the table
 mark what is our own.
 
+addrs-translit contains a romanization table for Devanagari
+(crates/addrs-translit/tables/devanagari.toml). It is made from CLDR's
+transliteration rules, taken from ICU4X's compiled data; comments in the table
+mark what is our own.
+
 All of the CLDR data is licensed under the Unicode License V3, as distributed
 with ICU4X:
 

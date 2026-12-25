@@ -174,6 +174,22 @@ fn punctuation_after_greek_stays_as_typed() {
     }
 }
 
+/// ICU4X writes `na'ī dillī` and `phāēṭāē`, which nobody types.
+#[test]
+fn devanagari_has_no_added_apostrophes() {
+    for (devanagari, latin) in [
+        ("नई दिल्ली", "nai dilli"),
+        ("न्यू रोड ५", "nyu roda 5"),
+        ("मुंबई, Sector ५", "mumbai, sector 5"),
+        ("फाेटाे", "photo"),
+        ("पंजाब", "panjaba"),
+    ] {
+        let forms = expand_in(&["hi"], devanagari).into_variants();
+        assert!(forms.iter().any(|v| v == latin), "{devanagari}: {forms:?}");
+        assert!(!forms.iter().any(|v| v.contains('\'')), "{forms:?}");
+    }
+}
+
 /// People leave out the soft and the hard sign, and the dot of `Sovet·skaya`.
 #[test]
 fn transliterated_text_matches_what_people_type() {

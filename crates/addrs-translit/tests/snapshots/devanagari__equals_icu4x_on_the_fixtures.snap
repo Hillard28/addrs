@@ -1,0 +1,14 @@
+---
+source: crates/addrs-translit/tests/devanagari.rs
+expression: out
+---
+नई दिल्ली | naī dillī
+मुंबई | mumbaī
+महात्मा गांधी मार्ग | mahātmā gāndhī mārga
+जयपुर | jayapura
+लखनऊ | lakhanaū
+गली नंबर 4 | galī nambara 4
+पुणे | puṇē
+काठमाडौं | kāṭhamāḍauṁ
+वाराणसी | vārāṇasī
+सेक्टर 15, नोएडा | sēkṭara 15, nōēḍā

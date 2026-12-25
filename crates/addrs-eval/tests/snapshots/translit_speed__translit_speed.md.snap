@@ -6,7 +6,6 @@ expression: report.to_markdown()
 
 - Target (decision log: "Transliteration speed against libpostal"): each transform of addrs-translit at least as fast per character as libpostal's matching transform. Up to 1.5× slower is a near miss, left for a decision.
 - Samples: `testdata/translit/samples.tsv`, 42 timed (scripts that addrs and libpostal both transliterate); 62 of other scripts left out.
-- ICU4X: icu_experimental 0.7.0 (ICU4X 2.4 data, CLDR rules), for the transforms marked so. Their times include building the transform, which addrs-translit does for every call.
 - libpostal: libpostal 1.1.4 (test build); `transliterate` with data from `libpostal-default` (base data set up in 0.40 s).
 - Timing: one thread. Each call is repeated in batches of at least 5000 µs; the median of 21 batches is kept. Characters are the input's code points.
 - CPU: Test CPU
@@ -39,7 +38,7 @@ Microseconds per sample: minimum / median / maximum over the script's samples. l
 | Cyrillic | `addrs table cyrillic`, `addrs table cyrillic-uk`, `addrs table cyrillic-bg`, `addrs table cyrillic-sr` | `russian-latin-bgn`, `ukrainian-latin-bgn`, `bulgarian-latin-bgn`, `serbian-latin-bgn` |
 | Greek | `addrs table greek` | `greek-latin-ungegn` |
 | Kana | `addrs table kana` | `katakana-latin-bgn`, `hiragana-latin` |
-| Devanagari | `ICU4X und-Latn-t-und-deva` | `devanagari-latin` |
+| Devanagari | `addrs table devanagari` | `devanagari-latin` |
 
 ## Samples
 
@@ -77,13 +76,13 @@ Microseconds per sample: minimum / median / maximum over the script's samples. l
 | hrkt-08 | ja | 6 | `addrs table kana` | 1800 | 900 | 2.0× | chūōku | libpostal hrkt-08 |
 | hrkt-09 | ja | 5 | `addrs table kana` | 1500 | 750 | 2.0× | manshon | libpostal hrkt-09 |
 | hrkt-10 | ja | 2 | `addrs table kana` | 600 | 300 | 2.0× | biru | libpostal hrkt-10 |
-| deva-01 | hi | 9 | `ICU4X und-Latn-t-und-deva` | 1350 | 1350 | 1.0× | na'ī dillī | libpostal deva-01 |
-| deva-02 | hi | 5 | `ICU4X und-Latn-t-und-deva` | 750 | 750 | 1.0× | mumba'ī | libpostal deva-02 |
-| deva-03 | hi | 19 | `ICU4X und-Latn-t-und-deva` | 2850 | 2850 | 1.0× | mahātmā gāndhī mārga | libpostal deva-03 |
-| deva-04 | hi | 5 | `ICU4X und-Latn-t-und-deva` | 750 | 750 | 1.0× | jayapura | libpostal deva-04 |
-| deva-05 | hi | 4 | `ICU4X und-Latn-t-und-deva` | 600 | 600 | 1.0× | lakhana'ū | libpostal deva-05 |
-| deva-06 | hi | 10 | `ICU4X und-Latn-t-und-deva` | 1500 | 1500 | 1.0× | galī nambara 4 | libpostal deva-06 |
-| deva-07 | mr | 4 | `ICU4X und-Latn-t-und-deva` | 600 | 600 | 1.0× | puṇē | libpostal deva-07 |
-| deva-08 | ne | 8 | `ICU4X und-Latn-t-und-deva` | 1200 | 1200 | 1.0× | kāṭhamāḍauṁ | libpostal deva-08 |
-| deva-09 | hi | 7 | `ICU4X und-Latn-t-und-deva` | 1050 | 1050 | 1.0× | vārāṇasī | libpostal deva-09 |
-| deva-10 | hi | 16 | `ICU4X und-Latn-t-und-deva` | 2400 | 2400 | 1.0× | sēkṭara 15, nō'ēḍā | libpostal deva-10 |
+| deva-01 | hi | 9 | `addrs table devanagari` | 1350 | 1350 | 1.0× | naī dillī | libpostal deva-01 |
+| deva-02 | hi | 5 | `addrs table devanagari` | 750 | 750 | 1.0× | mumbaī | libpostal deva-02 |
+| deva-03 | hi | 19 | `addrs table devanagari` | 2850 | 2850 | 1.0× | mahātmā gāndhī mārga | libpostal deva-03 |
+| deva-04 | hi | 5 | `addrs table devanagari` | 750 | 750 | 1.0× | jayapura | libpostal deva-04 |
+| deva-05 | hi | 4 | `addrs table devanagari` | 600 | 600 | 1.0× | lakhanaū | libpostal deva-05 |
+| deva-06 | hi | 10 | `addrs table devanagari` | 1500 | 1500 | 1.0× | galī nambara 4 | libpostal deva-06 |
+| deva-07 | mr | 4 | `addrs table devanagari` | 600 | 600 | 1.0× | puṇē | libpostal deva-07 |
+| deva-08 | ne | 8 | `addrs table devanagari` | 1200 | 1200 | 1.0× | kāṭhamāḍauṁ | libpostal deva-08 |
+| deva-09 | hi | 7 | `addrs table devanagari` | 1050 | 1050 | 1.0× | vārāṇasī | libpostal deva-09 |
+| deva-10 | hi | 16 | `addrs table devanagari` | 2400 | 2400 | 1.0× | sēkṭara 15, nōēḍā | libpostal deva-10 |

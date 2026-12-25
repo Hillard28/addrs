@@ -1,0 +1,303 @@
+# SPDX-License-Identifier: Unicode-3.0
+#
+# Devanagari to Latin (ISO 15919), for every language written in it.
+# From the CLDR transform `und-Latn-t-und-deva`, as compiled into ICU4X.
+# Copyright © 2020-2024 Unicode, Inc. Licensed under the Unicode License V3,
+# whose text is in NOTICE.
+#
+# What differs from CLDR is marked "Ours". The reasons are in the decision log,
+# "Devanagari table: ISO 15919, and where it differs from ICU4X". One difference
+# is in what is missing: CLDR has an apostrophe between two vowels (`na'ī`) and
+# in some groups of consonants (`n'yū`), and this table has none.
+source = "CLDR, und-Latn-t-und-deva, from icu_experimental 0.7.0 (ICU4X 2.4 data), with our changes"
+license = "Unicode-3.0"
+form = "nfc"
+
+[classes]
+# After a consonant, these take its place for the vowel `a`: a vowel sign, or a
+# virama. A nukta or a zero-width joiner takes it over from the consonant, so
+# that what comes after it decides (see the second and third rule).
+no_a = "ािीुूृॄॢॣॅॆेैॉॊोौॕ\u094D\u093C\u200C\u200D"
+# Those of one character, and the nukta, which ends the others.
+consonants = "कखगघङचछजझञटठडढणतथदधनपफबभमयरलवशषसहळऩऱऴ\u093C"
+velar = "कखगघङ"
+palatal = "चछजझञ"
+retroflex = "टठडढण"
+dental = "तथदधनऩ"
+labial = "पफबभम"
+other_consonants = "यरऱलळऴवशषसह"
+
+[[rules]]
+after = "no_a"
+[rules.letters]
+"क" = "k"
+"ख" = "kh"
+"ग" = "g"
+"घ" = "gh"
+"ङ" = "ṅ"
+"च" = "c"
+"छ" = "ch"
+"ज" = "j"
+"झ" = "jh"
+"ञ" = "ñ"
+"ट" = "ṭ"
+"ठ" = "ṭh"
+"ड" = "ḍ"
+"ढ" = "ḍh"
+"ण" = "ṇ"
+"त" = "t"
+"थ" = "th"
+"द" = "d"
+"ध" = "dh"
+"न" = "n"
+"प" = "p"
+"फ" = "ph"
+"ब" = "b"
+"भ" = "bh"
+"म" = "m"
+"य" = "y"
+"र" = "r"
+"ल" = "l"
+"व" = "v"
+"श" = "ś"
+"ष" = "ṣ"
+"स" = "s"
+"ह" = "h"
+"ळ" = "ḷ"
+"क\u093C" = "q"
+"ख\u093C" = "ḵẖ"
+"ग\u093C" = "ġ"
+"ज\u093C" = "z"
+"ड\u093C" = "ṛ"
+"ढ\u093C" = "ṛh"
+"ऩ" = "ṉ"
+"फ\u093C" = "f"
+"य\u093C" = "ẏ"
+"ऱ" = "ṟ"
+"ल\u093C" = "ḻ"
+"स\u093C" = "ś"
+"ऴ" = "ḻ"
+
+# Ours: a nukta on any other letter, and zero-width joiners, have no form. After a
+# consonant they have its `a`, unless a sign or a virama follows. Two in a row are
+# a key, so that the character before it is the consonant.
+[[rules]]
+after = "no_a"
+[rules.letters]
+"\u093C" = ""
+"\u200C" = ""
+"\u200D" = ""
+"\u093C\u093C" = ""
+"\u093C\u200C" = ""
+"\u093C\u200D" = ""
+"\u200C\u093C" = ""
+"\u200C\u200C" = ""
+"\u200C\u200D" = ""
+"\u200D\u093C" = ""
+"\u200D\u200C" = ""
+"\u200D\u200D" = ""
+
+[[rules]]
+before = "consonants"
+[rules.letters]
+"\u093C" = "a"
+"\u200C" = "a"
+"\u200D" = "a"
+"\u093C\u093C" = "a"
+"\u093C\u200C" = "a"
+"\u093C\u200D" = "a"
+"\u200C\u093C" = "a"
+"\u200C\u200C" = "a"
+"\u200C\u200D" = "a"
+"\u200D\u093C" = "a"
+"\u200D\u200C" = "a"
+"\u200D\u200D" = "a"
+
+# The anusvara is the nasal of the consonant after it. Ours: `ñ`, as the standard
+# has it, where CLDR has `n̄`.
+[[rules]]
+after = "velar"
+letters = { "ं" = "ṅ" }
+
+[[rules]]
+after = "palatal"
+letters = { "ं" = "ñ" }
+
+[[rules]]
+after = "retroflex"
+letters = { "ं" = "ṇ" }
+
+[[rules]]
+after = "dental"
+letters = { "ं" = "n" }
+
+[[rules]]
+after = "labial"
+letters = { "ं" = "m" }
+
+[[rules]]
+after = "other_consonants"
+letters = { "ं" = "n" }
+
+[letters]
+"क" = "ka"
+"ख" = "kha"
+"ग" = "ga"
+"घ" = "gha"
+"ङ" = "ṅa"
+"च" = "ca"
+"छ" = "cha"
+"ज" = "ja"
+"झ" = "jha"
+"ञ" = "ña"
+"ट" = "ṭa"
+"ठ" = "ṭha"
+"ड" = "ḍa"
+"ढ" = "ḍha"
+"ण" = "ṇa"
+"त" = "ta"
+"थ" = "tha"
+"द" = "da"
+"ध" = "dha"
+"न" = "na"
+"प" = "pa"
+"फ" = "pha"
+"ब" = "ba"
+"भ" = "bha"
+"म" = "ma"
+"य" = "ya"
+"र" = "ra"
+"ल" = "la"
+"व" = "va"
+"श" = "śa"
+"ष" = "ṣa"
+"स" = "sa"
+"ह" = "ha"
+"ळ" = "ḷa"
+"क\u093C" = "qa"
+"ख\u093C" = "ḵẖa"
+"ग\u093C" = "ġa"
+"ज\u093C" = "za"
+"ड\u093C" = "ṛa"
+"ढ\u093C" = "ṛha"
+"ऩ" = "ṉa"
+"फ\u093C" = "fa"
+"य\u093C" = "ẏa"
+"ऱ" = "ṟa"
+"ल\u093C" = "ḻa"
+"स\u093C" = "śa"
+"ऴ" = "ḻa"
+
+# Vowels.
+"अ" = "a"
+"आ" = "ā"
+"इ" = "i"
+"ई" = "ī"
+"उ" = "u"
+"ऊ" = "ū"
+"ऋ" = "r̥"
+"ॠ" = "r̥̄"
+"ऌ" = "l̥"
+"ॡ" = "l̥̄"
+"ऍ" = "ĕ"
+"ऎ" = "e"
+"ए" = "ē"
+"ऐ" = "ai"
+"ऑ" = "ŏ"
+"ऒ" = "o"
+"ओ" = "ō"
+"औ" = "au"
+"ॲ" = "æ"
+
+# Vowel signs.
+"ा" = "ā"
+"ि" = "i"
+"ी" = "ī"
+"ु" = "u"
+"ू" = "ū"
+"ृ" = "r̥"
+"ॄ" = "r̥̄"
+"ॢ" = "l̥"
+"ॣ" = "l̥̄"
+"ॅ" = "ĕ"
+"ॆ" = "e"
+"े" = "ē"
+"ै" = "ai"
+"ॉ" = "ŏ"
+"ॊ" = "o"
+"ो" = "ō"
+"ौ" = "au"
+
+# Ours: vowels typed as two signs, or as a letter and a sign, that look the same
+# as one.
+"ाे" = "ō"
+"ाै" = "au"
+"ाॅ" = "ŏ"
+"ाॕ" = "ŏ"
+"ॅा" = "ŏ"
+"ेा" = "ō"
+"अा" = "ā"
+"अाे" = "ō"
+"अाै" = "au"
+"अाॅ" = "ŏ"
+"अॅ" = "æ"
+"अ\u200Dॅ" = "æ"
+"अॉ" = "ŏ"
+"अे" = "ē"
+"अै" = "ai"
+"अो" = "ō"
+"अौ" = "au"
+"आॅ" = "ŏ"
+"आे" = "ō"
+"आै" = "au"
+"एे" = "ai"
+
+# Ours: a sign of other languages that is typed for `ॅ`, and a letter that CLDR
+# drops.
+"ॕ" = "ĕ"
+"ऄ" = "a"
+
+# Other signs. Ours: the avagraha is an apostrophe, and `ॐ` has none before it.
+"\u094D" = ""
+"ं" = "ṁ"
+"ँ" = "m\u0310"
+"ँं" = "\u0303"
+"ः" = "ḥ"
+"ऽ" = "’"
+"ॐ" = "om"
+"ॽ" = "ʔ"
+
+# Ours, with the two rules above.
+"\u093C" = ""
+"\u200C" = ""
+"\u200D" = ""
+"\u093C\u093C" = ""
+"\u093C\u200C" = ""
+"\u093C\u200D" = ""
+"\u200C\u093C" = ""
+"\u200C\u200C" = ""
+"\u200C\u200D" = ""
+"\u200D\u093C" = ""
+"\u200D\u200C" = ""
+"\u200D\u200D" = ""
+
+# Accents of Vedic texts.
+"\u0951" = ""
+"\u0952" = ""
+"\u0953" = ""
+"\u0954" = ""
+
+# Punctuation and digits.
+"।" = "."
+"॥" = "."
+"॰" = "."
+"०" = "0"
+"१" = "1"
+"२" = "2"
+"३" = "3"
+"४" = "4"
+"५" = "5"
+"६" = "6"
+"७" = "7"
+"८" = "8"
+"९" = "9"
