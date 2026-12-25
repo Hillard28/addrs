@@ -6,6 +6,7 @@ use std::fmt;
 use icu_normalizer::ComposingNormalizerBorrowed;
 
 use crate::hangul::romanize;
+use crate::pinyin::word_starts;
 use crate::runs::{RunScript, RunText, has_letter_outside_latin, runs, to_nfc, whole};
 use crate::schwa::{Reading, silence};
 use crate::{Script, Table, Transliterator, tables};
@@ -75,8 +76,8 @@ const DEVANAGARI_LANGUAGES: &[&str] = &[
 ];
 
 /// The marks that transforms write between letters: `ʹ` and `ʺ` for the soft
-/// and the hard sign, `’` for the Bulgarian soft sign and in `shin’ichi`, `‘`
-/// in the Uzbek `ko‘cha`, and `·` where two letters could be read as one
+/// and the hard sign, `’` for the Bulgarian soft sign and in `shin’ichi` and
+/// `xī’ān`, `‘` in the Uzbek `ko‘cha`, and `·` where two letters could be read as one
 /// (`Sovet·skaya`, not a ц).
 const MARKS: [char; 5] = ['ʹ', 'ʺ', '’', '‘', '·'];
 
@@ -115,6 +116,8 @@ enum Runs {
         table: &'static Table,
         reading: Reading,
     },
+    /// The table for Han, with its syllables joined into words.
+    Words(&'static Table),
     Rules {
         name: &'static str,
         apply: fn(&RunText<'_>, &mut String),
@@ -125,7 +128,9 @@ impl Transform {
     pub fn kind(&self) -> TransformKind {
         match self.0 {
             Runs::Icu4x(_) => TransformKind::Icu4x,
-            Runs::Table(_) | Runs::TableOr { .. } | Runs::Spoken { .. } => TransformKind::Table,
+            Runs::Table(_) | Runs::TableOr { .. } | Runs::Spoken { .. } | Runs::Words(_) => {
+                TransformKind::Table
+            }
             Runs::Rules { .. } => TransformKind::Rules,
         }
     }
@@ -135,9 +140,10 @@ impl Transform {
     pub fn name(&self) -> &'static str {
         match self.0 {
             Runs::Icu4x(name) | Runs::Rules { name, .. } => name,
-            Runs::Table(table) | Runs::TableOr { own: table, .. } | Runs::Spoken { table, .. } => {
-                table.name()
-            }
+            Runs::Table(table)
+            | Runs::TableOr { own: table, .. }
+            | Runs::Spoken { table, .. }
+            | Runs::Words(table) => table.name(),
         }
     }
 
@@ -181,6 +187,7 @@ impl Transform {
                     out,
                 );
             }
+            Runs::Words(table) => table.apply_words(run, Some(&word_starts(run)), out),
             Runs::Rules { apply, .. } => apply(run, out),
         }
     }
@@ -305,14 +312,25 @@ fn without_added_marks(
     (!unmarked.trim().is_empty()).then_some(unmarked)
 }
 
-/// Five private-use characters that are not in `text`. `None` only if it has
-/// nearly all of the 6,400 there are.
+/// Five characters that are not in `text` and that no rule knows, one for each of
+/// [`MARKS`]. Those for `’` and `‘` are quotation marks too, because the spaces
+/// next to Han depend on that. `None` only if the text has nearly all there are.
 fn stand_ins(text: &str) -> Option<[char; 5]> {
-    let private = '\u{E000}'..='\u{F8FF}';
-    let used: HashSet<char> = text.chars().filter(|c| private.contains(c)).collect();
-    let mut free = private.filter(|c| !used.contains(c));
-    let mut next = || free.next();
-    Some([next()?, next()?, next()?, next()?, next()?])
+    let used: HashSet<char> = text.chars().filter(|c| !c.is_ascii()).collect();
+    let mut private = ('\u{E000}'..='\u{F8FF}').filter(|c| !used.contains(c));
+    let mut free = |quotes: [char; 4]| {
+        let quote = quotes.into_iter().find(|c| !used.contains(c));
+        quote.or_else(|| private.next())
+    };
+    let closing = free(['⸃', '⸅', '⸊', '⸍'])?;
+    let opening = free(['⸂', '⸄', '⸉', '⸌'])?;
+    Some([
+        private.next()?,
+        private.next()?,
+        closing,
+        opening,
+        private.next()?,
+    ])
 }
 
 /// Replaces each of `from` with the one at the same place in `to`.
@@ -378,7 +396,7 @@ fn transliterate_with(text: &str, route: impl Fn(Script) -> Option<Transform>) -
 /// | --- | --- |
 /// | Cyrillic | BGN/PCGN, with tables of our own. That of the language, for be, bg, kk, ky, mk, mn, sr and uk. For Russian and any other language written in Cyrillic, the generic one, which follows the Russian rules. With no language, or one not written in Cyrillic, that of the country, for BG, MK, MN, RS and UA, and otherwise the generic one. The generic one also reads a text with a letter that the table of the language lacks |
 /// | Greek | UNGEGN, with a table of our own |
-/// | Han | Pinyin, with a table of our own and a space between syllables (`běi jīng shì`), for language `zh`, or for country CN or TW unless the language is `ja`, `ko` or `yue`. Never for Hong Kong or Macau, given as the country or in the tag: place names there have Cantonese spellings |
+/// | Han | Pinyin, with a table of our own, in words (`běijīng shì`) and with an apostrophe where a syllable inside one starts with a vowel (`xī’ān`), for language `zh`, or for country CN or TW unless the language is `ja`, `ko` or `yue`. Never for Hong Kong or Macau, given as the country or in the tag: place names there have Cantonese spellings |
 /// | Hangul | Revised Romanization, with rules of our own in Rust and a hyphen before units (`jongno-gu`), for every language and country |
 /// | Kana | BGN/PCGN, with a table of our own |
 /// | Devanagari | ISO 15919, with a table of our own, but without each `a` that people do not say: `mārg`, not `mārga`. For Nepali, and in Nepal with no language or one not written in Devanagari, a few more are kept. Marathi drops one that the others keep: the last of `-ālaya`. Sanskrit keeps them all |
@@ -408,7 +426,7 @@ pub fn route(script: Script, language: Option<&str>, country: Option<&str>) -> O
                 None => Runs::Table(table),
             }))
         }
-        Script::Han if place.is_chinese() => table("han"),
+        Script::Han if place.is_chinese() => Some(Transform(Runs::Words(find_table("han")?))),
         Script::Hangul => Some(Transform(Runs::Rules {
             name: "revised-romanization",
             apply: romanize,

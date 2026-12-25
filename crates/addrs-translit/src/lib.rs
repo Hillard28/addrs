@@ -8,6 +8,8 @@
 //!
 //! Hangul has no table: `hangul` works out each syllable.
 //!
+//! Chinese text has no spaces: `pinyin` finds the words that the table writes.
+//!
 //! For Devanagari, `schwa` first takes out the vowels that nobody says.
 //!
 //! `tables/README.md` describes the format of the tables. `build.rs` compiles
@@ -22,6 +24,7 @@
 
 mod hangul;
 mod icu4x;
+mod pinyin;
 mod route;
 mod runs;
 mod schwa;

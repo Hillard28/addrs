@@ -222,7 +222,7 @@ fn han_gets_pinyin_only_if_it_is_chinese() {
         let form = transliterate("北京市", language, country);
         assert_eq!(
             form.as_deref(),
-            Some("běi jīng shì"),
+            Some("běijīng shì"),
             "{language:?} {country:?}"
         );
     }

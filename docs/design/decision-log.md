@@ -17,6 +17,108 @@ Affects: plan sections, specs, crates or issues it touches.
 
 <!-- Entries go below this line. -->
 
+## 2026-12-25 — Pinyin in words: a name, and the generic word after it
+
+Context: the Han table wrote every syllable apart (`běi jīng shì cháo yáng qū`),
+and libpostal joins them all (`běijīngshìcháoyángqū`). Hardly any name is typed
+either way (#157).
+
+Decision: `crates/addrs-translit/src/pinyin.rs` finds where words start, and the
+table writes a space only there: `běijīng shì cháoyáng qū jiànguó lù 88 hào`. This
+replaces the form with every syllable apart.
+
+1. **Generic words** (`市 区 县 镇 乡 村 路 街 大道 街道 社区 …`, Simplified and
+   Traditional) end a name, and are words of their own.
+2. **Another generic word directly after one** makes the first part of the name:
+   `zhàocūn zhèn`, `zhōngshānlù jiēdào`. Not so after a province, city,
+   county or district with a name of two characters or more, if more text follows:
+   `sūzhōu shì zhènhú jiēdào`. Words that often start a name, such as `公园` and
+   `花园`, never join what is before them.
+3. **Directions and numerals** between a name of two characters or more and a road
+   are words: `qìngchūn dōng lù`, `zhōngshān běi yī lù`. After one character they
+   are part of the name: `chéngdōng lù`.
+4. **`村`** after one character is joined (`zhàocūn`: 36 of 46 names in the tuning
+   half). After two or more it is a word, also before a direction and a road:
+   `lóngtián cūn běi èr lù`. `中关村` is a fixed name, never split, like `景德镇`:
+   `zhōngguāncūn nán dàjiē`, `zhōngguāncūn ruǎnjiànyuán`. A rule that made any `村`
+   part of the name before a direction and a road was tried and dropped. In the
+   addresses of places in China and Taiwan it was right 56 times, but 53 of these
+   are `中关村`. For all other villages it was right 3 times and wrong 22 times.
+5. **`道`, `里` and `线`** count only after two characters, and only where the Han
+   text ends or a number follows: `jièyuán xī dào`, but `xīncūn jiēdào` and
+   `sānlǐtún lù`.
+6. **Ethnic groups** are words before `自治区`, `自治州`, `自治县`, `乡`, `镇`, `村` and
+   `区`: `éshān yízú zìzhìxiàn`. Before the first three, `维吾尔 蒙古 哈萨克 柯尔克孜
+   塔吉克 锡伯` count without `族` too: `xīnjiāng wéiwú’ěr zìzhìqū`. `内蒙古` is one word.
+7. **Units after a number** are words: `3 hào lóu`, `sān duàn shí hào`.
+8. **An apostrophe** goes before a, o and e inside a word: `xī’ān shì`. It is one of
+   the marks that `transliterate_both` takes out, so expansion gives `xian shi` too.
+   People typed it in 250 of the 345 divisions of the tuning half that need one,
+   and in 17 of 23 roads.
+9. **`省道 县道 乡道 村道 大院`** are two words, because the dictionary makes `shěng
+   dào` of both `shengdao` and `sheng dao`. Other generic words are joined, also as
+   in the dictionary (`dàdào`, `hútòng`).
+
+**The list is in Rust**, not in `dictionaries/zh`: the rules need the kind of each
+word and the breaks inside it, and the dictionary has neither, nor words such as
+`社区` and `开发区`. A test in `addrs-expand` compares the two, for each phrase alone,
+and for street types and qualifiers after a name too. Exceptions: `弄`, which the
+table reads as lòng and the dictionary as nòng, and `段` and `鄰`, which come after a
+number.
+
+**Counts.** Whole names in Overture 2026-11-18.0 with the same words as the pinyin
+there, without tones, capitals and apostrophes, each name with its pinyin counted
+once. The names were split in two by a hash. The rules were tuned on one half, and
+this is the other. #19 had looked at some names of both halves.
+
+| | Divisions (17,353) | Roads (1,690) |
+| --- | ---: | ---: |
+| Every syllable apart | 995 (5.7 %) | 207 (12.2 %) |
+| Everything joined, as libpostal does | 1,099 (6.3 %) | 44 (2.6 %) |
+| These rules | 15,605 (89.9 %) | 1,086 (64.3 %) |
+| These rules, `Donglu` and `Dong Lu` counted as the same | 89.9 % | 71.0 % |
+| Letters are right, whatever the spaces | 96.2 % | 92.3 % |
+
+On the tuning half it is 89.5 % and 61.9 %. The first count on the other half gave
+15,604 and 1,087. Two mistakes were fixed after it, found by the test against the
+dictionary and in the tuning half: `大街` and `高新区` without a name before them.
+Leaving out the rule for `村` (4.) cost one road.
+
+Of the names in the other half that are missed although their letters are right,
+908 divisions and 206 roads are typed with every syllable apart.
+
+**Whole addresses**: 28,128 chains of a province down to a town or neighborhood,
+with a road at the end, written without spaces. Every break between two names is
+kept in 99.7 % of them.
+
+**`Dong Lu`, not `Donglu`.** Road names are split: 136 against 99 in the tuning
+half. Latin addresses of places in China are not: 398 against 49. The dictionary can
+make both the same (#141).
+
+Known limits:
+
+- **Spaces inside a name** are not found: `Tonghui He Binhe Nan Lu`.
+- **Words outside the list** are joined to what is next to them: `běimèngzhōngxīn
+  shèqū`, `yǔzhōngshān lù` for `与中山路`.
+- **A generic word inside a name** ends it, if it is not at its start: `谢旗营镇` is
+  `xiè qí yíng zhèn`, `西乡塘区` `xī xiāng táng qū`.
+- **A city with a name of one character** is not split from what follows: `芒市`, `冷市`.
+- **A reading that matches across two words** also hides the break: `学校长安校区` is
+  read with `校长` (`xuéxiàozhǎng’ānxiào qū`).
+- **`Donglu`, `Da Dao` and `Da Jie`** don't match until the dictionary has them (#141).
+
+**Speed**: the step makes Han slower, from 0.5 to 0.8 of libpostal's time per
+character on the laptop, which is not a baseline. The desktop run for #19 has to
+come after this change.
+
+Reason: the forms are for matching what people type. A second form with every
+syllable apart would find 5 % more divisions and 12 % more roads, but takes a place in
+the limit on variants for every address.
+
+Affects: [plan.md](plan.md#normalization-expansion-and-language-detection)
+(Transliteration row); `addrs-translit` (`pinyin`, table engine, `route`),
+`addrs-expand` (tests); #19, #129, #141.
+
 ## 2026-12-25 — Hangul: Revised Romanization, with a hyphen before units
 
 Context: #20 gives Korean addresses a transliterated form. ICU4X and libpostal go
@@ -153,8 +255,9 @@ Decision:
 3. **No surname rule.** CLDR's variant for names reads the first character of a
    text as a surname (`区` as ōu, `华` as huà). A place name does not start with one
    more often than not.
-4. **Syllables are written apart** (`běi jīng shì`), as in ICU4X, until #157 joins
-   them into words. A table says so with `spaced = true`.
+4. **Syllables are written apart** (`běi jīng shì`), as in ICU4X. A table says so
+   with `spaced = true`. Since #157 they are joined into
+   [words](#2026-12-25--pinyin-in-words-a-name-and-the-generic-word-after-it).
 5. **Spaces next to numbers, letters and punctuation**, where ICU4X has them only
    in part: `jiàn guó lù 88 hào`, not `jiàn guó lù88 hào`. The rules are in
    `crates/addrs-translit/tables/README.md`.
@@ -206,7 +309,7 @@ Known limits:
 - `々` has no reading, so the text has no form. ICU4X writes `⓶`, a placeholder of its
   own rules. The same goes for `ㄧ` (Bopomofo), which is typed for `一` 303 times in
   902,730 addresses of places in China and Taiwan, and for a few rare characters.
-- Until words are joined, hardly any form is what people type: 5.7 % of the divisions
+- Until words are joined (#157), hardly any form is what people type: 5.7 % of the divisions
   and 12.4 % of the roads above.
 
 **The first call takes longer, in every language**, because all tables are opened

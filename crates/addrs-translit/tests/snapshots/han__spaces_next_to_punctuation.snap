@@ -5,11 +5,11 @@ expression: "lines(&[\"5#楼\", \"（朝阳）区\", \"(朝阳)区\", \"朝阳�
 5#楼
     5# lóu
 （朝阳）区
-    （cháo yáng） qū
+    （cháoyáng） qū
 (朝阳)区
-    (cháo yáng) qū
+    (cháoyáng) qū
 朝阳区（北）
-    cháo yáng qū （běi）
+    cháoyáng qū （běi）
 88号，2楼
     88 hào，2 lóu
 88号,2楼
@@ -17,9 +17,9 @@ expression: "lines(&[\"5#楼\", \"（朝阳）区\", \"(朝阳)区\", \"朝阳�
 1、2號
     1、2 hào
 中山路。北京路
-    zhōng shān lù。 běi jīng lù
+    zhōngshān lù。 běijīng lù
 “银行”东
-    “yín háng” dōng
+    “yínháng” dōng
 5-2号
     5-2 hào
 3号-楼

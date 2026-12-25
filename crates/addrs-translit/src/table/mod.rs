@@ -30,6 +30,11 @@ const NEGATED: u32 = 0x8000_0000;
 /// would take quadratic time.
 const MAX_MARKS: usize = 30;
 
+/// The vowels that a syllable of pinyin can start with, with their tones.
+const VOWELS: [char; 19] = [
+    'a', 'ā', 'á', 'ǎ', 'à', 'o', 'ō', 'ó', 'ǒ', 'ò', 'e', 'ē', 'é', 'ě', 'è', 'ê', 'ế', 'ề', 'ḗ',
+];
+
 /// What U+FF61 to U+FF9F become if a table widens halfwidth kana: the same as
 /// in NFKC. The last two are the voicing marks, which NFC joins to the kana
 /// before them.
@@ -192,6 +197,19 @@ impl Table {
 
     /// Appends the run, transliterated. A character without a rule stays.
     pub(crate) fn apply(&self, run: &RunText<'_>, out: &mut String) {
+        self.apply_words(run, None, out);
+    }
+
+    /// As [`apply`](Self::apply), but for a table that is `spaced`, and in NFC.
+    /// `starts` has the places in the run where a word starts, in order. A key
+    /// that does not start one is joined to the key before it, and so are the
+    /// syllables of a key with several characters.
+    pub(crate) fn apply_words(
+        &self,
+        run: &RunText<'_>,
+        starts: Option<&[usize]>,
+        out: &mut String,
+    ) {
         // Before the form, which joins `カ` and its voicing mark to `ガ`.
         let text = if self.widens_kana && run.text.chars().any(|c| widened(c) != c) {
             Cow::Owned(run.text.chars().map(widened).collect())
@@ -211,10 +229,23 @@ impl Table {
             && let Some(c) = rest.chars().next()
         {
             if let Some((len, to)) = self.longest(&text, at, run) {
-                if self.is_spaced && previous.is_some_and(has_space_after) {
-                    out.push(' ');
+                match starts {
+                    Some(starts) => {
+                        let key = text.get(at..at + len).unwrap_or("");
+                        let chars = key.char_indices().map(|(index, _)| at + index);
+                        for (at, syllable) in chars.zip(to.split(' ')) {
+                            let starts_word = starts.binary_search(&at).is_ok();
+                            push_syllable(syllable, starts_word, previous, out);
+                            previous = text.get(at..).and_then(|rest| rest.chars().next());
+                        }
+                    }
+                    None => {
+                        if self.is_spaced && previous.is_some_and(has_space_after) {
+                            out.push(' ');
+                        }
+                        out.push_str(to);
+                    }
                 }
-                out.push_str(to);
                 at += len;
                 previous = text.get(..at).and_then(|done| done.chars().next_back());
                 is_after_key = true;
@@ -318,6 +349,19 @@ impl Table {
             holds != (test & NEGATED != 0)
         })
     }
+}
+
+/// Appends a syllable of pinyin. Inside a word, one that starts with a vowel has
+/// an apostrophe before it: `Xī’ān` is two syllables, and `xiān` is one.
+fn push_syllable(syllable: &str, starts_word: bool, previous: Option<char>, out: &mut String) {
+    if starts_word {
+        if previous.is_some_and(has_space_after) {
+            out.push(' ');
+        }
+    } else if syllable.starts_with(VOWELS) {
+        out.push('’');
+    }
+    out.push_str(syllable);
 }
 
 /// The keys of one character, in order.

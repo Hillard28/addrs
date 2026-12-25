@@ -79,7 +79,8 @@ With `spaced = true`, there is a space between what a key becomes and
 if they touch in the source text. So `建国路88号` is `jiàn guó lù 88 hào`, and
 `（朝阳）区` is `（cháo yáng） qū`. Nothing is added next to `-`, `/` and other signs.
 This also looks at the text around the part in the table's script: `上海A座` is
-`shàng hǎi A zuò`.
+`shàng hǎi A zuò`. The table by itself writes these. Chinese addresses get their
+pinyin in words, as described under [Han](#han).
 
 ## Han
 
@@ -88,6 +89,14 @@ This also looks at the text around the part in the table's script: `上海A座` 
 of our own in `[letters]`, single characters and words. A character with a reading
 of our own is taken out of `[readings]`. A test compares both parts with ICU4X, and
 fails if an entry in `[letters]` changes nothing.
+
+`src/pinyin.rs` finds where words start, and the engine writes a space only there:
+`běijīng shì`, not `běi jīng shì`. Inside a word, a syllable that starts with a, o
+or e has an apostrophe before it (`xī’ān`). A key can be in two words: `单县` is
+`shàn xiàn`. So what a key becomes must have one syllable for each character, with
+spaces between them. The generic words, such as `市`, `路` and `开发区`, are listed
+there too. They have to agree with `dictionaries/zh`, and a test in `addrs-expand`
+checks that.
 
 ## Hangul
 
