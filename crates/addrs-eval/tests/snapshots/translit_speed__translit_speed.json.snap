@@ -12,7 +12,7 @@ expression: "report.to_json().expect(\"json\")"
   "libpostal_data": "libpostal-default",
   "libpostal_load_seconds": 0.4,
   "samples_file": "testdata/translit/samples.tsv",
-  "samples_left_out": 53,
+  "samples_left_out": 43,
   "timing": {
     "batch_micros": 5000,
     "rounds": 21
@@ -148,6 +148,37 @@ expression: "report.to_json().expect(\"json\")"
         "min": 11.0,
         "median": 12.0,
         "max": 13.0
+      }
+    },
+    {
+      "script": "Hang",
+      "name": "Hangul",
+      "samples": 10,
+      "chars": 54,
+      "addrs_transforms": [
+        "addrs rules revised-romanization"
+      ],
+      "libpostal_transforms": [
+        "hangul-latin"
+      ],
+      "addrs_ns_per_char": 150.0,
+      "libpostal_ns_per_char": 150.0,
+      "ratio": 1.0,
+      "verdict": "meets",
+      "addrs_micros_per_sample": {
+        "min": 0.3,
+        "median": 0.75,
+        "max": 1.8
+      },
+      "libpostal_micros_per_sample": {
+        "min": 0.3,
+        "median": 0.75,
+        "max": 1.8
+      },
+      "libpostal_expand_micros_per_sample": {
+        "min": 11.0,
+        "median": 12.5,
+        "max": 16.0
       }
     },
     {
@@ -796,6 +827,156 @@ expression: "report.to_json().expect(\"json\")"
       "libpostal_output": "libpostal hrkt-10",
       "libpostal_nanos": 300.0,
       "libpostal_expand_nanos": 11000.0,
+      "libpostal_expansions": 2
+    },
+    {
+      "id": "hang-01",
+      "script": "Hang",
+      "lang": "ko",
+      "chars": 5,
+      "addrs_engine": "rules",
+      "addrs_transform": "revised-romanization",
+      "addrs_output": "seoulteukbyeolsi",
+      "addrs_nanos": 750.0,
+      "libpostal_transform": "hangul-latin",
+      "libpostal_output": "libpostal hang-01",
+      "libpostal_nanos": 750.0,
+      "libpostal_expand_nanos": 12500.0,
+      "libpostal_expansions": 2
+    },
+    {
+      "id": "hang-02",
+      "script": "Hang",
+      "lang": "ko",
+      "chars": 12,
+      "addrs_engine": "rules",
+      "addrs_transform": "revised-romanization",
+      "addrs_output": "gangnam-gu teheran-ro 152",
+      "addrs_nanos": 1800.0,
+      "libpostal_transform": "hangul-latin",
+      "libpostal_output": "libpostal hang-02",
+      "libpostal_nanos": 1800.0,
+      "libpostal_expand_nanos": 16000.0,
+      "libpostal_expansions": 2
+    },
+    {
+      "id": "hang-03",
+      "script": "Hang",
+      "lang": "ko",
+      "chars": 5,
+      "addrs_engine": "rules",
+      "addrs_transform": "revised-romanization",
+      "addrs_output": "busangwangyeoksi",
+      "addrs_nanos": 750.0,
+      "libpostal_transform": "hangul-latin",
+      "libpostal_output": "libpostal hang-03",
+      "libpostal_nanos": 750.0,
+      "libpostal_expand_nanos": 12500.0,
+      "libpostal_expansions": 2
+    },
+    {
+      "id": "hang-04",
+      "script": "Hang",
+      "lang": "ko",
+      "chars": 3,
+      "addrs_engine": "rules",
+      "addrs_transform": "revised-romanization",
+      "addrs_output": "jongno-gu",
+      "addrs_nanos": 450.0,
+      "libpostal_transform": "hangul-latin",
+      "libpostal_output": "libpostal hang-04",
+      "libpostal_nanos": 450.0,
+      "libpostal_expand_nanos": 11500.0,
+      "libpostal_expansions": 2
+    },
+    {
+      "id": "hang-05",
+      "script": "Hang",
+      "lang": "ko",
+      "chars": 2,
+      "addrs_engine": "rules",
+      "addrs_transform": "revised-romanization",
+      "addrs_output": "incheon",
+      "addrs_nanos": 300.0,
+      "libpostal_transform": "hangul-latin",
+      "libpostal_output": "libpostal hang-05",
+      "libpostal_nanos": 300.0,
+      "libpostal_expand_nanos": 11000.0,
+      "libpostal_expansions": 2
+    },
+    {
+      "id": "hang-06",
+      "script": "Hang",
+      "lang": "ko",
+      "chars": 2,
+      "addrs_engine": "rules",
+      "addrs_transform": "revised-romanization",
+      "addrs_output": "daegu",
+      "addrs_nanos": 300.0,
+      "libpostal_transform": "hangul-latin",
+      "libpostal_output": "libpostal hang-06",
+      "libpostal_nanos": 300.0,
+      "libpostal_expand_nanos": 11000.0,
+      "libpostal_expansions": 2
+    },
+    {
+      "id": "hang-07",
+      "script": "Hang",
+      "lang": "ko",
+      "chars": 8,
+      "addrs_engine": "rules",
+      "addrs_transform": "revised-romanization",
+      "addrs_output": "sejong-daero 110",
+      "addrs_nanos": 1200.0,
+      "libpostal_transform": "hangul-latin",
+      "libpostal_output": "libpostal hang-07",
+      "libpostal_nanos": 1200.0,
+      "libpostal_expand_nanos": 14000.0,
+      "libpostal_expansions": 2
+    },
+    {
+      "id": "hang-08",
+      "script": "Hang",
+      "lang": "ko",
+      "chars": 3,
+      "addrs_engine": "rules",
+      "addrs_transform": "revised-romanization",
+      "addrs_output": "sillim-dong",
+      "addrs_nanos": 450.0,
+      "libpostal_transform": "hangul-latin",
+      "libpostal_output": "libpostal hang-08",
+      "libpostal_nanos": 450.0,
+      "libpostal_expand_nanos": 11500.0,
+      "libpostal_expansions": 2
+    },
+    {
+      "id": "hang-09",
+      "script": "Hang",
+      "lang": "ko",
+      "chars": 7,
+      "addrs_engine": "rules",
+      "addrs_transform": "revised-romanization",
+      "addrs_output": "gyeonggi-do suwon-si",
+      "addrs_nanos": 1050.0,
+      "libpostal_transform": "hangul-latin",
+      "libpostal_output": "libpostal hang-09",
+      "libpostal_nanos": 1050.0,
+      "libpostal_expand_nanos": 13500.0,
+      "libpostal_expansions": 2
+    },
+    {
+      "id": "hang-10",
+      "script": "Hang",
+      "lang": "ko",
+      "chars": 7,
+      "addrs_engine": "rules",
+      "addrs_transform": "revised-romanization",
+      "addrs_output": "jejuteukbyeoljachido",
+      "addrs_nanos": 1050.0,
+      "libpostal_transform": "hangul-latin",
+      "libpostal_output": "libpostal hang-10",
+      "libpostal_nanos": 1050.0,
+      "libpostal_expand_nanos": 13500.0,
       "libpostal_expansions": 2
     },
     {

@@ -1,0 +1,16 @@
+---
+source: crates/addrs-translit/tests/hangul.rs
+expression: "lines(&[\"A동\", \"A동 101호\", \"가동\", \"가동 101호\", \"3가동\", \"B1층\",\n\"지하1층\", \"5층\", \"101동202호\", \"상가동 2층\", \"LG로\", \"KBS가\",])"
+---
+A동 | A-dong
+A동 101호 | A-dong 101-ho
+가동 | ga-dong
+가동 101호 | ga-dong 101-ho
+3가동 | 3-ga-dong
+B1층 | B1cheung
+지하1층 | jiha 1cheung
+5층 | 5cheung
+101동202호 | 101-dong 202-ho
+상가동 2층 | sangga-dong 2cheung
+LG로 | LG-ro
+KBS가 | KBS ga

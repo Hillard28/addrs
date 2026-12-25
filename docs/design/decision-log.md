@@ -17,6 +17,118 @@ Affects: plan sections, specs, crates or issues it touches.
 
 <!-- Entries go below this line. -->
 
+## 2026-12-25 — Hangul: Revised Romanization, with a hyphen before units
+
+Context: #20 gives Korean addresses a transliterated form. ICU4X and libpostal go
+letter by letter (`종로구` is `jonglogu`, `테헤란로` `tehelanlo`), so neither is a
+reference. libpostal also loses the last digit of `세종대로 110` (`sejongdaelo 11`). The reference is the standard itself, and the official Latin names in
+Overture.
+
+Decision: `crates/addrs-translit/src/hangul.rs`, a Rust function behind the routing
+of #68, for every language and country.
+
+1. **Sound changes** between the syllables of a word are written: `jongno`,
+   `sillim`, `wangsimni`. As the standard says for nouns, `ㄱ`, `ㄷ` and `ㅂ` keep the
+   `h` after them (`mukho`), and tense sounds are not written (`apgujeong`). So the
+   known limitation that #20 allowed a first version is not needed.
+2. **Units have a hyphen**, and no sound changes across it: `si gun gu eup myeon ri
+   dong`, `ro daero gil`, and the provinces in `do`. `teheran-ro`, not `teherallo`.
+   One syllable before `대로` is the road of a place in `대`: `hadae-ro` (277 roads
+   to 1).
+3. **Before a number**, a road is a unit (`dunnae-ro 15-gil`), and a village or dong
+   is part of the name of the road (`seojungni 4-gil`, `myeongdong 10-gil`). Before
+   `가`, the road is part of the name too: `jongno 3-ga`, `sinmunno 2-ga`.
+4. **`종로`** is `jong-ro`, its official name as a road, alone and before a building
+   or a side street. It is `jongno` in `종로구` and `종로3가`.
+5. **After a number**, `길 로 대로 동 호 가 리 구` have a hyphen (`15-gil`,
+   `101-dong`), and other text is joined (`147beon-gil`, `5cheung`). A unit that
+   stands alone after a number and a space reads as if joined: `세종대로 14 길` is
+   `세종대로14길`. That holds for `번길`, `번지` and `층` too (`5 층` is in 999 of the
+   addresses below). After a Latin letter it is `A-dong`.
+6. Spaces next to numbers, letters and punctuation as for [Han](#2026-12-25--han-table-cldrs-readings-with-our-own-for-addresses).
+
+**Until #129, Hangul only matches Latin that is typed with the hyphen.** `종로구`
+shares a variant with `Jongno-gu`, not with `Jongno gu` or `Jongnogu`. The rules of
+#129 see the text before transliteration, so they need an addition for these
+hyphens (comment there). `-` is not one of the marks that `transliterate_both`
+takes out: the kana table writes `ー` as `-`, and `5ー7ー1` would become `571`. In
+the Latin addresses of places in Korea, `-gu` is in 3,675, `gu` joined to the name
+in 1,111, and after a space in 222.
+
+**Official names** (Overture 2026-11-18.0) with the same letters, without capitals,
+spaces, hyphens and additions such as `(il)`. The rules were tuned on one half of
+the names, and this is the other half. Only the groups of ordinary words (below)
+were checked against all of them. Divisions are those whose Latin name has the unit.
+
+| | Divisions (6,058) | Roads (38,165) |
+| --- | ---: | ---: |
+| libpostal's `hangul-latin` | 29.9 % | 18.6 % |
+| Each syllable by itself | 93.2 % | 91.3 % |
+| These rules | 98.4 % | 97.3 % |
+| These rules, spaces and hyphens the same too | 95.6 % | 96.4 % |
+
+**Ordinary words that end like a unit** (`입구`, `관리`, `베이커리`) have no hyphen.
+The names above can't show these, because nearly all of them end in a real unit.
+The lists are in `ordinary`, in three groups:
+
+- whole words: `도시`, `장군`, `대구`
+- words that also end compounds of two more syllables: `카페거리`, `개인택시`. After
+  one syllable, real names end in them: `평택시`, `분당구`, and the village `의관리`
+- words that are ordinary at the end of any word: `출입구`, `아트갤러리`
+
+`가` is a unit only after a number, so `상가`, `요가` and `명가` need no entry. `도` is
+one only in the names of provinces, so `지하도` and `강화도` need none either. The words
+come from general knowledge, and were written down before any names of businesses
+were looked at. Overture then decided only the group of a word, and removed 16
+that are more often a village or a dong in addresses, such as `이동`, `중동` and `정리`.
+
+The words of two or more syllables that end like a unit, no number after them, in
+places in Korea:
+
+| | Names of businesses (463,417) | Addresses (335,310) |
+| --- | ---: | ---: |
+| Words that end like a unit | 35,828 | 247,201 |
+| Split by the rules as first planned, almost without a list | 34,922 | 221,161 |
+| Split now | 16,080 | 217,916 |
+| Of 300 of these, picked at random and checked by hand, split wrongly | 179 (60 %) | 0 |
+
+So about 9,600 words in names of businesses still have a wrong hyphen (between
+8,700 and 10,500), against some 28,000 with the rules as first planned. In 35 of
+the 179 the letters are wrong too (`aesyul-ri`, not `aesyulli`), in the others only
+the hyphen. None of 150 words left whole, for either column, should have been split.
+
+What is still missed, with the number of times in the names:
+
+- **Brands**: `투다리` 183, `애슐리` 132, `유니클로` 97, `이니스프리` 48, `모닝글로리` 26.
+- **Foreign words and names** in `리`, `로` and `시`: `삿뽀로` 43, `야키토리` 21,
+  `코인워시` 19, `돈부리` 18, `스시로` 12.
+- **Korean words** without an entry: `닭한마리` 35, `체대입시` 29, `알파문구` 23,
+  `용우동` 20, `막걸리` 15, `코끼리` 14. They were seen in the count, so they were not
+  added.
+
+Other known limits:
+
+- **Loanwords** have an official spelling of their own: `디지털로` is `Digital-ro`, not
+  `dijiteol-ro`. They are the most common mismatch in roads (#159).
+- **A sound added between two words** is not written: `학여울` is `hagyeoul`, officially
+  `Hangnyeoul`.
+- **A road and more in one word** is read as one name: `경춘로양골2길` is
+  `gyeongchulloyanggol 2-gil`. In text without spaces, only the last unit has a
+  hyphen: `서울시강남구테헤란로`.
+- **Villages named like a word** in the lists have no hyphen: `관리`, `거리`, `오리`.
+- **Single letters** (`ㄱ동`) have no reading, so the text has no form. `㈜` stays as
+  it is.
+- Some official names don't follow the standard: `Yakmok-myeon`, where the rules
+  give `yangmok-myeon`.
+
+Reason: the forms are for matching what people type, and in Korean addresses that is
+mostly the official spelling with its hyphens. Rules across syllables look at both
+sides and at the word, which the conditions of a table do not.
+
+Affects: [plan.md](plan.md#normalization-expansion-and-language-detection)
+(Transliteration row, unchanged); `addrs-translit` (`hangul`, `route`),
+`addrs-eval` (`translit-speed`), `fuzz/`; #75, #90, #129, #159.
+
 ## 2026-12-25 — Han table: CLDR's readings, with our own for addresses
 
 Context: #19 gives Chinese addresses a transliterated form, with

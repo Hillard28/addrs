@@ -217,6 +217,30 @@ fn devanagari_matches_what_people_type() {
     assert!(!forms.iter().any(|v| v == "marga"), "{forms:?}");
 }
 
+/// Until #129, only Latin that is typed with the hyphens of the standard matches.
+#[test]
+fn hangul_matches_latin_with_hyphens() {
+    let forms = expand_in(&["ko"], "종로구 종로 3가 5, 101 동 2층").into_variants();
+    insta::assert_snapshot!(forms.join("\n"));
+    let share = |hangul: &str, latin: &str| {
+        let forms = expand_in(&["ko"], hangul).into_variants();
+        let latin = expand_in(&["ko"], latin).into_variants();
+        latin.iter().any(|v| forms.contains(v))
+    };
+    for (hangul, latin) in [
+        ("강남구 테헤란로 152", "Gangnam-gu Teheran-ro 152"),
+        ("종로구 종로 3가", "Jongno-gu Jongno 3-ga"),
+        ("신림동 101동 202호", "Sillim-dong 101-dong 202-ho"),
+        ("세종대로 14 길", "Sejong-daero 14-gil"),
+    ] {
+        assert!(share(hangul, latin), "{hangul}");
+    }
+    assert!(share("세종대로 14 길", "세종대로14길"));
+    for latin in ["Jongno gu", "Jongnogu"] {
+        assert!(!share("종로구", latin), "{latin}");
+    }
+}
+
 /// People leave out the soft and the hard sign, and the dot of `Sovet·skaya`.
 #[test]
 fn transliterated_text_matches_what_people_type() {
@@ -470,6 +494,11 @@ fn with_the_dictionaries_of_the_repository() {
             "uk",
             "вул. Кам’янецька 5, “Дружба”",
             "vulytsya kam'yanetska 5, \"druzhba\"",
+        ),
+        (
+            "ko",
+            "강남구 테헤란로 14 길 5, 101동",
+            "gangnam-gu teheran-ro 14-gil 5, 101-dong",
         ),
         ("zh", "中山路12号", "中山路12号"),
         ("zh", "长安街12号", "chang an jie 12 hao"),

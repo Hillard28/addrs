@@ -1,0 +1,14 @@
+---
+source: crates/addrs-translit/tests/hangul.rs
+expression: "lines(&[\"디지털로\", \"월드컵로\", \"학여울\", \"경춘로양골2길\",\n\"서울시강남구테헤란로 152\", \"투다리\", \"유니클로\",\n\"관리 12\", \"ㄱ동\", \"㈜한빛\",])"
+---
+디지털로 | dijiteol-ro
+월드컵로 | woldeukeop-ro
+학여울 | hagyeoul
+경춘로양골2길 | gyeongchulloyanggol 2-gil
+서울시강남구테헤란로 152 | seoulsigangnamguteheran-ro 152
+투다리 | tuda-ri
+유니클로 | yunikeul-ro
+관리 12 | gwalli 12
+ㄱ동 | none
+㈜한빛 | ㈜hanbit

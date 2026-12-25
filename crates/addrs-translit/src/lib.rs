@@ -6,6 +6,8 @@
 //! [`Transform`] for each script of the text. What a transform runs is
 //! hidden: a table from `tables/`, or a Rust function.
 //!
+//! Hangul has no table: `hangul` works out each syllable.
+//!
 //! For Devanagari, `schwa` first takes out the vowels that nobody says.
 //!
 //! `tables/README.md` describes the format of the tables. `build.rs` compiles
@@ -18,6 +20,7 @@
 
 #![forbid(unsafe_code)]
 
+mod hangul;
 mod icu4x;
 mod route;
 mod runs;

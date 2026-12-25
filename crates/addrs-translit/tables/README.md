@@ -89,6 +89,11 @@ of our own in `[letters]`, single characters and words. A character with a readi
 of our own is taken out of `[readings]`. A test compares both parts with ICU4X, and
 fails if an entry in `[letters]` changes nothing.
 
+## Hangul
+
+There is no table: `src/hangul.rs` works out each syllable, and what it becomes
+depends on the next one and on the word.
+
 ## Cyrillic
 
 `cyrillic-<language>.toml` has only the letters of its language, and those that

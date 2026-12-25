@@ -1,0 +1,19 @@
+---
+source: crates/addrs-translit/tests/hangul.rs
+expression: "lines(&[\"강남구 테헤란로 152\",\n\"서울특별시 종로구 세종대로 209\",\n\"부산광역시 해운대구 우동\",\n\"경기도 성남시 분당구 판교역로 235\", \"을지로\", \"학동로\",\n\"경복궁길\", \"목포시 옥암동\", \"한림읍 협재리\", \"하대로\",\n\"강남대로\", \"신림동길\", \"종로구청\", \"수리산로\",\n\"로 길 동 리\",])"
+---
+강남구 테헤란로 152 | gangnam-gu teheran-ro 152
+서울특별시 종로구 세종대로 209 | seoulteukbyeolsi jongno-gu sejong-daero 209
+부산광역시 해운대구 우동 | busangwangyeoksi haeundae-gu u-dong
+경기도 성남시 분당구 판교역로 235 | gyeonggi-do seongnam-si bundang-gu pangyoyeok-ro 235
+을지로 | eulji-ro
+학동로 | hakdong-ro
+경복궁길 | gyeongbokgung-gil
+목포시 옥암동 | mokpo-si ogam-dong
+한림읍 협재리 | hallim-eup hyeopjae-ri
+하대로 | hadae-ro
+강남대로 | gangnam-daero
+신림동길 | sillimdong-gil
+종로구청 | jongnogucheong
+수리산로 | surisan-ro
+로 길 동 리 | ro gil dong ri

@@ -1,0 +1,15 @@
+---
+source: crates/addrs-translit/tests/hangul.rs
+expression: "lines(&[\"신림동123-4\", \"제2롯데월드\", \"SK빌딩\", \"롯데마트A\",\n\"화정동(상무대로)\", \"(화정동)상무대로\", \"우동,중동\",\n\"읍.면.동\", \"동·서\", \"Seoul 종로구 5 Tower\", \" 종로구  12 \",])"
+---
+신림동123-4 | sillim-dong 123-4
+제2롯데월드 | je 2rotdewoldeu
+SK빌딩 | SK bilding
+롯데마트A | rotdemateu A
+화정동(상무대로) | hwajeong-dong (sangmu-daero)
+(화정동)상무대로 | (hwajeong-dong) sangmu-daero
+우동,중동 | u-dong, jung-dong
+읍.면.동 | eup. myeon. dong
+동·서 | dong·seo
+Seoul 종로구 5 Tower | Seoul jongno-gu 5 Tower
+ 종로구  12  |  jongno-gu  12
