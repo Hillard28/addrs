@@ -224,6 +224,26 @@ fn spaces_see_the_text_around_the_run() {
     assert_eq!(apply(")", "("), " lu ");
 }
 
+/// All of them, also the rare ones.
+#[test]
+fn spaces_next_to_brackets_and_quotation_marks() {
+    for (open, close) in [
+        ('(', ')'),
+        ('{', '}'),
+        ('（', '）'),
+        ('｛', '｝'),
+        ('｢', '｣'),
+        ('〔', '〕'),
+        ('“', '”'),
+        ('«', '»'),
+    ] {
+        let text = format!("路{open}路{close}路");
+        let expected = format!("lu {open}lu{close} lu");
+        assert_eq!(spaced_table().transliterate(&text), expected);
+        assert_eq!(Reference::new(TEST_SPACED).transliterate(&text), expected);
+    }
+}
+
 /// Marks in a row do not take quadratic time, and the limit is where the
 /// README says it is.
 #[test]
@@ -478,10 +498,19 @@ impl Reference {
             let marks = text[end..].iter().take_while(|&&c| is_mark(c)).count();
             if self.is_spaced && at > 0 {
                 let (left, right) = (text[at - 1], text[at]);
-                let after_a_key = ends.contains(&at)
-                    && (is_word(right) && !is_mark(right) || "([“‘（「『《【".contains(right));
+                // Every bracket and quotation mark that Unicode has.
+                let opens = matches!(
+                    CATEGORIES.get(right),
+                    GeneralCategory::OpenPunctuation | GeneralCategory::InitialPunctuation
+                );
+                let closes = matches!(
+                    CATEGORIES.get(left),
+                    GeneralCategory::ClosePunctuation | GeneralCategory::FinalPunctuation
+                );
+                let after_a_key =
+                    ends.contains(&at) && (is_word(right) && !is_mark(right) || opens);
                 let before_a_key = rule.is_some()
-                    && (is_word(left) || ")]”’）」』》】#,.:;!?＃，．：；！？、。".contains(left));
+                    && (is_word(left) || closes || "#,.:;!?＃，．：；！？、。".contains(left));
                 if after_a_key || before_a_key {
                     out.push(' ');
                 }
