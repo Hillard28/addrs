@@ -142,7 +142,8 @@ fn fixtures() {
         assert!(common::score(&latin, &sample.expected).exact, "{latin}");
         writeln!(out, "{}\n    {latin}", sample.text).expect("writes");
         let icu4x = names.transliterate(&sample.text);
-        if icu4x != latin {
+        // Only the readings: ICU4X writes each syllable apart.
+        if icu4x.replace(' ', "") != latin.replace([' ', '’'], "") {
             writeln!(out, "    ICU4X, names: {icu4x}").expect("writes");
         }
     }
@@ -173,6 +174,36 @@ fn addresses() {
         "梅州市大埔县三一重工校长大厦",
         "高雄市基督長老教會",
         "No. 65號, Fulong St",
+    ]));
+}
+
+/// The words of `src/pinyin.rs`, whose tests have more of them, with their
+/// readings.
+#[test]
+fn words() {
+    insta::assert_snapshot!(lines(&[
+        "苏州市镇湖街道",
+        "庆春东路",
+        "芥园西道",
+        "海德一道",
+        "滨海新村街道",
+        "新疆维吾尔自治区",
+        "内蒙古自治区",
+        "峨山彝族自治县",
+        "中关村大街",
+        "中关村南大街",
+        "杨舍镇东街",
+        "赵村",
+        "京沪高速公路",
+        "S202省道",
+        // A key of the table has a break inside: `单县`, and `济南`.
+        "单县",
+        "经济南路",
+        // An apostrophe before a vowel, only inside a word.
+        "西安市",
+        "天安门",
+        "石河子市安康路",
+        "哈尔滨市",
     ]));
 }
 
@@ -208,6 +239,8 @@ fn known_limits() {
         "学院长",
         "石油车行",
         "东涌路",
+        // `校长` matches across two words.
+        "学校长安校区",
         // No reading.
         "佐々木",
         // Bopomofo, typed for `一`.
@@ -215,12 +248,38 @@ fn known_limits() {
     ]));
 }
 
-/// It writes none of the marks that `transliterate_both` takes out.
+/// The apostrophe is a mark that `transliterate_both` takes out. Quotation marks
+/// of the text stay, with the same spaces next to them.
 #[test]
-fn has_no_form_without_marks() {
-    let latin = transliterate_both("西安市", Some("zh"), None).expect("has a form");
-    assert_eq!(latin.text, "xī ān shì");
-    assert_eq!(latin.without_marks, None);
+fn has_a_form_without_apostrophes() {
+    let both = |text| {
+        let latin = transliterate_both(text, Some("zh"), None).expect("has a form");
+        (latin.text, latin.without_marks)
+    };
+    let expected =
+        |text: &str, without: Option<&str>| (text.to_owned(), without.map(str::to_owned));
+    assert_eq!(both("西安市"), expected("xī’ān shì", Some("xīān shì")));
+    assert_eq!(both("北京市"), expected("běijīng shì", None));
+    assert_eq!(
+        both("5‘西安’路"),
+        expected("5‘xī’ān’ lù", Some("5‘xīān’ lù"))
+    );
+    assert_eq!(both("“西安”路"), expected("“xī’ān” lù", Some("“xīān” lù")));
+}
+
+/// Every reading that starts with a, o or e gets an apostrophe, and no other.
+#[test]
+fn apostrophe_before_every_vowel() {
+    let nfd = icu_normalizer::DecomposingNormalizerBorrowed::new_nfd();
+    let file = File::read();
+    let firsts: BTreeMap<&String, char> = file.readings.iter().map(|(c, r)| (r, *c)).collect();
+    for (reading, c) in firsts {
+        let first = nfd.normalize(reading).chars().next();
+        let has_vowel = first.is_some_and(|first| "aoe".contains(first));
+        let latin = transliterate(&format!("山{c}"), Some("zh"), None).expect("has a form");
+        // Some are words of their own, such as `路`.
+        assert_eq!(latin.contains('’'), has_vowel, "{latin}");
+    }
 }
 
 /// The characters from `一` to `龥` that CLDR has no reading for.
@@ -250,6 +309,18 @@ proptest! {
         let latin = transliterate(&text, Some("zh"), Some("CN")).expect("has a form");
         prop_assert!(!latin.contains("  "), "{latin:?}");
         prop_assert_eq!(latin.trim(), latin.as_str());
+    }
+
+    /// Words only change the spaces and add apostrophes.
+    #[test]
+    fn words_keep_the_letters(text in "([一-龥]|[市区县镇村路街道里东一号]|银行|[0-9A-Z，]){1,24}") {
+        let text = text.replace(NO_READING, "一");
+        let bare = |latin: &str| latin.replace([' ', '’'], "");
+        let latin = transliterate(&text, Some("zh"), None);
+        // The table alone writes each syllable apart.
+        let han = addrs_translit::tables().iter().find(|table| table.name() == "han");
+        let apart = han.expect("is there").transliterate(&text);
+        prop_assert_eq!(bare(&latin.unwrap_or(text)), bare(&apart));
     }
 
     #[test]

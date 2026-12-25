@@ -7,6 +7,7 @@ use std::collections::HashSet;
 use std::fmt::Write as _;
 use std::sync::LazyLock;
 
+use addrs_dict::Category;
 use addrs_expand::{DEFAULT_LIMIT, Expander, ExpanderError, Expansions, Options};
 use icu_normalizer::ComposingNormalizerBorrowed;
 use proptest::prelude::*;
@@ -501,12 +502,13 @@ fn with_the_dictionaries_of_the_repository() {
             "gangnam-gu teheran-ro 14-gil 5, 101-dong",
         ),
         ("zh", "中山路12号", "中山路12号"),
-        ("zh", "长安街12号", "chang an jie 12 hao"),
-        ("zh-TW", "長安街12號", "chang an jie 12 hao"),
+        ("zh", "长安街12号", "chang'an jie 12 hao"),
+        ("zh", "长安街12号", "changan jie 12 hao"),
+        ("zh-TW", "長安街12號", "chang'an jie 12 hao"),
         (
             "zh",
             "厦门市重庆路5幢，2楼",
-            "xia men shi chong qing lu 5 zhuang,2 lou",
+            "xiamen shi chongqing lu 5 zhuang,2 lou",
         ),
     ] {
         let options = Options {
@@ -521,6 +523,102 @@ fn with_the_dictionaries_of_the_repository() {
             expansions.variants()
         );
     }
+}
+
+/// The lookup files of `dictionaries/` for Chinese.
+static CHINESE: LazyLock<Fixture> = LazyLock::new(|| {
+    let lookups = common::lookups("dictionaries").into_iter();
+    let chinese = lookups.filter(|lookup| matches!(&*lookup.header().language, "zh" | "all"));
+    Expander::new(chinese).expect("has `all`")
+});
+
+#[test]
+fn pinyin_as_people_type_it() {
+    let variants = |address| {
+        let options = Options {
+            languages: &["zh"],
+            ..Options::default()
+        };
+        let expansions = CHINESE.expand(address, &options);
+        assert!(!expansions.is_truncated(), "{address}");
+        expansions.into_variants()
+    };
+    for (han, latin) in [
+        (
+            "北京市朝阳区建国路88号",
+            "Beijing Shi Chaoyang Qu Jianguo Lu 88 Hao",
+        ),
+        (
+            "臺北市中山區民生東路",
+            "Taibei Shi Zhongshan Qu Minsheng Dong Lu",
+        ),
+        ("中关村南大街5号", "Zhongguancun Nan Dajie 5 Hao"),
+        ("西安市", "Xi'an Shi"),
+        ("西安市", "Xi’an Shi"),
+        ("西安市", "Xian Shi"),
+        ("S202省道", "S202 Shengdao"),
+        ("S202省道", "S202 Sheng Dao"),
+    ] {
+        let typed = variants(latin);
+        assert!(
+            variants(han).iter().any(|variant| typed.contains(variant)),
+            "{han}: {typed:?}"
+        );
+    }
+}
+
+/// What transliteration makes of the Han phrases in `dictionaries/zh` is what
+/// the dictionary makes of their pinyin, by itself and after a name.
+#[test]
+fn pinyin_agrees_with_the_dictionary() {
+    // The table reads it as lòng, as in Shanghai, and the dictionary has nòng.
+    const OTHER_READING: [&str; 1] = ["弄"];
+    // `三段` and `五鄰`: they come after a number, not after a name.
+    const AFTER_NUMBERS: [&str; 2] = ["段", "鄰"];
+
+    let root = std::path::Path::new(env!("CARGO_MANIFEST_DIR")).join("../../dictionaries");
+    let dictionaries = addrs_dict::load(&root).unwrap_or_else(|err| panic!("{err}"));
+    let files = dictionaries
+        .files
+        .iter()
+        .filter(|file| file.directory == "zh");
+    let latin = |text: &str| addrs_translit::transliterate(text, Some("zh"), None);
+    let (mut readings, mut after_names) = (0, 0);
+    let mut exceptions = Vec::new();
+    for file in files {
+        let canonicals: HashSet<&str> = file.entries.iter().map(|e| &*e.canonical).collect();
+        for phrase in file.entries.iter().flat_map(addrs_dict::Entry::phrases) {
+            let Some(pinyin) = latin(phrase) else {
+                continue;
+            };
+            if OTHER_READING.contains(&phrase) {
+                assert!(!canonicals.contains(&*pinyin), "{phrase} is no exception");
+                exceptions.push(phrase);
+            } else {
+                assert!(canonicals.contains(&*pinyin), "{phrase}: {pinyin}");
+                readings += 1;
+            }
+            if !matches!(file.category, Category::StreetTypes | Category::Qualifiers) {
+                continue;
+            }
+            let after_name = latin(&format!("中山{phrase}")).expect("has a form");
+            let is_word = after_name == format!("zhōngshān {pinyin}");
+            assert_eq!(is_word, !AFTER_NUMBERS.contains(&phrase), "{after_name}");
+            if is_word {
+                after_names += 1;
+            } else {
+                exceptions.push(phrase);
+                let after_number = latin(&format!("中山三{phrase}")).expect("has a form");
+                assert_eq!(after_number, format!("zhōngshān sān {pinyin}"));
+            }
+        }
+    }
+    exceptions.sort_unstable();
+    assert_eq!(exceptions, ["弄", "段", "鄰"]);
+    assert!(
+        readings > 40 && after_names > 20,
+        "{readings}, {after_names}"
+    );
 }
 
 /// Text with phrases of the fixture, punctuation and any characters.

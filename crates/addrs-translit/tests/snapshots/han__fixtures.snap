@@ -3,23 +3,22 @@ source: crates/addrs-translit/tests/han.rs
 expression: out
 ---
 北京市
-    běi jīng shì
+    běijīng shì
 上海市浦东新区
-    shàng hǎi shì pǔ dōng xīn qū
+    shànghǎi shì pǔdōng xīnqū
 朝阳区建国路88号
-    cháo yáng qū jiàn guó lù 88 hào
-    ICU4X, names: cháo yáng qū jiàn guó lù88 hào
+    cháoyáng qū jiànguó lù 88 hào
 广州市天河区
-    guǎng zhōu shì tiān hé qū
+    guǎngzhōu shì tiānhé qū
 深圳
-    shēn zhèn
+    shēnzhèn
 重庆
-    chóng qìng
+    chóngqìng
 长安街
-    cháng ān jiē
+    cháng’ān jiē
 臺北市中正區
-    tái běi shì zhōng zhèng qū
+    táiběi shì zhōngzhèng qū
 高雄市
-    gāo xióng shì
+    gāoxióng shì
 香港中環皇后大道
-    xiāng gǎng zhōng huán huáng hòu dà dào
+    xiānggǎngzhōnghuánhuánghòu dàdào

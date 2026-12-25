@@ -97,6 +97,12 @@ pub(crate) fn is_letter_outside_latin(c: char) -> bool {
             .contains(CodePointMapData::<props::GeneralCategory>::new().get(c))
 }
 
+pub(crate) fn is_han(c: char) -> bool {
+    // Nearly all of it is in this block, which has nothing else.
+    matches!(c, '一'..='鿿')
+        || !c.is_ascii() && CodePointMapData::<props::Script>::new().get(c) == props::Script::Han
+}
+
 /// `None` for a character of no script of its own.
 fn script_of(c: char) -> Option<RunScript> {
     if c.is_ascii() {

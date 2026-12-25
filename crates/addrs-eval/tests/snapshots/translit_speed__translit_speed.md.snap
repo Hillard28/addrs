@@ -72,15 +72,15 @@ Microseconds per sample: minimum / median / maximum over the script's samples. l
 | grek-08 | el | 7 | `addrs table greek` | 1400 | 1050 | 1.3× | Chalkída | libpostal grek-08 |
 | grek-09 | el | 19 | `addrs table greek` | 3800 | 2850 | 1.3× | plateía Syntágmatos | libpostal grek-09 |
 | grek-10 | el | 7 | `addrs table greek` | 1400 | 1050 | 1.3× | Ki̱fisiá | libpostal grek-10 |
-| hani-01 | zh-Hans | 3 | `addrs table han` | 450 | 450 | 1.0× | běi jīng shì | libpostal hani-01 |
-| hani-02 | zh-Hans | 7 | `addrs table han` | 1050 | 1050 | 1.0× | shàng hǎi shì pǔ dōng xīn qū | libpostal hani-02 |
-| hani-03 | zh-Hans | 9 | `addrs table han` | 1350 | 1350 | 1.0× | cháo yáng qū jiàn guó lù 88 hào | libpostal hani-03 |
-| hani-04 | zh-Hans | 6 | `addrs table han` | 900 | 900 | 1.0× | guǎng zhōu shì tiān hé qū | libpostal hani-04 |
-| hani-05 | zh-Hans | 2 | `addrs table han` | 300 | 300 | 1.0× | shēn zhèn | libpostal hani-05 |
-| hani-07 | zh-Hans | 3 | `addrs table han` | 450 | 450 | 1.0× | cháng ān jiē | libpostal hani-07 |
-| hani-08 | zh-Hant | 6 | `addrs table han` | 900 | 900 | 1.0× | tái běi shì zhōng zhèng qū | libpostal hani-08 |
-| hani-09 | zh-Hant | 3 | `addrs table han` | 450 | 450 | 1.0× | gāo xióng shì | libpostal hani-09 |
-| hani-10 | zh-Hant | 8 | `addrs table han` | 1200 | 1200 | 1.0× | xiāng gǎng zhōng huán huáng hòu dà dào | libpostal hani-10 |
+| hani-01 | zh-Hans | 3 | `addrs table han` | 450 | 450 | 1.0× | běijīng shì | libpostal hani-01 |
+| hani-02 | zh-Hans | 7 | `addrs table han` | 1050 | 1050 | 1.0× | shànghǎi shì pǔdōng xīnqū | libpostal hani-02 |
+| hani-03 | zh-Hans | 9 | `addrs table han` | 1350 | 1350 | 1.0× | cháoyáng qū jiànguó lù 88 hào | libpostal hani-03 |
+| hani-04 | zh-Hans | 6 | `addrs table han` | 900 | 900 | 1.0× | guǎngzhōu shì tiānhé qū | libpostal hani-04 |
+| hani-05 | zh-Hans | 2 | `addrs table han` | 300 | 300 | 1.0× | shēnzhèn | libpostal hani-05 |
+| hani-07 | zh-Hans | 3 | `addrs table han` | 450 | 450 | 1.0× | cháng’ān jiē | libpostal hani-07 |
+| hani-08 | zh-Hant | 6 | `addrs table han` | 900 | 900 | 1.0× | táiběi shì zhōngzhèng qū | libpostal hani-08 |
+| hani-09 | zh-Hant | 3 | `addrs table han` | 450 | 450 | 1.0× | gāoxióng shì | libpostal hani-09 |
+| hani-10 | zh-Hant | 8 | `addrs table han` | 1200 | 1200 | 1.0× | xiānggǎngzhōnghuánhuánghòu dàdào | libpostal hani-10 |
 | hrkt-01 | ja | 5 | `addrs table kana` | 1500 | 750 | 2.0× | tōkyō | libpostal hrkt-01 |
 | hrkt-02 | ja | 5 | `addrs table kana` | 1500 | 750 | 2.0× | shinjuku | libpostal hrkt-02 |
 | hrkt-03 | ja | 4 | `addrs table kana` | 1200 | 600 | 2.0× | oosaka | libpostal hrkt-03 |
