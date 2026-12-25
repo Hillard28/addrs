@@ -54,12 +54,17 @@ fn constants_are_in_order_and_consistent() {
     }
 }
 
+/// No route uses it. It goes in #133.
 #[test]
-fn every_icu4x_transform_builds() {
-    let id = route(Script::Devanagari, None, None)
-        .expect("has a route")
-        .name();
-    Transliterator::new(id).unwrap_or_else(|e| panic!("{id}: {e}"));
+fn icu4x_can_still_run() {
+    let icu4x = Transform(Runs::Icu4x("und-Latn-t-und-deva"));
+    assert_eq!(icu4x.kind(), TransformKind::Icu4x);
+    let form = transliterate_with("पुणे 5", |_| Some(icu4x));
+    assert_eq!(form.as_deref(), Some("puṇē 5"));
+    for script in Script::ALL {
+        let kind = route(script, None, None).map(|transform| transform.kind());
+        assert_ne!(kind, Some(TransformKind::Icu4x), "{script}");
+    }
 }
 
 fn cyrillic(language: Option<&str>, country: Option<&str>) -> &'static str {

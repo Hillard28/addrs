@@ -4,8 +4,7 @@
 //! [`transliterate_both`] is what expansion calls: it gives what
 //! [`transliterate`] gives, also without the marks it adds. Behind it, [`route`] picks a
 //! [`Transform`] for each script of the text. What a transform runs is
-//! hidden: a table from `tables/`, a Rust function, or ICU4X until the script
-//! has a table of its own.
+//! hidden: a table from `tables/`, or a Rust function.
 //!
 //! `tables/README.md` describes the format of the tables. `build.rs` compiles
 //! them, so a table with a mistake is a build error.
