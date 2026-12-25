@@ -1,13 +1,15 @@
 ---
 source: crates/addrs-translit/tests/han.rs
-expression: "lines(&[\"重工路\", \"黄圩镇\", \"收藏\", \"石油车行\", \"东涌路\",\n\"佐々木\", \"中山ㄧ路\",])"
+expression: "lines(&[\"重汽路\", \"三重機車行\", \"黄圩镇\", \"学院长\",\n\"石油车行\", \"东涌路\", \"佐々木\", \"中山ㄧ路\",])"
 ---
-重工路
-    chóng gōng lù
+重汽路
+    chóng qì lù
+三重機車行
+    sān zhòng jī chē xíng
 黄圩镇
     huáng wéi zhèn
-收藏
-    shōu zàng
+学院长
+    xué yuàn cháng
 石油车行
     shí yóu chē xíng
 东涌路

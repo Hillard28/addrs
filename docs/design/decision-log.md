@@ -31,11 +31,13 @@ Decision:
    characters, Simplified and Traditional. `examples/han_readings.rs` prints them,
    and a test compares them with ICU4X.
 2. **Our own readings** take their place for 26 characters (`长` cháng, `都` dū,
-   `重` chóng, `幢` zhuàng, `弄` lòng), and there are 104 words, counting Simplified
-   and Traditional apart (`厦门` xià mén, `银行` yín háng, `单县` shàn xiàn). They are
-   in `[letters]`, and CLDR's in `[readings]`. A character in both, or twice in
-   `[readings]`, is a build error. A test fails if an entry of ours no longer
-   differs from ICU4X, or if a word is what its characters give anyway.
+   `重` chóng, `幢` zhuàng, `弄` lòng), and there are 143 words, counting Simplified
+   and Traditional apart (`厦门` xià mén, `银行` yín háng, `单县` shàn xiàn). Some of
+   them put CLDR's reading back where ours is wrong: `重工` zhòng gōng, `校长` xiào
+   zhǎng, `收藏` shōu cáng, `大埔县` dà bù xiàn. They are in `[letters]`, and CLDR's
+   in `[readings]`. A character in both, or twice in `[readings]`, is a build
+   error. A test fails if a character of ours no longer differs from ICU4X, or if a
+   word is what its characters give anyway.
 3. **No surname rule.** CLDR's variant for names reads the first character of a
    text as a surname (`区` as ōu, `华` as huà). A place name does not start with one
    more often than not.
@@ -55,6 +57,14 @@ CLDR and the pinyin in Overture had been seen, among them `长`, `都`, `地`, `
 `枞阳`, `涡阳`, `蚌埠`, `乐清`, `无为`, `犍为`, `闵行` and `畜牧`. So the counts below
 flatter it a little.
 
+The words that put CLDR's reading back were chosen the same way, by going through
+the 26 characters. Then addresses and names of places in Overture were searched for
+each of them, for places where it is only the end of one word and the start of the
+next. So `院长`, `市长`, `区长` and the like have no entry: they are in
+`学院|长安校区` and `市|长安路`. `重機` has one, although two of the 516 texts that have
+it are `三重機車行`, a shop in Sanchong. `厦禾` and `莘松路` were added because they came
+out wrong in the addresses of a test.
+
 Whole names that are the same as the pinyin in Overture 2026-11-18.0, without tones
 and spaces, each name with its pinyin counted once:
 
@@ -62,7 +72,7 @@ and spaces, each name with its pinyin counted once:
 | --- | ---: | ---: |
 | CLDR's readings | 94.0 % | 89.5 % |
 | With our characters | 96.0 % | 90.8 % |
-| With our words too | 96.1 % | 90.8 % |
+| With our words too | 96.1 % | 90.9 % |
 
 **libpostal**'s `han-latin` has CLDR's general rules too, and joins all syllables:
 `cháoyángqūjiànguólù88hào`, and `zhǎngānjiē` for `长安街`. Its rule for `重庆` is
@@ -71,10 +81,11 @@ broken: that text comes out unchanged, and `重庆市` as `qìngqìngshì`. So
 
 Known limits:
 
-- **One reading for a character** outside the words. `重` is zhòng in `重工`, `重型`
-  and `重点`. `厦` is xià in `厦禾路`. `堡` can be bǎo, bǔ or pù, `圩` wéi or xū, `陂` pí
-  (`黄陂`) or bēi, `泊` pō or bó, `涌` yǒng or chōng, `朝` cháo or zhāo. `藏` is cáng in
-  `收藏`, `行` háng in `车行`, `埔` bù in `大埔县`, and `长` zhǎng in `校长`.
+- **One reading for a character** outside the words. `堡` can be bǎo, bǔ or pù, `圩`
+  wéi or xū, `陂` pí (`黄陂`) or bēi, `泊` pō or bó, `涌` yǒng or chōng, `朝` cháo or
+  zhāo, `莘` shēn or xīn (in Shanghai). `行` is háng in `车行`, `重` zhòng in `重汽`, and `长` zhǎng in `院长` and
+  `市长`: as words, these would match in `车行道`, `三重汽車` and `市长安路`.
+- **A word can match across two words**: `三重機車行` is read `sān zhòng jī chē xíng`.
 - **Names that are also part of other words** have an entry only with `县`, `市` or
   `区`: `东阿县`, `乐亭县`, `江干区`, `丽水市`, `天台县`, `大城县`, `六合区`, `六安市`.
   `山东阿` would match `东阿`. `华山` has none, because of `九华山`.
@@ -87,7 +98,8 @@ Known limits:
   and 12.4 % of the roads above.
 
 **The first call takes longer, in every language**, because all tables are opened
-then: about 1.7 ms instead of 0.23 ms on the laptop, for Russian text as well.
+then: about 1.7 ms instead of 0.23 ms on the laptop, for Russian text as well. #133
+is to open each table only when it is needed.
 
 Reason: the names variant of CLDR has better readings for a few characters (`长`), but
 only in Simplified, so `長安` was `zhǎng ān`. `長` is 5,210 times in the addresses of

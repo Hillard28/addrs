@@ -108,15 +108,17 @@ fn readings_have_only_latin_letters() {
     assert_eq!(file.single('々'), None);
 }
 
-/// `[letters]` is the list of differences from ICU4X. An entry that no longer
-/// differs has to go, and so does a word that the single characters already
-/// give, such as `重庆` with `重` as chóng.
+/// The single characters in `[letters]` are the differences from ICU4X: one that
+/// no longer differs has to go. A word has to differ from what its characters
+/// give, so `重庆` has no entry, with `重` as chóng. It may be as in ICU4X: `重工`
+/// puts CLDR's reading back.
 #[test]
 fn every_entry_of_ours_changes_something() {
     let (file, icu4x) = (File::read(), han::icu4x());
     for (key, ours) in &file.letters {
-        assert_ne!(icu4x.transliterate(key), *ours, "{key} is as in ICU4X");
-        if key.chars().count() > 1 {
+        if key.chars().count() == 1 {
+            assert_ne!(icu4x.transliterate(key), *ours, "{key} is as in ICU4X");
+        } else {
             let singles: Vec<&str> = key
                 .chars()
                 .map(|c| file.single(c).expect("has a reading").as_str())
@@ -168,6 +170,8 @@ fn addresses() {
         "新北市三重區重新路四段12巷3弄5號",
         "台中市西屯區長安路一段二〇號之1",
         "成都市都江堰市地铁2号线",
+        "梅州市大埔县三一重工校长大厦",
+        "高雄市基督長老教會",
         "No. 65號, Fulong St",
     ]));
 }
@@ -198,9 +202,10 @@ fn spaces_next_to_punctuation() {
 fn known_limits() {
     insta::assert_snapshot!(lines(&[
         // One reading for each character.
-        "重工路",
+        "重汽路",
+        "三重機車行",
         "黄圩镇",
-        "收藏",
+        "学院长",
         "石油车行",
         "东涌路",
         // No reading.
@@ -218,6 +223,22 @@ fn has_no_form_without_marks() {
     assert_eq!(latin.without_marks, None);
 }
 
+/// The characters from `一` to `龥` that CLDR has no reading for.
+const NO_READING: [char; 10] = ['兙', '兡', '嗧', '桛', '烪', '瓧', '瓰', '瓱', '瓼', '甅'];
+
+#[test]
+fn a_character_without_a_reading_gives_no_form() {
+    let file = File::read();
+    let without: Vec<char> = ('一'..='龥')
+        .filter(|&c| file.single(c).is_none())
+        .collect();
+    assert_eq!(without, NO_READING);
+    for c in NO_READING {
+        assert_eq!(transliterate(&format!("A{c}"), Some("zh"), None), None);
+        assert_eq!(transliterate(&format!("{c}路5号"), Some("zh"), None), None);
+    }
+}
+
 proptest! {
     /// Any Han with a reading, and what is typed next to it: a form with single
     /// spaces, none at the ends.
@@ -225,6 +246,7 @@ proptest! {
     fn has_a_form_with_single_spaces(
         text in "([一-龥长重厦门银行〇]|[0-9A-Z#，。（）、/-]){1,24}[一-龥]",
     ) {
+        let text = text.replace(NO_READING, "一");
         let latin = transliterate(&text, Some("zh"), Some("CN")).expect("has a form");
         prop_assert!(!latin.contains("  "), "{latin:?}");
         prop_assert_eq!(latin.trim(), latin.as_str());
