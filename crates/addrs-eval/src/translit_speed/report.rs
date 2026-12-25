@@ -120,7 +120,7 @@ pub struct ScriptSummary {
     pub samples: u64,
     /// Input characters (code points) over the script's samples.
     pub chars: u64,
-    /// What ran, by engine and name: `ICU4X ru-Latn-t-ru-m0-bgn`.
+    /// What ran, by engine and name: `addrs table kana`.
     pub addrs_transforms: Vec<String>,
     pub libpostal_transforms: Vec<String>,
     /// Total time over the script's samples divided by their characters.
@@ -144,7 +144,7 @@ pub struct SampleRow {
     pub chars: u64,
     /// What ran: `icu4x`, `table` or `rules`.
     pub addrs_engine: &'static str,
-    /// ICU4X's BCP 47 transform ID, or the name of our table or rules.
+    /// ICU4X's BCP 47 transform ID, or the name of the table or the rules.
     pub addrs_transform: String,
     pub addrs_output: String,
     pub addrs_nanos: f64,
@@ -389,7 +389,7 @@ impl Report {
                 r.id,
                 r.lang,
                 r.chars,
-                ran(r),
+                engine_label(r),
                 r.addrs_nanos,
                 r.libpostal_nanos,
                 ratio(r.addrs_nanos, r.libpostal_nanos),
@@ -430,7 +430,7 @@ fn summarize(script: &str, name: &str, rows: &[&SampleRow]) -> ScriptSummary {
         name: name.to_owned(),
         samples: rows.len() as u64,
         chars,
-        addrs_transforms: distinct(&|r| ran(r)),
+        addrs_transforms: distinct(&|r| engine_label(r)),
         libpostal_transforms: distinct(&|r| r.libpostal_transform.clone()),
         addrs_ns_per_char,
         libpostal_ns_per_char,
@@ -454,12 +454,12 @@ fn engine(kind: TransformKind) -> &'static str {
     }
 }
 
-/// What ran for a sample: `ICU4X ru-Latn-t-ru-m0-bgn`.
-fn ran(row: &SampleRow) -> String {
+/// The engine and the name of what ran for a sample: `addrs table kana`.
+fn engine_label(row: &SampleRow) -> String {
     let engine = match row.addrs_engine {
         "icu4x" => "ICU4X",
-        "table" => "our table",
-        "rules" => "our rules",
+        "table" => "addrs table",
+        "rules" => "addrs rules",
         other => other,
     };
     format!("{engine} {}", row.addrs_transform)

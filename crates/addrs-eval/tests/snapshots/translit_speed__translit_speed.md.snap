@@ -36,47 +36,47 @@ Microseconds per sample: minimum / median / maximum over the script's samples. l
 
 | Script | addrs | libpostal |
 | --- | --- | --- |
-| Cyrillic | `our table cyrillic`, `our table cyrillic-uk`, `our table cyrillic-bg`, `our table cyrillic-sr` | `russian-latin-bgn`, `ukrainian-latin-bgn`, `bulgarian-latin-bgn`, `serbian-latin-bgn` |
-| Greek | `ICU4X und-Latn-t-und-grek-m0-ungegn` | `greek-latin-ungegn` |
-| Kana | `our table kana` | `katakana-latin-bgn`, `hiragana-latin` |
+| Cyrillic | `addrs table cyrillic`, `addrs table cyrillic-uk`, `addrs table cyrillic-bg`, `addrs table cyrillic-sr` | `russian-latin-bgn`, `ukrainian-latin-bgn`, `bulgarian-latin-bgn`, `serbian-latin-bgn` |
+| Greek | `addrs table greek` | `greek-latin-ungegn` |
+| Kana | `addrs table kana` | `katakana-latin-bgn`, `hiragana-latin` |
 | Devanagari | `ICU4X und-Latn-t-und-deva` | `devanagari-latin` |
 
 ## Samples
 
 | ID | Language | Characters | addrs ran | addrs ns | libpostal ns | Ratio | addrs output | libpostal output |
 | --- | --- | ---: | --- | ---: | ---: | ---: | --- | --- |
-| cyrl-01 | ru | 6 | `our table cyrillic` | 600 | 900 | 0.7× | Moskva | libpostal cyrl-01 |
-| cyrl-02 | ru | 15 | `our table cyrillic` | 1500 | 2250 | 0.7× | Sankt-Peterburg | libpostal cyrl-02 |
-| cyrl-03 | ru | 19 | `our table cyrillic` | 1900 | 2850 | 0.7× | ulitsa Lenina, dom 5 | libpostal cyrl-03 |
-| cyrl-04 | ru | 11 | `our table cyrillic` | 1100 | 1650 | 0.7× | Novosibirsk | libpostal cyrl-04 |
-| cyrl-05 | ru | 24 | `our table cyrillic` | 2400 | 3600 | 0.7× | prospekt Mira 12, kv. 34 | libpostal cyrl-05 |
-| cyrl-06 | ru | 15 | `our table cyrillic` | 1500 | 2250 | 0.7× | Nizhniy Novgorod | libpostal cyrl-06 |
-| cyrl-07 | ru | 24 | `our table cyrillic` | 2400 | 3600 | 0.7× | Shchëlkovo, Sadovaya ulitsa 7 | libpostal cyrl-07 |
-| cyrl-08 | ru | 12 | `our table cyrillic` | 1200 | 1800 | 0.7× | Yekaterinburg | libpostal cyrl-08 |
-| cyrl-09 | uk | 24 | `our table cyrillic-uk` | 2400 | 3600 | 0.7× | Kyyiv, vulytsya Khreshchatyk 22 | libpostal cyrl-09 |
-| cyrl-10 | uk | 6 | `our table cyrillic-uk` | 600 | 900 | 0.7× | Kharkiv | libpostal cyrl-10 |
-| cyrl-11 | bg | 25 | `our table cyrillic-bg` | 2500 | 3750 | 0.7× | Sofiya, bulevard Vitosha 15 | libpostal cyrl-11 |
-| cyrl-12 | sr | 25 | `our table cyrillic-sr` | 2500 | 3750 | 0.7× | Beograd, Kneza Mihaila 10 | libpostal cyrl-12 |
-| grek-01 | el | 5 | `ICU4X und-Latn-t-und-grek-m0-ungegn` | 1000 | 750 | 1.3× | Athí̱na | libpostal grek-01 |
-| grek-02 | el | 11 | `ICU4X und-Latn-t-und-grek-m0-ungegn` | 2200 | 1650 | 1.3× | Thessaloníki̱ | libpostal grek-02 |
-| grek-03 | el | 13 | `ICU4X und-Latn-t-und-grek-m0-ungegn` | 2600 | 1950 | 1.3× | odós Ermoú 12 | libpostal grek-03 |
-| grek-04 | el | 8 | `ICU4X und-Latn-t-und-grek-m0-ungegn` | 1600 | 1200 | 1.3× | Peiraiás | libpostal grek-04 |
-| grek-05 | el | 28 | `ICU4X und-Latn-t-und-grek-m0-ungegn` | 5600 | 4200 | 1.3× | Leo̱fóros Vasilíssi̱s Sofías 5 | libpostal grek-05 |
-| grek-06 | el | 8 | `ICU4X und-Latn-t-und-grek-m0-ungegn` | 1600 | 1200 | 1.3× | I̱rákleio | libpostal grek-06 |
-| grek-07 | el | 5 | `ICU4X und-Latn-t-und-grek-m0-ungegn` | 1000 | 750 | 1.3× | Pátra | libpostal grek-07 |
-| grek-08 | el | 7 | `ICU4X und-Latn-t-und-grek-m0-ungegn` | 1400 | 1050 | 1.3× | Chalkída | libpostal grek-08 |
-| grek-09 | el | 19 | `ICU4X und-Latn-t-und-grek-m0-ungegn` | 3800 | 2850 | 1.3× | plateía Syntágmatos | libpostal grek-09 |
-| grek-10 | el | 7 | `ICU4X und-Latn-t-und-grek-m0-ungegn` | 1400 | 1050 | 1.3× | Ki̱fisiá | libpostal grek-10 |
-| hrkt-01 | ja | 5 | `our table kana` | 1500 | 750 | 2.0× | tōkyō | libpostal hrkt-01 |
-| hrkt-02 | ja | 5 | `our table kana` | 1500 | 750 | 2.0× | shinjuku | libpostal hrkt-02 |
-| hrkt-03 | ja | 4 | `our table kana` | 1200 | 600 | 2.0× | oosaka | libpostal hrkt-03 |
-| hrkt-04 | ja | 4 | `our table kana` | 1200 | 600 | 2.0× | sapporo | libpostal hrkt-04 |
-| hrkt-05 | ja | 4 | `our table kana` | 1200 | 600 | 2.0× | yokohama | libpostal hrkt-05 |
-| hrkt-06 | ja | 5 | `our table kana` | 1500 | 750 | 2.0× | nihombashi | libpostal hrkt-06 |
-| hrkt-07 | ja | 3 | `our table kana` | 900 | 450 | 2.0× | ginza | libpostal hrkt-07 |
-| hrkt-08 | ja | 6 | `our table kana` | 1800 | 900 | 2.0× | chūōku | libpostal hrkt-08 |
-| hrkt-09 | ja | 5 | `our table kana` | 1500 | 750 | 2.0× | manshon | libpostal hrkt-09 |
-| hrkt-10 | ja | 2 | `our table kana` | 600 | 300 | 2.0× | biru | libpostal hrkt-10 |
+| cyrl-01 | ru | 6 | `addrs table cyrillic` | 600 | 900 | 0.7× | Moskva | libpostal cyrl-01 |
+| cyrl-02 | ru | 15 | `addrs table cyrillic` | 1500 | 2250 | 0.7× | Sankt-Peterburg | libpostal cyrl-02 |
+| cyrl-03 | ru | 19 | `addrs table cyrillic` | 1900 | 2850 | 0.7× | ulitsa Lenina, dom 5 | libpostal cyrl-03 |
+| cyrl-04 | ru | 11 | `addrs table cyrillic` | 1100 | 1650 | 0.7× | Novosibirsk | libpostal cyrl-04 |
+| cyrl-05 | ru | 24 | `addrs table cyrillic` | 2400 | 3600 | 0.7× | prospekt Mira 12, kv. 34 | libpostal cyrl-05 |
+| cyrl-06 | ru | 15 | `addrs table cyrillic` | 1500 | 2250 | 0.7× | Nizhniy Novgorod | libpostal cyrl-06 |
+| cyrl-07 | ru | 24 | `addrs table cyrillic` | 2400 | 3600 | 0.7× | Shchëlkovo, Sadovaya ulitsa 7 | libpostal cyrl-07 |
+| cyrl-08 | ru | 12 | `addrs table cyrillic` | 1200 | 1800 | 0.7× | Yekaterinburg | libpostal cyrl-08 |
+| cyrl-09 | uk | 24 | `addrs table cyrillic-uk` | 2400 | 3600 | 0.7× | Kyyiv, vulytsya Khreshchatyk 22 | libpostal cyrl-09 |
+| cyrl-10 | uk | 6 | `addrs table cyrillic-uk` | 600 | 900 | 0.7× | Kharkiv | libpostal cyrl-10 |
+| cyrl-11 | bg | 25 | `addrs table cyrillic-bg` | 2500 | 3750 | 0.7× | Sofiya, bulevard Vitosha 15 | libpostal cyrl-11 |
+| cyrl-12 | sr | 25 | `addrs table cyrillic-sr` | 2500 | 3750 | 0.7× | Beograd, Kneza Mihaila 10 | libpostal cyrl-12 |
+| grek-01 | el | 5 | `addrs table greek` | 1000 | 750 | 1.3× | Athí̱na | libpostal grek-01 |
+| grek-02 | el | 11 | `addrs table greek` | 2200 | 1650 | 1.3× | Thessaloníki̱ | libpostal grek-02 |
+| grek-03 | el | 13 | `addrs table greek` | 2600 | 1950 | 1.3× | odós Ermoú 12 | libpostal grek-03 |
+| grek-04 | el | 8 | `addrs table greek` | 1600 | 1200 | 1.3× | Peiraiás | libpostal grek-04 |
+| grek-05 | el | 28 | `addrs table greek` | 5600 | 4200 | 1.3× | Leo̱fóros Vasilíssi̱s Sofías 5 | libpostal grek-05 |
+| grek-06 | el | 8 | `addrs table greek` | 1600 | 1200 | 1.3× | I̱rákleio | libpostal grek-06 |
+| grek-07 | el | 5 | `addrs table greek` | 1000 | 750 | 1.3× | Pátra | libpostal grek-07 |
+| grek-08 | el | 7 | `addrs table greek` | 1400 | 1050 | 1.3× | Chalkída | libpostal grek-08 |
+| grek-09 | el | 19 | `addrs table greek` | 3800 | 2850 | 1.3× | plateía Syntágmatos | libpostal grek-09 |
+| grek-10 | el | 7 | `addrs table greek` | 1400 | 1050 | 1.3× | Ki̱fisiá | libpostal grek-10 |
+| hrkt-01 | ja | 5 | `addrs table kana` | 1500 | 750 | 2.0× | tōkyō | libpostal hrkt-01 |
+| hrkt-02 | ja | 5 | `addrs table kana` | 1500 | 750 | 2.0× | shinjuku | libpostal hrkt-02 |
+| hrkt-03 | ja | 4 | `addrs table kana` | 1200 | 600 | 2.0× | oosaka | libpostal hrkt-03 |
+| hrkt-04 | ja | 4 | `addrs table kana` | 1200 | 600 | 2.0× | sapporo | libpostal hrkt-04 |
+| hrkt-05 | ja | 4 | `addrs table kana` | 1200 | 600 | 2.0× | yokohama | libpostal hrkt-05 |
+| hrkt-06 | ja | 5 | `addrs table kana` | 1500 | 750 | 2.0× | nihombashi | libpostal hrkt-06 |
+| hrkt-07 | ja | 3 | `addrs table kana` | 900 | 450 | 2.0× | ginza | libpostal hrkt-07 |
+| hrkt-08 | ja | 6 | `addrs table kana` | 1800 | 900 | 2.0× | chūōku | libpostal hrkt-08 |
+| hrkt-09 | ja | 5 | `addrs table kana` | 1500 | 750 | 2.0× | manshon | libpostal hrkt-09 |
+| hrkt-10 | ja | 2 | `addrs table kana` | 600 | 300 | 2.0× | biru | libpostal hrkt-10 |
 | deva-01 | hi | 9 | `ICU4X und-Latn-t-und-deva` | 1350 | 1350 | 1.0× | na'ī dillī | libpostal deva-01 |
 | deva-02 | hi | 5 | `ICU4X und-Latn-t-und-deva` | 750 | 750 | 1.0× | mumba'ī | libpostal deva-02 |
 | deva-03 | hi | 19 | `ICU4X und-Latn-t-und-deva` | 2850 | 2850 | 1.0× | mahātmā gāndhī mārga | libpostal deva-03 |

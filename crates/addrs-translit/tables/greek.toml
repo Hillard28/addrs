@@ -1,0 +1,197 @@
+# SPDX-License-Identifier: Unicode-3.0
+#
+# Greek to Latin, in the UN system for geographical names (UNGEGN, 1987), which
+# is based on ELOT 743.
+# From the CLDR transform `und-Latn-t-und-grek-m0-ungegn`, as compiled into
+# ICU4X. Copyright © 2020-2024 Unicode, Inc. Licensed under the Unicode License
+# V3, whose text is in NOTICE.
+#
+# What differs from CLDR is marked "Ours". The reasons are in the decision log,
+# "Greek table: the UN system, and where it differs from ICU4X". The values were
+# checked against the UN's table: https://arhiiv.eki.ee/wgrs/rom1_el.htm
+source = "CLDR, und-Latn-t-und-grek-m0-ungegn, from icu_experimental 0.7.0 (ICU4X 2.4 data), with our changes"
+license = "Unicode-3.0"
+form = "nfd"
+
+[classes]
+# After a capital, these say that only its first Latin letter is one: `Χ` is Ch.
+small = "αβγδεζηθικλμνξοπρσςτυφχψωϐϑϕϖϰϱϲϳϵϸϻµabcdefghijklmnopqrstuvwxyz"
+# `υ` after one of these is a consonant. Ours: not after `ι`, as in
+# `Διυλιστηρίων`. With an accent on the first vowel (`άυλος`), the character
+# before `υ` is the accent, so the two are read apart, as they should be.
+a_e_i = "αεηΑΕΗ"
+# Before one of these it is v, and f otherwise.
+voiced = "αβγδεζηιλμνορυωΑΒΓΔΕΖΗΙΛΜΝΟΡΥΩ"
+g_x_ch = "γξχΓΞΧ"
+# `μπ` next to a number is at the edge of a word too.
+numbers = "0123456789½¼¾⅓⅔⅛⅜⅝⅞⁰¹²³⁴⁵⁶⁷⁸⁹"
+
+# The accent goes on the vowel before `υ`: `εύ` is `éf`. Breathings have no
+# form. Ours: they are dropped here too, and any accent is an acute, as it is on
+# the other letters.
+[[rules]]
+before = "a_e_i"
+after = "voiced"
+[rules.letters]
+"υ" = "v\u0331"
+"υ\u0301" = "\u0301v\u0331"
+"υ\u0300" = "\u0301v\u0331"
+"υ\u0342" = "\u0301v\u0331"
+"υ\u0313" = "v\u0331"
+"υ\u0313\u0301" = "\u0301v\u0331"
+"υ\u0313\u0300" = "\u0301v\u0331"
+"υ\u0313\u0342" = "\u0301v\u0331"
+"υ\u0314" = "v\u0331"
+"υ\u0314\u0301" = "\u0301v\u0331"
+"υ\u0314\u0300" = "\u0301v\u0331"
+"υ\u0314\u0342" = "\u0301v\u0331"
+"Υ" = "V\u0331"
+"Υ\u0301" = "\u0301V\u0331"
+"Υ\u0300" = "\u0301V\u0331"
+"Υ\u0342" = "\u0301V\u0331"
+"Υ\u0313" = "V\u0331"
+"Υ\u0313\u0301" = "\u0301V\u0331"
+"Υ\u0313\u0300" = "\u0301V\u0331"
+"Υ\u0313\u0342" = "\u0301V\u0331"
+"Υ\u0314" = "V\u0331"
+"Υ\u0314\u0301" = "\u0301V\u0331"
+"Υ\u0314\u0300" = "\u0301V\u0331"
+"Υ\u0314\u0342" = "\u0301V\u0331"
+
+# Ours: `Υ` too, which is U in CLDR.
+[[rules]]
+before = "a_e_i"
+[rules.letters]
+"υ" = "f\u0331"
+"υ\u0301" = "\u0301f\u0331"
+"υ\u0300" = "\u0301f\u0331"
+"υ\u0342" = "\u0301f\u0331"
+"υ\u0313" = "f\u0331"
+"υ\u0313\u0301" = "\u0301f\u0331"
+"υ\u0313\u0300" = "\u0301f\u0331"
+"υ\u0313\u0342" = "\u0301f\u0331"
+"υ\u0314" = "f\u0331"
+"υ\u0314\u0301" = "\u0301f\u0331"
+"υ\u0314\u0300" = "\u0301f\u0331"
+"υ\u0314\u0342" = "\u0301f\u0331"
+"Υ" = "F\u0331"
+"Υ\u0301" = "\u0301F\u0331"
+"Υ\u0300" = "\u0301F\u0331"
+"Υ\u0342" = "\u0301F\u0331"
+"Υ\u0313" = "F\u0331"
+"Υ\u0313\u0301" = "\u0301F\u0331"
+"Υ\u0313\u0300" = "\u0301F\u0331"
+"Υ\u0313\u0342" = "\u0301F\u0331"
+"Υ\u0314" = "F\u0331"
+"Υ\u0314\u0301" = "\u0301F\u0331"
+"Υ\u0314\u0300" = "\u0301F\u0331"
+"Υ\u0314\u0342" = "\u0301F\u0331"
+
+# Ours: `γκ` is gk, not nk.
+[[rules]]
+after = "g_x_ch"
+letters = { "γ" = "n", "Γ" = "N" }
+
+[[rules]]
+before = ["start", "numbers"]
+letters = { "μπ" = "b", "Μπ" = "B", "ΜΠ" = "B", "μΠ" = "B", "µπ" = "b" }
+
+[[rules]]
+after = ["end", "numbers"]
+letters = { "μπ" = "b", "Μπ" = "B", "ΜΠ" = "B", "μΠ" = "B", "µπ" = "b" }
+
+[[rules]]
+after = "small"
+skip_marks = true
+letters = { "Θ" = "Th", "ϴ" = "Th", "Χ" = "Ch", "Ψ" = "Ps" }
+
+[letters]
+"α" = "a"
+"Α" = "A"
+"β" = "v"
+"Β" = "V"
+"γ" = "g"
+"Γ" = "G"
+"δ" = "d"
+"Δ" = "D"
+"ε" = "e"
+"Ε" = "E"
+"ζ" = "z"
+"Ζ" = "Z"
+"η" = "i\u0331"
+"Η" = "I\u0331"
+"θ" = "th"
+"Θ" = "TH"
+"ι" = "i"
+"Ι" = "I"
+"κ" = "k"
+"Κ" = "K"
+"λ" = "l"
+"Λ" = "L"
+"μ" = "m"
+"Μ" = "M"
+"ν" = "n"
+"Ν" = "N"
+"ξ" = "x"
+"Ξ" = "X"
+"ο" = "o"
+"Ο" = "O"
+"π" = "p"
+"Π" = "P"
+"ρ" = "r"
+"Ρ" = "R"
+"σ" = "s"
+"ς" = "s"
+"Σ" = "S"
+"τ" = "t"
+"Τ" = "T"
+"υ" = "y"
+"Υ" = "Y"
+"φ" = "f"
+"Φ" = "F"
+"χ" = "ch"
+"Χ" = "CH"
+"ψ" = "ps"
+"Ψ" = "PS"
+"ω" = "o\u0331"
+"Ω" = "O\u0331"
+"ου" = "ou"
+"Ου" = "Ou"
+"ΟΥ" = "OU"
+"οΥ" = "oU"
+
+# Ours: `υ` with a diaeresis is read by itself.
+"υ\u0308" = "y\u0308"
+"Υ\u0308" = "Y\u0308"
+"ου\u0308" = "oy\u0308"
+"Ου\u0308" = "Oy\u0308"
+"ΟΥ\u0308" = "OY\u0308"
+"οΥ\u0308" = "oY\u0308"
+
+# Old accents are an acute. Breathings and the iota below have no form.
+"\u0300" = "\u0301"
+"\u0302" = "\u0301"
+"\u0342" = "\u0301"
+"\u0313" = ""
+"\u0314" = ""
+"\u0345" = ""
+"ͺ" = ""
+
+# Other shapes of the letters, and the micro sign typed for `μ`.
+"ϐ" = "v"
+"ϑ" = "th"
+"ϴ" = "TH"
+"ϒ" = "Y"
+"ϕ" = "f"
+"ϖ" = "p"
+"ϰ" = "k"
+"ϱ" = "r"
+"ϲ" = "s"
+"Ϲ" = "S"
+"ϵ" = "e"
+"µ" = "m"
+"ϳ" = "j"
+"ϸ" = "š"
+"Ϸ" = "Š"
+"ϻ" = "ŝ"
+"Ϻ" = "Ŝ"

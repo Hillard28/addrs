@@ -154,6 +154,26 @@ fn transliteration() {
     insta::assert_snapshot!(render(&["ja"], &["しんいちビル 5", "東京ビル"]));
 }
 
+/// A colon after a word keeps no mark: ICU4X writes `odos:\u{331} 5`.
+#[test]
+fn punctuation_after_greek_stays_as_typed() {
+    for (greek, latin) in [
+        ("ΟΔΟΣ: 5", "odos: 5"),
+        ("Αθήνα; 5?", "athina; 5?"),
+        // Lowercased before it is transliterated, so capitals change nothing.
+        ("ΛΕΥΚΑΔΑΣ 5", "lefkadas 5"),
+    ] {
+        let forms = variants(&["el"], greek);
+        assert!(forms.iter().any(|v| v == latin), "{greek}: {forms:?}");
+        for marked in [":\u{331}", "?\u{331}"] {
+            assert!(
+                !forms.iter().any(|v| v.contains(marked)),
+                "{greek}: {forms:?}"
+            );
+        }
+    }
+}
+
 /// People leave out the soft and the hard sign, and the dot of `Sovet·skaya`.
 #[test]
 fn transliterated_text_matches_what_people_type() {

@@ -1,6 +1,6 @@
 [package]
 name = "addrs-translit"
-description = "Transliteration for addrs: tables of our own, script routing, and ICU4X as the reference"
+description = "Transliteration to Latin for addrs: built-in tables and script routing, with ICU4X as the reference"
 version.workspace = true
 edition.workspace = true
 license.workspace = true

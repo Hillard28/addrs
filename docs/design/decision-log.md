@@ -17,6 +17,71 @@ Affects: plan sections, specs, crates or issues it touches.
 
 <!-- Entries go below this line. -->
 
+## 2026-12-24 — Greek table: the UN system, and where it differs from ICU4X
+
+Context: #46 replaces ICU4X's `und-Latn-t-und-grek-m0-ungegn` in expansion with
+`crates/addrs-translit/tables/greek.toml`. ICU4X's rules agree with the UN's
+table on the ten fixtures, but not on other common words: `ΛΕΥΚΑΔΑ` is
+`LEU̱KADA`, and `Γκύζη` is `Nkýzi̱`. libpostal's matching transform is worse. It
+leaves Greek letters in Latin words: `Leyκkáda`, `Nkyζzi̱`.
+
+Decision: the table equals ICU4X, except for the differences below. They were
+checked against the UN's system of 1987, in the
+[UNGEGN report, version 4.0](https://arhiiv.eki.ee/wgrs/rom1_el.htm). The counts
+are of 326,508 distinct Greek names, addresses and localities of places in
+Greece and Cyprus (Overture 2026-11-18.0). In all, 9,019 of them come out
+differently.
+
+1. **`γκ` is `gk`**, where ICU4X has `nk`: 5,632 texts. The UN converts it letter
+   by letter; only `γγ`, `γξ` and `γχ` start with an n. In the Latin texts of the
+   same places, words with `γκ` are written with `gk` 1,887 times and with `nk` 53
+   times.
+2. **Capital `ΑΥ`, `ΕΥ` and `ΗΥ` follow the rule for v and f**, as small letters do,
+   with the accent on the vowel before: `LEF̱KADA`, `ÉV̱VOIA`. 816 texts. This does
+   not change `expand`, which lowercases before it transliterates: `ΛΕΥΚΑΔΑΣ`
+   already gave `lefkadas`. It matters only to direct callers of
+   `addrs-translit`. The UN's table does not mention capitals.
+3. **`υ` with a diaeresis is read by itself, as `ÿ`**: `Taÿgétou`, not `Taf̱̈gétou`, and
+   `thermoÿdrav̱liká`. 123 texts. That it is read by itself is the UN's rule. That
+   the result is `ÿ` is our reading, after its `αϊ`, `aï`: the page gives no result
+   for `ϋ`.
+4. **`υ` after `ι` is `y`**: `Diylisti̱río̱n`, not `Div̱listi̱río̱n`. 15 texts, some of them
+   typos. The UN has no combination `ιυ`.
+5. **No marks that only make the text reversible.** ICU4X has `s̱` for a `σ` at the end
+   of a word (1,721 texts, such as `Κωσ/νου` or `Αττικησ`), and an apostrophe in
+   `Flémin'nk` and `AP'S` (527 texts). The UN has neither.
+6. **Punctuation stays as typed**: 492 texts have some of it. ICU4X makes `?` of
+   `;`, and `:` of `·`. It also puts the macron below on a colon or a question
+   mark, so `ΟΔΟΣ: 5` gave `odos:̱ 5` in `expand`.
+7. **Breathings are dropped after `ευ` too**, and a circumflex there is an acute:
+   `Ev̱angelistrías`, not `E̓v̱angelistrías`. 17 texts. They are dropped everywhere else
+   in ICU4X. The UN does not mention them.
+
+The marks below `i̱`, `o̱`, `v̱` and `f̱` stay, as in ICU4X. The UN allows them and does
+not require them, and the form without accents gives the plain spelling.
+
+Known limits:
+
+- One table gives one spelling, that of the standard. People also write `Iraklio`,
+  `Pireas` and `Kiprou` (#151).
+- Latin letters typed inside a Greek word (`Aγιου` with a Latin A) stay as they are.
+  They come out right only if they look like their own transliteration (#152).
+- `μπ` is b at the end of a word, as in the UN's table, also in `ΕΜΠ`, which is an
+  abbreviation. 66 texts have a word like that.
+- `ϛ`, `ϝ`, `ϟ` and `ϡ` have no rule, as in ICU4X. None of the texts has them. 27 of the
+  texts have no transliterated form, with the table and with ICU4X, nearly all
+  because they also have another script without a route.
+
+Reason: the difference that matters most for matching is `γκ`, in 1.7 % of all
+texts. Reading `γκ` as plain `g` was rejected for this table: it is common (6,919
+times in the same Latin texts, many of them words such as `group` and `parking`),
+but it is not the standard.
+
+Affects: [plan.md](plan.md#normalization-expansion-and-language-detection)
+(Transliteration row, unchanged); `addrs-translit` (table, `route`),
+`addrs-eval` (wording of the `translit-speed` report), `NOTICE`; #48 (same
+engine), #90, #133, #151, #152.
+
 ## 2026-12-24 — Cyrillic tables: one generic table that covers every letter; differences from ICU4X
 
 Context: #45 replaces ICU4X's Cyrillic transforms in expansion with nine tables
