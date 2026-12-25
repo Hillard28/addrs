@@ -1,0 +1,26 @@
+---
+source: crates/addrs-translit/tests/han.rs
+expression: "lines(&[\"北京市朝阳区建国路88号\",\n\"上海市闵行区莘庄镇莘松路12弄3号楼401室\",\n\"重庆市渝中区重庆路5幢2单元\",\n\"福建省厦门市思明区厦禾路大厦A座\",\n\"臺北市中山區民生東路三段10號2樓\",\n\"新北市三重區重新路四段12巷3弄5號\",\n\"台中市西屯區長安路一段二〇號之1\",\n\"成都市都江堰市地铁2号线\",\n\"梅州市大埔县三一重工校长大厦\", \"高雄市基督長老教會\",\n\"No. 65號, Fulong St\",])"
+---
+北京市朝阳区建国路88号
+    běi jīng shì cháo yáng qū jiàn guó lù 88 hào
+上海市闵行区莘庄镇莘松路12弄3号楼401室
+    shàng hǎi shì mǐn háng qū xīn zhuāng zhèn xīn sōng lù 12 lòng 3 hào lóu 401 shì
+重庆市渝中区重庆路5幢2单元
+    chóng qìng shì yú zhōng qū chóng qìng lù 5 zhuàng 2 dān yuán
+福建省厦门市思明区厦禾路大厦A座
+    fú jiàn shěng xià mén shì sī míng qū xià hé lù dà shà A zuò
+臺北市中山區民生東路三段10號2樓
+    tái běi shì zhōng shān qū mín shēng dōng lù sān duàn 10 hào 2 lóu
+新北市三重區重新路四段12巷3弄5號
+    xīn běi shì sān chóng qū chóng xīn lù sì duàn 12 xiàng 3 lòng 5 hào
+台中市西屯區長安路一段二〇號之1
+    tái zhōng shì xī tún qū cháng ān lù yī duàn èr líng hào zhī 1
+成都市都江堰市地铁2号线
+    chéng dū shì dū jiāng yàn shì dì tiě 2 hào xiàn
+梅州市大埔县三一重工校长大厦
+    méi zhōu shì dà bù xiàn sān yī zhòng gōng xiào zhǎng dà shà
+高雄市基督長老教會
+    gāo xióng shì jī dū zhǎng lǎo jiào huì
+No. 65號, Fulong St
+    No. 65 hào, Fulong St

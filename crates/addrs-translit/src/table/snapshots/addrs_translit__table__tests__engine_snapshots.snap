@@ -52,3 +52,28 @@ test-nfd
   decomposed letters
     ού ϋ ἀ
     oú ÿ a
+test-spaced
+  next to each other
+    山路 山 路 山川路
+    san lu san lu yama kawa lu
+  next to a letter or number
+    路88号 A号B ½路½ é路é
+    lu 88 hao A hao B ½ lu ½ é lu é
+  a letter without a key
+    ж路ж
+    ж lu ж
+  marks
+    路́号 路́5
+    lú hao lú 5
+  brackets
+    （路）号 路（号） (路)5 “路”号 路“号”
+    （lu） hao lu （hao） (lu)5 “lu” hao lu “hao”
+  ends of parts
+    5#路 路，号 路，5 路。号 路、号 路:号
+    5# lu lu， hao lu，5 lu。 hao lu、 hao lu: hao
+  other signs
+    路-号 路/5 5-路 路,5 路+号 路’
+    lu-hao lu/5 5-lu lu,5 lu+hao lu’
+  spaces already there
+    路 5 号  路	路
+    lu 5 hao  lu	lu

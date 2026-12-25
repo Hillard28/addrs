@@ -1,0 +1,15 @@
+# The engine with spaces around what the keys become, and with readings. Like
+# test.toml, not a romanization of anything.
+source = "hand-written"
+license = "MIT OR Apache-2.0"
+form = "nfc"
+spaced = true
+
+[letters]
+"山" = "san"
+"山川" = "yama kawa"
+
+[readings]
+"lu" = "路道"
+"hao" = "号"
+"chuan" = "川"

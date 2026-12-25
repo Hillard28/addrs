@@ -14,8 +14,7 @@ Unicode CLDR data, through ICU4X
 addrs-translit links ICU4X (https://github.com/unicode-org/icu4x) together with
 its compiled data, which is derived from the Unicode Common Locale Data
 Repository (CLDR): transliteration rules, and word segmentation dictionaries
-and models. The Han romanization table planned for addrs-translit takes its
-readings from the same CLDR rules. Its list of languages written in Cyrillic
+and models. Its list of languages written in Cyrillic
 (crates/addrs-translit/src/route.rs) comes from CLDR's likely subtags.
 
 addrs-core contains a table of ASCII spellings
@@ -47,6 +46,11 @@ addrs-translit contains a romanization table for Devanagari
 (crates/addrs-translit/tables/devanagari.toml). It is made from CLDR's
 transliteration rules, taken from ICU4X's compiled data; comments in the table
 mark what is our own.
+
+addrs-translit contains a romanization table for Han
+(crates/addrs-translit/tables/han.toml). The readings in its [readings] part are
+those of CLDR's transliteration rules, taken from ICU4X's compiled data; those in
+its [letters] part are our own.
 
 All of the CLDR data is licensed under the Unicode License V3, as distributed
 with ICU4X:

@@ -63,6 +63,7 @@ pub struct Table {
     license: String,
     form: Form,
     widens_kana: bool,
+    is_spaced: bool,
     /// Each in order.
     classes: Vec<Vec<char>>,
     outputs: String,
@@ -111,13 +112,12 @@ impl Table {
     /// Opens what `compile` wrote. `None` if the bytes are something else.
     fn open(name: Cow<'static, str>, bytes: Cow<'static, [u8]>) -> Option<Self> {
         let mut read = Read { bytes: &bytes };
-        let (form, widens_kana) = match read.number()? {
-            0 => (Form::Nfc, false),
-            1 => (Form::Nfd, false),
-            2 => (Form::Nfc, true),
-            3 => (Form::Nfd, true),
-            _ => return None,
-        };
+        let flags = read.number()?;
+        if flags > 7 {
+            return None;
+        }
+        let form = if flags & 1 == 0 { Form::Nfc } else { Form::Nfd };
+        let (widens_kana, is_spaced) = (flags & 2 != 0, flags & 4 != 0);
         let source = read.text()?;
         let license = read.text()?;
         let classes = read.list(|read| read.list(|read| char::from_u32(read.number()?)))?;
@@ -151,6 +151,7 @@ impl Table {
             license,
             form,
             widens_kana,
+            is_spaced,
             classes,
             outputs,
             rules,
@@ -202,16 +203,34 @@ impl Table {
             Form::Nfd => DecomposingNormalizerBorrowed::new_nfd().normalize(&text),
         };
         let mut at = 0;
+        // For the spaces: the character before `at`, and whether what a key
+        // became is there, perhaps with marks after it.
+        let mut previous = run.before.chars().next_back();
+        let mut is_after_key = false;
         while let Some(rest) = text.get(at..)
             && let Some(c) = rest.chars().next()
         {
             if let Some((len, to)) = self.longest(&text, at, run) {
+                if self.is_spaced && previous.is_some_and(has_space_after) {
+                    out.push(' ');
+                }
                 out.push_str(to);
                 at += len;
+                previous = text.get(..at).and_then(|done| done.chars().next_back());
+                is_after_key = true;
             } else {
+                if self.is_spaced && is_after_key && has_space_before(c) {
+                    out.push(' ');
+                }
                 out.push(c);
                 at += c.len_utf8();
+                previous = Some(c);
+                is_after_key &= is_mark(c);
             }
+        }
+        if self.is_spaced && is_after_key && run.after.chars().next().is_some_and(has_space_before)
+        {
+            out.push(' ');
         }
     }
 
@@ -335,6 +354,27 @@ const CATEGORIES: CodePointMapDataBorrowed<'static, GeneralCategory> =
 
 fn is_mark(c: char) -> bool {
     GeneralCategoryGroup::Mark.contains(CATEGORIES.get(c))
+}
+
+/// Whether Latin text has a space between `c` and a word after it: `c` ends a
+/// word, a bracket or a part of a sentence, or is the `#` of a number (`5#`).
+fn has_space_after(c: char) -> bool {
+    is_word(c)
+        || matches!(
+            CATEGORIES.get(c),
+            GeneralCategory::ClosePunctuation | GeneralCategory::FinalPunctuation
+        )
+        || ",.:;!?#，．：；！？＃、。".contains(c)
+}
+
+/// Whether Latin text has a space between a word and `c` after it: `c` starts a
+/// word or a bracket. Not for a mark, which belongs to what is before it.
+fn has_space_before(c: char) -> bool {
+    is_word(c) && !is_mark(c)
+        || matches!(
+            CATEGORIES.get(c),
+            GeneralCategory::OpenPunctuation | GeneralCategory::InitialPunctuation
+        )
 }
 
 /// Whether `c` can be part of a word: a letter, a mark or a number.

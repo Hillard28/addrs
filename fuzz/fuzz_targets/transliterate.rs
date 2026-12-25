@@ -13,7 +13,7 @@ use icu_properties::CodePointMapData;
 use icu_properties::props::{GeneralCategory, GeneralCategoryGroup, Script};
 use libfuzzer_sys::fuzz_target;
 
-static TABLES: LazyLock<[Table; 2]> = LazyLock::new(|| {
+static TABLES: LazyLock<[Table; 3]> = LazyLock::new(|| {
     let compile = |name, text| Table::compile(name, text).expect("compiles");
     [
         compile(
@@ -24,11 +24,15 @@ static TABLES: LazyLock<[Table; 2]> = LazyLock::new(|| {
             "test-nfd",
             include_str!("../../testdata/translit/tables/test-nfd.toml"),
         ),
+        compile(
+            "test-spaced",
+            include_str!("../../testdata/translit/tables/test-spaced.toml"),
+        ),
     ]
 });
 
 /// Every way through the routing.
-const PLACES: [(Option<&str>, Option<&str>); 17] = [
+const PLACES: [(Option<&str>, Option<&str>); 18] = [
     (None, None),
     (Some("be"), None),
     (Some("bg"), None),
@@ -42,6 +46,7 @@ const PLACES: [(Option<&str>, Option<&str>); 17] = [
     (Some("ja"), Some("JP")),
     (Some("ko"), Some("KR")),
     (Some("zh"), Some("CN")),
+    (Some("zh-Hant"), Some("TW")),
     (Some("hi"), None),
     (Some("mr"), None),
     (Some("ne"), None),

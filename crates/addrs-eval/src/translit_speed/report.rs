@@ -300,7 +300,7 @@ impl Report {
         );
         let _ = writeln!(
             md,
-            "- Samples: `{}`, {} timed (scripts that addrs and libpostal both transliterate); {} of other scripts left out.",
+            "- Samples: `{}`, {} timed (scripts that addrs and libpostal both transliterate); {} others left out.",
             self.samples_file,
             self.samples.len(),
             self.samples_left_out

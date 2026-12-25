@@ -1,3 +1,4 @@
+use std::collections::HashMap;
 use std::fmt::Write as _;
 
 use proptest::prelude::*;
@@ -7,6 +8,7 @@ use crate::route::tests::any_text;
 
 pub(crate) const TEST: &str = include_str!("../../../../testdata/translit/tables/test.toml");
 const TEST_NFD: &str = include_str!("../../../../testdata/translit/tables/test-nfd.toml");
+const TEST_SPACED: &str = include_str!("../../../../testdata/translit/tables/test-spaced.toml");
 
 pub(crate) fn test_table() -> &'static Table {
     static TABLE: LazyLock<Table> =
@@ -17,6 +19,12 @@ pub(crate) fn test_table() -> &'static Table {
 fn nfd_table() -> &'static Table {
     static TABLE: LazyLock<Table> =
         LazyLock::new(|| Table::compile("test-nfd", TEST_NFD).expect("compiles"));
+    &TABLE
+}
+
+fn spaced_table() -> &'static Table {
+    static TABLE: LazyLock<Table> =
+        LazyLock::new(|| Table::compile("test-spaced", TEST_SPACED).expect("compiles"));
     &TABLE
 }
 
@@ -139,6 +147,19 @@ fn engine_snapshots() {
                 ("decomposed letters", "ού ϋ ἀ"),
             ][..],
         ),
+        (
+            spaced_table(),
+            &[
+                ("next to each other", "山路 山 路 山川路"),
+                ("next to a letter or number", "路88号 A号B ½路½ é路é"),
+                ("a letter without a key", "ж路ж"),
+                ("marks", "路\u{301}号 路\u{301}5"),
+                ("brackets", "（路）号 路（号） (路)5 “路”号 路“号”"),
+                ("ends of parts", "5#路 路，号 路，5 路。号 路、号 路:号"),
+                ("other signs", "路-号 路/5 5-路 路,5 路+号 路’"),
+                ("spaces already there", "路 5 号  路\t路"),
+            ][..],
+        ),
     ] {
         writeln!(out, "{}", table.name()).expect("writes");
         for (what, text) in groups {
@@ -178,6 +199,29 @@ fn conditions_see_the_text_around_the_run() {
     assert_eq!(apply(table, "ν", "τ", ""), "d");
     assert_eq!(apply(table, "", "Θ", "έ"), "Th");
     assert_eq!(apply(table, "", "Θ", "\u{301}ε"), "Th");
+}
+
+/// Spaces too: a letter next to the run is in another script.
+#[test]
+fn spaces_see_the_text_around_the_run() {
+    let apply = |before, after| {
+        let mut out = String::new();
+        let text = "路";
+        spaced_table().apply(
+            &RunText {
+                before,
+                text,
+                after,
+            },
+            &mut out,
+        );
+        out
+    };
+    assert_eq!(apply("", ""), "lu");
+    assert_eq!(apply("A", "B"), " lu ");
+    assert_eq!(apply("A ", " B"), "lu");
+    assert_eq!(apply("(", ")"), "lu");
+    assert_eq!(apply(")", "("), " lu ");
 }
 
 /// Marks in a row do not take quadratic time, and the limit is where the
@@ -242,6 +286,23 @@ fn compile_errors() {
                  [[rules]]\nafter = \"ka\"\nletters = {{ \"ｷﾞ\" = \"gi\", \"キ\" = \"ki\" }}"
             ),
         ),
+        ("spaced", format!("{HEAD}spaced = 1\n[letters]\na = \"b\"")),
+        (
+            "a character twice in readings",
+            format!("{HEAD}[readings]\nb = \"axa\"\nc = \"yx\""),
+        ),
+        (
+            "a character in readings and letters",
+            format!("{HEAD}[letters]\na = \"b\"\nxy = \"c\"\n[readings]\nb = \"xya\""),
+        ),
+        (
+            "readings of no characters, or not in the form",
+            format!("{HEAD}[readings]\nb = \"\"\nc = 1\nd = \"\\u212B\""),
+        ),
+        (
+            "readings that are not a table",
+            format!("readings = \"a\"\n{HEAD}"),
+        ),
         (
             "a rule that never applies",
             format!(
@@ -298,14 +359,21 @@ struct Naive {
 struct Reference {
     is_nfd: bool,
     widens_kana: bool,
+    is_spaced: bool,
     classes: toml::Table,
-    rules: Vec<Naive>,
+    /// By the first character of their key, which only saves time.
+    rules: HashMap<char, Vec<Naive>>,
 }
 
 impl Reference {
     fn new(text: &str) -> Self {
         let toml: toml::Table = text.parse().expect("parses");
         let mut rules = Vec::new();
+        let empty = toml::Table::new();
+        let part = |name: &str| match toml.get(name) {
+            Some(part) => part.as_table().expect("is a table"),
+            None => &empty,
+        };
         let mut read = |rule: &toml::Table| {
             let names = |field: &str| match rule.get(field) {
                 None => Vec::new(),
@@ -315,8 +383,8 @@ impl Reference {
                     .collect(),
                 Some(name) => vec![name.as_str().expect("is a text").to_owned()],
             };
-            let letters = rule["letters"].as_table().expect("is a table");
-            for (key, to) in letters {
+            let letters = rule.get("letters").and_then(toml::Value::as_table);
+            for (key, to) in letters.into_iter().flatten() {
                 rules.push(Naive {
                     key: key.chars().collect(),
                     to: to.as_str().expect("is a text").to_owned(),
@@ -326,18 +394,33 @@ impl Reference {
                 });
             }
         };
-        let conditional = toml["rules"].as_array().expect("is a list");
+        let conditional = toml.get("rules").and_then(toml::Value::as_array);
         conditional
-            .iter()
+            .into_iter()
+            .flatten()
             .for_each(|rule| read(rule.as_table().expect("is a table")));
         read(&toml);
+        for (to, chars) in part("readings") {
+            for c in chars.as_str().expect("is a text").chars() {
+                let letters = toml::Table::from_iter([(c.to_string(), to.clone().into())]);
+                read(&toml::Table::from_iter([(
+                    "letters".into(),
+                    letters.into(),
+                )]));
+            }
+        }
         // Stable, so rules of equal length stay in order.
         rules.sort_by_key(|rule| std::cmp::Reverse(rule.key.len()));
+        let mut by_first: HashMap<char, Vec<Naive>> = HashMap::new();
+        for rule in rules {
+            by_first.entry(rule.key[0]).or_default().push(rule);
+        }
         Self {
             is_nfd: toml["form"].as_str() == Some("nfd"),
             widens_kana: toml.contains_key("widen_halfwidth_kana"),
-            classes: toml["classes"].as_table().expect("is a table").clone(),
-            rules,
+            is_spaced: toml.contains_key("spaced"),
+            classes: part("classes").clone(),
+            rules: by_first,
         }
     }
 
@@ -372,8 +455,11 @@ impl Reference {
         let text: Vec<char> = text.chars().collect();
         let mut out = String::new();
         let mut at = 0;
+        // Where a key and the marks after it ended.
+        let mut ends = Vec::new();
         while at < text.len() {
-            let rule = self.rules.iter().find(|rule| {
+            let rules = self.rules.get(&text[at]).into_iter().flatten();
+            let rule = { rules }.find(|rule| {
                 let end = at + rule.key.len();
                 let next = |mut chars: Vec<char>| {
                     if rule.skip_marks {
@@ -388,16 +474,26 @@ impl Reference {
                     )
                     && self.holds(&rule.after, next(text[end..].to_vec()))
             });
-            match rule {
-                Some(rule) => {
-                    out.push_str(&rule.to);
-                    at += rule.key.len();
-                }
-                None => {
-                    out.push(text[at]);
-                    at += 1;
+            let end = at + rule.map_or(1, |rule| rule.key.len());
+            let marks = text[end..].iter().take_while(|&&c| is_mark(c)).count();
+            if self.is_spaced && at > 0 {
+                let (left, right) = (text[at - 1], text[at]);
+                let after_a_key = ends.contains(&at)
+                    && (is_word(right) && !is_mark(right) || "([“‘（「『《【".contains(right));
+                let before_a_key = rule.is_some()
+                    && (is_word(left) || ")]”’）」』》】#,.:;!?＃，．：；！？、。".contains(left));
+                if after_a_key || before_a_key {
+                    out.push(' ');
                 }
             }
+            if rule.is_some() {
+                ends.push(end + marks);
+            }
+            match rule {
+                Some(rule) => out.push_str(&rule.to),
+                None => out.push(text[at]),
+            }
+            at = end;
         }
         nfc.normalize(&out).into_owned()
     }
@@ -406,13 +502,18 @@ impl Reference {
 /// Text of the characters the test tables have rules for, and a few others.
 fn table_text() -> impl Strategy<Value = String> {
     "[абвгдеийнорстуцчшщюяЕШЦьжアカガキギョウサザタダビルンーｷｻﾀﾋﾙﾝｰﾞ\
-     αεηθινοπσςτυΘΨάέήίόύ\u{300}\u{301}\u{306}\u{313}\u{3099}a5½ ,’-]{0,24}"
+     αεηθινοπσςτυΘΨάέήίόύ\u{300}\u{301}\u{306}\u{313}\u{3099}a5½ ,’-]{0,24}\
+     |[山川路道号Aжé5½#()（）“”，。、:/ \u{301}-]{0,24}"
 }
 
 proptest! {
     #[test]
     fn agrees_with_the_reference(text in prop_oneof![table_text(), any_text()]) {
-        for (table, source) in [(test_table(), TEST), (nfd_table(), TEST_NFD)] {
+        for (table, source) in [
+            (test_table(), TEST),
+            (nfd_table(), TEST_NFD),
+            (spaced_table(), TEST_SPACED),
+        ] {
             let expected = Reference::new(source).transliterate(&text);
             prop_assert_eq!(table.transliterate(&text), expected, "{}", table.name());
         }
@@ -425,6 +526,7 @@ proptest! {
             "[ぁ-ゟァ-ヿ｡-ﾟ\u{3099}\u{309A}5 -]{0,24}",
             "[\u{400}-\u{45F}\u{490}-\u{4FF}’\u{301}5 -]{0,24}",
             "[аеёиоуыэйъьАЕЁЫЭЙЪЖШтсшчЎў ]{0,24}",
+            "([一-龥长重都胡同厦门銀行大栅栏〇]|六合区|[5A#()（）“”，。、 -]){0,16}",
         ],
     ) {
         static REFERENCES: LazyLock<Vec<Reference>> = LazyLock::new(|| {
@@ -443,7 +545,7 @@ proptest! {
     fn composed_and_decomposed_text_agree(text in prop_oneof![table_text(), any_text()]) {
         let nfc = ComposingNormalizerBorrowed::new_nfc().normalize(&text).into_owned();
         let nfd = DecomposingNormalizerBorrowed::new_nfd().normalize(&text).into_owned();
-        for table in [test_table(), nfd_table()].into_iter().chain(tables()) {
+        for table in [test_table(), nfd_table(), spaced_table()].into_iter().chain(tables()) {
             let expected = table.transliterate(&text);
             prop_assert_eq!(&table.transliterate(&nfc), &expected);
             prop_assert_eq!(&table.transliterate(&nfd), &expected);

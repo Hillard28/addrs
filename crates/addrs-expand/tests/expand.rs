@@ -472,6 +472,13 @@ fn with_the_dictionaries_of_the_repository() {
             "vulytsya kam'yanetska 5, \"druzhba\"",
         ),
         ("zh", "中山路12号", "中山路12号"),
+        ("zh", "长安街12号", "chang an jie 12 hao"),
+        ("zh-TW", "長安街12號", "chang an jie 12 hao"),
+        (
+            "zh",
+            "厦门市重庆路5幢，2楼",
+            "xia men shi chong qing lu 5 zhuang,2 lou",
+        ),
     ] {
         let options = Options {
             languages: &[language],
