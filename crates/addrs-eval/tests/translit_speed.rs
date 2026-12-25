@@ -89,15 +89,15 @@ fn times_the_scripts_with_a_route_and_writes_reports() {
     assert_eq!(summary.markdown, out_dir.join("translit-speed.md"));
     assert_eq!(summary.json, out_dir.join("translit-speed.json"));
     let scripts: Vec<&str> = summary.verdicts.iter().map(|(s, _)| s.as_str()).collect();
-    assert_eq!(scripts, ["Cyrl", "Grek", "Hani", "Hrkt", "Deva"]);
+    assert_eq!(scripts, ["Cyrl", "Grek", "Hani", "Hrkt", "Hang", "Deva"]);
     assert!(summary.verdicts.iter().all(|(_, v)| *v == Verdict::Meets));
 
     let json: serde_json::Value =
         serde_json::from_str(&std::fs::read_to_string(&summary.json).expect("json"))
             .expect("parses");
     let samples = json["samples"].as_array().expect("samples");
-    assert_eq!(samples.len(), 51);
-    assert_eq!(json["samples_left_out"], 53);
+    assert_eq!(samples.len(), 61);
+    assert_eq!(json["samples_left_out"], 43);
     assert_eq!(json["libpostal_data"], "libpostal-default");
     assert_eq!(json["release_build"], !cfg!(debug_assertions));
     assert_eq!(samples[0]["id"], "cyrl-01");
@@ -141,13 +141,13 @@ fn context() -> Context {
         libpostal: Some("libpostal 1.1.4 (test build)".into()),
         libpostal_data: "libpostal-default".into(),
         samples_file: "testdata/translit/samples.tsv".into(),
-        samples_left_out: 53,
+        samples_left_out: 43,
         timing: Timing::default(),
     }
 }
 
 /// addrs-translit's real outputs with made-up times per character: Cyrillic faster
-/// than libpostal, Greek a near miss, kana a miss, Han and Devanagari equal.
+/// than libpostal, Greek a near miss, kana a miss, Han, Hangul and Devanagari equal.
 fn fake_addrs(timed: &[Timed]) -> Vec<AddrsResult> {
     timed
         .iter()
@@ -184,6 +184,7 @@ fn report_snapshots() {
             Verdict::NearMiss,
             Verdict::Meets,
             Verdict::Misses,
+            Verdict::Meets,
             Verdict::Meets
         ]
     );

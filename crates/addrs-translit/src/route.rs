@@ -5,6 +5,7 @@ use std::fmt;
 
 use icu_normalizer::ComposingNormalizerBorrowed;
 
+use crate::hangul::romanize;
 use crate::runs::{RunScript, RunText, has_letter_outside_latin, runs, to_nfc, whole};
 use crate::schwa::{Reading, silence};
 use crate::{Script, Table, Transliterator, tables};
@@ -114,7 +115,6 @@ enum Runs {
         table: &'static Table,
         reading: Reading,
     },
-    #[cfg_attr(not(test), expect(dead_code, reason = "for Hangul, #20"))]
     Rules {
         name: &'static str,
         apply: fn(&RunText<'_>, &mut String),
@@ -379,7 +379,7 @@ fn transliterate_with(text: &str, route: impl Fn(Script) -> Option<Transform>) -
 /// | Cyrillic | BGN/PCGN, with tables of our own. That of the language, for be, bg, kk, ky, mk, mn, sr and uk. For Russian and any other language written in Cyrillic, the generic one, which follows the Russian rules. With no language, or one not written in Cyrillic, that of the country, for BG, MK, MN, RS and UA, and otherwise the generic one. The generic one also reads a text with a letter that the table of the language lacks |
 /// | Greek | UNGEGN, with a table of our own |
 /// | Han | Pinyin, with a table of our own and a space between syllables (`běi jīng shì`), for language `zh`, or for country CN or TW unless the language is `ja`, `ko` or `yue`. Never for Hong Kong or Macau, given as the country or in the tag: place names there have Cantonese spellings |
-/// | Hangul | **No rules yet**, so nothing |
+/// | Hangul | Revised Romanization, with rules of our own in Rust and a hyphen before units (`jongno-gu`), for every language and country |
 /// | Kana | BGN/PCGN, with a table of our own |
 /// | Devanagari | ISO 15919, with a table of our own, but without each `a` that people do not say: `mārg`, not `mārga`. For Nepali, and in Nepal with no language or one not written in Devanagari, a few more are kept. Marathi drops one that the others keep: the last of `-ālaya`. Sanskrit keeps them all |
 /// | Arabic, Hebrew, Thai, Lao, Khmer, Myanmar | None |
@@ -409,8 +409,11 @@ pub fn route(script: Script, language: Option<&str>, country: Option<&str>) -> O
             }))
         }
         Script::Han if place.is_chinese() => table("han"),
+        Script::Hangul => Some(Transform(Runs::Rules {
+            name: "revised-romanization",
+            apply: romanize,
+        })),
         Script::Han
-        | Script::Hangul
         | Script::Arabic
         | Script::Hebrew
         | Script::Thai

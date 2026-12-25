@@ -67,16 +67,16 @@ Hrkt ja ギンザ | Table(kana) | ginza
 Hrkt ja ちゅうおうく | Table(kana) | chūōku
 Hrkt ja マンション | Table(kana) | manshon
 Hrkt ja ビル | Table(kana) | biru
-Hang ko 서울특별시 | none | none
-Hang ko 강남구 테헤란로 152 | none | none
-Hang ko 부산광역시 | none | none
-Hang ko 종로구 | none | none
-Hang ko 인천 | none | none
-Hang ko 대구 | none | none
-Hang ko 세종대로 110 | none | none
-Hang ko 신림동 | none | none
-Hang ko 경기도 수원시 | none | none
-Hang ko 제주특별자치도 | none | none
+Hang ko 서울특별시 | Rules(revised-romanization) | seoulteukbyeolsi
+Hang ko 강남구 테헤란로 152 | Rules(revised-romanization) | gangnam-gu teheran-ro 152
+Hang ko 부산광역시 | Rules(revised-romanization) | busangwangyeoksi
+Hang ko 종로구 | Rules(revised-romanization) | jongno-gu
+Hang ko 인천 | Rules(revised-romanization) | incheon
+Hang ko 대구 | Rules(revised-romanization) | daegu
+Hang ko 세종대로 110 | Rules(revised-romanization) | sejong-daero 110
+Hang ko 신림동 | Rules(revised-romanization) | sillim-dong
+Hang ko 경기도 수원시 | Rules(revised-romanization) | gyeonggi-do suwon-si
+Hang ko 제주특별자치도 | Rules(revised-romanization) | jejuteukbyeoljachido
 Deva hi नई दिल्ली | Table(devanagari) | naī dillī
 Deva hi मुंबई | Table(devanagari) | mumbaī
 Deva hi महात्मा गांधी मार्ग | Table(devanagari) | mahātmā gāndhī mārg

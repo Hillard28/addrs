@@ -358,7 +358,7 @@ fn is_mark(c: char) -> bool {
 
 /// Whether Latin text has a space between `c` and a word after it: `c` ends a
 /// word, a bracket or a part of a sentence, or is the `#` of a number (`5#`).
-fn has_space_after(c: char) -> bool {
+pub(crate) fn has_space_after(c: char) -> bool {
     is_word(c)
         || matches!(
             CATEGORIES.get(c),
@@ -369,7 +369,7 @@ fn has_space_after(c: char) -> bool {
 
 /// Whether Latin text has a space between a word and `c` after it: `c` starts a
 /// word or a bracket. Not for a mark, which belongs to what is before it.
-fn has_space_before(c: char) -> bool {
+pub(crate) fn has_space_before(c: char) -> bool {
     is_word(c) && !is_mark(c)
         || matches!(
             CATEGORIES.get(c),

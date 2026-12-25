@@ -111,6 +111,7 @@ pub fn timed(samples: &[Sample]) -> Vec<Timed> {
 /// | Greek | `greek-latin-ungegn` |
 /// | Kana | `hiragana-latin` if the text holds hiragana (libpostal has no BGN/PCGN hiragana transform), else `katakana-latin-bgn` |
 /// | Devanagari | `devanagari-latin` |
+/// | Hangul | `hangul-latin` |
 /// | Han | `han-latin`, but none for a text with `重庆`: libpostal's rule for it is broken, and gives `重庆` unchanged and `qìngqìngshì` for `重庆市` |
 pub fn libpostal_transform(script: Script, lang: &str, text: &str) -> Option<&'static str> {
     let primary = lang.split(['-', '_']).next().unwrap_or(lang);
@@ -131,6 +132,7 @@ pub fn libpostal_transform(script: Script, lang: &str, text: &str) -> Option<&'s
         Script::Kana if text.chars().any(is_hiragana) => Some("hiragana-latin"),
         Script::Kana => Some("katakana-latin-bgn"),
         Script::Devanagari => Some("devanagari-latin"),
+        Script::Hangul => Some("hangul-latin"),
         Script::Han if text.contains("重庆") => None,
         Script::Han => Some("han-latin"),
         _ => None,
@@ -152,12 +154,13 @@ mod tests {
         k1\tHrkt\tja\tしんじゅく\tshinjuku\n\
         k2\tHrkt\tja\tギンザ\tginza\n\
         h1\tHani\tzh\t北京\tbeijing\n\
-        h2\tHani\tzh\t重庆\tchongqing\n";
+        h2\tHani\tzh\t重庆\tchongqing\n\
+        g1\tHang\tko\t종로\tJong-ro\n";
 
     #[test]
     fn reads_and_picks_transforms() {
         let samples = parse_samples(FILE).expect("parses");
-        assert_eq!(samples.len(), 6);
+        assert_eq!(samples.len(), 7);
         let timed = timed(&samples);
         let picked: Vec<(&str, &str, &str)> = timed
             .iter()
@@ -171,6 +174,7 @@ mod tests {
                 ("k1", "kana", "hiragana-latin"),
                 ("k2", "kana", "katakana-latin-bgn"),
                 ("h1", "han", "han-latin"),
+                ("g1", "revised-romanization", "hangul-latin"),
             ]
         );
     }

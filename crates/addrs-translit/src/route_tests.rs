@@ -242,11 +242,28 @@ fn han_gets_pinyin_only_if_it_is_chinese() {
     assert_eq!(transliterate("東京タワー", Some("zh"), Some("CN")), None);
 }
 
-/// Until #20.
 #[test]
-fn hangul_has_no_route_yet() {
-    assert!(route(Script::Hangul, Some("ko"), Some("KR")).is_none());
-    assert_eq!(transliterate("종로", Some("ko"), None), None);
+fn hangul_routes() {
+    for language in [None, Some("ko"), Some("en"), Some("zh")] {
+        for country in [None, Some("KR"), Some("US")] {
+            let transform = route(Script::Hangul, language, country).expect("has a route");
+            assert_eq!(transform.kind(), TransformKind::Rules);
+            assert_eq!(transform.name(), "revised-romanization");
+        }
+    }
+    let ko = |text: &str| transliterate(text, Some("ko"), None);
+    // Decomposed, and next to other scripts.
+    let nfd = icu_normalizer::DecomposingNormalizerBorrowed::new_nfd();
+    assert_eq!(ko(&nfd.normalize("종로구")).as_deref(), Some("jongno-gu"));
+    assert_eq!(
+        ko("Seoul 종로구 5 Tower").as_deref(),
+        Some("Seoul jongno-gu 5 Tower")
+    );
+    assert_eq!(ko("종로 Москва").as_deref(), Some("jong-ro Moskva"));
+    // Han has no route in Korean, and single letters have no rule.
+    for text in ["서울特別市", "종로 ㄱ", "ᄀ동"] {
+        assert_eq!(ko(text), None, "{text}");
+    }
 }
 
 #[test]
@@ -305,7 +322,7 @@ fn whole_texts() {
         "ул. Руставели, თბილისი",
         "თბილისი, ул. Руставели",
         "Москва القاهرة",
-        "Москва, 서울",
+        "Москва, 東京",
         "Rustaveli 5, თბილისი",
     ] {
         assert_eq!(ru(text), None, "{text:?}");
@@ -508,76 +525,6 @@ fn a_table_runs_through_the_same_code() {
     assert_eq!(run("xере").as_deref(), Some("xere"));
     assert_eq!(run("ｷﾞﾝｻﾞﾋﾞﾙ").as_deref(), Some("ginzabiru"));
     assert_eq!(run("тата Αθήνα"), None);
-}
-
-/// Letter by letter, except for one rule across syllables: `ㅇ` before `ㄹ`
-/// makes it an n. Enough for the interface, and nothing more (#20).
-fn hangul(run: &RunText<'_>, out: &mut String) {
-    const FIRST: [&str; 19] = [
-        "g", "kk", "n", "d", "tt", "r", "m", "b", "pp", "s", "ss", "", "j", "jj", "ch", "k", "t",
-        "p", "h",
-    ];
-    const VOWELS: [&str; 21] = [
-        "a", "ae", "ya", "yae", "eo", "e", "yeo", "ye", "o", "wa", "wae", "oe", "yo", "u", "wo",
-        "we", "wi", "yu", "eu", "ui", "i",
-    ];
-    const RIEUL: usize = 5;
-    const IEUNG_LAST: usize = 21;
-    let parts = |c: char| {
-        let index = u32::from(c).checked_sub(0xAC00).filter(|&i| i < 11172)? as usize;
-        Some((index / 588, index % 588 / 28, index % 28))
-    };
-    let mut previous = run.before.chars().next_back();
-    let mut chars = run.text.chars().peekable();
-    while let Some(c) = chars.next() {
-        let Some((first, vowel, last)) = parts(c) else {
-            out.push(c);
-            previous = Some(c);
-            continue;
-        };
-        let after_ng = previous.and_then(parts).is_some_and(|p| p.2 == IEUNG_LAST);
-        out.push_str(if first == RIEUL && after_ng {
-            "n"
-        } else {
-            FIRST[first]
-        });
-        out.push_str(VOWELS[vowel]);
-        let next = chars.peek().copied().or(run.after.chars().next());
-        match last {
-            0 => {}
-            // A last `ㄱ` is nasal before `ㄹ`, `ㅁ` and `ㄴ`.
-            1 if matches!(next.and_then(parts), Some((2 | RIEUL | 6, _, _))) => out.push_str("ng"),
-            1 => out.push('k'),
-            IEUNG_LAST => out.push_str("ng"),
-            _ => out.push('?'),
-        }
-        previous = Some(c);
-    }
-}
-
-/// What a Rust function makes of a syllable can depend on the next one.
-#[test]
-fn rules_in_rust_see_the_next_syllable() {
-    let rules = Transform(Runs::Rules {
-        name: "hangul-test",
-        apply: hangul,
-    });
-    assert_eq!(rules.kind(), TransformKind::Rules);
-    let run =
-        |text: &str| transliterate_with(text, |script| (script == Script::Hangul).then_some(rules));
-    assert_eq!(run("종로").as_deref(), Some("jongno"));
-    assert_eq!(run("종 로").as_deref(), Some("jong ro"));
-    // The next syllable changes the last letter of this one.
-    assert_eq!(run("국").as_deref(), Some("guk"));
-    assert_eq!(run("국무").as_deref(), Some("gungmu"));
-    // Decomposed, and split into runs.
-    let nfd = icu_normalizer::DecomposingNormalizerBorrowed::new_nfd();
-    assert_eq!(run(&nfd.normalize("종로")).as_deref(), Some("jongno"));
-    assert_eq!(
-        run("Seoul 종로 5 Tower").as_deref(),
-        Some("Seoul jongno 5 Tower")
-    );
-    assert_eq!(run("종로 Москва"), None);
 }
 
 proptest! {

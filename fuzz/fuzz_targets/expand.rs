@@ -24,7 +24,7 @@ static EXPANDER: LazyLock<Expander<Vec<u8>>> = LazyLock::new(|| {
 
 /// Languages with different dictionaries, ASCII forms and routes, and one
 /// without a dictionary.
-const LANGUAGES: [&[&str]; 14] = [
+const LANGUAGES: [&[&str]; 15] = [
     &[],
     &["en"],
     &["de-AT"],
@@ -36,6 +36,7 @@ const LANGUAGES: [&[&str]; 14] = [
     &["uk", "ru"],
     &["bg", "el"],
     &["ja"],
+    &["ko"],
     &["zh-HK", "en"],
     &["tr", "th"],
     &["xx", "en-RU"],

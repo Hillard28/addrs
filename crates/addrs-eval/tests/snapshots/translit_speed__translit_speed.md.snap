@@ -5,7 +5,7 @@ expression: report.to_markdown()
 # Transliteration speed: addrs against libpostal
 
 - Target (decision log: "Transliteration speed against libpostal"): each transform of addrs-translit at least as fast per character as libpostal's matching transform. Up to 1.5× slower is a near miss, left for a decision.
-- Samples: `testdata/translit/samples.tsv`, 51 timed (scripts that addrs and libpostal both transliterate); 53 others left out.
+- Samples: `testdata/translit/samples.tsv`, 61 timed (scripts that addrs and libpostal both transliterate); 43 others left out.
 - libpostal: libpostal 1.1.4 (test build); `transliterate` with data from `libpostal-default` (base data set up in 0.40 s).
 - Timing: one thread. Each call is repeated in batches of at least 5000 µs; the median of 21 batches is kept. Characters are the input's code points.
 - CPU: Test CPU
@@ -19,6 +19,7 @@ expression: report.to_markdown()
 | Greek (`Grek`) | 10 | 111 | 200 | 150 | 1.3× | near miss |
 | Han (`Hani`) | 9 | 47 | 150 | 150 | 1.0× | meets |
 | Kana (`Hrkt`) | 10 | 43 | 300 | 150 | 2.0× | misses |
+| Hangul (`Hang`) | 10 | 54 | 150 | 150 | 1.0× | meets |
 | Devanagari (`Deva`) | 10 | 87 | 150 | 150 | 1.0× | meets |
 
 ## Per address
@@ -31,6 +32,7 @@ Microseconds per sample: minimum / median / maximum over the script's samples. l
 | Greek | 1.00 / 1.60 / 5.60 | 0.75 / 1.20 / 4.20 | 12.50 / 14.00 / 24.00 |
 | Han | 0.30 / 0.90 / 1.35 | 0.30 / 0.90 / 1.35 | 11.00 / 13.00 / 14.50 |
 | Kana | 0.60 / 1.20 / 1.80 | 0.30 / 0.60 / 0.90 | 11.00 / 12.00 / 13.00 |
+| Hangul | 0.30 / 0.75 / 1.80 | 0.30 / 0.75 / 1.80 | 11.00 / 12.50 / 16.00 |
 | Devanagari | 0.60 / 1.05 / 2.85 | 0.60 / 1.05 / 2.85 | 12.00 / 13.50 / 19.50 |
 
 ## Transforms
@@ -41,6 +43,7 @@ Microseconds per sample: minimum / median / maximum over the script's samples. l
 | Greek | `addrs table greek` | `greek-latin-ungegn` |
 | Han | `addrs table han` | `han-latin` |
 | Kana | `addrs table kana` | `katakana-latin-bgn`, `hiragana-latin` |
+| Hangul | `addrs rules revised-romanization` | `hangul-latin` |
 | Devanagari | `addrs table devanagari` | `devanagari-latin` |
 
 ## Samples
@@ -88,6 +91,16 @@ Microseconds per sample: minimum / median / maximum over the script's samples. l
 | hrkt-08 | ja | 6 | `addrs table kana` | 1800 | 900 | 2.0× | chūōku | libpostal hrkt-08 |
 | hrkt-09 | ja | 5 | `addrs table kana` | 1500 | 750 | 2.0× | manshon | libpostal hrkt-09 |
 | hrkt-10 | ja | 2 | `addrs table kana` | 600 | 300 | 2.0× | biru | libpostal hrkt-10 |
+| hang-01 | ko | 5 | `addrs rules revised-romanization` | 750 | 750 | 1.0× | seoulteukbyeolsi | libpostal hang-01 |
+| hang-02 | ko | 12 | `addrs rules revised-romanization` | 1800 | 1800 | 1.0× | gangnam-gu teheran-ro 152 | libpostal hang-02 |
+| hang-03 | ko | 5 | `addrs rules revised-romanization` | 750 | 750 | 1.0× | busangwangyeoksi | libpostal hang-03 |
+| hang-04 | ko | 3 | `addrs rules revised-romanization` | 450 | 450 | 1.0× | jongno-gu | libpostal hang-04 |
+| hang-05 | ko | 2 | `addrs rules revised-romanization` | 300 | 300 | 1.0× | incheon | libpostal hang-05 |
+| hang-06 | ko | 2 | `addrs rules revised-romanization` | 300 | 300 | 1.0× | daegu | libpostal hang-06 |
+| hang-07 | ko | 8 | `addrs rules revised-romanization` | 1200 | 1200 | 1.0× | sejong-daero 110 | libpostal hang-07 |
+| hang-08 | ko | 3 | `addrs rules revised-romanization` | 450 | 450 | 1.0× | sillim-dong | libpostal hang-08 |
+| hang-09 | ko | 7 | `addrs rules revised-romanization` | 1050 | 1050 | 1.0× | gyeonggi-do suwon-si | libpostal hang-09 |
+| hang-10 | ko | 7 | `addrs rules revised-romanization` | 1050 | 1050 | 1.0× | jejuteukbyeoljachido | libpostal hang-10 |
 | deva-01 | hi | 9 | `addrs table devanagari` | 1350 | 1350 | 1.0× | naī dillī | libpostal deva-01 |
 | deva-02 | hi | 5 | `addrs table devanagari` | 750 | 750 | 1.0× | mumbaī | libpostal deva-02 |
 | deva-03 | hi | 19 | `addrs table devanagari` | 2850 | 2850 | 1.0× | mahātmā gāndhī mārg | libpostal deva-03 |
