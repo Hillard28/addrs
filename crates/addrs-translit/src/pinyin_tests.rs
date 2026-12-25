@@ -105,6 +105,19 @@ fn directions_and_numerals_before_a_road() {
     ]);
 }
 
+/// At the start of the text `村` is part of the name, as `城` is in `城北二路`.
+#[test]
+fn a_village_without_a_name() {
+    check(&["村北|二|路", "城北|二|路"]);
+    for (text, words) in [
+        ("李家 村北二路5号", "李家 |村北|二|路5|号"),
+        ("李家庄(村南一街)", "李家庄(|村南|一|街)"),
+        ("村东一巷3号", "村东|一|巷3|号"),
+    ] {
+        assert_eq!(split(text), words);
+    }
+}
+
 #[test]
 fn fixed_names() {
     let firsts = FIXED_NAMES.map(|name| name.chars().next());
@@ -207,21 +220,57 @@ fn no_generic_word_is_there_twice() {
     assert_eq!(groups.len(), ETHNIC_GROUPS.len());
 }
 
+/// A stretch that starts with a generic word, with what the rules look at after
+/// it: directions, numerals and road words. Most start with a word of one
+/// character, which has rules of its own.
+fn starts_with_a_generic_word() -> impl Strategy<Value = String> {
+    let words = GENERICS
+        .iter()
+        .flat_map(|(_, _, words)| words.split_whitespace());
+    let words: Vec<String> = words.map(|word| word.replace('|', "")).collect();
+    let word = prop_oneof![
+        3 => "[村镇乡市区县路街道里号]",
+        1 => prop::sample::select(words),
+    ];
+    let after = "([东南西北中外]{0,2}[一二十]{0,2}(路|街|巷|大街|大道|道|村|镇|号|族|里)){1,2}";
+    ("[a5 (]{0,2}", word, after).prop_map(|(before, word, after)| format!("{before}{word}{after}"))
+}
+
+/// The starts are in order, each is on Han, and every stretch of Han has one.
+fn check_starts(before: &str, text: &str) -> Result<(), TestCaseError> {
+    let starts = word_starts(&RunText {
+        before,
+        text,
+        after: "",
+    });
+    prop_assert!(starts.windows(2).all(|pair| pair[0] < pair[1]));
+    for (at, c) in text.char_indices() {
+        let previous = text[..at].chars().next_back();
+        if starts.binary_search(&at).is_ok() {
+            prop_assert!(is_han(c));
+        } else if is_han(c) {
+            prop_assert!(previous.is_some_and(is_han));
+        }
+    }
+    Ok(())
+}
+
 proptest! {
     #[test]
     fn starts_are_in_order_and_on_han(
         before in "\\PC{0,3}",
-        text in "([市区县镇乡村路街道里大新东南一二号楼族自治州中山]|\\p{Han}|\\PC){0,24}",
+        text in "([市区县镇乡村路街道里大新东南北一二号楼族自治州中山]|\\p{Han}|\\PC){0,24}",
     ) {
-        let starts = word_starts(&RunText { before: &before, text: &text, after: "" });
-        prop_assert!(starts.windows(2).all(|pair| pair[0] < pair[1]));
-        for (at, c) in text.char_indices() {
-            let previous = text[..at].chars().next_back();
-            if starts.binary_search(&at).is_ok() {
-                prop_assert!(is_han(c));
-            } else if is_han(c) {
-                prop_assert!(previous.is_some_and(is_han));
-            }
-        }
+        check_starts(&before, &text)?;
+    }
+}
+
+proptest! {
+    // Enough to find a mistake in the rule for one word and what follows it.
+    #![proptest_config(ProptestConfig::with_cases(4096))]
+
+    #[test]
+    fn starts_after_a_generic_word_at_the_start(text in starts_with_a_generic_word()) {
+        check_starts("", &text)?;
     }
 }

@@ -226,7 +226,8 @@ impl<'a> Stretch<'a> {
 
     /// Where the words start.
     fn split(mut self) -> Vec<usize> {
-        // Where the name before `at` starts.
+        // Where the name before `at` starts. Never after `at`: it only moves to
+        // where `at` is, and `at` never goes back.
         let mut name = 0;
         let mut at = 0;
         if self.is_after_number {
@@ -422,19 +423,22 @@ impl<'a> Stretch<'a> {
         }
     }
 
-    /// Splits off the directions, the numeral or the ethnic groups that a name
-    /// ends in.
+    /// Splits off the directions, the numeral or the ethnic groups that the name
+    /// from `name` to `end` ends in. What is split off is never longer than it.
     fn split_name(&mut self, name: usize, end: usize, generic: &Generic) {
         let mut end = end;
         match generic.kind {
             Kind::Road => {
-                // The road `北二路` of a village: `龍田|村|北|二|路`.
-                let name = match self.chars.get(name.saturating_sub(1)..end) {
-                    Some(&['村', first, last]) if is_direction(first) && is_numeral(last) => {
-                        name - 1
-                    }
-                    _ => name,
-                };
+                // The road `北二路` of a village: `龍田|村|北|二|路`. At the start of
+                // the text there is no village: `村北|二|路`.
+                let before = name.checked_sub(1);
+                let with_before = before.and_then(|before| self.chars.get(before..end));
+                let is_of_village = matches!(
+                    with_before,
+                    Some(&['村', first, last]) if is_direction(first) && is_numeral(last)
+                );
+                // The shortest name that has something to split off.
+                let least = if is_of_village { 2 } else { 3 };
                 let is_street = matches!(generic.chars.as_slice(), ['街' | '巷'] | ['大', '街']);
                 for _ in 0..2 {
                     let Some(last) = self.get(end.saturating_sub(1)) else {
@@ -446,7 +450,7 @@ impl<'a> Stretch<'a> {
                     } else {
                         is_direction(last) || (is_street && is_side(last))
                     };
-                    if end - name < 3 || !is_word {
+                    if end - name < least || !is_word {
                         break;
                     }
                     end -= 1;
