@@ -3,7 +3,7 @@ use proptest::prelude::*;
 
 use super::*;
 
-const READINGS: [Reading; 2] = [Reading::Common, Reading::Nepali];
+const READINGS: [Reading; 3] = [Reading::Common, Reading::Marathi, Reading::Nepali];
 
 fn nfc(text: &str) -> String {
     let nfc = ComposingNormalizerBorrowed::new_nfc();
@@ -107,6 +107,23 @@ fn endings_need_a_word_before_them() {
     ] {
         assert_eq!(common(text), expected, "{text:?}");
     }
+}
+
+#[test]
+fn alaya_needs_all_of_its_letters() {
+    let read = |text, reading| silence(text, reading).into_owned();
+    for reading in [Reading::Common, Reading::Nepali] {
+        assert_eq!(read("हिमालय", reading), "हिमालय");
+        // Also before an ending, and before a digit.
+        assert_eq!(read("विद्यालयभवन", reading), "विद्यालयभवन्");
+        assert_eq!(read("विद्यालय५", reading), "विद्यालय५");
+    }
+    assert_eq!(read("हिमालय", Reading::Marathi), "हिमालय्");
+    // Not these.
+    assert_eq!(common("समय"), "समय्");
+    assert_eq!(common("मलय"), "मलय्");
+    assert_eq!(common("माल्य"), "माल्य");
+    assert_eq!(common("मालंय"), "मालंय्");
 }
 
 /// Anything of the script, in no sensible order, and what is around it.

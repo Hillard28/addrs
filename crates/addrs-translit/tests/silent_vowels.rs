@@ -81,8 +81,10 @@ fn streets_buildings_and_titles() {
             ("डाकघर", "ḍākghar"),
             ("इमारत", "imārat"),
             ("मंजिल", "mañjil"),
-            ("सरकारी विद्यालय", "sarkārī vidyālay"),
-            ("पुस्तकालय", "pustakālay"),
+            ("सरकारी विद्यालय", "sarkārī vidyālaya"),
+            ("पुस्तकालय", "pustakālaya"),
+            ("लोकसभा", "lōksabhā"),
+            ("विधानसभा", "vidhānsabhā"),
             ("अस्पताल", "aspatāl"),
             ("ताजमहल", "tājmahal"),
             ("राजभवन", "rājbhavan"),
@@ -126,6 +128,7 @@ fn places() {
             ("अमरावती", "amrāvatī"),
             // Exceptions.
             ("वाराणसी", "vārāṇasī"),
+            ("हिमालय", "himālaya"),
             ("केरल", "kērala"),
             ("भारतीय", "bhāratīya"),
         ],
@@ -142,6 +145,10 @@ fn places() {
             ("बारामती", "bārāmatī"),
             ("पंढरपूर", "paṇḍharpūr"),
             ("परभणी", "parbhaṇī"),
+            // People write `-alay` as often as `-alaya` in Marathi.
+            ("विद्यालय", "vidyālay"),
+            ("पुस्तकालय", "pustakālay"),
+            ("मेघालय", "mēghālaya"),
         ],
     );
 }
@@ -156,6 +163,7 @@ fn nepali() {
             ("काठमाडौं", "kāṭhmāḍauṁ"),
             ("भक्तपुर", "bhaktapur"),
             ("पोखरी", "pōkharī"),
+            ("कार्यालय", "kāryālaya"),
             ("शहरी", "śaharī"),
             ("विराटनगर", "virāṭnagar"),
             ("वडा नं ५", "vaḍā naṁ 5"),

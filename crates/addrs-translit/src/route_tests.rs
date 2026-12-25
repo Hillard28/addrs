@@ -138,9 +138,11 @@ fn devanagari_routes() {
         for language in ["ne", "ne-NP", "NE_Deva"] {
             assert_eq!(reading(Some(language), country), nepali, "{language}");
         }
-        for language in ["hi", "hi-IN", "mr", "mai", "bho", "sd-Deva"] {
+        for language in ["hi", "hi-IN", "mai", "bho", "sd-Deva"] {
             assert_eq!(reading(Some(language), country), common, "{language}");
         }
+        assert_eq!(reading(Some("mr"), country), Some(Reading::Marathi));
+        assert_eq!(reading(Some("mr-IN"), country), Some(Reading::Marathi));
         assert_eq!(reading(Some("sa"), country), None);
         assert_eq!(reading(Some("sa-IN"), country), None);
     }

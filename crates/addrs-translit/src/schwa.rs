@@ -11,7 +11,7 @@
 //! 1. A word in [`EXCEPTIONS`] is read as it says there.
 //! 2. The word is split before each of [`ENDINGS`] that it ends in. Each part
 //!    is then read as a word: `राम|नगर` is `rāmnagar`, not `rāmangar`.
-//! 3. The `a` at the end is silent, except as [`keeps_last`] says.
+//! 3. The `a` at the end is silent, except as [`Reading::keeps_last`] says.
 //! 4. Then, from right to left, an `a` is silent between a vowel and a
 //!    consonant before it, and a consonant and a vowel after it, except as
 //!    [`Reading::keeps`] says. Right to left, because a vowel that is already
@@ -32,6 +32,8 @@ const ENDINGS: &[&str] = &[
     "नगर", "नगरी", "पुरा", "पुरी", "गढ़", "गढ़ी", "गढी", "शहर", "पालिका",
     // Buildings.
     "महल", "भवन", "सदन",
+    // Assemblies: `लोक|सभा`.
+    "सभा",
     // Names and titles.
     "पति", "पती", "मति", "मती", "चरण",
     // English words, after which the vowel is dropped even in a cluster:
@@ -68,11 +70,13 @@ const EXCEPTIONS: &[(&str, &str)] = &[
     ("सीतामढ़ी", "सीतामढ़ी"),
 ];
 
-/// How a language reads the vowels inside a word.
+/// How a language reads the vowels.
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
 pub(crate) enum Reading {
-    /// Hindi, Marathi and all others but Sanskrit, which reads every vowel.
+    /// Hindi and all others but Sanskrit, which reads every vowel.
     Common,
+    /// Marathi, which drops the last vowel of `-ालय` too.
+    Marathi,
     /// Nepali keeps more of them.
     Nepali,
 }
@@ -239,7 +243,7 @@ fn stem(word: &str) -> Option<&str> {
 }
 
 fn silence_part(units: &mut [Unit], reading: Reading) {
-    if !keeps_last(units)
+    if !reading.keeps_last(units)
         && let Some(last) = units.last_mut()
     {
         last.vowel = Vowel::None;
@@ -258,45 +262,60 @@ fn silence_part(units: &mut [Unit], reading: Reading) {
     }
 }
 
-/// Whether the last unit of a word, or of a part of one, keeps its vowel.
-///
-/// The last `a` is silent, except
-///
-/// - in a word of one letter, such as `व`
-/// - in `य` after `ि` or `ी`: `rāṣṭrīya`
-/// - after a virama, if the cluster ends in
-///   - `य`, after any consonant: `rājya`, `ācārya`
-///   - `र`, `ल` or `व`, after any consonant but `र` and `ल`: `kṣētra`,
-///     `śukla`, `viśva`, but `garv` and `mall`
-///   - `न`, `ण`, `म` or `ञ`, after any consonant but `र`, `ल` and a nasal:
-///     `kr̥ṣṇa`, `ratna`, `padma`, `viśēṣajña`, but `dharm`, `film` and `janm`
-///
-/// So it is silent after every other cluster: `mārg`, `pārk`, `vārḍ`, `vasant`.
-fn keeps_last(units: &[Unit]) -> bool {
-    let [.., before, last] = units else {
-        return true;
-    };
-    if !last.may_be_silent() {
-        return true;
-    }
-    if last.letter == 'य' && matches!(before.vowel, Vowel::Written('ि' | 'ी' | 'इ' | 'ई'))
-    {
-        return true;
-    }
-    if before.has_vowel() || !before.is_consonant() {
+/// Whether `units` end in `-ालय`, as in `विद्यालय`.
+fn is_alaya(units: &[Unit]) -> bool {
+    let [.., before, l, y] = units else {
         return false;
-    }
-    let after_liquid = matches!(before.letter, 'र' | 'ऱ' | 'ल' | 'ळ' | 'ऴ');
-    let after_nasal = matches!(before.letter, 'ङ' | 'ञ' | 'ण' | 'न' | 'ऩ' | 'म');
-    match last.letter {
-        'य' => true,
-        'र' | 'ल' | 'व' => !after_liquid,
-        'न' | 'ण' | 'म' | 'ञ' => !after_liquid && !after_nasal,
-        _ => false,
-    }
+    };
+    before.vowel == Vowel::Written('ा')
+        && (l.letter, y.letter) == ('ल', 'य')
+        && l.may_be_silent()
+        && y.may_be_silent()
 }
 
 impl Reading {
+    /// Whether the last unit of a word, or of a part of one, keeps its vowel.
+    ///
+    /// The last `a` is silent, except
+    ///
+    /// - in a word of one letter, such as `व`
+    /// - in `य` after `ि` or `ी`: `rāṣṭrīya`
+    /// - in `-ालय`, but not in Marathi: `vidyālaya`, `himālaya`
+    /// - after a virama, if the cluster ends in
+    ///   - `य`, after any consonant: `rājya`, `ācārya`
+    ///   - `र`, `ल` or `व`, after any consonant but `र` and `ल`: `kṣētra`,
+    ///     `śukla`, `viśva`, but `garv` and `mall`
+    ///   - `न`, `ण`, `म` or `ञ`, after any consonant but `र`, `ल` and a nasal:
+    ///     `kr̥ṣṇa`, `ratna`, `padma`, `viśēṣajña`, but `dharm`, `film` and `janm`
+    ///
+    /// So it is silent after every other cluster: `mārg`, `pārk`, `vārḍ`, `vasant`.
+    fn keeps_last(self, units: &[Unit]) -> bool {
+        let [.., before, last] = units else {
+            return true;
+        };
+        if !last.may_be_silent() {
+            return true;
+        }
+        if last.letter == 'य' && matches!(before.vowel, Vowel::Written('ि' | 'ी' | 'इ' | 'ई'))
+        {
+            return true;
+        }
+        if self != Self::Marathi && is_alaya(units) {
+            return true;
+        }
+        if before.has_vowel() || !before.is_consonant() {
+            return false;
+        }
+        let after_liquid = matches!(before.letter, 'र' | 'ऱ' | 'ल' | 'ळ' | 'ऴ');
+        let after_nasal = matches!(before.letter, 'ङ' | 'ञ' | 'ण' | 'न' | 'ऩ' | 'म');
+        match last.letter {
+            'य' => true,
+            'र' | 'ल' | 'व' => !after_liquid,
+            'न' | 'ण' | 'म' | 'ञ' => !after_liquid && !after_nasal,
+            _ => false,
+        }
+    }
+
     /// Whether the `a` of `unit` is said although it is between two consonants
     /// with vowels around them.
     ///

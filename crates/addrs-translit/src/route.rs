@@ -381,7 +381,7 @@ fn transliterate_with(text: &str, route: impl Fn(Script) -> Option<Transform>) -
 /// | Han | Pinyin, for language `zh`, or for country CN or TW unless the language is `ja`, `ko` or `yue`. Never for Hong Kong or Macau, given as the country or in the tag: place names there have Cantonese spellings. **No table yet**, so nothing |
 /// | Hangul | **No rules yet**, so nothing |
 /// | Kana | BGN/PCGN, with a table of our own |
-/// | Devanagari | ISO 15919, with a table of our own, but without each `a` that people do not say: `mārg`, not `mārga`. For Nepali, and in Nepal with no language or one not written in Devanagari, a few more are kept. Sanskrit keeps them all |
+/// | Devanagari | ISO 15919, with a table of our own, but without each `a` that people do not say: `mārg`, not `mārga`. For Nepali, and in Nepal with no language or one not written in Devanagari, a few more are kept. Marathi drops one that the others keep: the last of `-ālaya`. Sanskrit keeps them all |
 /// | Arabic, Hebrew, Thai, Lao, Khmer, Myanmar | None |
 ///
 /// The language `zh` alone does not make a text Chinese if it also has kana:
@@ -493,18 +493,14 @@ impl Place {
     /// says them all.
     fn devanagari_reading(&self) -> Option<Reading> {
         let language = self.language.as_str();
-        let is_nepali = match language {
+        let is_known = || DEVANAGARI_LANGUAGES.binary_search(&language).is_ok();
+        Some(match language {
             "sa" => return None,
-            "ne" => true,
-            _ if self.is_devanagari || DEVANAGARI_LANGUAGES.binary_search(&language).is_ok() => {
-                false
-            }
-            _ => self.country == "NP",
-        };
-        Some(if is_nepali {
-            Reading::Nepali
-        } else {
-            Reading::Common
+            "mr" => Reading::Marathi,
+            "ne" => Reading::Nepali,
+            _ if self.is_devanagari || is_known() => Reading::Common,
+            _ if self.country == "NP" => Reading::Nepali,
+            _ => Reading::Common,
         })
     }
 

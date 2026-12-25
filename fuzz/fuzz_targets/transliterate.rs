@@ -28,7 +28,7 @@ static TABLES: LazyLock<[Table; 2]> = LazyLock::new(|| {
 });
 
 /// Every way through the routing.
-const PLACES: [(Option<&str>, Option<&str>); 16] = [
+const PLACES: [(Option<&str>, Option<&str>); 17] = [
     (None, None),
     (Some("be"), None),
     (Some("bg"), None),
@@ -43,6 +43,7 @@ const PLACES: [(Option<&str>, Option<&str>); 16] = [
     (Some("ko"), Some("KR")),
     (Some("zh"), Some("CN")),
     (Some("hi"), None),
+    (Some("mr"), None),
     (Some("ne"), None),
     (Some("sa"), None),
 ];
