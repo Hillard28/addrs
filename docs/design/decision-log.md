@@ -135,6 +135,13 @@ one to judge by.
 - **A colon between letters** is a space, and the words on both sides are looked up
   too: Turkish `D:B` gives `daire b` (1.6 % of the Turkish addresses). `S:t` is still
   found whole.
+- **A middle dot between two letters** stays in the form as typed and is removed in
+  the loose ones, for Catalan (`Paral·lel`) and for what our own transliteration
+  writes (`Sovet·skaya`). This was added after the test with random variants above,
+  and took its misses from 163 to 93. That is mostly because the second spellings in
+  that test include our own transliterations: people rarely type the dot. In the
+  sample of #75, only two of 38,447 addresses have it between letters outside Chinese
+  and Japanese.
 - **Turkish and Azerbaijani `I`** becomes `ı`.
 - An address of nothing but punctuation has no variants.
 
@@ -146,6 +153,8 @@ Known limits:
   first combination has that form.
 - A number with two letters or more stays whole, so `28B-C` and `28BC` do not match,
   nor `4H-yhdistys` and `4Hyhdistys` (#78).
+- Where a middle dot divides words, it does not match a space: `Café·Bar` and
+  `Café Bar`, or Korean `금호·옥수` and `금호 옥수` (#164).
 - `12/14` and `12-14`; `O' Connell` and `OConnell`; Swedish `Gustav III:s` gives
   `iii s`.
 - An address with hyphens both as spaces and left out (`Champselysees, Saint Denis`)
@@ -154,7 +163,7 @@ Known limits:
 Affects: [plan.md](plan.md#normalization-expansion-and-language-detection)
 (Expansion row); refines "Expansion: order, limit, and what is never silent";
 `addrs-expand`, `addrs-core` (`is_typed_apostrophe`), `fuzz/`; #78, #87, #125, #143,
-#163.
+#163, #164.
 
 ## 2026-12-25 — Tokenizer: every character typed for an apostrophe stays inside a word
 
