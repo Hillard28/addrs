@@ -122,6 +122,24 @@ fn is_apostrophe(c: char) -> bool {
     )
 }
 
+/// Whether `c` is typed for an apostrophe: whether [`normalize`] writes it, by
+/// itself, as `'`. That is `'`, `’`, the backtick, `´` and others like them, in
+/// full width too.
+///
+/// ```
+/// use addrs_core::normalize::is_typed_apostrophe;
+///
+/// assert!(['\'', '’', '`', '´', 'ʼ'].into_iter().all(is_typed_apostrophe));
+/// assert!(!is_typed_apostrophe('"'));
+/// ```
+pub fn is_typed_apostrophe(c: char) -> bool {
+    // The full-width forms, and the canonical equivalents of `ʹ` and the
+    // backtick.
+    matches!(c, '\'' | '\u{374}' | '\u{1FEF}' | '\u{FF07}' | '\u{FF40}')
+        || is_acute(c)
+        || is_apostrophe(c)
+}
+
 /// What [`normalize`] writes as `-`: U+2010 HYPHEN, which NFKC also makes of
 /// U+2011, and the Hebrew maqaf. Dashes and the minus sign stay, as they are
 /// not hyphens to the tokenizer either.

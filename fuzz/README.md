@@ -5,7 +5,7 @@ runs are local; CI only checks this crate's dependencies with `cargo deny`.
 
 | Target | Checks |
 | --- | --- |
-| `expand` | `addrs_expand::Expander::expand` with the repository's dictionaries, several languages, countries and limits: no panic; never more variants than the limit; each is there once, in NFC, lowercase and with single spaces; a lower limit gives the first ones of a higher one; variants are left out only when the limit is reached |
+| `expand` | `addrs_expand::Expander::expand` with the repository's dictionaries, several languages, countries and limits: no panic; never more variants than the limit; each is there once, in NFC, lowercase and with single spaces; a lower limit gives the first ones of a higher one; variants are left out only when the limit is reached; in ASCII text, two numbers never become one and no punctuation is left but what has to stay |
 | `forms` | `Normalized::visible`, `accent_free`, `ascii` and `ascii_in`: no panic; a form of a form changes nothing; composed and decomposed text give the same; the result is in NFC; the map covers the whole string in order, on grapheme cluster boundaries, except for invisible characters |
 | `normalize` | `addrs_core::normalize` and `normalize_tokens`: no panic; normalizing twice changes nothing; the map covers the whole string in order, on grapheme cluster boundaries |
 | `tokenize` | `addrs_core::tokenize`: no panic; tokens are in order, cover the whole string and sit on grapheme cluster boundaries |

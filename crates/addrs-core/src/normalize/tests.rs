@@ -631,3 +631,11 @@ fn match_form_changes_need_a_new_version() {
         "the match form has changed ({hash:#018x}): raise MATCH_FORM_VERSION"
     );
 }
+
+#[test]
+fn typed_apostrophes_are_those_that_the_match_form_writes_as_one() {
+    for c in '\0'..=char::MAX {
+        let is_written = normalize(c.encode_utf8(&mut [0; 4])).text() == "'";
+        assert_eq!(is_typed_apostrophe(c), is_written, "{c:?}");
+    }
+}

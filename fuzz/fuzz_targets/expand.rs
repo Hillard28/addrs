@@ -1,7 +1,8 @@
 //! Expansion of any string with the repository's dictionaries: no panic, no
 //! more variants than the limit, each once, in NFC, lowercase and with single
 //! spaces, a lower limit gives the first ones of a higher one, and variants
-//! are left out only when the limit is reached.
+//! are left out only when the limit is reached. For ASCII text also: two numbers
+//! never become one, and no punctuation is left but what has to stay.
 
 #![no_main]
 
@@ -43,6 +44,11 @@ const LANGUAGES: [&[&str]; 15] = [
 ];
 const COUNTRIES: [Option<&str>; 4] = [None, Some("RU"), Some("CN"), Some("DE")];
 
+fn numbers(text: &str) -> HashSet<&str> {
+    let parts = text.split(|c: char| !c.is_ascii_digit());
+    parts.filter(|part| !part.is_empty()).collect()
+}
+
 fuzz_target!(|input: (u8, u8, u8, &str)| {
     let (languages, country, limit, address) = input;
     let options = Options {
@@ -64,6 +70,11 @@ fuzz_target!(|input: (u8, u8, u8, &str)| {
         assert_eq!(variant.to_lowercase(), *variant);
         let words: Vec<_> = variant.split_whitespace().collect();
         assert_eq!(words.join(" "), *variant);
+        if address.is_ascii() {
+            assert!(numbers(variant).is_subset(&numbers(address)));
+            assert!(!variant.contains(['!', '"', '$', '(', ')', '*', ',', ':', ';', '<', '=']));
+            assert!(!variant.contains(['>', '?', '[', '\\', ']', '^', '_', '`', '{', '|', '}']));
+        }
     }
     let more = EXPANDER.expand(
         address,

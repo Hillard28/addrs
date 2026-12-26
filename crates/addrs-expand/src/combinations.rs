@@ -56,6 +56,21 @@ impl Combinations {
         }
     }
 
+    /// Whether there is another combination.
+    pub(crate) fn has_next(&self) -> bool {
+        match self.state {
+            State::New => true,
+            // The last one has taken all steps there are.
+            State::Going => self.steps < self.room(),
+            State::Done => false,
+        }
+    }
+
+    /// The most steps that a combination can have.
+    fn room(&self) -> usize {
+        self.open.first().map_or(0, |first| first.room)
+    }
+
     /// Goes to the next combination, if there is one.
     fn advance(&mut self) -> bool {
         match self.state {
@@ -78,7 +93,7 @@ impl Combinations {
             after += self.open[at].choice;
         }
         self.steps += 1;
-        if self.steps > self.open.first().map_or(0, |first| first.room) {
+        if self.steps > self.room() {
             self.state = State::Done;
             return false;
         }

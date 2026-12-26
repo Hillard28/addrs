@@ -17,6 +17,145 @@ Affects: plan sections, specs, crates or issues it touches.
 
 <!-- Entries go below this line. -->
 
+## 2026-12-25 — Text forms in expansion: as typed once, then only loose marks
+
+Context: #129 adds the forms of what is in no phrase: punctuation, hyphens,
+apostrophes, initials, slashes, letters with digits, and case. The issue left
+open how the forms combine, and several rules for hyphens, slashes and letters.
+
+### How the forms combine
+
+Decision:
+
+- **As typed, then loose.** The first combination of phrases is given with its
+  marks as they were typed. All else has only loose marks: letters and digits are
+  apart, apostrophes and the `·` of `Paral·lel` are gone, and slashes between
+  numbers are spaces.
+- **Three kinds keep two loose forms:** hyphens (a space, or removed), initials
+  (`a b`, `ab`) and hyphens with spaces around them between numbers (`12-14`,
+  `12 14`). No single form is where all ways to write them meet: `12-14` never
+  becomes `12 14`, and `AB` never becomes `a b`.
+- **One choice for the whole address.** All hyphens of a variant have the same
+  form, those that transliteration adds included. A hyphen that always stays
+  (`209-1`) does not decide for them.
+- **Mixtures are left out**, and so are typed marks in all but the first
+  combination. `Rue de l'Hay-les-Roses 4B` gives `rue de l'hay-les-roses 4b`,
+  `rue de lhay les roses 4 b` and `rue de lhaylesroses 4 b`, but not `rue de l'hay
+  les roses 4b`. `4B Main St` gives `4 b main saint`, but not `4b main saint`.
+- **Order.** All forms of one combination come before the next combination. The
+  loosest form comes right after the one as typed, so that a low limit does not cut
+  it off: that is where two spellings meet.
+- **`is_truncated`** means cut off by the limit. The forms left out here on purpose
+  do not count.
+- **The limit stays at 100.**
+
+Reason: two ways to write an address meet in the loose forms, whatever marks each
+of them has, so the mixtures only use up the limit. A third of the addresses with a
+hyphen between letters (32,269 of 101,680) have more than one: with a form for each
+there would be 9 to 243. Share of addresses truncated, with the name of the place in
+front (904,323 addresses, 31 countries, up to 30,000 each):
+
+| | Canada | United States | India | All |
+| --- | ---: | ---: | ---: | ---: |
+| Before | 0.35 % | 0.59 % | 0.17 % | 0.05 % |
+| All mixtures | 4.27 % | 0.98 % | 0.68 % | 0.27 % |
+| As typed for every combination, then loose | 1.57 % | 0.94 % | 0.50 % | 0.15 % |
+| **As typed for the first only, then loose** | 0.91 % | 0.69 % | 0.24 % | 0.09 % |
+| The same with a limit of 200 | 0.30 % | 0.21 % | 0.10 % | 0.03 % |
+
+Every other country is below 0.3 %. The aim was at most 1 % in any country. Leaving out
+only the mixtures of kept and loose marks was measured too, on addresses without
+names: 1.40 % of the Canadian ones, against 1.62 % with all mixtures and 0.29 % as
+decided. Canada is highest because it is expanded in two languages and nearly every
+postcode is split.
+
+**On the sample of #75** (38,447 addresses, [Expansion: order, limit, and what is
+never silent](#2026-12-23--expansion-order-limit-and-what-is-never-silent)), the
+shares are higher: 3.60 % in Canada (0.80 % before), 1.80 % in the United States
+(0.67 %), 1.07 % in India (0.47 %), 0.31 % of all (0.09 %). It has Overture's codes
+for regions, such as `US-CA`, which add a hyphen and two ambiguous words to every
+address. People do not type them, so the table above has `CA` instead, and is the
+one to judge by.
+
+**What it costs in matches.**
+
+- Of 201,454 addresses with names, typed again with their hyphens, apostrophes,
+  slashes, ranges and spaces next to digits changed at random, 198,757 share a
+  variant with the original, against 198,710 with all mixtures, which are cut off
+  more often.
+- That test changes no words. So a random variant of each address in the sample of
+  #75, from an expansion without a limit, was taken as its second spelling. 93 of
+  38,447 pairs share no variant at a limit of 100, 85 at 200, and 82 without a limit.
+  So the limit costs 11 of 38,447.
+
+### Rules
+
+- **Hyphens and dashes** (U+2010 to U+2015, the minus sign, all widths) are one
+  mark.
+  - One **stays** if the tokens on both sides have a digit (`12-14`, `12A-14B`), so a
+    range never becomes one number, and next to a script without spaces
+    (`7樓-4`).
+  - Any other between two words has the three forms, also between a letter and a
+    digit (`B-1050`).
+  - **Removed, it leaves a space where the text would be split anyway**: between a
+    letter and a digit (`HWY-1`), and between a number and a single letter (`4-B`).
+    `hwy1` is no loose form of `HWY1`, so the two would not meet there. This is
+    decided after transliteration: `5-я` is `5-ya`, and `5ya` stays whole.
+  - **With a space on one side or both, between two numbers**, it is a range or
+    divides two parts: `23 - 25` is mostly a range in Europe, and `335 - 105` in
+    Brazil a house number and an apartment. It is in 3,486 of 3.4 million
+    addresses.
+  - Next to a word for a floor, before or after the number, it is a **minus** and
+    stays: `level -1`, `-1. OG`. libpostal also gives `level 1`, which is another
+    floor.
+- **Letters with digits** are split at every change, with two exceptions: a number
+  with two letters or more (`25th`, until #78), and map codes (`F8M7+C9`). Phrases are
+  looked up in the split text, except for some single letters:
+  - **Right after a number, only in English, and only N, E, S and W.** In 200,000
+    addresses of the United States and Canada, 77 % of these letters are A or B, and
+    12 % C or D, which libpostal turns into `12 center`. The 6 % with N, E, S or W
+    are often directions (`214E Hemlock Ln`). The category `directionals` alone
+    is not enough: it also has `c` for "center" (en, fr, da), Turkish `b` and `d`,
+    Hungarian `d` and `e`, and French `e`, which would make `3e étage` an "est".
+  - **Never in a token that changes more than once**, which is mostly a postcode or
+    another code: `L5B 3N4` would give "lane", "level", "left" and "north". Two
+    letters or more are still looked up: `Apt4B` gives `apartment 4 b`.
+- **Slashes** next to a letter are spaces (`9/A`). Between two numbers they stay in
+  the form as typed, and are spaces in the loose ones, so `U3/25 Smith St` and
+  `Unit 3, 25 Smith St` match. **`1/2` is a fraction only right after a number**
+  (`12 1/2`), wherever it stands, and is never split then. Elsewhere it is mostly a
+  unit and a number, or a building and an apartment (`Unit 1/2 Forge Pl`,
+  `Kauppakatu 36 A 1/3`): 1,627 addresses, against 138 with a number before it.
+- **Initials** are single letters with a period after each, with or without spaces
+  between them. A letter that is also a phrase still counts: `E. B. White`.
+- **Punctuation and symbols** are dropped and leave a space, except `& + @ # %`,
+  periods in numbers, and characters that stand for letters (`№`). `°` after a letter
+  or a digit is written `º`: 3,937 addresses have the first and 10,606 the
+  second.
+- **A colon between letters** is a space, and the words on both sides are looked up
+  too: Turkish `D:B` gives `daire b` (1.6 % of the Turkish addresses). `S:t` is still
+  found whole.
+- **Turkish and Azerbaijani `I`** becomes `ı`.
+- An address of nothing but punctuation has no variants.
+
+Known limits:
+
+- A space inside only one end of a range: `H3-H5` and `H3-H 5`.
+- `½` against `1/2` when the right reading is not the first, as in `½ Doctor Smith Dr`
+  and `1/2 Dr Smith Dr`: only the form as typed has `1/2` for the second, and only the
+  first combination has that form.
+- A number with two letters or more stays whole, so `28B-C` and `28BC` do not match,
+  nor `4H-yhdistys` and `4Hyhdistys` (#78).
+- `12/14` and `12-14`; `O' Connell` and `OConnell`; Swedish `Gustav III:s` gives
+  `iii s`.
+- An address with hyphens both as spaces and left out (`Champselysees, Saint Denis`)
+  does not match one with all of them.
+
+Affects: [plan.md](plan.md#normalization-expansion-and-language-detection)
+(Expansion row); refines "Expansion: order, limit, and what is never silent";
+`addrs-expand`, `addrs-core` (`is_typed_apostrophe`), `fuzz/`; #78, #87, #125, #143,
+#163.
+
 ## 2026-12-25 — Tokenizer: every character typed for an apostrophe stays inside a word
 
 Context: UAX #29 joins letters across `'`, `‘` and `’`, but not across the

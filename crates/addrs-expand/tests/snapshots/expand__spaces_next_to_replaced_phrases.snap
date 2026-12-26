@@ -5,14 +5,16 @@ expression: "render(&[\"en\"],\n&[\"St.Louis\", \"1/F Main Ave\", \"A&B\", \"(Ma
 St.Louis
     street louis
     saint louis
-    st.louis
+    st louis
 1/F Main Ave
     1 floor main avenue
 A&B
     a and b
 (Main Ave), 5
-    (main avenue), 5
+    main avenue 5
 Main Ave,5
-    main avenue,5
+    main avenue 5
 Main-Avenue/5
-    main-avenue/5
+    main-avenue 5
+    main avenue 5
+    mainavenue 5
