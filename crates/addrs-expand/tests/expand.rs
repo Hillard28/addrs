@@ -79,7 +79,7 @@ fn spaces_next_to_replaced_phrases() {
             "St.Louis",
             "1/F Main Ave",
             "A&B",
-            // Punctuation stays next to the phrase.
+            // Punctuation is dropped, and leaves a space.
             "(Main Ave), 5",
             "Main Ave,5",
             // A canonical form is not replaced.
@@ -155,23 +155,22 @@ fn transliteration() {
     insta::assert_snapshot!(render(&["ja"], &["しんいちビル 5", "東京ビル"]));
 }
 
-/// A colon after a word keeps no mark: ICU4X writes `odos:\u{331} 5`.
+/// A final sigma is one before punctuation too, and the marks that ICU4X puts
+/// on it (`odos:\u{331} 5`) are not there.
 #[test]
-fn punctuation_after_greek_stays_as_typed() {
+fn punctuation_after_greek_is_dropped() {
     for (greek, latin) in [
-        ("ΟΔΟΣ: 5", "odos: 5"),
-        ("Αθήνα; 5?", "athina; 5?"),
+        ("ΟΔΟΣ: 5", "odos 5"),
+        ("Αθήνα; 5?", "athina 5"),
         // Lowercased before it is transliterated, so capitals change nothing.
         ("ΛΕΥΚΑΔΑΣ 5", "lefkadas 5"),
     ] {
         let forms = variants(&["el"], greek);
         assert!(forms.iter().any(|v| v == latin), "{greek}: {forms:?}");
-        for marked in [":\u{331}", "?\u{331}"] {
-            assert!(
-                !forms.iter().any(|v| v.contains(marked)),
-                "{greek}: {forms:?}"
-            );
-        }
+        assert!(
+            !forms.iter().any(|v| v.contains([':', ';', '?'])),
+            "{greek}: {forms:?}"
+        );
     }
 }
 
@@ -181,7 +180,7 @@ fn devanagari_has_no_added_apostrophes() {
     for (devanagari, latin) in [
         ("नई दिल्ली", "nai dilli"),
         ("न्यू रोड ५", "nyu rod 5"),
-        ("मुंबई, Sector ५", "mumbai, sector 5"),
+        ("मुंबई, Sector ५", "mumbai sector 5"),
         ("फाेटाे", "photo"),
         ("पंजाब", "panjab"),
     ] {
@@ -218,9 +217,9 @@ fn devanagari_matches_what_people_type() {
     assert!(!forms.iter().any(|v| v == "marga"), "{forms:?}");
 }
 
-/// Until #129, only Latin that is typed with the hyphens of the standard matches.
+/// People type the hyphens of the standard, or a space, or nothing.
 #[test]
-fn hangul_matches_latin_with_hyphens() {
+fn hangul_matches_latin_with_and_without_hyphens() {
     let forms = expand_in(&["ko"], "종로구 종로 3가 5, 101 동 2층").into_variants();
     insta::assert_snapshot!(forms.join("\n"));
     let share = |hangul: &str, latin: &str| {
@@ -233,13 +232,17 @@ fn hangul_matches_latin_with_hyphens() {
         ("종로구 종로 3가", "Jongno-gu Jongno 3-ga"),
         ("신림동 101동 202호", "Sillim-dong 101-dong 202-ho"),
         ("세종대로 14 길", "Sejong-daero 14-gil"),
+        ("종로구", "Jongno-gu"),
+        ("종로구", "Jongno gu"),
+        ("종로구", "Jongnogu"),
+        // The hyphen between two numbers does not stand for the others.
+        ("종로구 세종대로 209-1", "Jongno-gu Sejong-daero 209-1"),
+        ("종로구 세종대로 209-1", "Jongno gu Sejong daero 209-1"),
+        ("종로구 세종대로 209-1", "Jongnogu Sejongdaero 209-1"),
     ] {
         assert!(share(hangul, latin), "{hangul}");
     }
     assert!(share("세종대로 14 길", "세종대로14길"));
-    for latin in ["Jongno gu", "Jongnogu"] {
-        assert!(!share("종로구", latin), "{latin}");
-    }
 }
 
 /// People leave out the soft and the hard sign, and the dot of `Sovet·skaya`.
@@ -255,10 +258,12 @@ fn transliterated_text_matches_what_people_type() {
     ] {
         assert!(share(&["ru"], cyrillic, latin), "{cyrillic} {latin}");
     }
-    // An apostrophe of the address itself is not such a mark.
+    // An apostrophe of the address itself is not such a mark: it goes in the
+    // loose form of the whole text, not only where transliteration adds marks.
     let mixed = variants(&["ru"], "Большая O'Connell");
-    assert!(mixed.iter().any(|v| v == "bolshaya o'connell"));
-    assert!(mixed.iter().all(|v| !v.contains("oconnell")));
+    for expected in ["bolshaya o'connell", "bolshaya oconnell"] {
+        assert!(mixed.iter().any(|v| v == expected), "{mixed:?}");
+    }
 }
 
 /// Each apostrophe that people type, although the Ukrainian transform writes
@@ -472,7 +477,8 @@ fn with_the_dictionaries_of_the_repository() {
     for (language, address, expected) in [
         ("en", "123 Main St.Louis", "123 main saint louis"),
         ("en", "P.O. Box 5", "post office box 5"),
-        ("en", "J.R. Smith", "j.r. smith"),
+        ("en", "J.R. Smith", "jr smith"),
+        ("en", "J.R. Smith", "j r smith"),
         ("en", "J.R. Smith", "junior smith"),
         ("de-AT", "König Straße 5", "koenig strasse 5"),
         ("es", "C/ Ocho 5", "calle ocho 5"),
@@ -494,12 +500,12 @@ fn with_the_dictionaries_of_the_repository() {
         (
             "uk",
             "вул. Кам’янецька 5, “Дружба”",
-            "vulytsya kam'yanetska 5, \"druzhba\"",
+            "vulytsya kam'yanetska 5 druzhba",
         ),
         (
             "ko",
             "강남구 테헤란로 14 길 5, 101동",
-            "gangnam-gu teheran-ro 14-gil 5, 101-dong",
+            "gangnam-gu teheran-ro 14-gil 5 101-dong",
         ),
         ("zh", "中山路12号", "中山路12号"),
         ("zh", "长安街12号", "chang'an jie 12 hao"),
@@ -508,7 +514,7 @@ fn with_the_dictionaries_of_the_repository() {
         (
             "zh",
             "厦门市重庆路5幢，2楼",
-            "xiamen shi chongqing lu 5 zhuang,2 lou",
+            "xiamen shi chongqing lu 5 zhuang 2 lou",
         ),
     ] {
         let options = Options {
@@ -537,12 +543,9 @@ fn a_typed_apostrophe_keeps_the_word_whole() {
         };
         expander.expand(address, &options).variants().to_vec()
     };
-    assert_eq!(
-        variants("O`Connell St"),
-        ["o`connell street", "o`connell saint"]
-    );
     for address in [
         "O'Connell St",
+        "O`Connell St",
         "O’Connell St",
         "O´Connell St",
         "O′Connell St",

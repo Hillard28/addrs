@@ -4,9 +4,11 @@ expression: "render(&[\"en\"], &[\"J.R. Smith\", \"JR Smith\", \"5 N.W. Ave\"])"
 ---
 J.R. Smith
     junior smith
-    j.r. smith
+    j r smith
+    jr smith
 JR Smith
     junior smith
 5 N.W. Ave
     5 northwest avenue
-    5 n.w. avenue
+    5 n w avenue
+    5 nw avenue

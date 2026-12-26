@@ -1,6 +1,0 @@
----
-source: crates/addrs-expand/tests/expand.rs
-expression: "forms.join(\"\\n\")"
----
-종로구 종로 3가 5, 101 동 2층
-jongno-gu jongno 3-ga 5, 101-dong 2cheung

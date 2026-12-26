@@ -14,31 +14,54 @@
 //!    more choices: the canonical form of each of its readings, and the text
 //!    as written if it may also be ordinary text (`also_literal`), or if it
 //!    was only found by reading initials without their periods (`J.R.`).
-//! 2. **Combinations.** One choice for each phrase, with the rest of the text
+//! 2. **Punctuation** is dropped, and leaves a space: `(rear)` gives `rear`.
+//!    What stays: `&`, `+`, `@`, `#` and `%`, periods inside numbers, and the
+//!    marks of the next step. `°` after a letter or a digit is written `º`.
+//! 3. **Letters with digits** give a second reading of the address, where they
+//!    are apart: `PH1` is read as `PH 1` too, and gives `penthouse 1`. A number
+//!    with two letters or more (`25th`) stays whole.
+//! 4. **Combinations.** One choice for each phrase, with the rest of the text
 //!    as it is. A replaced phrase gets a space next to a word or a number that
 //!    touches it (`St.Louis` gives `saint louis`), and so do two numbers
 //!    (`12½`), but not next to a script without spaces (`中山路12号`).
-//! 3. **Forms.** Each combination as it is, in the ASCII spelling of the
+//! 5. **Marks.** The first combination is given with its marks as they were
+//!    typed. After that, all marks are loose, in every combination: letters and
+//!    digits are apart, apostrophes are gone (`oconnell`), and a slash between
+//!    numbers is a space (`3 25`). Three kinds of marks have two loose forms
+//!    each, one for the whole address: hyphens (`champs elysees`,
+//!    `champselysees`), initials (`a b`, `ab`), and a hyphen with spaces around
+//!    it between numbers (`12-14`, `12 14`). Two ways to write an address meet
+//!    in the loose forms. Mixtures of typed and loose marks are left out.
+//!
+//!    A hyphen stays where both sides have a digit (`12-14`), and where it is a
+//!    minus (`level -1`). A fraction right after a number stays too (`12 1/2`).
+//! 6. **Letters.** Each of these texts as it is, in the ASCII spelling of the
 //!    language, in plain ASCII and without accents. If it is in another
 //!    script, the same for its transliteration, with the marks that
 //!    transliteration adds (`ploshchadʹ`) and without them.
 //!
 //! Every variant is lowercase and in NFC, with single spaces and none at the
-//! ends. `İ` becomes `i` in every language.
+//! ends. `İ` becomes `i` in every language, and `I` becomes `ı` in Turkish and
+//! Azerbaijani. An address of nothing but punctuation has no variants.
 
 #![forbid(unsafe_code)]
 
+mod clean;
 mod combinations;
 mod forms;
+mod marks;
 mod parts;
+mod split;
 
 use std::collections::{BTreeMap, HashSet};
 
-use addrs_core::{NormalizedTokens, Token, normalize_tokens, tokenize};
+use addrs_core::{normalize_tokens, tokenize};
 use addrs_dict::{ALL, Lookup};
 
 use combinations::Combinations;
 use forms::Place;
+use marks::Shapes;
+use parts::Source;
 
 /// The limit on the number of variants that [`Options::default`] has.
 pub const DEFAULT_LIMIT: usize = 100;
@@ -93,8 +116,9 @@ impl Expansions {
 
     /// Whether variants were left out because of the [limit](Options::limit).
     ///
-    /// In rare cases, what was left out would only have repeated variants that
-    /// are there.
+    /// Forms that are never given, such as mixtures of typed and loose marks,
+    /// do not count. In rare cases, what was left out would only have repeated
+    /// variants that are there.
     pub fn is_truncated(&self) -> bool {
         self.is_truncated
     }
@@ -160,8 +184,11 @@ impl<D: AsRef<[u8]>> Expander<D> {
     /// are one step away from it come next, then those two steps away, and so
     /// on. The choices of a phrase are in the order of the
     /// [categories](addrs_dict::Category), so street types come first, with
-    /// the text as written last. All forms of a combination come together, and
-    /// several languages take turns.
+    /// the text as written last. All forms of a combination come together. Those
+    /// of the first one start with the marks as typed, then the loosest ones, so
+    /// that a low limit does not cut off where two ways to write an address meet.
+    /// Several languages take turns, and so do the two readings of an address
+    /// that has letters with digits.
     ///
     /// ```no_run
     /// use addrs_dict::{Checks, Lookup};
@@ -185,59 +212,71 @@ impl<D: AsRef<[u8]>> Expander<D> {
     pub fn expand(&self, address: &str, options: &Options<'_>) -> Expansions {
         let tokens = tokenize(address);
         let normalized = normalize_tokens(address, &tokens);
-        let text = (address, tokens.as_slice(), &normalized);
+        let source = Source {
+            address,
+            tokens: &tokens,
+            normalized: &normalized,
+        };
 
         let mut without_dictionary = Vec::new();
-        let mut languages: Vec<(Place<'_>, Combinations)> = Vec::new();
+        let mut places = Vec::new();
         for &tag in options.languages {
             let place = Place::new(Some(tag), options.country);
             let lookup = place.dictionary().and_then(|dir| self.languages.get(dir));
             if lookup.is_none() {
                 without_dictionary.push(tag.to_owned());
             }
-            languages.push((place, self.combinations(lookup, text)));
+            places.push((place, lookup));
         }
-        if languages.is_empty() {
-            let place = Place::new(None, options.country);
-            languages.push((place, self.combinations(None, text)));
+        if places.is_empty() {
+            places.push((Place::new(None, options.country), None));
+        }
+        let mut readings: Vec<(&Place<'_>, Shapes, Combinations)> = Vec::new();
+        for (place, lookup) in &places {
+            let parts = match lookup {
+                Some(language) => parts::readings([language, &self.all], place, source),
+                None => parts::readings([&self.all], place, source),
+            };
+            let shapes: &[Shapes] = match parts.len() {
+                1 => &[Shapes::All],
+                _ => &[Shapes::Typed, Shapes::Loose],
+            };
+            for (parts, &shapes) in parts.into_iter().zip(shapes) {
+                readings.push((place, shapes, Combinations::new(parts)));
+            }
         }
 
         let mut variants = Variants::new(options.limit);
         // Every combination but an empty one gives a variant. They are nearly
         // always different, but this has to end even if they are not.
         for _ in 0..options.limit.max(1) {
-            let mut is_done = true;
-            for (place, combinations) in &mut languages {
+            for (place, shapes, combinations) in &mut readings {
                 if let Some(text) = combinations.next() {
-                    is_done = false;
-                    place.each_form(&text, |form| variants.add(form));
+                    place.each_form(&text, *shapes, |form| variants.add(form));
                 }
                 if variants.is_truncated {
                     break;
                 }
             }
-            if is_done || variants.is_truncated {
+            if variants.is_truncated {
+                break;
+            }
+            readings.retain_mut(|(_, shapes, combinations)| {
+                shapes.after_first().is_some_and(|rest| {
+                    *shapes = rest;
+                    combinations.has_next()
+                })
+            });
+            if readings.is_empty() {
                 break;
             }
         }
-        let is_truncated =
-            variants.is_truncated || languages.iter_mut().any(|(_, rest)| rest.next().is_some());
+        let is_truncated = variants.is_truncated || !readings.is_empty();
         Expansions {
             variants: variants.list,
             is_truncated,
             without_dictionary,
         }
-    }
-
-    fn combinations(
-        &self,
-        language: Option<&Lookup<D>>,
-        (address, tokens, normalized): (&str, &[Token], &NormalizedTokens),
-    ) -> Combinations {
-        Combinations::new(match language {
-            Some(language) => parts::parts([language, &self.all], address, tokens, normalized),
-            None => parts::parts([&self.all], address, tokens, normalized),
-        })
     }
 }
 
