@@ -17,6 +17,57 @@ Affects: plan sections, specs, crates or issues it touches.
 
 <!-- Entries go below this line. -->
 
+## 2026-12-25 — Tokenizer: every character typed for an apostrophe stays inside a word
+
+Context: UAX #29 joins letters across `'`, `‘` and `’`, but not across the
+backtick or `´`, so ``O`Connell`` and `L´Hospitalet` were three tokens each
+(#136). The match form writes all of these as `'`.
+
+Decision: the backtick, `´` (U+00B4), `‛` (U+201B), `′` (U+2032) and the
+full-width backtick (U+FF40) stay inside a word when they stand between two
+letters. So do U+1FEF and U+1FFD, the canonical equivalents of the first two. At
+the start or the end of a word, doubled, or next to a digit, each is a token of
+its own, as before. With this, every character that the match form writes as `'`
+joins two letters; a test goes through all of them.
+
+Before the segmenter sees the text, each of these characters is replaced by one
+of UAX #29's class `MidLetter` with as many bytes (`:`, U+00B7 or U+2027), so the
+boundaries hold for the text itself.
+
+Reason: between two letters they are nearly always apostrophes. In Overture
+2026-11-18.0, rows with one between two letters:
+
+| | Backtick | `´` | `′` | `‛` |
+| --- | --- | --- | --- | --- |
+| Addresses of places | 1,365 | 1,631 | 8 | 0 |
+| Names of places | 4,179 | 15,191 | 34 | 2 |
+| Streets of addresses | 2,580 | 1,499 | 0 | 0 |
+| Names of divisions | 146 | 90 | 1 | 0 |
+
+All of those with `′` and `‛` are apostrophes (`Via dell′Edilizia`). After a digit,
+`′` is mostly minutes or feet, which the rule leaves alone. libpostal joins the
+backtick and `´`, but also at the edges of a word (`` `Main` `` with both backticks)
+and to digits (``5`B``), and does not join `‛` and `′`. Joining the pieces after the
+segmenter was rejected: that would repeat what UAX #29 does with marks and
+invisible characters.
+
+Effect on expansion:
+
+- **Gain:** ``O`Connell St`` no longer gives ``office`connell street``, from an `O`
+  taken for a word.
+- **Loss until #129:** ``12 rue d`Artois`` and `12 rue d'Artois` share no variant,
+  and neither do ``Via dell`Edilizia`` and `Via dell'Edilizia`. Before, `d'` was found
+  as a phrase in the first and written with `'`. Plain ASCII leaves the backtick as it
+  is, so nothing else joins them. `d´Artois` still matches, because plain ASCII
+  writes `´` as `'`. #129 has to treat all these characters as one apostrophe.
+
+Known limit: a few texts have a backtick between two words instead of a space
+(``Glencoe`Road``). They are one token, as they would be with `'`.
+
+Affects: [plan.md](plan.md#normalization-expansion-and-language-detection)
+(Tokenizer row); refines "Tokenizer rules: join only what is never two parts";
+`addrs-core`; #125, #129.
+
 ## 2026-12-25 — Pinyin in words: a name, and the generic word after it
 
 Context: the Han table wrote every syllable apart (`běi jīng shì cháo yáng qū`),

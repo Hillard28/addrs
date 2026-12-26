@@ -159,14 +159,34 @@ pub(super) fn is_hyphen(cluster: &str) -> bool {
 
 /// A character other than a period that UAX #29 keeps inside a number, such
 /// as the comma in `1,234`. The fraction slash of `1⁄2` is left out: it has
-/// no other use.
+/// no other use. The characters of [`mid_letter_for`] count too, since a Roman
+/// numeral such as `Ⅳ` is a letter to UAX #29 and a digit here.
 pub(super) fn is_number_separator(c: char) -> bool {
     c != '\u{2044}'
         && !is_period(c)
-        && matches!(
-            CodePointMapData::<WordBreak>::new().get(c),
-            WordBreak::MidNum | WordBreak::MidNumLet | WordBreak::SingleQuote
-        )
+        && (mid_letter_for(c).is_some()
+            || matches!(
+                CodePointMapData::<WordBreak>::new().get(c),
+                WordBreak::MidNum | WordBreak::MidNumLet | WordBreak::SingleQuote
+            ))
+}
+
+/// For a character that is typed for an apostrophe, but that UAX #29 does not
+/// join letters across: a character with as many UTF-8 bytes that it does. All
+/// of these are of the class `MidLetter`, which, unlike that of `'`, never joins
+/// digits.
+///
+/// With the characters UAX #29 joins letters across by itself, these are all
+/// that [`normalize`](crate::normalize()) writes as `'`.
+pub(super) fn mid_letter_for(c: char) -> Option<char> {
+    match c {
+        '`' => Some(':'),
+        // ´
+        '\u{B4}' => Some('\u{B7}'),
+        // The canonical equivalents of ` and ´, ‛, ′ and the full-width `.
+        '\u{1FEF}' | '\u{1FFD}' | '\u{201B}' | '\u{2032}' | '\u{FF40}' => Some('\u{2027}'),
+        _ => None,
+    }
 }
 
 /// Whether `c` starts a new line.

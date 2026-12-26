@@ -1,6 +1,8 @@
 use std::collections::BTreeSet;
 use std::fmt::Write as _;
 
+use icu_properties::CodePointMapData;
+use icu_properties::props::GeneralCategory;
 use proptest::prelude::*;
 
 use super::*;
@@ -173,6 +175,75 @@ fn latin() {
         "a_b",
         "12\u{AD}34",
     ]));
+}
+
+#[test]
+fn apostrophes() {
+    insta::assert_snapshot!(render(&[
+        "O`Connell St",
+        "L´Hospitalet",
+        "O\u{1FEF}Connell O\u{1FFD}Connell",
+        "O‛Connell O′Connell",
+        "Ｏ｀Ｃｏｎｎｅｌｌ",
+        "12 rue d`Artois",
+        "Caixa d´A\u{301}gua",
+        "Q`eqchi`es",
+        "П′ятигори Кам`янець",
+        "ג`ורג` 16",
+        "가`나",
+        // At the start and the end of a word.
+        "`Ajman ´Arid ‛t ′t ｀t",
+        "VIA NICOLA CAMILLO`",
+        "Peru´ Luire‛ Cafe′ Cafe｀",
+        "`Main` St",
+        "´Main´ St",
+        "O ´ Leary, d´ Onyar",
+        // Doubled, or next to a digit.
+        "O``Connell O´´Connell O`´Connell",
+        "5`10 5´10 5′10 5`B B`5",
+        "18°54′6″ N",
+        "Ⅳ'Ⅳ Ⅳ`Ⅳ Ⅳ´Ⅳ",
+        // Next to characters that can't be seen, and marks.
+        "O\u{AD}`\u{AD}Connell",
+        "O´\u{301}Connell",
+        // With the other rules.
+        "St.d`Or",
+        "N.W`s",
+        "#L`Alba #`5",
+        "東`a",
+        // The known limit: here the mark separates two words.
+        "Glencoe`Road",
+    ]));
+}
+
+/// Every character that the match form writes as `'` stays inside a word, like
+/// `'` itself.
+#[test]
+fn every_apostrophe_of_the_match_form_joins_letters() {
+    // Normalizing leaves unassigned and private-use characters as they are.
+    let category = CodePointMapData::<GeneralCategory>::new();
+    let is_assigned = |&c: &char| {
+        !matches!(
+            category.get(c),
+            GeneralCategory::Unassigned | GeneralCategory::PrivateUse
+        )
+    };
+    let apostrophes: Vec<char> = ('\0'..=char::MAX)
+        .filter(is_assigned)
+        .filter(|c| crate::normalize(c.encode_utf8(&mut [0; 4])).text() == "'")
+        .collect();
+    for c in [
+        '\'', '`', '´', '’', '‛', '′', '\u{1FEF}', '\u{1FFD}', '｀', '＇',
+    ] {
+        assert!(apostrophes.contains(&c), "{c}");
+    }
+    for c in apostrophes {
+        let text = format!("O{c}Connell");
+        assert_eq!(words(&text), [&text], "{c:?}");
+        if let Some(mid_letter) = chars::mid_letter_for(c) {
+            assert_eq!(mid_letter.len_utf8(), c.len_utf8(), "{c:?}");
+        }
+    }
 }
 
 #[test]
@@ -371,6 +442,12 @@ fn address_like() -> impl Strategy<Value = String> {
         ";",
         "'",
         "’",
+        "`",
+        "´",
+        "\u{1FFD}",
+        "‛",
+        "′",
+        "｀",
         "\"",
         ":",
         "/",
@@ -446,6 +523,19 @@ proptest! {
         }
         prop_assert_eq!(byte, text.len());
         prop_assert_eq!(char, text.chars().count());
+    }
+
+    /// The characters typed for an apostrophe give the same tokens as `’`.
+    /// Without invisible characters: next to a digit, `’` can take them into
+    /// another token.
+    #[test]
+    fn typed_apostrophes_split_like_an_apostrophe(text in address_like()) {
+        let text = text.replace(['\u{AD}', '\u{200B}', '\u{600}'], "");
+        let ranges = |text: &str| -> Vec<_> {
+            tokenize(text).into_iter().map(|token| token.chars).collect()
+        };
+        let typed = |c| chars::mid_letter_for(c).is_some();
+        prop_assert_eq!(ranges(&text), ranges(&text.replace(typed, "’")));
     }
 
     /// Han and kana are never joined to anything but their own marks.
