@@ -1,0 +1,11 @@
+# The one Rust version for local work and every CI job. This file is the only
+# place it is written: CI installs from it with `rustup toolchain install`.
+# Dependabot raises it; new clippy lints are fixed in that pull request.
+# Fuzzing uses nightly (`cargo +nightly fuzz`), which overrides this file.
+# Why: docs/design/decision-log.md ("One pinned Rust version, in
+# rust-toolchain.toml").
+[toolchain]
+channel = "1.101.0"
+profile = "minimal"
+# clippy and rustfmt for CI; rust-src for rust-analyzer.
+components = ["clippy", "rustfmt", "rust-src"]
