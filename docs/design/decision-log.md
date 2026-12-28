@@ -26,10 +26,13 @@ wiki, so they were [left out](#2026-12-22--libpostal-dictionary-lines-from-the-o
 
 Decision:
 
-- **The entries come from general knowledge, not from the counts.** The candidates were
-  written down first. Addresses of places in Greece and Cyprus (Overture 2026-11-18.0)
-  then only decided which abbreviations to keep, and which meanings they have. The wiki
-  and libpostal's excluded lines were not consulted.
+- **The entries come from general knowledge, not from the counts.** The abbreviations
+  were written down first. Addresses of places in Greece and Cyprus (Overture
+  2026-11-18.0) then decided which to keep. Some full forms were added after that, when
+  the words next to an abbreviation showed that it has another meaning too: `Ηρώων` for
+  `Ηρ.`, `Χαριλάου` for `Χαρ.`, `Παναγή` for `Παν.` and `παλαιάς` for `Παλ.`. So were
+  inflected forms and some whole words. The wiki and libpostal's excluded lines were not
+  consulted.
 - **`Αγ.` has all six forms:** `αγίου`, `αγίας`, `αγίων`, `άγιος`, `αγία`, `άγιοι`. With the
   first two only, 12,480 of 17,259 addresses of saints matched in a prototype, with six
   17,167.
