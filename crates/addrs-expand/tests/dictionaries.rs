@@ -877,6 +877,30 @@ fn greek_abbreviations() {
             "Ep. Odos Lamias",
             "Eparchiaki Odos Lamias",
         ],
+        [
+            "Επαρ.Οδ. Λαμίας",
+            "Επαρχιακή Οδός Λαμίας",
+            "Epar.Od. Lamias",
+            "Eparchiaki Odos Lamias",
+        ],
+        [
+            "Επαρ. Οδού Λαμίας",
+            "Επαρχιακής Οδού Λαμίας",
+            "Epar Odou Lamias",
+            "Eparchiakis Odou Lamias",
+        ],
+        [
+            "Π.Ε.Ο. Λαμίας",
+            "Παλαιά Εθνική Οδός Λαμίας",
+            "P.E.O. Lamias",
+            "Palaia Ethniki Odos Lamias",
+        ],
+        [
+            "ΠΕΟ Λαμίας",
+            "Παλαιάς Εθνικής Οδού Λαμίας",
+            "PEO Lamias",
+            "Paleas Ethnikis Odou Lamias",
+        ],
         // Titles.
         [
             "Στρ. Μακρυγιάννη 5",
@@ -987,6 +1011,14 @@ fn greek_abbreviations_with_periods_inside() {
             &["επαρχιακή οδός", "επαρχιακής οδού"],
         ),
         (
+            ["επαρ.οδ", "επαρ.οδ.", "επαρ. οδ", "επαρ. οδ.", "επαρ οδ"],
+            &["επαρχιακή οδός", "επαρχιακής οδού"],
+        ),
+        (
+            ["π.ε.ο", "π.ε.ο.", "π. ε. ο", "π. ε. ο.", "πεο"],
+            &["παλαιά εθνική οδός", "παλαιάς εθνικής οδού"],
+        ),
+        (
             ["βι.πε", "βι.πε.", "βι. πε", "βι. πε.", "βιπε"],
             &["βιομηχανική περιοχή"],
         ),
@@ -995,6 +1027,19 @@ fn greek_abbreviations_with_periods_inside() {
         (
             ["ep.o", "ep.o.", "ep. o", "ep. o.", "epo"],
             &["eparchiaki odos"],
+        ),
+        (
+            ["epar.od", "epar.od.", "epar. od", "epar. od.", "epar od"],
+            &["eparchiaki odos", "eparchiakis odou"],
+        ),
+        (
+            ["p.e.o", "p.e.o.", "p. e. o", "p. e. o.", "peo"],
+            &[
+                "palaia ethniki odos",
+                "palea ethniki odos",
+                "palaias ethnikis odou",
+                "paleas ethnikis odou",
+            ],
         ),
         (
             ["vi.pe", "vi.pe.", "vi. pe", "vi. pe.", "vipe"],

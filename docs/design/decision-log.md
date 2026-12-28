@@ -33,6 +33,11 @@ Decision:
   `Ηρ.`, `Χαριλάου` for `Χαρ.`, `Παναγή` for `Παν.` and `παλαιάς` for `Παλ.`. So were
   inflected forms and some whole words. The wiki and libpostal's excluded lines were not
   consulted.
+- **Two abbreviations are an approved exception.** They were noticed in the counts:
+  `Επαρ.Οδ.` / `Epar.Od.` (3,767 addresses), where `επαρ.` is another short form of a phrase
+  that was already on the list, and `Π.Ε.Ο.` / `PEO` (643), the standard abbreviation of
+  `Παλαιά Εθνική Οδός`. The rule stays for everything else, so given names that were
+  noticed in the same way (`Γρ.`, `Χρ.`, `Ανδρ.`, `Μιχ.`) are left out.
 - **`Αγ.` has all six forms:** `αγίου`, `αγίας`, `αγίων`, `άγιος`, `αγία`, `άγιοι`. With the
   first two only, 12,480 of 17,259 addresses of saints matched in a prototype, with six
   17,167.
@@ -42,7 +47,7 @@ Decision:
   too. `ν`, `κ`, `δ`, `π` and `γ` are left out: they are mostly initials, and have several
   meanings.
 - **An abbreviation with periods inside is listed in three forms:** `ε.ο`, `ε. ο` and `εο`.
-  The last period is left out, or `ΒΙ.ΠΕ` is not found. `ε.ο` and `επ.ο` stand for the
+  The last period is left out, or `ΒΙ.ΠΕ` is not found. Those of roads stand for the
   nominative and the genitive (`Εθνική Οδός`, `5ο χλμ Εθνικής Οδού`).
 - **Given names are in the genitive**, as in street names, and only for abbreviations of
   two letters or more. The nominative is there where the ending shows it (`Κων/νος`).
@@ -68,13 +73,15 @@ Pairs that share a variant in `expand`. The first four are the samples of
 
 | | Pairs | Before | After | Lost |
 | --- | ---: | ---: | ---: | ---: |
-| Typed addresses | 30,000 | 29,208 | 29,216 | 1 |
+| Typed addresses, corrected | 30,000 | 29,208 | 29,217 | 0 |
 | Names of places | 7,478 | 6,277 | 6,302 | 0 |
 | Names of streets | 5,243 | 3,178 | 3,210 | 0 |
 | Made-up street and town | 15,000 | 7,878 | 8,021 | 0 |
 
-The one that is lost has a Latin `Od.` in a Greek word (`επαρχ.Od.`), which comes from how
-the sample was made. `Επαρχ.Οδ.` and `Eparch.Od.` match.
+The Greek side of the typed addresses was made from the Latin one, and still had 396 Latin
+`Od` in it, mostly right after a Greek word (`επαρ.Od.`), which no real address has. They
+are written in Greek now, and so is `Ep.` before two of them. Without this correction the
+sample shows 372 lost.
 
 For the abbreviations, the full words of real addresses were abbreviated. This shows that
 the entries work together and fit under the limit, not how often people abbreviate:
@@ -86,29 +93,32 @@ the entries work together and fit under the limit, not how often people abbrevia
 | Greek, only the town | 2,474 | 0 | 2,474 |
 | Greek, one in the street, and the town | 1,524 | 0 | 1,498 |
 | Greek, two or more different ones, and the town | 422 | 0 | 382 |
-| Latin, one in the street | 12,000 | 0 | 11,997 |
-| Latin, two or more different ones in the street | 3,457 | 0 | 3,441 |
+| Latin, one in the street | 12,000 | 0 | 11,977 |
+| Latin, two or more different ones in the street | 3,457 | 0 | 3,410 |
 | Latin, only the town | 4,519 | 0 | 4,518 |
-| Latin, one in the street, and the town | 820 | 0 | 599 |
+| Latin, one in the street, and the town | 820 | 0 | 598 |
 | Latin, two or more different ones, and the town | 297 | 0 | 65 |
-| Greek abbreviated, Latin full, standard spelling | 26,665 | 0 | 26,479 |
-| Greek abbreviated, Latin full, everyday spelling | 26,665 | 0 | 26,478 |
-| Both abbreviated, standard spelling | 26,665 | 26,665 | 26,659 |
-| Both abbreviated, everyday spelling | 26,665 | 26,665 | 26,660 |
+| Greek abbreviated, Latin full, standard spelling | 26,665 | 0 | 26,478 |
+| Greek abbreviated, Latin full, everyday spelling | 26,665 | 0 | 26,477 |
+| Both abbreviated, standard spelling | 26,665 | 26,665 | 26,657 |
+| Both abbreviated, everyday spelling | 26,665 | 26,665 | 26,658 |
 
-The last two rows matched before because nothing was replaced. The 7 addresses that lose
+`Επαρ.Οδ.` (918 pairs in Greek) and `Π.Ε.Ο.` (428) were measured by themselves in the same
+way, also in both Latin spellings: all match, and none is lost.
+
+The last two rows matched before because nothing was replaced. The 9 addresses that lose
 a match have too many variants, or a Greek word that is not found although its Latin
 form is: `Λεοφ.`, `Ἁγ.` with a breathing mark, `Εθν. Αντιστάσεις`.
 
 Truncated at 100 variants, of 30,000 addresses of places in each country with the name in
-front: Greece 0 → 5, Cyprus 0 → 1. The mean number of variants goes from 5.41 to 5.81 and
+front: Greece 0 → 7, Cyprus 0 → 1. The mean number of variants goes from 5.41 to 5.86 and
 from 4.40 to 4.54.
 
 Known limits:
 
 - **A saint's street in a town named after a saint, both abbreviated** (`Αγ. Δημητρίου 5,
-  Αγ. Παρασκευή`), matches the full form in 841 of 1,114 addresses. In 272 of the other
-  273 the cause is the limit of 100 variants: six forms times six, in two scripts. The
+  Αγ. Παρασκευή`), matches the full form in 840 of 1,114 addresses. In 273 of the other
+  274 the cause is the limit of 100 variants: six forms times six, in two scripts. The
   rows with an abbreviated town are low for the same reason. As typed, 12 of 487,845
   addresses have a saint abbreviated in both.
 - `Αρχ. Ολυμπίας` ("ancient Olympia") is also read as "archbishop", and `Βασ.` never as the

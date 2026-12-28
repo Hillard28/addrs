@@ -103,6 +103,56 @@ variants = [
 ambiguous_with = [{ category = "street_types", canonical = "ethniki odos" }]
 
 [[entry]]
+canonical = "παλαιά εθνική οδός"
+variants = ["π.ε.ο", "π. ε. ο", "πεο"]
+ambiguous_with = [
+  { category = "street_types", canonical = "παλαιάς εθνικής οδού" },
+]
+
+[[entry]]
+canonical = "palaia ethniki odos"
+variants = ["palea ethniki odos", "p.e.o", "p. e. o", "peo"]
+ambiguous_with = [
+  { category = "street_types", canonical = "palaias ethnikis odou" },
+  { category = "street_types", canonical = "palea ethniki odos" },
+  { category = "street_types", canonical = "paleas ethnikis odou" },
+]
+
+[[entry]]
+canonical = "palea ethniki odos"
+variants = ["palaia ethniki odos", "p.e.o", "p. e. o", "peo"]
+ambiguous_with = [
+  { category = "street_types", canonical = "palaia ethniki odos" },
+  { category = "street_types", canonical = "palaias ethnikis odou" },
+  { category = "street_types", canonical = "paleas ethnikis odou" },
+]
+
+[[entry]]
+canonical = "παλαιάς εθνικής οδού"
+variants = ["π.ε.ο", "π. ε. ο", "πεο"]
+ambiguous_with = [
+  { category = "street_types", canonical = "παλαιά εθνική οδός" },
+]
+
+[[entry]]
+canonical = "palaias ethnikis odou"
+variants = ["paleas ethnikis odou", "p.e.o", "p. e. o", "peo"]
+ambiguous_with = [
+  { category = "street_types", canonical = "palaia ethniki odos" },
+  { category = "street_types", canonical = "palea ethniki odos" },
+  { category = "street_types", canonical = "paleas ethnikis odou" },
+]
+
+[[entry]]
+canonical = "paleas ethnikis odou"
+variants = ["palaias ethnikis odou", "p.e.o", "p. e. o", "peo"]
+ambiguous_with = [
+  { category = "street_types", canonical = "palaia ethniki odos" },
+  { category = "street_types", canonical = "palaias ethnikis odou" },
+  { category = "street_types", canonical = "palea ethniki odos" },
+]
+
+[[entry]]
 canonical = "επαρχιακή οδός"
 variants = [
   "επ.ο",
@@ -111,6 +161,10 @@ variants = [
   "επ.οδ",
   "επ. οδ",
   "εποδ",
+  "επαρ. οδ",
+  "επαρ οδ",
+  "επαρ. οδός",
+  "επαρ οδός",
   "επ οδ",
   "επαρχ. οδ",
   "επαρχ οδ",
@@ -131,6 +185,10 @@ variants = [
   "ep.od",
   "ep. od",
   "epod",
+  "epar. od",
+  "epar od",
+  "epar. odos",
+  "epar odos",
   "ep od",
   "eparch. od",
   "eparch od",
@@ -151,6 +209,10 @@ variants = [
   "επ.οδ",
   "επ. οδ",
   "εποδ",
+  "επαρ. οδ",
+  "επαρ οδ",
+  "επαρ. οδού",
+  "επαρ οδού",
   "επ οδ",
   "επαρχ. οδ",
   "επαρχ οδ",
@@ -171,6 +233,10 @@ variants = [
   "ep.od",
   "ep. od",
   "epod",
+  "epar. od",
+  "epar od",
+  "epar. odou",
+  "epar odou",
   "ep od",
   "eparch. od",
   "eparch od",
