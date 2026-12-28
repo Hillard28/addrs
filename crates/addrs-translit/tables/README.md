@@ -117,6 +117,14 @@ the other spelling of the whole text that `transliterate_both` gives (`Kyyiv` an
 `Kyiv`). It reads the same letters as the usual table of the language.
 `OTHER_TABLES` in `src/route.rs` pairs the two. Any table can get another one there.
 
+## Greek
+
+`greek.toml` is the UN's system. `greek-everyday.toml` is the other spelling of the
+whole text, as people type it: `Peiraias` and `Pireas`. No standard has it. A change
+to it needs counts from whole addresses, because every address gets only one such
+spelling: `χ` as h would lose more of them than it gains. See the decision log,
+"Everyday Greek: one more spelling, chosen by counts".
+
 ## Devanagari
 
 `devanagari.toml` reads every vowel, as the standard does. For all languages but

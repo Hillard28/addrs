@@ -25,8 +25,8 @@ spelled otherwise (`high road` for `highroad`), add it to `also_literal`, so tha
 it matches `High Rd`. A test in `crates/addrs-expand/tests/dictionaries.rs` says so.
 
 In `uk` and `bg`, a Latin phrase needs both spellings that transliteration gives
-(`vulytsya` and `vulytsia`), as two entries with the same abbreviations. The same
-file has a test for that too.
+(`vulytsya` and `vulytsia`), as two entries with the same abbreviations. So does one
+in `el` (`plateía` and `platia`). The same file has a test for that too.
 
 Most files were converted from libpostal once, by
 `cargo xtask convert-libpostal-dicts`, and are edited by hand since then. When

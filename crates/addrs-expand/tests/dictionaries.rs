@@ -4,9 +4,11 @@
 mod common;
 
 use std::collections::{BTreeMap, BTreeSet};
+use std::ops::RangeInclusive;
 use std::path::Path;
 use std::sync::LazyLock;
 
+use addrs_core::Normalized;
 use addrs_dict::{Category, Dictionaries, Entry};
 use addrs_expand::{Expander, Options};
 
@@ -699,22 +701,32 @@ fn italian_saints() {
     assert_match("it", &["Via S'Arrulloni 5", "Via S Arrulloni 5"]);
 }
 
-/// A phrase or its abbreviation, written in Latin letters by either of the two
-/// systems, matches it in Cyrillic, whichever system the rest is written by:
+/// A phrase or its abbreviation, written in Latin letters in either of the two
+/// spellings, matches it in its own script, whichever one the rest is in:
 /// `vulytsya` is common next to `Kyiv`.
 #[test]
-fn cyrillic_phrases_match_in_both_latin_spellings() {
+fn phrases_match_in_both_latin_spellings() {
+    const CYRILLIC: RangeInclusive<char> = '\u{400}'..='\u{52F}';
+    const GREEK: RangeInclusive<char> = '\u{370}'..='\u{3FF}';
     let mut no_match = BTreeSet::new();
-    let mut count = 0;
-    // The two systems spell each name differently.
-    for (language, name) in [("bg", "Търново"), ("uk", "Київ")] {
+    // The two spellings of each name differ.
+    for (language, letters, name, at_least) in [
+        ("bg", CYRILLIC, "Търново", 50),
+        ("uk", CYRILLIC, "Київ", 100),
+        ("el", GREEK, "Κύπρου", 40),
+    ] {
         let both = |text: &str| {
             let latin = addrs_translit::transliterate_both(text, Some(language), None);
-            let latin = latin.expect("has Cyrillic");
+            let latin = latin.expect("is in another script");
             let usual = latin.usual.without_marks.unwrap_or(latin.usual.text);
             let other = latin
                 .other
                 .map_or_else(|| usual.clone(), |other| other.text);
+            // Hardly anyone types the marks of the Greek standard.
+            let usual = match language {
+                "el" => Normalized::visible(&usual).accent_free().text().to_owned(),
+                _ => usual,
+            };
             BTreeSet::from([usual, other])
         };
         let names = both(name);
@@ -723,20 +735,21 @@ fn cyrillic_phrases_match_in_both_latin_spellings() {
         let phrases: BTreeSet<&str> = files
             .filter(|file| file.directory == language)
             .flat_map(|file| file.entries.iter().flat_map(Entry::phrases))
-            .filter(|phrase| phrase.chars().any(|c| matches!(c, '\u{400}'..='\u{52F}')))
+            .filter(|phrase| phrase.chars().any(|c| letters.contains(&c)))
             .collect();
+        let mut count = 0;
         for phrase in phrases {
-            let cyrillic = format!("{phrase} {name}");
+            let original = format!("{phrase} {name}");
             for latin in both(phrase) {
                 count += 1;
                 let mut latins = names.iter().map(|name| format!("{latin} {name}"));
-                if !latins.all(|latin| share(language, &cyrillic, &latin)) {
+                if !latins.all(|latin| share(language, &original, &latin)) {
                     no_match.insert((language, phrase, latin));
                 }
             }
         }
+        assert!(count >= at_least, "{language}: {count}");
     }
-    assert!(count > 150, "{count}");
     assert!(no_match.is_empty(), "no variant in common: {no_match:?}");
 }
 
@@ -786,4 +799,37 @@ fn ukrainian_and_bulgarian_in_latin() {
     ] {
         assert_match("bg", &[cyrillic, latin]);
     }
+}
+
+#[test]
+fn greek_in_latin() {
+    for (greek, standard, everyday) in [
+        ("Ηράκλειο", "Irakleio", "Iraklio"),
+        ("Πειραιάς", "Peiraias", "Pireas"),
+        ("Κύπρου", "Kyprou", "Kiprou"),
+        ("Χαλκιδική", "Chalkidiki", "Halkidiki"),
+        ("Χερσόνησος", "Chersonisos", "Hersonissos"),
+        (
+            "Πλατεία Αγγέλου 5, Πειραιάς",
+            "Plateia Angelou 5, Peiraias",
+            "Platia Aggelou 5, Pireas",
+        ),
+        (
+            "Μπότσαρη 5, Τ.Κ. 11741",
+            "Botsari 5, T.K. 11741",
+            "Mpotsari 5, TK 11741",
+        ),
+        ("Τ.Θ. 5, Κύπρου", "T.Th. 5, Kyprou", "T.Th. 5, Kiprou"),
+    ] {
+        assert_match("el", &[greek, standard]);
+        assert_match("el", &[greek, everyday]);
+        assert_match("el", &[&greek.to_uppercase(), everyday]);
+    }
+    // Two Latin spellings of a street type meet, also in either name.
+    assert_match("el", &["Plateia Kiprou 5", "Platia Kiprou 5"]);
+    // Known limits: two Latin spellings of a name do not match each other, nor do
+    // both in one address, nor a change that is not in the everyday spelling.
+    assert!(!share("el", "Kyprou 5", "Kiprou 5"));
+    assert!(!share("el", "Κύπρου 5, Πειραιάς", "Kyprou 5, Pireas"));
+    assert!(!share("el", "Θάσος", "Thassos"));
 }

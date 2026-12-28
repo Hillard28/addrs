@@ -1,7 +1,7 @@
 [meta]
 language = "el"
 category = "unit_types_numbered"
-sources = ["libpostal"]
+sources = ["libpostal", "addrs"]
 license = "MIT"
 upstream_commit = "25099c506612b34b23b1bfe286ca6321fcf06f35"
 upstream_files = ["resources/dictionaries/el/unit_types_numbered.txt"]
@@ -28,4 +28,10 @@ variants = ["γραφειου"]
 
 [[entry]]
 canonical = "grafeíou"
-variants = ["grafeiou"]
+variants = ["grafeiou", "grafiou"]
+ambiguous_with = [{ category = "unit_types_numbered", canonical = "grafiou" }]
+
+[[entry]]
+canonical = "grafiou"
+variants = ["grafeíou", "grafeiou"]
+ambiguous_with = [{ category = "unit_types_numbered", canonical = "grafeíou" }]

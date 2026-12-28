@@ -1,7 +1,7 @@
 [meta]
 language = "el"
 category = "post_office"
-sources = ["libpostal"]
+sources = ["libpostal", "addrs"]
 license = "MIT"
 upstream_commit = "25099c506612b34b23b1bfe286ca6321fcf06f35"
 upstream_files = ["resources/dictionaries/el/post_office.txt"]
@@ -12,4 +12,26 @@ variants = ["τ.θ", "τθ", "τ θ", "ταχυδρομικη θυριδα"]
 
 [[entry]]
 canonical = "tachydromikí thyrída"
-variants = ["t.th", "tth", "t thtachydromiki thyrida"]
+variants = [
+  "t.th",
+  "tth",
+  "t th",
+  "tachydromiki thyrida",
+  "tachidromiki thirida",
+]
+ambiguous_with = [
+  { category = "post_office", canonical = "tachidromiki thirida" },
+]
+
+[[entry]]
+canonical = "tachidromiki thirida"
+variants = [
+  "t.th",
+  "tth",
+  "t th",
+  "tachydromikí thyrída",
+  "tachydromiki thyrida",
+]
+ambiguous_with = [
+  { category = "post_office", canonical = "tachydromikí thyrída" },
+]
