@@ -50,5 +50,5 @@ variants = ["mis", "m"]
 
 [[entry]]
 canonical = "мікрорайон"
-variants = ["м-р", "м-н"]
+variants = ["м-р", "м-н", "мкр", "мкрн", "мкр-н"]
 also_literal = ["м-н"]

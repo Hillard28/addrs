@@ -63,7 +63,7 @@ variants = ["pl"]
 
 [[entry]]
 canonical = "проїзд"
-variants = ["пр"]
+variants = ["пр", "пр-д"]
 ambiguous_with = [{ category = "street_types", canonical = "проспект" }]
 
 [[entry]]
@@ -76,7 +76,7 @@ ambiguous_with = [{ category = "street_types", canonical = "проїзд" }]
 
 [[entry]]
 canonical = "prospekt"
-variants = ["pr", "prkt"]
+variants = ["pr", "prkt", "pr-t"]
 
 [[entry]]
 canonical = "лінія"

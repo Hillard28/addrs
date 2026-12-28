@@ -55,6 +55,7 @@ ambiguous_with = [{ category = "unit_types_numbered", canonical = "kvartira" }]
 
 [[entry]]
 canonical = "микрорайон"
+variants = ["мкр", "мкрн", "мкр-н"]
 
 [[entry]]
 canonical = "mikrorayon"
