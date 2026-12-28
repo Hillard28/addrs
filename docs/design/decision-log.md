@@ -17,6 +17,59 @@ Affects: plan sections, specs, crates or issues it touches.
 
 <!-- Entries go below this line. -->
 
+## 2026-12-28 — Expansion: truncated only when a variant did not fit
+
+Context: the fuzz target `expand` found a text with 16 variants at a limit of 61
+that counted as truncated (#167). Expansion went through at most as many rounds of
+combinations as the limit, and most of them repeated variants that were already
+there. `A.` in that text had two choices, the phrase `a` and the text as typed, and
+no variant keeps the period.
+
+Decision:
+
+- **`A.` and `a` are one choice**, the one as typed. This makes an existing rule
+  hold: "A letter that is also a phrase still counts" ([Text forms in
+  expansion](#2026-12-25--text-forms-in-expansion-as-typed-once-then-only-loose-marks),
+  Initials). It failed where the canonical form of the phrase is the letter itself,
+  because the canonical form has no period.
+- **Only rounds that give no new variant are counted**, and expansion stops after
+  1,000 of them in all. Otherwise it goes on until a variant does not fit or no
+  combination is left. If it stops at the 1,000, `is_truncated` is set as well, so
+  nothing is silent.
+- **If the fuzz target ever gets to the 1,000**, its assertion fails (truncated,
+  with fewer variants than the limit). That input shows another pair of choices that
+  give the same text. Fix that pair. Do not raise the bound or loosen the assertion.
+
+Effect on variants:
+
+- `И.` is a phrase in Bulgarian and Russian ("and"), so `Е. И. Тотлебен` only gave
+  `е и тотлебен`. It now gives `еи тотлебен` too, and matches `ЕИ Тотлебен`. In
+  Slovak, `S. K. Neumanna` matches `SK Neumanna`.
+- The first variant can change too: `A. B. O'Connor Rd` now starts with `ab o'connor
+  road`, not `a b o'connor road`. `a b oconnor road` is still there.
+- Of 155,000 place addresses from Overture (31 countries, 5,000 each), 21 have new
+  variants and 7 lose some. Those that are gone are either mixtures (`we a` for
+  `W. E. A.`) or have initials apart next to other marks as typed.
+
+Reason: a higher limit on rounds alone is not enough. `m a.$1`, 14 times over, has 2
+variants, and 3,000 rounds without a new one did not get through its combinations.
+With one choice for `A.`, the most rounds without a new variant were:
+
+| | Most |
+| --- | --- |
+| The 155,000 addresses, limit 100 | 36 |
+| Every dictionary phrase, 5 and 14 times over, with 12 separators (431,808 texts), limit 100 | 46 |
+| 1.3 million random mixtures of phrases, limits up to 400 | 128 |
+
+No real address was wrongly truncated before: at a limit of 100, 137 of the 155,000
+were, all of them rightly, and 136 are now. That the bound is out of reach is not
+proven for every text. Two forms of one phrase of which one is the other repeated
+(`x` and `x x`) would get there, and no dictionary has such a pair.
+
+Affects: refines [Expansion: order, limit, and what is never
+silent](#2026-12-23--expansion-order-limit-and-what-is-never-silent) and the Initials
+rule; `addrs-expand`; #90, #167.
+
 ## 2026-12-27 — Phrases inside a token: rests, elisions as hyphens, the number sign
 
 Context: phrase lookups start and end where tokens do, so `straße` in
