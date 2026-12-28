@@ -1,0 +1,236 @@
+# SPDX-License-Identifier: (MIT OR Apache-2.0) AND Unicode-3.0
+#
+# Greek to Latin as people write it from day to day: `Iraklio`, `Pireas`,
+# `Kiprou`, `Aggelou`.
+#
+# No standard has this spelling. The changes from `greek.toml` are ours, chosen by
+# counting which spellings the Latin addresses of places in Greece and Cyprus
+# have. All else is as there, so from the CLDR transform
+# `und-Latn-t-und-grek-m0-ungegn`, as compiled into ICU4X. Copyright © 2020-2024
+# Unicode, Inc. Licensed under the Unicode License V3, whose text is in NOTICE.
+#
+# This is the other spelling, next to that of `greek.toml`. The reasons, the counts
+# and what was left out are in the decision log, "Everyday Greek: one more
+# spelling, chosen by counts".
+source = "CLDR, und-Latn-t-und-grek-m0-ungegn, from icu_experimental 0.7.0 (ICU4X 2.4 data), with the changes that make it the everyday spelling"
+license = "(MIT OR Apache-2.0) AND Unicode-3.0"
+form = "nfd"
+
+[classes]
+# After a capital, these say that only its first Latin letter is one: `Χ` is Ch.
+small = "αβγδεζηθικλμνξοπρσςτυφχψωϐϑϕϖϰϱϲϳϵϸϻµabcdefghijklmnopqrstuvwxyz"
+# `υ` after one of these is a consonant, as in `greek.toml`.
+a_e_i = "αεηΑΕΗ"
+# Before one of these it is v, and f otherwise.
+voiced = "αβγδεζηιλμνορυωΑΒΓΔΕΖΗΙΛΜΝΟΡΥΩ"
+x_ch = "ξχΞΧ"
+
+# Two names in which `χ` is mostly h. Whole words only: their genitives are mostly
+# written with ch.
+[[rules]]
+before = "start"
+after = "end"
+[rules.letters]
+"χαλκιδικη" = "halkidiki"
+"Χαλκιδικη" = "Halkidiki"
+"ΧΑΛΚΙΔΙΚΗ" = "HALKIDIKI"
+"χαλκιδικη\u0301" = "halkidiki"
+"Χαλκιδικη\u0301" = "Halkidiki"
+"ΧΑΛΚΙΔΙΚΗ\u0301" = "HALKIDIKI"
+"χερσονησος" = "hersonissos"
+"χερσονησοσ" = "hersonissos"
+"Χερσονησος" = "Hersonissos"
+"Χερσονησοσ" = "Hersonissos"
+"ΧΕΡΣΟΝΗΣΟΣ" = "HERSONISSOS"
+"χερσο\u0301νησος" = "hersonissos"
+"χερσο\u0301νησοσ" = "hersonissos"
+"Χερσο\u0301νησος" = "Hersonissos"
+"Χερσο\u0301νησοσ" = "Hersonissos"
+"ΧΕΡΣΟ\u0301ΝΗΣΟΣ" = "HERSONISSOS"
+
+# The keys with an accent are here because `after` looks at what follows the key.
+[[rules]]
+before = "a_e_i"
+after = "voiced"
+[rules.letters]
+"υ" = "v"
+"υ\u0301" = "v"
+"υ\u0300" = "v"
+"υ\u0342" = "v"
+"υ\u0313" = "v"
+"υ\u0313\u0301" = "v"
+"υ\u0313\u0300" = "v"
+"υ\u0313\u0342" = "v"
+"υ\u0314" = "v"
+"υ\u0314\u0301" = "v"
+"υ\u0314\u0300" = "v"
+"υ\u0314\u0342" = "v"
+"Υ" = "V"
+"Υ\u0301" = "V"
+"Υ\u0300" = "V"
+"Υ\u0342" = "V"
+"Υ\u0313" = "V"
+"Υ\u0313\u0301" = "V"
+"Υ\u0313\u0300" = "V"
+"Υ\u0313\u0342" = "V"
+"Υ\u0314" = "V"
+"Υ\u0314\u0301" = "V"
+"Υ\u0314\u0300" = "V"
+"Υ\u0314\u0342" = "V"
+
+[[rules]]
+before = "a_e_i"
+[rules.letters]
+"υ" = "f"
+"υ\u0301" = "f"
+"υ\u0300" = "f"
+"υ\u0342" = "f"
+"υ\u0313" = "f"
+"υ\u0313\u0301" = "f"
+"υ\u0313\u0300" = "f"
+"υ\u0313\u0342" = "f"
+"υ\u0314" = "f"
+"υ\u0314\u0301" = "f"
+"υ\u0314\u0300" = "f"
+"υ\u0314\u0342" = "f"
+"Υ" = "F"
+"Υ\u0301" = "F"
+"Υ\u0300" = "F"
+"Υ\u0342" = "F"
+"Υ\u0313" = "F"
+"Υ\u0313\u0301" = "F"
+"Υ\u0313\u0300" = "F"
+"Υ\u0313\u0342" = "F"
+"Υ\u0314" = "F"
+"Υ\u0314\u0301" = "F"
+"Υ\u0314\u0300" = "F"
+"Υ\u0314\u0342" = "F"
+
+# `γγ` is gg, and `γκ` gk.
+[[rules]]
+after = "x_ch"
+letters = { "γ" = "n", "Γ" = "N" }
+
+[[rules]]
+after = "small"
+skip_marks = true
+letters = { "Θ" = "Th", "ϴ" = "Th", "Χ" = "Ch", "Ψ" = "Ps" }
+
+# `μπ` has no key of its own: it is mp everywhere, also at the start of a word.
+[letters]
+"α" = "a"
+"Α" = "A"
+"β" = "v"
+"Β" = "V"
+"γ" = "g"
+"Γ" = "G"
+"δ" = "d"
+"Δ" = "D"
+"ε" = "e"
+"Ε" = "E"
+"ζ" = "z"
+"Ζ" = "Z"
+"η" = "i"
+"Η" = "I"
+"θ" = "th"
+"Θ" = "TH"
+"ι" = "i"
+"Ι" = "I"
+"κ" = "k"
+"Κ" = "K"
+"λ" = "l"
+"Λ" = "L"
+"μ" = "m"
+"Μ" = "M"
+"ν" = "n"
+"Ν" = "N"
+"ξ" = "x"
+"Ξ" = "X"
+"ο" = "o"
+"Ο" = "O"
+"π" = "p"
+"Π" = "P"
+"ρ" = "r"
+"Ρ" = "R"
+"σ" = "s"
+"ς" = "s"
+"Σ" = "S"
+"τ" = "t"
+"Τ" = "T"
+"υ" = "i"
+"Υ" = "I"
+"φ" = "f"
+"Φ" = "F"
+"χ" = "ch"
+"Χ" = "CH"
+"ψ" = "ps"
+"Ψ" = "PS"
+"ω" = "o"
+"Ω" = "O"
+"ου" = "ou"
+"Ου" = "Ou"
+"ΟΥ" = "OU"
+"οΥ" = "oU"
+"ει" = "i"
+"Ει" = "I"
+"ΕΙ" = "I"
+"εΙ" = "i"
+"οι" = "i"
+"Οι" = "I"
+"ΟΙ" = "I"
+"οΙ" = "i"
+"αι" = "e"
+"Αι" = "E"
+"ΑΙ" = "E"
+"αΙ" = "e"
+
+# With a diaeresis, the second vowel is read by itself.
+"υ\u0308" = "i"
+"Υ\u0308" = "I"
+"ου\u0308" = "oi"
+"Ου\u0308" = "Oi"
+"ΟΥ\u0308" = "OI"
+"οΥ\u0308" = "oI"
+"ει\u0308" = "ei"
+"Ει\u0308" = "Ei"
+"ΕΙ\u0308" = "EI"
+"εΙ\u0308" = "eI"
+"οι\u0308" = "oi"
+"Οι\u0308" = "Oi"
+"ΟΙ\u0308" = "OI"
+"οΙ\u0308" = "oI"
+"αι\u0308" = "ai"
+"Αι\u0308" = "Ai"
+"ΑΙ\u0308" = "AI"
+"αΙ\u0308" = "aI"
+
+# Nobody types the accents, so they have no form. Nor have breathings and the iota
+# below.
+"\u0300" = ""
+"\u0301" = ""
+"\u0302" = ""
+"\u0308" = ""
+"\u0342" = ""
+"\u0313" = ""
+"\u0314" = ""
+"\u0345" = ""
+"ͺ" = ""
+
+# Other shapes of the letters, and the micro sign typed for `μ`.
+"ϐ" = "v"
+"ϑ" = "th"
+"ϴ" = "TH"
+"ϒ" = "I"
+"ϕ" = "f"
+"ϖ" = "p"
+"ϰ" = "k"
+"ϱ" = "r"
+"ϲ" = "s"
+"Ϲ" = "S"
+"ϵ" = "e"
+"µ" = "m"
+"ϳ" = "j"
+"ϸ" = "š"
+"Ϸ" = "Š"
+"ϻ" = "ŝ"
+"Ϻ" = "Ŝ"

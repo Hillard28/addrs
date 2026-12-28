@@ -189,7 +189,6 @@ fn texts_without_another_spelling() {
         // No national table.
         ("ru", "София, Запорожье"),
         ("sr", "Краља Петра"),
-        ("el", "Αθήνα"),
         ("ja", "しんいち"),
         ("zh", "西安"),
         ("hi", "मार्ग"),

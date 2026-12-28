@@ -1,7 +1,7 @@
 [meta]
 language = "el"
 category = "level_types_basement"
-sources = ["libpostal"]
+sources = ["libpostal", "addrs"]
 license = "MIT"
 upstream_commit = "25099c506612b34b23b1bfe286ca6321fcf06f35"
 upstream_files = ["resources/dictionaries/el/level_types_basement.txt"]
@@ -12,4 +12,10 @@ variants = ["υπογειο"]
 
 [[entry]]
 canonical = "ypógeio"
-variants = ["ypogeio"]
+variants = ["ypogeio", "ipogio"]
+ambiguous_with = [{ category = "level_types_basement", canonical = "ipogio" }]
+
+[[entry]]
+canonical = "ipogio"
+variants = ["ypógeio", "ypogeio"]
+ambiguous_with = [{ category = "level_types_basement", canonical = "ypógeio" }]

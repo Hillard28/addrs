@@ -1,7 +1,7 @@
 [meta]
 language = "el"
 category = "entrances"
-sources = ["libpostal"]
+sources = ["libpostal", "addrs"]
 license = "MIT"
 upstream_commit = "25099c506612b34b23b1bfe286ca6321fcf06f35"
 upstream_files = ["resources/dictionaries/el/entrances.txt"]
@@ -12,4 +12,10 @@ variants = ["εισοδος"]
 
 [[entry]]
 canonical = "eísodos"
-variants = ["eisodos"]
+variants = ["eisodos", "isodos"]
+ambiguous_with = [{ category = "entrances", canonical = "isodos" }]
+
+[[entry]]
+canonical = "isodos"
+variants = ["eísodos", "eisodos"]
+ambiguous_with = [{ category = "entrances", canonical = "eísodos" }]

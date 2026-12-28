@@ -1,7 +1,7 @@
 [meta]
 language = "el"
 category = "postcodes"
-sources = ["libpostal"]
+sources = ["libpostal", "addrs"]
 license = "MIT"
 upstream_commit = "25099c506612b34b23b1bfe286ca6321fcf06f35"
 upstream_files = ["resources/dictionaries/el/postcodes.txt"]
@@ -13,3 +13,31 @@ variants = ["ταχυδρομικος κωδικας", "τ.κ", "τκ"]
 [[entry]]
 canonical = "ταχυδρομικός τομέας"
 variants = ["ταχυδρομικος τομεας", "τ.τ", "ττ"]
+
+[[entry]]
+canonical = "tachydromikós kódikas"
+variants = ["t.k", "tk", "tachidromikos kodikas"]
+ambiguous_with = [
+  { category = "postcodes", canonical = "tachidromikos kodikas" },
+]
+
+[[entry]]
+canonical = "tachidromikos kodikas"
+variants = ["t.k", "tk", "tachydromikós kódikas"]
+ambiguous_with = [
+  { category = "postcodes", canonical = "tachydromikós kódikas" },
+]
+
+[[entry]]
+canonical = "tachydromikós toméas"
+variants = ["t.t", "tt", "tachidromikos tomeas"]
+ambiguous_with = [
+  { category = "postcodes", canonical = "tachidromikos tomeas" },
+]
+
+[[entry]]
+canonical = "tachidromikos tomeas"
+variants = ["t.t", "tt", "tachydromikós toméas"]
+ambiguous_with = [
+  { category = "postcodes", canonical = "tachydromikós toméas" },
+]

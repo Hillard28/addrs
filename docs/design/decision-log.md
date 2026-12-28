@@ -17,6 +17,100 @@ Affects: plan sections, specs, crates or issues it touches.
 
 <!-- Entries go below this line. -->
 
+## 2026-12-28 — Everyday Greek: one more spelling, chosen by counts
+
+Context: the Greek table follows the UN's system, so `Πειραιάς` gave `peiraias` but not
+`Pireas`, and `Κύπρου` gave `kyprou` but not `Kiprou` (#151). libpostal has `iraklio` and
+`kiprou`, but `piraias` and no `halkidiki`, and forms that nobody writes (`kyπprou`,
+`eakleio`).
+
+Decision:
+
+- **One everyday spelling for the whole text**, next to the standard one, as for
+  [Ukrainian and Bulgarian](#2026-12-28--national-spellings-for-ukrainian-and-bulgarian-a-second-spelling-for-the-whole-text):
+  `greek-everyday.toml`. The standard table, and what is compared with ICU4X, do not
+  change.
+- **What differs:** `ει`, `οι` and `υ` are i, `αι` is e, `γγ` is gg (`Aggelou`), and
+  `μπ` is mp also where the standard has b. Of the Latin streets, 900 of 209,425 have an
+  acute at all, so this spelling has no accents.
+- **`μπ` is mp everywhere:** at the start of a word (`Mpotsari`), at its end and next to a
+  number. So `ΕΜΠ` gives `emp`, next to `eb`. Only the start was counted.
+- **`Halkidiki` and `Hersonissos` are exceptions**, as whole words, with and without the
+  accent. In addresses and names, `halkidiki` occurs 319 times and `chalkidiki` 227,
+  `hersonissos` 127 and the standard `chersonisos` 22. The genitives stay standard:
+  `chalkidikis` 66 and `halkidikis` 46, `chersonisou` 24 and `hersonisou` 2.
+- **Latin phrases in `dictionaries/el` have both spellings:** `plateía` and `platia`,
+  `polytechneíou` and `politechniou`, and so on. `Τ.Κ.` and `Τ.Τ.` had no Latin entry.
+  Two typing errors of libpostal's are put right: `isogelo`, and `t th` run together
+  with the next phrase. The test that writes every phrase in both spellings has Greek
+  too.
+- **License** `(MIT OR Apache-2.0) AND Unicode-3.0`: the changes are ours, all else is
+  from CLDR's rules, through `greek.toml`.
+
+Reason, from 205,429 Latin street addresses of places in Greece and Cyprus (Overture
+2026-11-18.0). Each word is read as a word in the Greek names of streets and places
+there, which leaves out `hotel` and `group`. "Effect" is on the 149,439 addresses in
+which every word of four letters or more was found: how many more, or fewer, are
+written wholly in one of the two spellings if the change is in the table.
+
+| Change | Standard | Everyday | Effect | |
+| --- | ---: | ---: | ---: | --- |
+| `υ` as i | 6,544 | 16,304 | +13,614 | yes |
+| `ει` as i | 2,333 | 7,043 | +6,122 | yes |
+| `αι` as e | 3,293 | 5,096 | +4,215 | yes |
+| `γγ` as gg | 224 | 1,794 | +1,531 | yes |
+| `μπ` as mp at the start | 391 | 1,273 | +1,213 | yes |
+| `οι` as i | 933 | 1,070 | +771 | yes |
+| `ντ` as d at the start | 134 | 108 | +38 | no |
+| `γκ` as g inside a word | 773 | 106 | +9 | no |
+| `γκ` as g at the start | 318 | 100 | −14 | no |
+| `μπ` as mb inside a word | 3,147 | 221 | −562 | no |
+| `μπ` as b inside a word | 3,147 | 197 | −602 | no |
+| `ντ` as nd inside a word | 11,810 | 319 | −1,198 | no |
+| `ντ` as d inside a word | 11,810 | 275 | −1,253 | no |
+| `σ` between vowels as ss | 19,278 | 1,231 | −1,800 | no |
+| `χ` as h | 15,327 | 829 | −3,087 | no |
+
+A change that people make less often than not costs more than it brings, because it
+also changes all the other words of the address. The two with a small gain were left
+out: they are rarer than the standard. In all, 119,970 of the 149,439 are in the standard
+spelling and 24,804 more in the everyday one, 97 % together. A third spelling would
+add at most 2,013.
+
+Pairs that share a variant in `expand`:
+
+| | Pairs | Before | After |
+| --- | ---: | ---: | ---: |
+| Typed addresses | 30,000 | 24,215 | 29,208 |
+| Names of places | 7,478 | 5,717 | 6,277 |
+| Names of streets | 5,243 | 2,881 | 3,178 |
+| Made-up street and town | 15,000 | 6,751 | 7,878 |
+
+- **Typed addresses** are real Latin ones. Their Greek side was made from the Latin, word
+  by word, so the row shows how many spellings are covered, not how well two sources
+  match. `Leof.`, `od.`, `pl.` and `ag.` stay in Latin on the Greek side, so it does not
+  count the matches that are lost to abbreviations (#122). 3,271 of the pairs have one.
+- The other rows are names that Overture has in both scripts, where people keep to
+  the standard more often.
+- No pair that matched before is lost.
+
+Truncated at 100 variants, of 30,000 addresses of places in each country with the name
+in front: none, before and after. The mean number of variants goes from 4.78 to 5.41 in
+Greece and from 4.18 to 4.40 in Cyprus. Expanding the 60,000 takes 8 % longer (3.05 to
+3.30 s).
+
+Known limits:
+
+- An address that mixes the two does not match (`Kyprou 5, Pireas`): 403 of the 149,439.
+- Nor does one with a change that is not in the table (`Thassos`, `Terpsihoris`,
+  `Paphos`): 4,262, with typing errors.
+- Two Latin spellings of a name, `Kyprou` and `Kiprou`, do not match each other, as with
+  `Kyyiv` and `Kyiv`.
+
+Affects: [plan.md](plan.md#normalization-expansion-and-language-detection)
+(Transliteration row); `addrs-translit` (table, `route`), `dictionaries/el`, `NOTICE`;
+#122, #145.
+
 ## 2026-12-28 — National spellings for Ukrainian and Bulgarian: a second spelling for the whole text
 
 Context: our tables follow CLDR's older BGN/PCGN rules, so `Київ` gave `kyyiv` and
@@ -1521,7 +1615,8 @@ not require them, and the form without accents gives the plain spelling.
 Known limits:
 
 - One table gives one spelling, that of the standard. People also write `Iraklio`,
-  `Pireas` and `Kiprou` (#151).
+  `Pireas` and `Kiprou`: since #151 those come from
+  [a table of their own](#2026-12-28--everyday-greek-one-more-spelling-chosen-by-counts).
 - Latin letters typed inside a Greek word (`Aγιου` with a Latin A) stay as they are.
   They come out right only if they look like their own transliteration (#152).
 - `μπ` is b at the end of a word, as in the UN's table, also in `ΕΜΠ`, which is an

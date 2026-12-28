@@ -45,7 +45,8 @@ comments in the table say.
 addrs-translit contains a romanization table for Greek
 (crates/addrs-translit/tables/greek.toml). It is made from CLDR's
 transliteration rules, taken from ICU4X's compiled data; comments in the table
-mark what is our own.
+mark what is our own. The table greek-everyday.toml starts from it. What it
+changes is our own, as a comment in the table says.
 
 addrs-translit contains a romanization table for Devanagari
 (crates/addrs-translit/tables/devanagari.toml). It is made from CLDR's
