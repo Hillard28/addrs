@@ -1,5 +1,6 @@
 //! Picks what transliterates a script, and runs it on whole texts.
 
+use std::cell::Cell;
 use std::collections::HashSet;
 use std::fmt;
 
@@ -37,6 +38,13 @@ const CYRILLIC_TABLES: &[(&str, &str)] = &[
     ("mn", "cyrillic-mn"),
     ("sr", "cyrillic-sr"),
     ("uk", "cyrillic-uk"),
+];
+
+/// The tables with another spelling that people use as much as the usual one or
+/// more, by the name of the usual table. Both read the same letters.
+const OTHER_TABLES: &[(&str, &str)] = &[
+    ("cyrillic-bg", "cyrillic-bg-national"),
+    ("cyrillic-uk", "cyrillic-uk-national"),
 ];
 
 /// The table for all other Cyrillic text, and for a whole text with a letter
@@ -147,6 +155,24 @@ impl Transform {
         }
     }
 
+    /// The same with the table that has another spelling, if there is one.
+    fn other_spelling(self) -> Option<Self> {
+        let other = |table: &Table| find_table(find(OTHER_TABLES, table.name())?);
+        Some(Self(match self.0 {
+            Runs::Table(table) => Runs::Table(other(table)?),
+            Runs::TableOr { own, generic } => Runs::TableOr {
+                own: other(own)?,
+                generic,
+            },
+            Runs::Spoken { table, reading } => Runs::Spoken {
+                table: other(table)?,
+                reading,
+            },
+            Runs::Words(table) => Runs::Words(other(table)?),
+            Runs::Icu4x(_) | Runs::Rules { .. } => return None,
+        }))
+    }
+
     /// Transliterates a text that is all in the transform's script, apart
     /// from digits, spaces and punctuation. A letter without a rule stays as
     /// it is. The result is in NFC. For text that may hold several scripts,
@@ -236,10 +262,22 @@ pub fn transliterate(text: &str, language: Option<&str>, country: Option<&str>) 
     transliterate_with(text, |script| route(script, language, country))
 }
 
-/// A text in Latin letters, in both spellings that people use.
+/// A text in Latin letters.
 #[derive(Debug, Clone, PartialEq, Eq)]
 pub struct Latin {
-    /// What [`transliterate`] gives: `Bolʹshaya`, `Sovet·skaya`.
+    /// What [`transliterate`] gives: `Bolʹshaya`, `Sovet·skaya`, `Kyyiv`.
+    pub usual: Spelling,
+    /// The whole text in the other spelling that people use, such as the
+    /// national one of Ukraine and Bulgaria: `Kyiv`. A script that has no other
+    /// is written as usual. `None` if no script of the text has one, or if it is
+    /// the same.
+    pub other: Option<Spelling>,
+}
+
+/// One way to write a text in Latin letters.
+#[derive(Debug, Clone, PartialEq, Eq)]
+pub struct Spelling {
+    /// With the marks that transliteration adds: `Bolʹshaya`.
     pub text: String,
     /// The same without the marks that transliteration added between letters:
     /// `Bolshaya`, `Sovetskaya`. `None` only if it added none, or if nothing
@@ -247,34 +285,54 @@ pub struct Latin {
     pub without_marks: Option<String>,
 }
 
-/// Transliterates `text` as [`transliterate`] does, and also gives the result
-/// without the marks that transliteration added: `ʹ` and `ʺ` for the soft and
-/// the hard sign, `’`, `‘` and `·`. Hardly anyone types those. Marks that the
-/// text itself has stay as they were typed, and so do accents. That includes the
-/// apostrophe `’` that the Ukrainian and Belarusian transforms write as `ʺ`:
-/// `Кам’янець` gives `Kamʺyanetsʹ`, and `Kam’yanets` without marks.
+/// Transliterates `text` as [`transliterate`] does, and also in the other
+/// spelling, if there is one. Each comes without the marks that transliteration
+/// added too: `ʹ` and `ʺ` for the soft and the hard sign, `’`, `‘` and `·`. Hardly
+/// anyone types those. Marks that the text itself has stay as they were typed,
+/// and so do accents. That includes the apostrophe `’` that the Ukrainian and
+/// Belarusian transforms write as `ʺ`: `Кам’янець` gives `Kamʺyanetsʹ`, and
+/// `Kam’yanets` without marks. The national spelling of Ukrainian has no
+/// apostrophe: `Kamianets`.
 ///
 /// ```
 /// use addrs_translit::transliterate_both;
 ///
 /// let latin = transliterate_both("Большая, O’Connell", Some("ru"), None).unwrap();
-/// assert_eq!(latin.text, "Bolʹshaya, O’Connell");
-/// assert_eq!(latin.without_marks.as_deref(), Some("Bolshaya, O’Connell"));
+/// assert_eq!(latin.usual.text, "Bolʹshaya, O’Connell");
+/// assert_eq!(latin.usual.without_marks.as_deref(), Some("Bolshaya, O’Connell"));
+/// assert_eq!(latin.other, None);
+///
+/// let latin = transliterate_both("Київ", Some("uk"), None).unwrap();
+/// assert_eq!(latin.usual.text, "Kyyiv");
+/// assert_eq!(latin.other.unwrap().text, "Kyiv");
 /// ```
 pub fn transliterate_both(
     text: &str,
     language: Option<&str>,
     country: Option<&str>,
 ) -> Option<Latin> {
-    transliterate_both_with(text, |script| route(script, language, country))
+    let has_other = Cell::new(false);
+    let usual = spelling(text, |script| {
+        let usual = route(script, language, country)?;
+        has_other.set(has_other.get() || usual.other_spelling().is_some());
+        Some(usual)
+    })?;
+    let other = || {
+        let other = spelling(text, |script| {
+            let usual = route(script, language, country)?;
+            Some(usual.other_spelling().unwrap_or(usual))
+        });
+        other.filter(|other| *other != usual)
+    };
+    Some(Latin {
+        other: has_other.get().then(other).flatten(),
+        usual,
+    })
 }
 
-fn transliterate_both_with(
-    text: &str,
-    route: impl Fn(Script) -> Option<Transform>,
-) -> Option<Latin> {
+fn spelling(text: &str, route: impl Fn(Script) -> Option<Transform>) -> Option<Spelling> {
     let latin = transliterate_with(text, &route)?;
-    Some(Latin {
+    Some(Spelling {
         without_marks: without_added_marks(text, &latin, route),
         text: latin,
     })
@@ -392,7 +450,7 @@ fn transliterate_with(text: &str, route: impl Fn(Script) -> Option<Transform>) -
 /// `language` is a BCP 47 tag, and `country` an ISO 3166-1 alpha-2 code. If
 /// there is no `country`, the region of the tag stands in for it.
 ///
-/// | Script | Transform |
+/// | Script | Transform, in its usual spelling |
 /// | --- | --- |
 /// | Cyrillic | BGN/PCGN, with tables of our own. That of the language, for be, bg, kk, ky, mk, mn, sr and uk. For Russian and any other language written in Cyrillic, the generic one, which follows the Russian rules. With no language, or one not written in Cyrillic, that of the country, for BG, MK, MN, RS and UA, and otherwise the generic one. The generic one also reads a text with a letter that the table of the language lacks |
 /// | Greek | UNGEGN, with a table of our own |

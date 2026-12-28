@@ -698,3 +698,92 @@ fn italian_saints() {
     assert_all_give("it", &["Via S'Arrulloni 5"], "via s'arrulloni 5");
     assert_match("it", &["Via S'Arrulloni 5", "Via S Arrulloni 5"]);
 }
+
+/// A phrase or its abbreviation, written in Latin letters by either of the two
+/// systems, matches it in Cyrillic, whichever system the rest is written by:
+/// `vulytsya` is common next to `Kyiv`.
+#[test]
+fn cyrillic_phrases_match_in_both_latin_spellings() {
+    let mut no_match = BTreeSet::new();
+    let mut count = 0;
+    // The two systems spell each name differently.
+    for (language, name) in [("bg", "Търново"), ("uk", "Київ")] {
+        let both = |text: &str| {
+            let latin = addrs_translit::transliterate_both(text, Some(language), None);
+            let latin = latin.expect("has Cyrillic");
+            let usual = latin.usual.without_marks.unwrap_or(latin.usual.text);
+            let other = latin
+                .other
+                .map_or_else(|| usual.clone(), |other| other.text);
+            BTreeSet::from([usual, other])
+        };
+        let names = both(name);
+        assert_eq!(names.len(), 2);
+        let files = DICTIONARIES.files.iter();
+        let phrases: BTreeSet<&str> = files
+            .filter(|file| file.directory == language)
+            .flat_map(|file| file.entries.iter().flat_map(Entry::phrases))
+            .filter(|phrase| phrase.chars().any(|c| matches!(c, '\u{400}'..='\u{52F}')))
+            .collect();
+        for phrase in phrases {
+            let cyrillic = format!("{phrase} {name}");
+            for latin in both(phrase) {
+                count += 1;
+                let mut latins = names.iter().map(|name| format!("{latin} {name}"));
+                if !latins.all(|latin| share(language, &cyrillic, &latin)) {
+                    no_match.insert((language, phrase, latin));
+                }
+            }
+        }
+    }
+    assert!(count > 150, "{count}");
+    assert!(no_match.is_empty(), "no variant in common: {no_match:?}");
+}
+
+#[test]
+fn ukrainian_and_bulgarian_in_latin() {
+    let uk = "вул. Хрещатик 5, Київ";
+    for latin in [
+        "vul. Khreshchatyk 5, Kyiv",
+        "vulytsya Khreshchatyk 5, Kyiv",
+        "vulytsia Khreshchatyk 5, Kyiv",
+        "vul. Khreshchatyk 5, Kyyiv",
+        "vulytsya Khreshchatyk 5, Kyyiv",
+    ] {
+        assert_match("uk", &[uk, latin]);
+    }
+    assert_match("uk", &["Запоріжжя", "Zaporizhzhia"]);
+    assert_match("uk", &["вул. Кам’янецька 5", "vulytsia Kamianetska 5"]);
+    for latin in ["Shevchenkivskyi r-n", "Shevchenkivskyi raion"] {
+        for cyrillic in ["Шевченківський р-н", "Шевченківський район"]
+        {
+            assert_match("uk", &[cyrillic, latin]);
+        }
+    }
+    assert_match(
+        "uk",
+        &["мкр. Київський", "mikroraion Kyivskyi", "mkr. Kyivskyi"],
+    );
+    // Known limit: a name by one system next to a place by the other. Variants
+    // for every mixture would use up the limit.
+    assert!(!share(
+        "uk",
+        "вулиця Сагайдачного, Київ",
+        "vulytsya Sahaydachnoho, Kyiv"
+    ));
+
+    for (cyrillic, latin) in [
+        ("Велико Търново", "Veliko Tarnovo"),
+        ("Велико Търново", "Veliko Turnovo"),
+        ("София", "Sofia"),
+        ("бул. Христо Ботев 5", "bul. Hristo Botev 5"),
+        ("Синьо", "Sinyo"),
+        ("бул. България 5, София", "bul. Bulgaria 5, Sofia"),
+        (
+            "ж.к. Люлин, вх. А, Търговище",
+            "zh.k. Lyulin, vh. A, Targovishte",
+        ),
+    ] {
+        assert_match("bg", &[cyrillic, latin]);
+    }
+}

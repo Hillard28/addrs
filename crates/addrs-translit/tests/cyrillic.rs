@@ -370,7 +370,8 @@ fn the_generic_table() {
     for text in ["ӹ", "ѳ", "ӭ"] {
         assert_eq!(transliterate(text, None, Some("RU")), None, "{text}");
     }
-    let uzbek = transliterate_both("кўча", Some("uz-Cyrl"), None).expect("has a form");
+    let uzbek = transliterate_both("кўча", Some("uz-Cyrl"), None);
+    let uzbek = uzbek.expect("has a form").usual;
     assert_eq!(uzbek.text, "ko‘cha");
     assert_eq!(uzbek.without_marks.as_deref(), Some("kocha"));
 }

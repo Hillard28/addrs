@@ -1,7 +1,7 @@
 [meta]
 language = "bg"
 category = "cross_streets"
-sources = ["libpostal"]
+sources = ["libpostal", "addrs"]
 license = "MIT"
 upstream_commit = "25099c506612b34b23b1bfe286ca6321fcf06f35"
 upstream_files = ["resources/dictionaries/bg/cross_streets.txt"]
@@ -23,18 +23,36 @@ canonical = "на ъгъла на"
 
 [[entry]]
 canonical = "na ŭgŭla na"
-variants = ["na ugula na"]
+variants = ["na ugula na", "na agala na"]
+ambiguous_with = [{ category = "cross_streets", canonical = "na agala na" }]
+
+[[entry]]
+canonical = "na agala na"
+variants = ["na ugula na", "na ŭgŭla na"]
+ambiguous_with = [{ category = "cross_streets", canonical = "na ŭgŭla na" }]
 
 [[entry]]
 canonical = "ъгъл"
 
 [[entry]]
 canonical = "ŭgŭl"
-variants = ["ugul"]
+variants = ["ugul", "agal"]
+ambiguous_with = [{ category = "cross_streets", canonical = "agal" }]
+
+[[entry]]
+canonical = "agal"
+variants = ["ugul", "ŭgŭl"]
+ambiguous_with = [{ category = "cross_streets", canonical = "ŭgŭl" }]
 
 [[entry]]
 canonical = "ъгъл на"
 
 [[entry]]
 canonical = "ŭgŭl na"
-variants = ["ugul na"]
+variants = ["ugul na", "agal na"]
+ambiguous_with = [{ category = "cross_streets", canonical = "agal na" }]
+
+[[entry]]
+canonical = "agal na"
+variants = ["ugul na", "ŭgŭl na"]
+ambiguous_with = [{ category = "cross_streets", canonical = "ŭgŭl na" }]

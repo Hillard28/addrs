@@ -17,6 +17,101 @@ Affects: plan sections, specs, crates or issues it touches.
 
 <!-- Entries go below this line. -->
 
+## 2026-12-28 — National spellings for Ukrainian and Bulgarian: a second spelling for the whole text
+
+Context: our tables follow CLDR's older BGN/PCGN rules, so `Київ` gave `kyyiv` and
+`Велико Търново` gave `veliko turnovo`, but not `Kyiv` and `Veliko Tarnovo` (#149).
+libpostal has the older spelling and a scholarly one without its accents (`kiiv`,
+`zaporizza`), so it lacks these too, but has `sofia` and `hristo`.
+
+Decision:
+
+- **Both spellings.** The national one comes next to today's. Today's tables, and what is
+  compared with ICU4X, do not change.
+- **One more spelling for the whole text**, not one for each word. `transliterate_both`
+  gives the usual spelling and, if there is one, the other, each also without the marks
+  that transliteration adds. In a text with several scripts, a script without another
+  spelling is written as usual in both. `OTHER_TABLES` in `route.rs` lists the tables,
+  so #151, #154 and #145 can add theirs. A third spelling would need a list instead.
+- **Two tables of our own**, written from the laws: `cyrillic-uk-national.toml` from
+  Resolution No. 55 of the Cabinet of Ministers of Ukraine of 27 January 2010
+  ([UN document](https://unstats.un.org/UNSD/geoinfo/UNGEGN/docs/10th-uncsgn-docs/econf/E_CONF.101_84_Roman_system_Ukraine_eng.pdf)),
+  and `cyrillic-bg-national.toml` from articles 4 to 6 of the
+  [Transliteration Act](https://www.mrrb.bg/static/media/ups/articles/attachments/TRANSLITERATION%20ACT48938c89238d30492f9d6456d4b8ee7e.pdf)
+  of Bulgaria of 2009. The first is under our own license. The second is also under
+  Unicode-3.0: the Act has nothing about `ѣ` and the mute final `ъ`, which are as in
+  CLDR's rules.
+- **Ukrainian:** `є ї й ю я` are `ye yi y yu ya` at the start of a word and `ie i i iu ia`
+  elsewhere, `зг` is `zgh`, and the soft sign and the apostrophe are left out. The
+  examples of the resolution show that what follows an apostrophe is not the start of a
+  word: `Знам'янка` is `Znamianka`. A hyphen ends a word.
+- **Bulgarian:** `ъ` is a, `ь` y, `х` h, and `ия` at the end of a word `ia`, also before a
+  hyphen (`Sofia-Grad`). `България` is `Bulgaria`, which article 6 names. `ѫ` is a, as the
+  `ъ` that replaced it.
+- **A text with a letter that the language lacks** is read whole by the generic table, as
+  before, and has no national spelling.
+- **Latin phrases in the `uk` and `bg` dictionaries have both spellings too.** `vul`,
+  `vulytsya` and `vulytsia` all give `vulytsya` and `vulytsia`. Otherwise `vul. X, Kyiv`
+  would be half in one system and half in the other, and match nothing. A test writes
+  every Cyrillic phrase and abbreviation of the two languages by each system, next to a
+  name written by each, and all of them match. For that, some Latin forms were added
+  that were missing: bg `vh`, `zh.k.`; uk `prov`, `prosp`, `pr-d`, `pr-kt`, `p-t`,
+  `mikrorayon` and its abbreviations, `abonementna skrynka`, and `pivnich`, which
+  libpostal has as `pivnikh`.
+
+Reason, from names of one place or street in both scripts (Overture 2026-11-18.0,
+distinct pairs, without the word for street). Only those where the systems differ and
+one of them fits:
+
+| | National only | Older only | Both in one name |
+| --- | ---: | ---: | ---: |
+| Ukraine, places | 4,626 | 76 | 5 |
+| Ukraine, streets | 7,152 | 1,170 | 36 |
+| Bulgaria, places | 704 | 22 | 0 |
+| Bulgaria, streets with `ъ` | 905 | 16 | 8 |
+
+Replacing today's tables would lose the second column. It would also lose
+`vulytsya`, which 4,515 addresses have and which mostly stands next to a place in Cyrillic.
+
+**Whole addresses mix the two more often than single names do.** Of the addresses of
+places in Ukraine that are all in Latin and have a word that shows the system, 76 of 992
+(8 %) have words of both. Without the words for street and square it is 42 of 885 (5 %).
+In Bulgaria it is 33 of 1,850 (2 %). Variants for each word would cover those, but they
+multiply, so they were rejected.
+
+Pairs that share a variant in `expand`:
+
+| | Pairs | Before | After |
+| --- | ---: | ---: | ---: |
+| Place names, Ukraine | 20,641 | 13,635 | 18,216 |
+| Place names, Bulgaria | 5,458 | 3,586 | 4,351 |
+| `vul. X 5, Town` | 15,000 | 5,652 | 10,269 |
+| `vulytsya X 5, Town` | 15,000 | 5,652 | 10,269 |
+| `vulytsia X 5, Town` | 15,000 | 0 | 10,269 |
+| `ul. X 5, Town`, Bulgaria | 15,000 | 7,127 | 10,770 |
+
+The addresses are made up, from a random street and a random town that each have a name
+in both scripts. Without the dictionary entries, the rows with `vul.` and `vulytsya` stay
+at 5,652. No pair that matched before is lost. In most of 20 others looked at, the Latin name is
+a translation, a typo or in no system (`Karadjalovo`).
+
+Truncated at 100 variants, of 30,000 addresses of places with the name in front: none in
+either country, before and after. The mean number of variants goes from 4.90 to 6.16 in
+Ukraine and from 2.92 to 3.66 in Bulgaria.
+
+Known limits:
+
+- An address with a name in one system and a place in the other does not match
+  (`vulytsya Sahaydachnoho, Kyiv`): ours have `sahaidachnoho` with `kyiv`, and
+  `sahaydachnoho` with `kyyiv`.
+- Two Latin spellings of a name, `Kyyiv` and `Kyiv`, do not match each other.
+- Russian text in Ukrainian without a letter that Ukrainian lacks is read as Ukrainian in
+  both systems.
+
+Affects: [plan.md](plan.md#normalization-expansion-and-language-detection)
+(Transliteration row); `addrs-translit` (tables, `route`), `addrs-expand`,
+`dictionaries/uk`, `dictionaries/bg`, `fuzz/`, `NOTICE`; #145, #151, #154.
+
 ## 2026-12-28 — Italian saints: `S.` is "sant'" only before a vowel or a `j`
 
 Context: `S.` gave "san", "santa" and "santo", but not "sant'", so `Via S. Antonio` and
@@ -1244,8 +1339,9 @@ wins, and it stays silent as in other words: `vidyālay`. The exception for `म
 is needed only there. The addresses of the same places in Maharashtra, which are
 often in English, have `-alaya` 1,443 times and `-alay` 1,112 times.
 
-**One form.** The full spelling (`mārga`) is no longer a variant. #154 can bring it
-back when a transform can give more than one result (#149).
+**One form.** The full spelling (`mārga`) is no longer a variant. A transform can give
+one other spelling since #149, which #154 is to use for the everyday one. `mārga` too
+would need a third.
 
 **Where the lists come from.** The exceptions and endings were chosen from general
 knowledge: lists of 381 states, cities and common address words, written by hand
@@ -1465,7 +1561,8 @@ Decision:
   letter (`Краља Петра І`), is in the tables for bg, ky, mk, mn and sr too.
 - **uk and bg follow CLDR's older BGN/PCGN rules.** BGN/PCGN has since adopted the
   national systems, for Bulgarian in 2013 and for Ukrainian in 2019. Those
-  spellings (`Kyiv`, `Sofia`, `Tarnovo`) are #149.
+  spellings (`Kyiv`, `Sofia`, `Tarnovo`) are given next to these since #149; see
+  [the national spellings](#2026-12-28--national-spellings-for-ukrainian-and-bulgarian-a-second-spelling-for-the-whole-text).
 
 Differences from ICU4X:
 

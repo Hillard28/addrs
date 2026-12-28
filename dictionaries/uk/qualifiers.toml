@@ -37,8 +37,14 @@ canonical = "район"
 variants = ["р-н"]
 
 [[entry]]
+canonical = "rayon"
+variants = ["r-n", "raion"]
+ambiguous_with = [{ category = "qualifiers", canonical = "raion" }]
+
+[[entry]]
 canonical = "raion"
-variants = ["r-n"]
+variants = ["r-n", "rayon"]
+ambiguous_with = [{ category = "qualifiers", canonical = "rayon" }]
 
 [[entry]]
 canonical = "місто"
@@ -52,3 +58,15 @@ variants = ["mis", "m"]
 canonical = "мікрорайон"
 variants = ["м-р", "м-н", "мкр", "мкрн", "мкр-н"]
 also_literal = ["м-н"]
+
+[[entry]]
+canonical = "mikrorayon"
+variants = ["m-r", "m-n", "mkr", "mkrn", "mkr-n", "mikroraion"]
+also_literal = ["m-n"]
+ambiguous_with = [{ category = "qualifiers", canonical = "mikroraion" }]
+
+[[entry]]
+canonical = "mikroraion"
+variants = ["m-r", "m-n", "mkr", "mkrn", "mkr-n", "mikrorayon"]
+also_literal = ["m-n"]
+ambiguous_with = [{ category = "qualifiers", canonical = "mikrorayon" }]

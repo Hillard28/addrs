@@ -112,6 +112,11 @@ Cyrillic letter, `cyrillic.toml` reads the whole text instead, in all its parts:
 table would give `ulitsa Lyenina`. So `cyrillic.toml` has to have every letter
 that any of the others has. A test checks that.
 
+`cyrillic-<language>-national.toml` has the national system of Ukraine or Bulgaria,
+the other spelling of the whole text that `transliterate_both` gives (`Kyyiv` and
+`Kyiv`). It reads the same letters as the usual table of the language.
+`OTHER_TABLES` in `src/route.rs` pairs the two. Any table can get another one there.
+
 ## Devanagari
 
 `devanagari.toml` reads every vowel, as the standard does. For all languages but

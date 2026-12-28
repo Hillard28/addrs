@@ -88,9 +88,10 @@ fn the_generic_cyrillic_table_has_every_letter_of_the_others() {
         .iter()
         .filter(|table| table.name().starts_with("cyrillic"))
         .partition(|table| table.name() == "cyrillic");
-    assert_eq!((generic.len(), others.len()), (1, 8));
+    assert_eq!((generic.len(), others.len()), (1, 10));
+    let is_cyrillic = |c| matches!(c, '\u{400}'..='\u{52F}');
     for table in others {
-        for &c in table.singles.iter().filter(|c| c.is_alphabetic()) {
+        for &c in table.singles.iter().filter(|&&c| is_cyrillic(c)) {
             assert!(generic[0].singles.contains(&c), "{}: {c}", table.name());
         }
         // Both cases, and no letter only inside a longer key.

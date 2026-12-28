@@ -1,7 +1,7 @@
 [meta]
 language = "bg"
 category = "qualifiers"
-sources = ["libpostal"]
+sources = ["libpostal", "addrs"]
 license = "MIT"
 upstream_commit = "25099c506612b34b23b1bfe286ca6321fcf06f35"
 upstream_files = [
@@ -49,4 +49,4 @@ variants = ["ж.к.", "жк", "ж к"]
 
 [[entry]]
 canonical = "zhilishten kompleks"
-variants = ["z.k.", "zk", "z k"]
+variants = ["zh.k.", "zhk", "zh k", "z.k.", "zk", "z k"]

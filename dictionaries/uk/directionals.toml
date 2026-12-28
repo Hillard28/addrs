@@ -1,7 +1,7 @@
 [meta]
 language = "uk"
 category = "directionals"
-sources = ["libpostal"]
+sources = ["libpostal", "addrs"]
 license = "MIT"
 upstream_commit = "25099c506612b34b23b1bfe286ca6321fcf06f35"
 upstream_files = [
@@ -24,8 +24,8 @@ canonical = "північ"
 variants = ["півн"]
 
 [[entry]]
-canonical = "pivnikh"
-variants = ["pivn"]
+canonical = "pivnich"
+variants = ["pivn", "pivnikh"]
 
 [[entry]]
 canonical = "південь"

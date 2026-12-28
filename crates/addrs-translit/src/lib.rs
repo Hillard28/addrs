@@ -2,9 +2,10 @@
 //! that picks one by script, language and country.
 //!
 //! [`transliterate_both`] is what expansion calls: it gives what
-//! [`transliterate`] gives, also without the marks it adds. Behind it, [`route`] picks a
-//! [`Transform`] for each script of the text. What a transform runs is
-//! hidden: a table from `tables/`, or a Rust function.
+//! [`transliterate`] gives, also in another spelling that people use, if there is
+//! one, and each without the marks it adds. Behind it, [`route`] picks a
+//! [`Transform`] for each script of the text. What a transform runs is hidden: a
+//! table from `tables/`, or a Rust function.
 //!
 //! Hangul has no table: `hangul` works out each syllable.
 //!
@@ -32,7 +33,9 @@ mod script;
 mod table;
 
 pub use icu4x::{Error, ICU4X, Transliterator};
-pub use route::{Latin, Transform, TransformKind, route, transliterate, transliterate_both};
+pub use route::{
+    Latin, Spelling, Transform, TransformKind, route, transliterate, transliterate_both,
+};
 pub use script::{Script, UnknownScript};
 #[cfg(any(test, feature = "build"))]
 pub use table::CompileError;

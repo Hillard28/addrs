@@ -352,7 +352,7 @@ fn the_standard() {
     }
     // The apostrophe of the avagraha is a mark that people leave out.
     let latin = transliterate_both("सोऽहम्", Some("sa"), None).expect("has a form");
-    assert_eq!(latin.without_marks.as_deref(), Some("sōham"));
+    assert_eq!(latin.usual.without_marks.as_deref(), Some("sōham"));
 }
 
 /// Letters of Sindhi, Kashmiri and other languages have no rule, so a text with
