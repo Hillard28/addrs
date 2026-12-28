@@ -1,7 +1,7 @@
 [meta]
 language = "uk"
 category = "qualifiers"
-sources = ["libpostal"]
+sources = ["libpostal", "addrs"]
 license = "MIT"
 upstream_commit = "25099c506612b34b23b1bfe286ca6321fcf06f35"
 upstream_files = ["resources/dictionaries/uk/qualifiers.txt"]
@@ -47,3 +47,8 @@ variants = ["міс", "м"]
 [[entry]]
 canonical = "misto"
 variants = ["mis", "m"]
+
+[[entry]]
+canonical = "мікрорайон"
+variants = ["м-р", "м-н"]
+also_literal = ["м-н"]

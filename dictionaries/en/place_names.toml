@@ -1,7 +1,7 @@
 [meta]
 language = "en"
 category = "place_names"
-sources = ["libpostal"]
+sources = ["libpostal", "addrs"]
 license = "MIT"
 upstream_commit = "25099c506612b34b23b1bfe286ca6321fcf06f35"
 upstream_files = [
@@ -31,6 +31,7 @@ variants = [
   "centre for the aged",
   "aged care facilities",
 ]
+also_literal = ["aged care"]
 
 [[entry]]
 canonical = "amphitheatre"
@@ -82,9 +83,7 @@ variants = ["arts gallery"]
 
 [[entry]]
 canonical = "arts center"
-
-[[entry]]
-canonical = "arts centre"
+variants = ["arts centre"]
 
 [[entry]]
 canonical = "auditorium"
@@ -132,6 +131,7 @@ variants = ["bhouse", "bh", "board house"]
 [[entry]]
 canonical = "boardwalk"
 variants = ["bwk", "bwlk", "board walk"]
+also_literal = ["board walk"]
 
 [[entry]]
 canonical = "bistro"
@@ -176,6 +176,7 @@ variants = [
   "carvn park",
   "cara park",
 ]
+also_literal = ["cara park", "carav park", "caravn park", "van park"]
 
 [[entry]]
 canonical = "car park"
@@ -291,6 +292,7 @@ variants = [
   "convalescent home",
   "convalescent hospital",
 ]
+also_literal = ["convalescent"]
 
 [[entry]]
 canonical = "correctional facility"
@@ -495,6 +497,7 @@ canonical = "golf club"
 [[entry]]
 canonical = "graveyard"
 variants = ["grave yard"]
+also_literal = ["grave yard"]
 
 [[entry]]
 canonical = "green"
@@ -576,6 +579,7 @@ variants = ["ind est", "ind.est"]
 [[entry]]
 canonical = "industrial park"
 variants = ["ind park"]
+also_literal = ["ind park"]
 
 [[entry]]
 canonical = "inn"
@@ -590,6 +594,7 @@ canonical = "jail"
 [[entry]]
 canonical = "jcc"
 variants = ["jewish community center", "jewish community centre"]
+also_literal = ["jewish community center"]
 
 [[entry]]
 canonical = "jetty"
@@ -851,10 +856,8 @@ canonical = "pediatric"
 canonical = "penitentiary"
 
 [[entry]]
-canonical = "performing arts centre"
-
-[[entry]]
 canonical = "performing arts center"
+variants = ["performing arts centre"]
 
 [[entry]]
 canonical = "pharmacy"
@@ -1002,6 +1005,12 @@ variants = [
   "rh",
   "r h",
 ]
+also_literal = [
+  "retirement",
+  "masonic retirement village",
+  "ret village",
+  "retirement village",
+]
 ambiguous_with = [
   { category = "personal_titles", canonical = "right honorable" },
 ]
@@ -1069,6 +1078,7 @@ variants = [
   "s / centre",
   "shp / centre",
 ]
+also_literal = ["shopping"]
 
 [[entry]]
 canonical = "shop"

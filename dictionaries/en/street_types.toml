@@ -1,7 +1,7 @@
 [meta]
 language = "en"
 category = "street_types"
-sources = ["libpostal"]
+sources = ["libpostal", "addrs"]
 license = "MIT"
 upstream_commit = "25099c506612b34b23b1bfe286ca6321fcf06f35"
 upstream_files = [
@@ -124,6 +124,7 @@ variants = ["blf", "bluf", "bluffs", "blfs"]
 [[entry]]
 canonical = "boardwalk"
 variants = ["bwk", "bwlk", "board walk"]
+also_literal = ["board walk"]
 
 [[entry]]
 canonical = "boulevard"
@@ -518,6 +519,7 @@ variants = [
   "cty rte",
   "county touring route",
 ]
+also_literal = ["county touring route"]
 ambiguous_with = [
   { category = "street_names", canonical = "creek" },
   { category = "street_names", canonical = "crescent" },
@@ -604,15 +606,17 @@ variants = [
   "x-rd",
   "x rd",
 ]
+also_literal = ["cross road", "x road"]
 
 [[entry]]
 canonical = "crossroads"
 variants = ["cross roads", "xrds"]
+also_literal = ["cross roads"]
 
 [[entry]]
 canonical = "crossway"
 variants = ["cowy", "crwy", "xway", "xwy", "x-way", "x way", "x-wy"]
-also_literal = ["cowy"]
+also_literal = ["cowy", "x way"]
 ambiguous_with = [
   { category = "street_names", canonical = "cruiseway" },
   { category = "street_types", canonical = "cruiseway" },
@@ -815,15 +819,17 @@ variants = ["flds", "fds"]
 [[entry]]
 canonical = "fireline"
 variants = ["fline", "fire line", "flne"]
+also_literal = ["fire line"]
 
 [[entry]]
 canonical = "firetrack"
 variants = ["ftrk", "fire track"]
+also_literal = ["fire track"]
 
 [[entry]]
 canonical = "firetrail"
 variants = ["fit", "fitr", "fire trail"]
-also_literal = ["fit"]
+also_literal = ["fit", "fire trail"]
 
 [[entry]]
 canonical = "flat"
@@ -847,6 +853,7 @@ variants = ["folw"]
 [[entry]]
 canonical = "footway"
 variants = ["ftwy", "foot way"]
+also_literal = ["foot way"]
 
 [[entry]]
 canonical = "ford"
@@ -855,6 +862,7 @@ variants = ["frd"]
 [[entry]]
 canonical = "foreshore"
 variants = ["fshr", "fore shore"]
+also_literal = ["fore shore"]
 
 [[entry]]
 canonical = "formation"
@@ -1025,6 +1033,7 @@ variants = ["hghlds", "hlds", "hglds"]
 [[entry]]
 canonical = "highroad"
 variants = ["hrd", "high road", "hird", "hi.rd", "hi rd"]
+also_literal = ["high road"]
 
 [[entry]]
 canonical = "highway"
@@ -1340,6 +1349,7 @@ canonical = "oval"
 [[entry]]
 canonical = "overbridge"
 variants = ["ovrb", "over bridge"]
+also_literal = ["over bridge"]
 
 [[entry]]
 canonical = "overlook"
@@ -1348,6 +1358,7 @@ variants = ["over look", "ovlk"]
 [[entry]]
 canonical = "overpass"
 variants = ["over pass", "opas"]
+also_literal = ["over pass"]
 
 [[entry]]
 canonical = "paddock"
@@ -1665,6 +1676,7 @@ variants = ["rdgs"]
 [[entry]]
 canonical = "ridgeway"
 variants = ["rgwy", "rdgwy", "ridge way"]
+also_literal = ["ridge way"]
 
 [[entry]]
 canonical = "right of way"
@@ -1724,6 +1736,7 @@ variants = ["rnde"]
 [[entry]]
 canonical = "rosebowl"
 variants = ["rsbl", "rose bowl"]
+also_literal = ["rose bowl"]
 
 [[entry]]
 canonical = "rotary"
@@ -1852,7 +1865,9 @@ variants = [
   "st wy",
   "str.way",
   "str way",
+  "str wy",
 ]
+also_literal = ["stair way", "str way"]
 
 [[entry]]
 canonical = "state highway"
@@ -1890,7 +1905,7 @@ variants = [
   "st hi",
   "statehighway",
 ]
-also_literal = ["sh"]
+also_literal = ["sh", "s highway"]
 
 [[entry]]
 canonical = "state road"
@@ -1913,6 +1928,7 @@ variants = [
   "st.rd",
   "st rd",
 ]
+also_literal = ["s road"]
 ambiguous_with = [
   { category = "personal_suffixes", canonical = "senior" },
   { category = "personal_titles", canonical = "sister" },
@@ -2279,6 +2295,7 @@ variants = ["tpk", "tpke"]
 [[entry]]
 canonical = "underpass"
 variants = ["upas", "upass", "ups", "under pass"]
+also_literal = ["under pass"]
 
 [[entry]]
 canonical = "union"

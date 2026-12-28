@@ -1,13 +1,15 @@
 [meta]
 language = "th"
 category = "street_types"
-sources = ["libpostal"]
+sources = ["libpostal", "addrs"]
 license = "MIT"
 upstream_commit = "25099c506612b34b23b1bfe286ca6321fcf06f35"
 upstream_files = ["resources/dictionaries/th/street_types.txt"]
 
 [[entry]]
 canonical = "ซอย"
+variants = ["ซ."]
+also_literal = ["ซ."]
 
 [[entry]]
 canonical = "soi"
@@ -22,6 +24,8 @@ variants = ["sxy theṣ̄bāl", "sxy tesbal"]
 
 [[entry]]
 canonical = "ถนน"
+variants = ["ถ."]
+also_literal = ["ถ."]
 
 [[entry]]
 canonical = "thanon"

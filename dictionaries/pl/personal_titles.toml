@@ -1,7 +1,7 @@
 [meta]
 language = "pl"
 category = "personal_titles"
-sources = ["libpostal"]
+sources = ["libpostal", "addrs"]
 license = "MIT"
 upstream_commit = "25099c506612b34b23b1bfe286ca6321fcf06f35"
 upstream_files = [
@@ -189,7 +189,7 @@ variants = ["sen"]
 
 [[entry]]
 canonical = "sierżant"
-variants = ["sierz"]
+variants = ["sierz", "sierż"]
 
 [[entry]]
 canonical = "starszy bosman"
@@ -201,11 +201,11 @@ variants = ["strz"]
 
 [[entry]]
 canonical = "starszy sierżant"
-variants = ["st sierz"]
+variants = ["st sierz", "st sierż"]
 
 [[entry]]
 canonical = "starszy sierżant sztabowy"
-variants = ["st sierz sztab"]
+variants = ["st sierz sztab", "st sierż sztab"]
 
 [[entry]]
 canonical = "starszy strzelec"

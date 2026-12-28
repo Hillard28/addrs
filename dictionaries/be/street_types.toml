@@ -1,7 +1,7 @@
 [meta]
 language = "be"
 category = "street_types"
-sources = ["libpostal"]
+sources = ["libpostal", "addrs"]
 license = "MIT"
 upstream_commit = "25099c506612b34b23b1bfe286ca6321fcf06f35"
 upstream_files = [
@@ -19,7 +19,7 @@ variants = ["al"]
 
 [[entry]]
 canonical = "бульвар"
-variants = ["бульв", "бул"]
+variants = ["бульв", "бул", "б-р"]
 
 [[entry]]
 canonical = "bulvar"
@@ -74,7 +74,7 @@ variants = ["pr"]
 
 [[entry]]
 canonical = "праспект"
-variants = ["прасп"]
+variants = ["прасп", "пр-т", "пр-кт"]
 
 [[entry]]
 canonical = "praspiekt"

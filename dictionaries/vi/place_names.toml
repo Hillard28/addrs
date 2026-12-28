@@ -1,14 +1,14 @@
 [meta]
 language = "vi"
 category = "place_names"
-sources = ["libpostal"]
+sources = ["libpostal", "addrs"]
 license = "MIT"
 upstream_commit = "25099c506612b34b23b1bfe286ca6321fcf06f35"
 upstream_files = ["resources/dictionaries/vi/place_names.txt"]
 
 [[entry]]
 canonical = "cao đẳng"
-variants = ["cao dang", "cd", "c d"]
+variants = ["cao dang", "cd", "c d", "cđ"]
 
 [[entry]]
 canonical = "câu lạc bộ"
@@ -36,7 +36,8 @@ variants = ["can cu khong quan", "cckq", "c c k q"]
 
 [[entry]]
 canonical = "đại học"
-variants = ["dai hoc", "dh", "d h"]
+variants = ["dai hoc", "dh", "d h", "đh"]
+also_literal = ["đh"]
 
 [[entry]]
 canonical = "đường sắt"
@@ -88,7 +89,7 @@ variants = ["san bay", "sb", "s b"]
 
 [[entry]]
 canonical = "sân vận động"
-variants = ["san van dong", "svd", "s v d"]
+variants = ["san van dong", "svd", "s v d", "svđ"]
 
 [[entry]]
 canonical = "tiểu học"

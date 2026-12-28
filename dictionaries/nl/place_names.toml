@@ -1,7 +1,7 @@
 [meta]
 language = "nl"
 category = "place_names"
-sources = ["libpostal"]
+sources = ["libpostal", "addrs"]
 license = "MIT"
 upstream_commit = "25099c506612b34b23b1bfe286ca6321fcf06f35"
 upstream_files = ["resources/dictionaries/nl/place_names.txt"]
@@ -162,6 +162,7 @@ variants = ["mkt"]
 [[entry]]
 canonical = "marktplein"
 variants = ["marktpln", "markt plein", "mkt plein", "mkt pln"]
+also_literal = ["markt plein"]
 
 [[entry]]
 canonical = "nachtclub"

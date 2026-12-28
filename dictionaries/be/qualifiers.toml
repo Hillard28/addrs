@@ -1,7 +1,7 @@
 [meta]
 language = "be"
 category = "qualifiers"
-sources = ["libpostal"]
+sources = ["libpostal", "addrs"]
 license = "MIT"
 upstream_commit = "25099c506612b34b23b1bfe286ca6321fcf06f35"
 upstream_files = [
@@ -59,12 +59,12 @@ variants = ["pas"]
 canonical = "posblok"
 
 [[entry]]
-canonical = "раион"
+canonical = "раён"
 variants = ["р-н"]
 
 [[entry]]
-canonical = "raion"
-variants = ["r-n"]
+canonical = "rayon"
+variants = ["raion", "r-n"]
 
 [[entry]]
 canonical = "во́бласць"
