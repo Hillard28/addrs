@@ -1,7 +1,7 @@
 [meta]
 language = "en"
 category = "street_names"
-sources = ["libpostal"]
+sources = ["libpostal", "addrs"]
 license = "MIT"
 upstream_commit = "25099c506612b34b23b1bfe286ca6321fcf06f35"
 upstream_files = [
@@ -420,15 +420,17 @@ variants = [
   "x-rd",
   "x rd",
 ]
+also_literal = ["cross road", "x road"]
 
 [[entry]]
 canonical = "crossroads"
 variants = ["cross roads", "xrds"]
+also_literal = ["cross roads"]
 
 [[entry]]
 canonical = "crossway"
 variants = ["cowy", "crwy", "xway", "xwy", "x-way", "x way", "x-wy"]
-also_literal = ["cowy"]
+also_literal = ["cowy", "x way"]
 ambiguous_with = [
   { category = "street_names", canonical = "cruiseway" },
   { category = "street_types", canonical = "cruiseway" },
@@ -623,15 +625,17 @@ variants = ["flds", "fds"]
 [[entry]]
 canonical = "fireline"
 variants = ["fline", "fire line", "flne"]
+also_literal = ["fire line"]
 
 [[entry]]
 canonical = "firetrack"
 variants = ["ftrk", "fire track"]
+also_literal = ["fire track"]
 
 [[entry]]
 canonical = "firetrail"
 variants = ["fit", "fitr", "fire trail"]
-also_literal = ["fit"]
+also_literal = ["fit", "fire trail"]
 
 [[entry]]
 canonical = "flat"
@@ -651,6 +655,7 @@ variants = ["folw"]
 [[entry]]
 canonical = "footway"
 variants = ["ftwy", "foot way"]
+also_literal = ["foot way"]
 
 [[entry]]
 canonical = "ford"
@@ -659,6 +664,7 @@ variants = ["frd"]
 [[entry]]
 canonical = "foreshore"
 variants = ["fshr", "fore shore"]
+also_literal = ["fore shore"]
 
 [[entry]]
 canonical = "formation"
@@ -1045,6 +1051,7 @@ canonical = "oval"
 [[entry]]
 canonical = "overbridge"
 variants = ["ovrb", "over bridge"]
+also_literal = ["over bridge"]
 
 [[entry]]
 canonical = "overlook"
@@ -1053,6 +1060,7 @@ variants = ["over look", "ovlk"]
 [[entry]]
 canonical = "overpass"
 variants = ["over pass", "opas"]
+also_literal = ["over pass"]
 
 [[entry]]
 canonical = "paddock"
@@ -1340,6 +1348,7 @@ variants = ["rdgs"]
 [[entry]]
 canonical = "ridgeway"
 variants = ["rgwy", "rdgwy", "ridge way"]
+also_literal = ["ridge way"]
 
 [[entry]]
 canonical = "right of way"
@@ -1386,6 +1395,7 @@ variants = ["rnde"]
 [[entry]]
 canonical = "rosebowl"
 variants = ["rsbl", "rose bowl"]
+also_literal = ["rose bowl"]
 
 [[entry]]
 canonical = "rotary"
@@ -1514,7 +1524,9 @@ variants = [
   "st wy",
   "str.way",
   "str way",
+  "str wy",
 ]
+also_literal = ["stair way", "str way"]
 
 [[entry]]
 canonical = "steps"
@@ -1691,6 +1703,7 @@ variants = ["tpk", "tpke"]
 [[entry]]
 canonical = "underpass"
 variants = ["upas", "upass", "ups", "under pass"]
+also_literal = ["under pass"]
 
 [[entry]]
 canonical = "union"

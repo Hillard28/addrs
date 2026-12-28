@@ -1,7 +1,7 @@
 [meta]
 language = "fr"
 category = "level_types_standalone"
-sources = ["libpostal"]
+sources = ["libpostal", "addrs"]
 license = "MIT"
 upstream_commit = "25099c506612b34b23b1bfe286ca6321fcf06f35"
 upstream_files = ["resources/dictionaries/fr/level_types_standalone.txt"]
@@ -35,6 +35,7 @@ variants = [
   "r.c",
   "r c",
 ]
+also_literal = ["rez", "rez de chaussée"]
 
 [[entry]]
 canonical = "rez-de-jardin"

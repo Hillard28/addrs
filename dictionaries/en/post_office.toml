@@ -1,7 +1,7 @@
 [meta]
 language = "en"
 category = "post_office"
-sources = ["libpostal"]
+sources = ["libpostal", "addrs"]
 license = "MIT"
 upstream_commit = "25099c506612b34b23b1bfe286ca6321fcf06f35"
 upstream_files = [
@@ -67,6 +67,7 @@ ambiguous_with = [
 [[entry]]
 canonical = "mailcenter"
 variants = ["mail center", "mail centre", "mc", "m c"]
+also_literal = ["mail center"]
 
 [[entry]]
 canonical = "roadside mail box"

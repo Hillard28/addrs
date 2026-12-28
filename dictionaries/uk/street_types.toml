@@ -1,7 +1,7 @@
 [meta]
 language = "uk"
 category = "street_types"
-sources = ["libpostal"]
+sources = ["libpostal", "addrs"]
 license = "MIT"
 upstream_commit = "25099c506612b34b23b1bfe286ca6321fcf06f35"
 upstream_files = [
@@ -19,11 +19,11 @@ variants = ["al"]
 
 [[entry]]
 canonical = "бульвар"
-variants = ["бул"]
+variants = ["бул", "б-р"]
 
 [[entry]]
 canonical = "bulvar"
-variants = ["bul"]
+variants = ["bul", "b-r"]
 
 [[entry]]
 canonical = "boulevard"
@@ -63,7 +63,7 @@ variants = ["pl"]
 
 [[entry]]
 canonical = "проїзд"
-variants = ["пр"]
+variants = ["пр", "пр-д"]
 ambiguous_with = [{ category = "street_types", canonical = "проспект" }]
 
 [[entry]]
@@ -71,12 +71,12 @@ canonical = "proyizd"
 
 [[entry]]
 canonical = "проспект"
-variants = ["просп", "пр"]
+variants = ["просп", "пр", "пр-т", "пр-кт", "п-т"]
 ambiguous_with = [{ category = "street_types", canonical = "проїзд" }]
 
 [[entry]]
 canonical = "prospekt"
-variants = ["pr", "prkt"]
+variants = ["pr", "prkt", "pr-t"]
 
 [[entry]]
 canonical = "лінія"

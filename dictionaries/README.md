@@ -20,6 +20,10 @@ a variant of their own. If a new accented phrase can't get one of its forms, a
 test in `crates/addrs-dict/tests/plain_forms.rs` says so: write the form as a
 variant, or add it to the exceptions there.
 
+If a phrase of several words ends in a street type and its canonical form is
+spelled otherwise (`high road` for `highroad`), add it to `also_literal`, so that
+it matches `High Rd`. A test in `crates/addrs-expand/tests/dictionaries.rs` says so.
+
 Most files were converted from libpostal once, by
 `cargo xtask convert-libpostal-dicts`, and are edited by hand since then. When
 you first edit such a file, change its `sources` to `["libpostal", "addrs"]`

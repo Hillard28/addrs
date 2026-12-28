@@ -1,7 +1,7 @@
 [meta]
 language = "ja"
 category = "street_types"
-sources = ["libpostal"]
+sources = ["libpostal", "addrs"]
 license = "MIT"
 upstream_commit = "25099c506612b34b23b1bfe286ca6321fcf06f35"
 upstream_files = ["resources/dictionaries/ja/street_types.txt"]
@@ -112,6 +112,7 @@ variants = [
   "kosukudoro",
   "kosoku doro",
 ]
+also_literal = ["kōzoku dōro"]
 
 [[entry]]
 canonical = "クルドサック"

@@ -1,7 +1,7 @@
 [meta]
 language = "ru"
 category = "qualifiers"
-sources = ["libpostal"]
+sources = ["libpostal", "addrs"]
 license = "MIT"
 upstream_commit = "25099c506612b34b23b1bfe286ca6321fcf06f35"
 upstream_files = [
@@ -55,12 +55,13 @@ ambiguous_with = [{ category = "unit_types_numbered", canonical = "kvartira" }]
 
 [[entry]]
 canonical = "микрорайон"
+variants = ["мкр", "мкрн", "мкр-н"]
 
 [[entry]]
 canonical = "mikrorayon"
 
 [[entry]]
-canonical = "област"
+canonical = "область"
 variants = ["обл"]
 
 [[entry]]
@@ -104,12 +105,12 @@ canonical = "gorodskoy posolok"
 variants = ["gp"]
 
 [[entry]]
-canonical = "раион"
+canonical = "район"
 variants = ["р-н"]
 
 [[entry]]
-canonical = "raion"
-variants = ["r-n"]
+canonical = "rayon"
+variants = ["raion", "r-n"]
 
 [[entry]]
 canonical = "сельсовет"

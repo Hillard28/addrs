@@ -1,7 +1,7 @@
 [meta]
 language = "fr"
 category = "street_types"
-sources = ["libpostal"]
+sources = ["libpostal", "addrs"]
 license = "MIT"
 upstream_commit = "25099c506612b34b23b1bfe286ca6321fcf06f35"
 upstream_files = [
@@ -151,7 +151,7 @@ canonical = "champ"
 
 [[entry]]
 canonical = "chaussée"
-variants = ["chaussee", "chs", "chee"]
+variants = ["chaussee", "chs", "chee", "chée"]
 
 [[entry]]
 canonical = "chaussées"
@@ -347,6 +347,7 @@ variants = [
   "grd chemin",
   "gd chemin",
 ]
+also_literal = ["grd chemin"]
 
 [[entry]]
 canonical = "grand ensemble"
@@ -500,7 +501,8 @@ ambiguous_with = [{ category = "street_types", canonical = "peripherique" }]
 
 [[entry]]
 canonical = "petit chemin"
-variants = ["p ch", "p chemin", "pt ch", "pt chemin"]
+variants = ["p ch", "p chemin", "pt ch", "pt chemin", "pt che"]
+also_literal = ["p chemin", "pt chemin"]
 
 [[entry]]
 canonical = "petite allée"

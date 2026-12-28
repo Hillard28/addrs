@@ -17,6 +17,64 @@ Affects: plan sections, specs, crates or issues it touches.
 
 <!-- Entries go below this line. -->
 
+## 2026-12-28 — Our own dictionary entries: when the text as typed stays too
+
+Context: #141 adds common forms that libpostal's dictionaries lack or get wrong
+(`đ.`, `пр-т`, `ถ.`, `서울시`). An abbreviation written out can also lose a match
+that the text had before. The issue left open how to treat phrases of several
+words that hide the abbreviation of the last one (`High Road` gave only `highroad`,
+`High Rd` gives `high road`).
+
+Decision:
+
+- **A phrase of several words whose standard form is spelled otherwise is
+  `also_literal`** if its last word is a street type: `High Road` gives `highroad`
+  and `high road`. A test checks every such phrase of every language against each
+  abbreviation of its last word, and lists the exceptions with their reason. A new
+  phrase that fails it gets the mark, or the abbreviated phrase as a variant.
+- **A short form that is a phrase by itself is `also_literal` too** (`shopping`
+  for "shopping center"), or `shopping ctr` gives `shopping center center`.
+- **Thai `ถ.` and `ซ.` are written with their period and kept as typed.** Without
+  that, `ถ. สุขุมวิท` and `ถ.สุขุมวิท`, which match today, would not: they give
+  `ถนน สุขุมวิท` and `ถนนสุขุมวิท`. `ต.`, `อ.` and `จ.` wait for the words of #22
+  (#172).
+- **Korean first-level regions have their current official names**, with the older
+  and the short names as variants, all kept as typed: `서울시` still matches
+  `Seoul-si`, and `광주시` is also a city in `경기도`. `광주광역시` and `전라남도` are
+  both `전남광주통합특별시`, which they became on 1 July 2026. So there are 16.
+- **Short forms with another common meaning are kept as typed:** Bulgarian `ет`
+  (also a sole trader), Ukrainian `м-н` (also a shop), Vietnamese `đh` (before a
+  number in 90 of 290 addresses, where it is probably a road).
+
+Reason: counts in addresses of places (Overture 2026-11-18.0). `đ.` 96,103, `ถ.`
+49,374, `ซ.` 14,611, `пр-кт` 3,356 and `пр-т` 2,778 in Russia, `서울시` 2,818. A short
+Korean name comes before a city or district in 16,544 of 510,823 (`서울` 3,903,
+`경기` 3,661). In a tenth of the addresses in six English-speaking countries,
+`high road` is there 1,108 times, `high rd` 518 and `highroad` twice.
+
+Listing `high rd` as a variant of `highroad` instead was rejected: every
+abbreviation of every last word would need its own variant.
+
+Truncated at 100 variants, of 30,000 addresses of places with the name in front:
+
+| | Before | After | Mean variants |
+| --- | ---: | ---: | --- |
+| Canada (`en` and `fr`) | 269 | 269 | 12.84 → 12.85 |
+| United States | 200 | 201 | 9.76 → 9.77 |
+| Russia | 90 | 52 | 7.47 → 7.17 |
+| United Kingdom | 24 | 24 | 3.96 → 3.97 |
+| Korea | 0 | 0 | 4.56 → 5.30 |
+| Ukraine | 0 | 0 | 4.94 → 4.93 |
+| Vietnam | 0 | 0 | 3.67 → 3.87 |
+| Thailand | 0 | 0 | 1.28 → 1.32 |
+
+Known limits:
+
+- `Highroad` and `High Rd` do not match.
+- `ถ. สุขุมวิท` and `ถนนสุขุมวิท` do not match (#22).
+
+Affects: `dictionaries/`, `addrs-expand` (tests); #22, #78, #141, #170, #171, #172.
+
 ## 2026-12-28 — Expansion: truncated only when a variant did not fit
 
 Context: the fuzz target `expand` found a text with 16 variants at a limit of 61
@@ -89,7 +147,7 @@ spec](../spec/dictionaries.md#phrases-inside-a-token)):
   stops at the first byte that no key has. No new structure, no new
   `body_version`.
 - **Rests.** A part is short when it has fewer letters than its canonical form,
-  with or without a period, so a `str` without one (#141) is short too. The rest
+  with or without a period, so a `str` without one (#170) is short too. The rest
   needs 3 letters after a short part of one letter (`Storg.`), 2 after any other
   prefix or suffix (`Austr.`, `Bygade`), a letter or digit after an elision, and
   anything after a number sign. A part of one letter, and a short one whose rest
@@ -183,11 +241,11 @@ Known limits:
   the 3,472 pairs. Norwegian `gate` and `gata` alone are 2,070 (`St. Olavs
   gate` and `St. Olavsg.`), then Swedish `torg`, Icelandic suffixes (151 of 347
   pairs), German `berg` and `dorf`, and Dutch and Danish `park`. The lists
-  change in #141.
+  change in #170.
 - The pairs are made from our own dictionaries, so they cannot show what these
   lack: Swedish `Kungsg.` gives `kungsgata`, not `kungsgatan`, and `Sveav.`
   gives `sveaväg`, not `sveavägen`; Norwegian `Storgt.` does not give
-  `storgaten` (#141).
+  `storgaten` (#170).
 - `Friedhofstraße` and `Friedhof Straße` match by themselves, but not when
   another word of the address has a prefix, a suffix or a hyphen (`Tierarzt
   Oberlaa, Friedhofstraße 19`): one form of the marks for the whole address.
@@ -518,7 +576,7 @@ kept in 99.7 % of them.
 
 **`Dong Lu`, not `Donglu`.** Road names are split: 136 against 99 in the tuning
 half. Latin addresses of places in China are not: 398 against 49. The dictionary can
-make both the same (#141).
+make both the same (#171).
 
 Known limits:
 
@@ -530,7 +588,7 @@ Known limits:
 - **A city with a name of one character** is not split from what follows: `芒市`, `冷市`.
 - **A reading that matches across two words** also hides the break: `学校长安校区` is
   read with `校长` (`xuéxiàozhǎng’ānxiào qū`).
-- **`Donglu`, `Da Dao` and `Da Jie`** don't match until the dictionary has them (#141).
+- **`Donglu`, `Da Dao` and `Da Jie`** don't match until the dictionary has them (#171).
 
 **Speed**: the step makes Han slower, from 0.5 to 0.8 of libpostal's time per
 character on the laptop, which is not a baseline. The desktop run for #19 has to
