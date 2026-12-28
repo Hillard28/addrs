@@ -17,6 +17,48 @@ Affects: plan sections, specs, crates or issues it touches.
 
 <!-- Entries go below this line. -->
 
+## 2026-12-27 — One pinned Rust version, in rust-toolchain.toml
+
+Context: every CI job installed the latest stable Rust. Rust 1.101.0
+(22 December 2026) flagged three lines in `addrs-eval` that had not changed,
+so clippy failed on #146 until #147 fixed them, while clippy passed locally
+on 1.100.1. A new Rust release could make any pull request fail for reasons
+unrelated to it, and local results did not predict CI.
+
+Decision:
+
+- **One exact version, `1.101.0`, in `rust-toolchain.toml`,** with the
+  `minimal` profile and the components `clippy`, `rustfmt` and `rust-src`
+  (rust-analyzer needs it; listing it here means it is there again after
+  every version bump). rustup reads the file, so local work uses this version
+  in the repository without any setup.
+- **The file is the only place the version is written.** The six CI jobs
+  that need Rust (`fmt`, `clippy`, `test` and `cuda` in `ci.yml`; `clippy`
+  and `test` in `macos.yml`) install it with
+  `rustup toolchain install --no-self-update`, which with no toolchain named
+  installs the one the file sets, and then print `rustc --version`. The
+  `deny` job needs no step: `cargo-deny-action` runs `rustup show` or
+  `rustup toolchain install` in its container, which reads the same file.
+- **Dependabot raises the version** (`rust-toolchain` ecosystem, weekly on
+  Monday, 7-day cooldown; see "Weekly grouped dependency updates"). New
+  clippy lints or warnings that the new version brings are fixed in that
+  Dependabot PR, before it merges, never in an unrelated one.
+- **Fuzzing stays on nightly.** `cargo +nightly fuzz` overrides the file, as
+  libFuzzer needs; `cargo +nightly fuzz build` was checked after the change.
+
+Reason: a pinned version makes a new Rust release a change of its own, with
+its own PR and CI run, instead of a failure that appears on whichever PR runs
+next. One place means nothing to keep in step, so no check is needed for
+copies that differ. `dtolnay/rust-toolchain`, used before, does not read
+`rust-toolchain.toml`, so keeping it would have meant writing the version in
+each workflow as well, plus a check that all copies agree. Keeping
+`stable` and fixing lints as they came was rejected: that is how #146 failed.
+
+Affects: `rust-toolchain.toml`, `.github/workflows/ci.yml`,
+`.github/workflows/macos.yml`, `.github/dependabot.yml`,
+[plan.md](plan.md) ("Workspace layout and conventions" → Conventions,
+"Language and lints"), `fuzz/README.md`; #146, #147, #148.
+
 ## 2026-12-25 — Text forms in expansion: as typed once, then only loose marks
 
 Context: #129 adds the forms of what is in no phrase: punctuation, hyphens,
@@ -2955,13 +2997,19 @@ Context: CI actions are pinned to commit SHAs and dependencies are locked in
 tools in `crates/addrs-duckdb/uv.lock` (#13).
 
 Decision: Dependabot version updates (`.github/dependabot.yml`) for
-`github-actions`, `cargo`, `gitsubmodule` (directory `/`) and `uv`
-(directory `/crates/addrs-duckdb`), weekly on Monday. Every bump in an
-ecosystem is grouped into one PR, majors included, so a week brings at most
-four PRs. Each waits 7 days after a release before proposing it. Commit
-titles are `ci: …` (actions) and `chore(deps): …` (the other three). Nothing
-is merged automatically; the PRs run the normal CI, including
-`cargo deny check`.
+`github-actions`, `rust-toolchain`, `cargo`, `gitsubmodule` (directory `/`),
+`cargo` again for `/fuzz`, and `uv` (directory `/crates/addrs-duckdb`),
+weekly on Monday. Every bump in an entry is grouped into one PR, majors
+included, so a week brings at most six PRs. Each waits 7 days after a release
+before proposing it. Commit titles are `ci: …` (actions) and
+`chore(deps): …` (all the others). Nothing is merged automatically; the PRs
+run the normal CI, including `cargo deny check`.
+
+- **Added later.** The `/fuzz` cargo entry came with the fuzz targets'
+  own workspace (2026-12-22, "Tokenizer rules: join only what is never two
+  parts"), and `rust-toolchain` with the pinned Rust version (2026-12-27,
+  "One pinned Rust version, in rust-toolchain.toml"). This entry first
+  listed four ecosystems and at most four PRs a week.
 
 - **Submodule.** Dependabot moves the submodule to the latest commit on the
   branch set in `.gitmodules` (`v2.0-cyanoptera`), not the default branch,

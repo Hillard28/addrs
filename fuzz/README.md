@@ -13,7 +13,9 @@ runs are local; CI only checks this crate's dependencies with `cargo deny`.
 
 ## Setup
 
-libFuzzer needs a nightly toolchain and a C++ compiler:
+libFuzzer needs a nightly toolchain and a C++ compiler. `+nightly` overrides
+the Rust version pinned in `rust-toolchain.toml`, which the rest of the
+repository uses:
 
 ```sh
 rustup toolchain install nightly

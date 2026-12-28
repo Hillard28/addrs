@@ -115,7 +115,7 @@ flowchart TB
 
 | Area | Rule |
 | --- | --- |
-| Language and lints | Rust 2024 edition; `rustfmt`; `clippy` with warnings as errors |
+| Language and lints | Rust 2024 edition, on the one Rust version pinned in `rust-toolchain.toml` for local work and CI, raised by Dependabot (see the [decision log](decision-log.md)); `rustfmt`; `clippy` with warnings as errors |
 | Tests | `cargo nextest`; `insta` snapshots; `proptest` property tests |
 | Fuzzing | `cargo-fuzz` on the tokenizer and parser: no panic on any input. Targets live in `fuzz/`, a workspace of its own; runs are local, not in CI |
 | Dependencies | `cargo deny` checks licenses and security advisories |

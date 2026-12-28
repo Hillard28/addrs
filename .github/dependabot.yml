@@ -24,6 +24,22 @@ updates:
     commit-message:
       prefix: ci
 
+  # The Rust version in rust-toolchain.toml, which local work and every CI job
+  # use. A new Rust release can bring new clippy lints: fix them in this PR.
+  - package-ecosystem: rust-toolchain
+    directory: /
+    schedule:
+      interval: weekly
+      day: monday
+    cooldown:
+      default-days: 7
+    groups:
+      rust-toolchain:
+        patterns: ["*"]
+    commit-message:
+      prefix: chore
+      include: scope
+
   # The workspace root: updates Cargo.toml requirements and Cargo.lock.
   - package-ecosystem: cargo
     directory: /
