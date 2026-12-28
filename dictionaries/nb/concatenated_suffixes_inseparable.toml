@@ -1,15 +1,12 @@
 [meta]
 language = "nb"
 category = "concatenated_suffixes_inseparable"
-sources = ["libpostal"]
+sources = ["libpostal", "addrs"]
 license = "MIT"
 upstream_commit = "25099c506612b34b23b1bfe286ca6321fcf06f35"
 upstream_files = [
   "resources/dictionaries/nb/concatenated_suffixes_inseparable.txt",
 ]
-
-[[entry]]
-canonical = "bakken"
 
 [[entry]]
 canonical = "bukt"
@@ -24,23 +21,6 @@ canonical = "dalen"
 canonical = "flate"
 
 [[entry]]
-canonical = "gata"
-variants = ["g.", "gt."]
-ambiguous_with = [
-  { category = "concatenated_suffixes_inseparable", canonical = "gate" },
-]
-
-[[entry]]
-canonical = "gate"
-variants = ["g.", "gt."]
-ambiguous_with = [
-  { category = "concatenated_suffixes_inseparable", canonical = "gata" },
-]
-
-[[entry]]
-canonical = "gaten"
-
-[[entry]]
 canonical = "lia"
 
 [[entry]]
@@ -52,6 +32,3 @@ variants = ["pl."]
 
 [[entry]]
 canonical = "stredet"
-
-[[entry]]
-canonical = "svingen"

@@ -1,7 +1,7 @@
 [meta]
 language = "sv"
 category = "street_types"
-sources = ["libpostal"]
+sources = ["libpostal", "addrs"]
 license = "MIT"
 upstream_commit = "25099c506612b34b23b1bfe286ca6321fcf06f35"
 upstream_files = [
@@ -17,9 +17,13 @@ variants = ["alle"]
 canonical = "gata"
 variants = ["g"]
 also_literal = ["g"]
+ambiguous_with = [{ category = "street_types", canonical = "gatan" }]
 
 [[entry]]
 canonical = "gatan"
+variants = ["g"]
+also_literal = ["g"]
+ambiguous_with = [{ category = "street_types", canonical = "gata" }]
 
 [[entry]]
 canonical = "gränd"
@@ -34,21 +38,38 @@ canonical = "plan"
 [[entry]]
 canonical = "plats"
 variants = ["pl"]
-ambiguous_with = [{ category = "post_office", canonical = "postlåda" }]
+ambiguous_with = [
+  { category = "concatenated_suffixes_separable", canonical = "platsen" },
+  { category = "post_office", canonical = "postlåda" },
+  { category = "street_types", canonical = "platsen" },
+]
 
 [[entry]]
 canonical = "platsen"
+variants = ["pl"]
+ambiguous_with = [
+  { category = "concatenated_suffixes_separable", canonical = "plats" },
+  { category = "post_office", canonical = "postlåda" },
+  { category = "street_types", canonical = "plats" },
+]
 
 [[entry]]
 canonical = "stig"
 variants = ["st"]
 ambiguous_with = [
   { category = "personal_titles", canonical = "sankt" },
+  { category = "street_types", canonical = "stigen" },
   { category = "synonyms", canonical = "stora" },
 ]
 
 [[entry]]
 canonical = "stigen"
+variants = ["st"]
+ambiguous_with = [
+  { category = "personal_titles", canonical = "sankt" },
+  { category = "street_types", canonical = "stig" },
+  { category = "synonyms", canonical = "stora" },
+]
 
 [[entry]]
 canonical = "torg"
@@ -57,8 +78,16 @@ canonical = "torg"
 canonical = "väg"
 variants = ["vag", "vaeg", "v"]
 also_literal = ["v"]
-ambiguous_with = [{ category = "directionals", canonical = "väst" }]
+ambiguous_with = [
+  { category = "directionals", canonical = "väst" },
+  { category = "street_types", canonical = "vägen" },
+]
 
 [[entry]]
 canonical = "vägen"
-variants = ["vagen", "vaegen"]
+variants = ["vagen", "vaegen", "v"]
+also_literal = ["v"]
+ambiguous_with = [
+  { category = "directionals", canonical = "väst" },
+  { category = "street_types", canonical = "väg" },
+]

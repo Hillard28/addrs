@@ -228,6 +228,144 @@ fn words_that_are_also_written_apart() {
     assert_match("en", &["5 Arts Centre", "5 Arts Center"]);
 }
 
+/// `g.` is "gata" and "gatan", inside a word and as a word of its own.
+#[test]
+fn street_abbreviations_give_every_form() {
+    for (language, short, full) in [
+        ("sv", "Kungsg. 5", &["Kungsgatan 5", "Kungsgata 5"][..]),
+        ("sv", "Sveav. 5", &["Sveavägen 5", "Sveaväg 5"]),
+        (
+            "sv",
+            "Idrottspl. 5",
+            &["Idrottsplatsen 5", "Idrottsplats 5"],
+        ),
+        ("sv", "Tjäderst. 5", &["Tjäderstigen 5", "Tjäderstig 5"]),
+        ("sv", "Skolgr. 5", &["Skolgränden 5", "Skolgränd 5"]),
+        ("sv", "Stora g. 5", &["Stora gatan 5", "Stora gata 5"]),
+        ("sv", "Norra v. 5", &["Norra vägen 5", "Norra väg 5"]),
+        ("sv", "Södra pl. 5", &["Södra platsen 5", "Södra plats 5"]),
+        ("sv", "Södra st. 5", &["Södra stigen 5", "Södra stig 5"]),
+        (
+            "nb",
+            "Storgt. 5",
+            &["Storgaten 5", "Storgata 5", "Storgate 5"],
+        ),
+        ("nb", "Storg. 5", &["Storgaten 5", "Storgata 5"]),
+        ("nb", "Store gt. 5", &["Store gaten 5", "Store gate 5"]),
+        ("nb", "Store g. 5", &["Store gaten 5", "Store gate 5"]),
+        ("da", "Rådhuspl. 5", &["Rådhuspladsen 5", "Rådhusplads 5"]),
+        ("da", "Højbro Pl. 10", &["Højbro Plads 10"]),
+        ("nl", "Stationspln. 5", &["Stationsplein 5"]),
+    ] {
+        for full in full {
+            assert_match(language, &[short, full]);
+        }
+    }
+    // `plain` was a mistake.
+    let variants = variants("nl", "Stationspln. 5");
+    assert!(!variants.iter().any(|v| v.contains("plain")));
+}
+
+#[test]
+fn suffixes_without_a_period() {
+    for spellings in [
+        &["de", "Hauptstr 5", "Hauptstr. 5", "Hauptstraße 5"][..],
+        &["nl", "Kerkstr 5", "Kerkstr. 5", "Kerkstraat 5"],
+        &["nl", "Veenwg 5", "Veenwg. 5", "Veenweg 5"],
+        &["nl", "Batenburgln 5", "Batenburgln. 5", "Batenburglaan 5"],
+        &["nl", "Zuidsngl 5", "Zuidsngl. 5", "Zuidsingel 5"],
+        &["nl", "Stationspln 5", "Stationspln. 5", "Stationsplein 5"],
+        // Not `naamsest` and `wg`.
+        &["nl", "Naamsestwg 5", "Naamsestwg. 5", "Naamsesteenweg 5"],
+        &["af", "Kerkstr 5", "Kerkstr. 5", "Kerkstraat 5"],
+        &["af", "Hoofwg 5", "Hoofwg. 5", "Hoofweg 5"],
+        &["af", "Prellerpln 5", "Prellerpln. 5", "Prellerplein 5"],
+        &["af", "Vraagomsngl 5", "Vraagomsngl. 5", "Vraagomsingel 5"],
+        &["af", "Gentsestwg 5", "Gentsestwg. 5", "Gentsesteenweg 5"],
+        &["sv", "Flygpl 5", "Flygpl. 5", "Flygplatsen 5"],
+    ] {
+        assert_match(spellings[0], &spellings[1..]);
+    }
+    // Left out, because words and names end like this.
+    for (language, word) in [
+        ("af", "lincoln"),
+        ("da", "bupl"),
+        ("de", "köppl"),
+        ("nb", "bengt"),
+        ("nb", "lufthavn"),
+        ("sv", "gustav"),
+        ("sv", "camping"),
+    ] {
+        let variants = variants(language, word);
+        assert!(variants.iter().all(|v| !v.contains(' ')), "{variants:?}");
+        assert!(
+            variants.iter().all(|v| v.len() <= word.len() + 1),
+            "{variants:?}"
+        );
+    }
+    // Köln, Lincoln: kept as typed too.
+    assert_all_give("nl", &["Lincoln 5"], "lincoln 5");
+}
+
+#[test]
+fn suffixes_that_people_also_write_apart() {
+    for spellings in [
+        &[
+            "nb",
+            "St. Olavs gate 5",
+            "St. Olavsgate 5",
+            "St. Olavsgt. 5",
+        ][..],
+        &["nb", "St. Olavs gt. 5", "St. Olavsgate 5"],
+        &["nb", "Sjø gata 5", "Sjøgata 5"],
+        &["nb", "Fjord gaten 5", "Fjordgaten 5"],
+        &["nb", "Klones bakken 5", "Klonesbakken 5"],
+        &["nb", "Åmunds svingen 5", "Åmundssvingen 5"],
+        &["sv", "Solna Torg 5", "Solnatorg 5"],
+        &["sv", "Torpe gränd 5", "Torpegränd 5"],
+        &["sv", "Torpe gränden 5", "Torpegränden 5"],
+        &["sv", "Central plan 5", "Centralplan 5"],
+        &["is", "Digranes vegur 5", "Digranesvegur 5"],
+        &["is", "Víkur braut 5", "Víkurbraut 5"],
+        &["is", "Suður gata 5", "Suðurgata 5"],
+        &["is", "Eiðis torg 5", "Eiðistorg 5"],
+        &["is", "Aðal stræti 5", "Aðalstræti 5", "Aðalstraeti 5"],
+        &["is", "Reykja hlíð 5", "Reykjahlíð 5", "Reykjahlid 5"],
+        &["is", "Stóra gerði 5", "Stóragerði 5"],
+        &["nl", "Vondel Park 5", "Vondelpark 5", "Vondelpk. 5"],
+        &["da", "Fælled Parken 5", "Fælledparken 5"],
+        &["da", "Rådhus Pladsen 5", "Rådhuspladsen 5"],
+    ] {
+        assert_match(spellings[0], &spellings[1..]);
+    }
+    // Known limit: inseparable, since few people write these apart.
+    assert!(!share("da", "Ørsteds Park 5", "Ørstedspark 5"));
+    assert!(!share("de", "Ham Burg", "Hamburg"));
+}
+
+#[test]
+fn elisions() {
+    for spellings in [
+        &["ca", "Carrer d'Aragó 5", "Carrer d Aragó 5"][..],
+        &["ca", "Carrer d'Aragó 5", "Carrer dAragó 5"],
+        &["ca", "Carrer de s'Escola 5", "Carrer de s Escola 5"],
+        &["ca", "Carrer Ca n'Alòs 5", "Carrer Ca n Alòs 5"],
+        &["oc", "Carrièra d'Aran 5", "Carrièra d Aran 5"],
+        &["it", "Via L'Avana 5", "Via L Avana 5"],
+        &["it", "Via all'Uscita 5", "Via all Uscita 5"],
+        &["it", "Via nell'Orto 5", "Via nell Orto 5"],
+        &["it", "Santa Croce sull'Arno", "Santa Croce sull Arno"],
+        &["it", "Bar coll'Orto", "Bar coll Orto"],
+        &["it", "Bar un'Altra Volta", "Bar un Altra Volta"],
+        &["it", "Via S'Antonio 8", "Via S. Antonio 8"],
+        // A phrase of its own, so its apostrophe is not an elision's.
+        &["it", "L'Aquila", "L Aquila", "L' Aquila", "L’Aquila"],
+        &["it", "L'Aquila", "Laquila"],
+    ] {
+        assert_match(spellings[0], &spellings[1..]);
+    }
+}
+
 /// A language, a phrase and the abbreviations of its last word.
 type Exception = (&'static str, &'static str, &'static [&'static str]);
 

@@ -1,7 +1,7 @@
 [meta]
 language = "sv"
 category = "concatenated_suffixes_separable"
-sources = ["libpostal"]
+sources = ["libpostal", "addrs"]
 license = "MIT"
 upstream_commit = "25099c506612b34b23b1bfe286ca6321fcf06f35"
 upstream_files = [
@@ -11,28 +11,79 @@ upstream_files = [
 [[entry]]
 canonical = "gata"
 variants = ["g."]
+ambiguous_with = [
+  { category = "concatenated_suffixes_separable", canonical = "gatan" },
+]
 
 [[entry]]
 canonical = "gatan"
+variants = ["g."]
+ambiguous_with = [
+  { category = "concatenated_suffixes_separable", canonical = "gata" },
+]
+
+[[entry]]
+canonical = "gränd"
+variants = ["graend", "gr."]
+ambiguous_with = [
+  { category = "concatenated_suffixes_separable", canonical = "gränden" },
+]
+
+[[entry]]
+canonical = "gränden"
+variants = ["graenden", "gr."]
+ambiguous_with = [
+  { category = "concatenated_suffixes_separable", canonical = "gränd" },
+]
+
+[[entry]]
+canonical = "plan"
 
 [[entry]]
 canonical = "plats"
-variants = ["pl."]
+variants = ["pl.", "pl"]
+ambiguous_with = [
+  { category = "concatenated_suffixes_separable", canonical = "platsen" },
+  { category = "post_office", canonical = "postlåda" },
+  { category = "street_types", canonical = "platsen" },
+]
 
 [[entry]]
 canonical = "platsen"
+variants = ["pl.", "pl"]
+ambiguous_with = [
+  { category = "concatenated_suffixes_separable", canonical = "plats" },
+  { category = "post_office", canonical = "postlåda" },
+  { category = "street_types", canonical = "plats" },
+]
 
 [[entry]]
 canonical = "stig"
 variants = ["st."]
+ambiguous_with = [
+  { category = "concatenated_suffixes_separable", canonical = "stigen" },
+]
 
 [[entry]]
 canonical = "stigen"
+variants = ["st."]
+ambiguous_with = [
+  { category = "concatenated_suffixes_separable", canonical = "stig" },
+]
+
+[[entry]]
+canonical = "torg"
 
 [[entry]]
 canonical = "väg"
 variants = ["vag", "vaeg", "v."]
+ambiguous_with = [
+  { category = "concatenated_suffixes_separable", canonical = "vägen" },
+]
 
 [[entry]]
 canonical = "vägen"
-variants = ["vaegen"]
+variants = ["vaegen", "v."]
+ambiguous_with = [
+  { category = "concatenated_suffixes_separable", canonical = "väg" },
+]

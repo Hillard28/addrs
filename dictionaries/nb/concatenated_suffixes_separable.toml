@@ -1,7 +1,7 @@
 [meta]
 language = "nb"
 category = "concatenated_suffixes_separable"
-sources = ["libpostal"]
+sources = ["libpostal", "addrs"]
 license = "MIT"
 upstream_commit = "25099c506612b34b23b1bfe286ca6321fcf06f35"
 upstream_files = [
@@ -15,6 +15,36 @@ variants = ["alle"]
 [[entry]]
 canonical = "allèen"
 variants = ["alleen"]
+
+[[entry]]
+canonical = "bakken"
+
+[[entry]]
+canonical = "gata"
+variants = ["g.", "gt."]
+ambiguous_with = [
+  { category = "concatenated_suffixes_separable", canonical = "gate" },
+  { category = "concatenated_suffixes_separable", canonical = "gaten" },
+]
+
+[[entry]]
+canonical = "gate"
+variants = ["g.", "gt."]
+ambiguous_with = [
+  { category = "concatenated_suffixes_separable", canonical = "gata" },
+  { category = "concatenated_suffixes_separable", canonical = "gaten" },
+]
+
+[[entry]]
+canonical = "gaten"
+variants = ["g.", "gt."]
+ambiguous_with = [
+  { category = "concatenated_suffixes_separable", canonical = "gata" },
+  { category = "concatenated_suffixes_separable", canonical = "gate" },
+]
+
+[[entry]]
+canonical = "svingen"
 
 [[entry]]
 canonical = "veg"
