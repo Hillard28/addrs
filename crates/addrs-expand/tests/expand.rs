@@ -463,6 +463,32 @@ fn a_long_ambiguous_text_ends() {
     assert!(expansions.is_truncated());
 }
 
+/// `a` and `A.` are one choice. As two, they would double the combinations each
+/// time, and none of them would give a new variant.
+#[test]
+fn repeated_variants_are_not_left_out() {
+    let expander = Expander::new(common::lookups("dictionaries")).expect("has `all`");
+    // Found by the fuzz target `expand`.
+    let options = Options {
+        languages: &["xx", "en-RU"],
+        country: Some("CN"),
+        limit: 61,
+    };
+    let expansions = expander.expand("&2&\0.A.$1.A.$1\u{8}r", &options);
+    assert_eq!(expansions.variants().len(), 16);
+    assert!(!expansions.is_truncated());
+
+    for address in ["m a.$1", "b a.$1", "m p a.$1"] {
+        let options = Options {
+            languages: &["en"],
+            ..Options::default()
+        };
+        let expansions = expander.expand(&address.repeat(14), &options);
+        assert!(!expansions.is_truncated(), "{address}");
+        assert_eq!(expansions.variants().len(), 2, "{address}");
+    }
+}
+
 #[test]
 fn can_be_shared_between_threads() {
     fn is_shared<T: Send + Sync>(_: &T) {}

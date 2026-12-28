@@ -9,7 +9,7 @@ use addrs_dict::{Category, Lookup, find_phrases};
 use crate::clean::{Edge, Piece, clean, pieces, word};
 use crate::cuts::{self, Cut, Glue, Reading, Role};
 use crate::forms::Place;
-use crate::marks::{APOSTROPHE, MIDDLE_DOT, SLASH};
+use crate::marks::{APOSTROPHE, MIDDLE_DOT, SLASH, without_initial_periods};
 use crate::split::{self, Search, split};
 
 /// A piece of the address, with everything that can stand in its place:
@@ -400,10 +400,12 @@ fn parts(found: &[Found], pieces: &[Piece], place: &Place<'_>) -> Vec<Part> {
 fn choices(phrase: &Found, written: &Choice, place: &Place<'_>) -> Part {
     // Spaces at the ends stay in the text: they divide it from what follows.
     let as_typed = place.finish(&written.text);
+    let as_initials = without_initial_periods(&as_typed);
     let mut out: Vec<(String, Choice)> = Vec::with_capacity(phrase.canonical.len() + 1);
     let canonical = phrase.canonical.iter().enumerate().map(|(at, text)| {
         let form = place.finish(text);
-        let choice = if form == as_typed {
+        // `A.` can be the phrase "a". Its period stays, for `A. B.` to give `ab` too.
+        let choice = if without_initial_periods(&form) == as_initials {
             written.clone()
         } else {
             Choice::canonical(text.clone())
@@ -418,8 +420,9 @@ fn choices(phrase: &Found, written: &Choice, place: &Place<'_>) -> Part {
         .then(|| (as_typed.clone(), written.clone()));
     for (form, choice) in canonical.chain(written) {
         // Apostrophes, dots and slashes are loose in all but the first combination,
-        // so a choice that differs in nothing else would only repeat it.
-        let form = form
+        // and the period of an initial is in no variant. So a choice that differs
+        // in nothing else would only repeat it.
+        let form = without_initial_periods(&form)
             .replace([APOSTROPHE, MIDDLE_DOT], "")
             .replace(SLASH, " ");
         if !out.iter().any(|(other, _)| *other == form) {

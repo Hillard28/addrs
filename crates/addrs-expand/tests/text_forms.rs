@@ -257,6 +257,13 @@ fn initials() {
     assert_match("en", &["E. B. White Ave", "EB White Ave", "E.B. White Ave"]);
     assert_gives("en", "100 N. W. 5th Ave", &["100 northwest 5th avenue"]);
     assert_match("en", &["J.R. Smith", "J. R. Smith"]);
+    // One of them is a phrase whose canonical form is the letter itself: `И.`
+    // ("and") in Bulgarian and Russian, and `S.` and `K.` in Slovak.
+    assert_match("bg", &["бул. Е. И. Тотлебен 36", "бул. ЕИ Тотлебен 36"]);
+    assert_match("sk", &["S. K. Neumanna 5", "SK Neumanna 5"]);
+    let all = variants("en", "A. B. O'Connor Rd");
+    assert_eq!(all[0], "ab o'connor road");
+    assert!(all.contains(&"a b oconnor road".to_owned()), "{all:?}");
     assert_gives("en", "John F. Kennedy Blvd", &["john f kennedy boulevard"]);
     // Without periods they are not initials.
     assert_no_words("en", "Block A B", &["ab"]);

@@ -104,6 +104,11 @@ impl Default for Options<'_> {
     }
 }
 
+/// How many rounds of combinations may give no new variant, all together, before
+/// [`Expander::expand`] stops. A text that gets there has two choices that give
+/// the same text: make them one, and leave this number as it is.
+const MAX_ROUNDS_WITHOUT_NEW: usize = 1_000;
+
 /// The variants of an address. Made by [`Expander::expand`].
 #[derive(Debug, Clone, Default, PartialEq, Eq)]
 pub struct Expansions {
@@ -126,8 +131,13 @@ impl Expansions {
     /// Whether variants were left out because of the [limit](Options::limit).
     ///
     /// Forms that are never given, such as mixtures of typed and loose marks,
-    /// do not count. In rare cases, what was left out would only have repeated
-    /// variants that are there.
+    /// do not count, and neither do combinations that would only have repeated
+    /// variants that are there. So there are as many variants as the limit
+    /// allows whenever this is set.
+    ///
+    /// One exception is there so that expansion ends on any text: it also stops
+    /// after 1,000 rounds of combinations that gave nothing new, and sets this. No
+    /// text is known that gets there.
     pub fn is_truncated(&self) -> bool {
         self.is_truncated
     }
@@ -256,9 +266,11 @@ impl<D: AsRef<[u8]>> Expander<D> {
         }
 
         let mut variants = Variants::new(options.limit);
-        // Every combination but an empty one gives a variant. They are nearly
-        // always different, but this has to end even if they are not.
-        for _ in 0..options.limit.max(1) {
+        // At most `limit` rounds give a new variant, and few others are needed
+        // to find those, but this has to end on any text.
+        let mut without_new = 0;
+        while !readings.is_empty() && without_new < MAX_ROUNDS_WITHOUT_NEW {
+            let before = variants.list.len();
             for (place, shapes, combinations) in &mut readings {
                 if let Some(text) = combinations.next() {
                     place.each_form(&text, *shapes, |form| variants.add(form));
@@ -276,8 +288,8 @@ impl<D: AsRef<[u8]>> Expander<D> {
                     combinations.has_next()
                 })
             });
-            if readings.is_empty() {
-                break;
+            if variants.list.len() == before {
+                without_new += 1;
             }
         }
         let is_truncated = variants.is_truncated || !readings.is_empty();

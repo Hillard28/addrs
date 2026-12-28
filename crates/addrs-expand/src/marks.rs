@@ -18,6 +18,8 @@
 //! (`a b` for `A. B.`, `ab` for `AB`) and hyphens with spaces around them
 //! between numbers (`12-14` for `12-14`, `12 14` for `12, 14`).
 
+use std::borrow::Cow;
+
 use crate::parts::is_combining;
 
 /// A hyphen that is also given as a space and left out: `champs-elysees`.
@@ -352,6 +354,20 @@ fn initials(text: &str) -> Option<(Vec<&str>, usize)> {
     (!letters.is_empty()).then_some((letters, done))
 }
 
+/// `text`, with single spaces, without the period after each initial that has a
+/// space or nothing on both sides: `a` for `a.`, but `a.b.` stays. To compare
+/// texts, not to write them.
+pub(crate) fn without_initial_periods(text: &str) -> Cow<'_, str> {
+    if !text.contains(PERIOD) {
+        return Cow::Borrowed(text);
+    }
+    let is_letter = |word: &&str| word.chars().filter(|&c| !is_combining(c)).count() == 1;
+    let words = text
+        .split(' ')
+        .map(|word| word.strip_suffix(PERIOD).filter(is_letter).unwrap_or(word));
+    Cow::Owned(words.collect::<Vec<_>>().join(" "))
+}
+
 /// A text in some [`Shape`], as it is written.
 pub(crate) fn plain_hyphens(text: &str) -> String {
     text.replace([FIXED_HYPHEN, UNSPACED_HYPHEN], "-")
@@ -420,6 +436,20 @@ mod tests {
         // One initial, a number, and a letter that has no period.
         assert_eq!(shapes("john f. smith 3.5"), ["john f smith 3.5"]);
         assert_eq!(shapes("a. b smith"), ["a b smith"]);
+    }
+
+    #[test]
+    fn periods_of_single_initials_are_not_compared() {
+        for (text, expected) in [
+            ("a.", "a"),
+            ("a. b. smith", "a b smith"),
+            ("e\u{323}.", "e\u{323}"),
+            ("a.b.", "a.b."),
+            ("st. 3.5", "st. 3.5"),
+            (".", "."),
+        ] {
+            assert_eq!(without_initial_periods(text), expected);
+        }
     }
 
     #[test]
