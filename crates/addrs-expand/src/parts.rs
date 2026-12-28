@@ -7,6 +7,7 @@ use addrs_core::{NormalizedTokens, Token, TokenKind, normalize_tokens};
 use addrs_dict::{Category, Lookup, find_phrases};
 
 use crate::clean::{Edge, Piece, clean, pieces, word};
+use crate::cuts::{self, Cut, Glue, Reading, Role};
 use crate::forms::Place;
 use crate::marks::{APOSTROPHE, MIDDLE_DOT, SLASH};
 use crate::split::{self, Search, split};
@@ -69,6 +70,19 @@ impl Choice {
         }
     }
 
+    /// The choice for a phrase inside a token. It is apart from the text next
+    /// to it, except on the sides that `glue` joins to it.
+    fn glued(mut self, glue: Glue) -> Self {
+        self.is_replaced = true;
+        if glue.before {
+            self.starts = Edge::Other;
+        }
+        if glue.after {
+            self.ends = Edge::Other;
+        }
+        self
+    }
+
     /// Whether a space is missing between this text and `next`. Two numbers
     /// always need one, or `12½` would read as 121/2. Otherwise the address
     /// decides, except next to a phrase that was replaced: what divides
@@ -96,7 +110,8 @@ pub(crate) struct Source<'a> {
 }
 
 /// The parts of an address, in order, for each way to read it: as typed, and
-/// with letters and digits apart (`PH1` as `PH 1`), if that is different.
+/// with letters and digits apart (`PH1` as `PH 1`) and phrases inside tokens
+/// apart from the rest (`Hauptstr.` as `Haupt str.`), if that is different.
 /// `lookups` are searched as one dictionary.
 pub(crate) fn readings<D: AsRef<[u8]>, const N: usize>(
     lookups: [&Lookup<D>; N],
@@ -116,12 +131,27 @@ pub(crate) fn readings<D: AsRef<[u8]>, const N: usize>(
         phrase.is_some_and(|phrase| phrase.is_level && phrase.tokens.contains(&index))
     };
     let pieces = pieces(address, tokens, is_level);
-    let typed = parts(&found, &pieces, place);
-    let Some(split) = split(address, tokens) else {
+    let is_covered = |index| {
+        // They are in order.
+        let at = found.partition_point(|phrase| phrase.tokens.end <= index);
+        found
+            .get(at)
+            .is_some_and(|phrase| phrase.tokens.contains(&index))
+    };
+    let cuts = cuts::cuts(lookups, address, tokens, normalized, is_covered);
+    let typed = if cuts.is_empty() {
+        parts(&found, &pieces, place)
+    } else {
+        let (found, pieces) = typed_with_cuts(address, &found, &pieces, &cuts);
+        parts(&found, &pieces, place)
+    };
+    let Some(split) = split(address, tokens, &cuts) else {
         return vec![typed];
     };
-    let found = find_in_split(lookups, place, address, &split);
-    let pieces = split_pieces(address, &split, pieces);
+    let mut found = find_in_split(lookups, place, address, &split);
+    found.extend(found_in_cuts(&split, &cuts));
+    found.sort_by_key(|phrase| phrase.tokens.start);
+    let pieces = split_pieces(address, &split, &pieces, &cuts);
     let apart = parts(&found, &pieces, place);
     if apart == typed {
         return vec![typed];
@@ -131,27 +161,33 @@ pub(crate) fn readings<D: AsRef<[u8]>, const N: usize>(
 
 /// The pieces of the split tokens: those of the others stay as they are, since
 /// what a mark becomes depends on the tokens that were typed around it.
-fn split_pieces(address: &str, split: &[split::Part], pieces: Vec<Piece>) -> Vec<Piece> {
-    let mut whole = pieces.into_iter();
+fn split_pieces(
+    address: &str,
+    split: &[split::Part],
+    pieces: &[Piece],
+    cuts: &[Cut],
+) -> Vec<Piece> {
     let mut out = Vec::with_capacity(split.len());
-    // The end of the last split token, in bytes.
-    let mut end = None;
+    let mut last = None;
     for part in split {
-        let bytes = &part.token.bytes;
+        let is_next = last == Some(part.source);
+        last = Some(part.source);
         if !part.is_split {
-            out.extend(whole.next());
+            out.extend(pieces.get(part.source).cloned());
             continue;
         }
-        let is_next = end == Some(bytes.start);
-        if !is_next {
-            whole.next();
-        }
-        end = Some(bytes.end);
-        let mut piece = word(part.token.kind, part.token.text(address).unwrap_or(""));
-        if part.token.kind == TokenKind::Punctuation {
-            piece.text.clear();
-        }
-        if is_next {
+        let cut_piece = part.cut.and_then(|(cut, at)| cuts.get(cut)?.pieces.get(at));
+        let mut piece = match cut_piece {
+            Some(cut_piece) => cut_piece.piece(address),
+            None => {
+                let mut piece = word(part.token.kind, part.token.text(address).unwrap_or(""));
+                if part.token.kind == TokenKind::Punctuation {
+                    piece.text.clear();
+                }
+                piece
+            }
+        };
+        if is_next && !part.touches {
             piece.text.insert(0, ' ');
         }
         out.push(piece);
@@ -159,11 +195,86 @@ fn split_pieces(address: &str, split: &[split::Part], pieces: Vec<Piece>) -> Vec
     out
 }
 
+/// The reading as typed of an address with phrases inside tokens: the tokens
+/// of the address, with each cut one in its pieces, and the phrases found in
+/// both.
+fn typed_with_cuts(
+    address: &str,
+    found: &[Found],
+    pieces: &[Piece],
+    cuts: &[Cut],
+) -> (Vec<Found>, Vec<Piece>) {
+    let mut out = Vec::with_capacity(pieces.len() + 2 * cuts.len());
+    let mut out_found = Vec::with_capacity(found.len() + cuts.len());
+    // Where each piece of the address is now, and the end.
+    let mut moved = Vec::with_capacity(pieces.len() + 1);
+    let mut cuts = cuts.iter().peekable();
+    for (index, piece) in pieces.iter().enumerate() {
+        moved.push(out.len());
+        let Some(cut) = cuts.next_if(|cut| cut.token == index) else {
+            out.push(piece.clone());
+            continue;
+        };
+        for (at, cut_piece) in cut.pieces.iter().enumerate() {
+            if let Role::Inner(inner) = &cut_piece.role {
+                let is_after_rest =
+                    at > 0 && cut.pieces.get(at - 1).is_some_and(|p| p.role == Role::Rest);
+                let takes_period = cut.has_period && at + 1 == cut.pieces.len();
+                let start = out.len();
+                out_found.push(Found::inner(
+                    inner.choices(Reading::Typed, is_after_rest),
+                    start..start + 1 + usize::from(takes_period),
+                    inner.keeps_written,
+                ));
+            }
+            out.push(cut_piece.piece(address));
+        }
+    }
+    moved.push(out.len());
+    for phrase in found {
+        let at = |index: usize| moved.get(index).copied().unwrap_or(out.len());
+        out_found.push(Found {
+            tokens: at(phrase.tokens.start)..at(phrase.tokens.end),
+            ..phrase.clone()
+        });
+    }
+    out_found.sort_by_key(|phrase| phrase.tokens.start);
+    (out_found, out)
+}
+
+/// The phrases inside tokens, in the split text.
+fn found_in_cuts(split: &[split::Part], cuts: &[Cut]) -> Vec<Found> {
+    let mut out = Vec::new();
+    for (index, part) in split.iter().enumerate() {
+        let Some((cut, at)) = part.cut else {
+            continue;
+        };
+        let Some(cut) = cuts.get(cut) else {
+            continue;
+        };
+        let Some(Role::Inner(inner)) = cut.pieces.get(at).map(|piece| &piece.role) else {
+            continue;
+        };
+        let is_after_rest = at > 0 && cut.pieces.get(at - 1).is_some_and(|p| p.role == Role::Rest);
+        let takes_period = cut.has_period && at + 1 == cut.pieces.len();
+        out.push(Found::inner(
+            inner.choices(Reading::Apart, is_after_rest),
+            index..index + 1 + usize::from(takes_period),
+            inner.keeps_written,
+        ));
+    }
+    out
+}
+
 /// A phrase that was found.
+#[derive(Clone)]
 struct Found {
     tokens: Range<usize>,
     /// The canonical form of each reading, the most likely first.
     canonical: Vec<String>,
+    /// For a phrase inside a token, which sides of each canonical form touch
+    /// the text next to it. Empty for all others.
+    glue: Vec<Glue>,
     /// Whether the text as written is a choice too.
     keeps_written: bool,
     /// Whether it can be a word for a floor.
@@ -195,9 +306,24 @@ fn find<D: AsRef<[u8]>, const N: usize>(
             keeps_written: phrase.joins_initials() || readings.iter().any(|r| r.also_literal),
             is_level: readings.iter().any(|reading| is_level(reading.category)),
             canonical: readings.iter().map(|r| clean(r.canonical)).collect(),
+            glue: Vec::new(),
         });
     }
     out
+}
+
+impl Found {
+    /// A phrase inside a token, with its [choices](cuts::Inner::choices).
+    fn inner(choices: Vec<(String, Glue)>, tokens: Range<usize>, keeps_written: bool) -> Self {
+        let (canonical, glue) = choices.into_iter().unzip();
+        Self {
+            tokens,
+            canonical,
+            glue,
+            keeps_written,
+            is_level: false,
+        }
+    }
 }
 
 fn is_level(category: Category) -> bool {
@@ -221,7 +347,7 @@ fn find_in_split<D: AsRef<[u8]>, const N: usize>(
 ) -> Vec<Found> {
     let mut out = Vec::new();
     let mut start = 0;
-    for stretch in split.chunk_by(|a, b| a.search == Search::Any && b.search == Search::Any) {
+    for stretch in split.chunk_by(|a, b| a.search.is_looked_up() && b.search.is_looked_up()) {
         let tokens: Vec<Token> = stretch.iter().map(|part| part.token.clone()).collect();
         let is_direction = match stretch {
             [part] if part.search == Search::Direction => part
@@ -230,10 +356,17 @@ fn find_in_split<D: AsRef<[u8]>, const N: usize>(
                 .is_some_and(|text| place.is_direction(text)),
             _ => false,
         };
-        if is_direction || stretch.iter().all(|part| part.search == Search::Any) {
+        if is_direction || stretch.iter().all(|part| part.search.is_looked_up()) {
             let normalized = normalize_tokens(address, &tokens);
             let has_category = |category| !is_direction || category == Category::Directionals;
             for mut found in find(lookups, &tokens, &normalized, has_category) {
+                let is_alone = |found: &Found| match stretch.get(found.tokens.clone()) {
+                    Some([part]) => part.search == Search::NotAlone,
+                    _ => false,
+                };
+                if is_alone(&found) {
+                    continue;
+                }
                 found.tokens = start + found.tokens.start..start + found.tokens.end;
                 found.keeps_written |= is_direction;
                 out.push(found);
@@ -268,12 +401,16 @@ fn choices(phrase: &Found, written: &Choice, place: &Place<'_>) -> Part {
     // Spaces at the ends stay in the text: they divide it from what follows.
     let as_typed = place.finish(&written.text);
     let mut out: Vec<(String, Choice)> = Vec::with_capacity(phrase.canonical.len() + 1);
-    let canonical = phrase.canonical.iter().map(|text| {
+    let canonical = phrase.canonical.iter().enumerate().map(|(at, text)| {
         let form = place.finish(text);
-        if form == as_typed {
-            (form, written.clone())
+        let choice = if form == as_typed {
+            written.clone()
         } else {
-            (form, Choice::canonical(text.clone()))
+            Choice::canonical(text.clone())
+        };
+        match phrase.glue.get(at) {
+            Some(&glue) => (form, choice.glued(glue)),
+            None => (form, choice),
         }
     });
     let written = phrase

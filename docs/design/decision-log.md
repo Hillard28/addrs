@@ -17,6 +17,137 @@ Affects: plan sections, specs, crates or issues it touches.
 
 <!-- Entries go below this line. -->
 
+## 2026-12-27 — Phrases inside a token: rests, elisions as hyphens, the number sign
+
+Context: phrase lookups start and end where tokens do, so `straße` in
+`Hauptstraße`, `l'` in `l'Église` and `#` in `#5` were never found (#125).
+libpostal looks up the longest prefix and suffix of each token and accepts any
+rest of one character or more, which splits `Mgr.` into `m` and `gr.`
+("gracht"). The issue left open how short a rest may be, whether lookup files
+need another structure, what a period after a suffix does, and how expansion
+writes what it finds.
+
+Decision (lookup rules in full in [the dictionary
+spec](../spec/dictionaries.md#phrases-inside-a-token)):
+
+- **Lookup.** `find_inside` finds a suffix at the end of a token, and a prefix,
+  an elision or the number sign at its start, in the lookup files as they are.
+  Each possible start of a suffix is one walk from the root of the FST, which
+  stops at the first byte that no key has. No new structure, no new
+  `body_version`.
+- **Rests.** A part is short when it has fewer letters than its canonical form,
+  with or without a period, so a `str` without one (#141) is short too. The rest
+  needs 3 letters after a short part of one letter (`Storg.`), 2 after any other
+  prefix or suffix (`Austr.`, `Bygade`), a letter or digit after an elision, and
+  anything after a number sign. A part of one letter, and a short one whose rest
+  has two letters, may be literal: expansion keeps the text as typed as the last
+  choice (`Weth.` gives `wet hof` and `weth`, `Distr.` gives `di strasse` and
+  `distr`). Such a suffix counts only if no other fits: `Postwg.` is `post weg`,
+  not `po steenweg`.
+- **Prefix and suffix together.** With an inseparable suffix, the prefix is
+  searched in the whole token, so `Oberdorf Str.` and `Oberdorfstr.` both give
+  `ober dorf strasse`.
+- **A period** after a suffix belongs to it, as after a phrase.
+- **The rest is never looked up**, so `Oberst` never gives "straße". What
+  follows a number sign is: `#PH`, `#STE 5`, `#BSMT` and `#N° 9` match `# PH`,
+  `# STE 5`, `# BSMT` and `# N° 9`. A single letter after it counts only as the
+  start of a longer phrase: `#C` is not "center".
+- **Expansion, as typed.** A prefix or suffix stays joined to the rest
+  (`Hauptstr.` gives `hauptstrasse`), the number sign gets a space (`#2f` gives
+  `number 2f`), and an elision stays as typed (`l'eglise`).
+- **Expansion, the second reading** (letters and digits apart): a separable
+  suffix or a prefix is divided from the rest by a mark with the two loose forms
+  of a hyphen: `haupt strasse`, `hauptstrasse`. An inseparable suffix stays
+  joined (`Hambg.` gives `hamburg` and `hamberg`), except right after a prefix.
+  A separable one stays joined too if the word with the suffix written out is a
+  phrase: `Hoofdstr. 4B` gives `hoofdstraat 4 b`, as `Hoofdstraat 4 b` does.
+- **The apostrophe of an elision is a hyphen too**, with the same choice for
+  the whole address. `Rue de l'Hay-les-Roses 4B` now gives `rue de l hay les
+  roses 4 b` where [Text forms in
+  expansion](#2026-12-25--text-forms-in-expansion-as-typed-once-then-only-loose-marks)
+  gave `rue de lhay les roses 4 b`, and still `rue de lhaylesroses 4 b`. So
+  `l'Église` matches both `l Eglise` and `Leglise`.
+- **The limit stays at 100.**
+
+Reason, from distinct street names in Overture (DE AT CH NL BE DK NO FI IS LU),
+counted in addresses:
+
+| | Split | Text as typed kept too | Left out (rest too short) |
+| --- | ---: | ---: | ---: |
+| `de` | 13,214,649 | 3,070 (`Distr.` 1,751, `Gebr.`, `Geschw.`, `Austr.`) | 1,284 (`Kbg.`, `Iberg`, `Adorf`) |
+| `nl` | 9,652,844 | 840 (`Weth.` 595, `Anth.`, `Alph.`) | 9,555 (`Mgr.` 6,826, `Th.` 1,248, `Joh.` 561) |
+| `fi` | 3,352,252 | 0 | 8 |
+| `da` | 2,896,692 | 135 (`Enev.`, `Stationsv.`) | 10,533 (`Åvej`, `Ågade`, `Åparken`, `Skrænten`) |
+| `nb` | 2,204,212 | 128 (`Ludv.`) | 749 (`Åvegen`, `Valle`, `Ing.`, `Aug.`) |
+| `is`, `gsw`, `lb` | 114,436 | 0 | 55 |
+
+What is left out is mostly a person's title or name (`Mgr.`, `Th.`, `Joh.`,
+`Ing.`, `Aug.`), and in Danish and Norwegian the one-letter words `å` and `ø`.
+What is kept as typed is mostly a word that is not a street (`Distr.`,
+`Gebr.`, `Weth.`), which then still matches as it was written. Overture mostly
+spells names out, so low counts for abbreviations do not show that people do
+not type them.
+
+The limit was measured on Overture places with the place name in front (915,078
+addresses, 31 countries, up to 30,000 each, region codes without the country
+prefix). This sample is not the one of [Text forms in
+expansion](#2026-12-25--text-forms-in-expansion-as-typed-once-then-only-loose-marks):
+Canada is at 0.82 % on main here, 0.91 % there. Truncation at 100 is unchanged
+in Canada (245 of 30,000) and the United States (207), 0.04 % in Germany (0.02 %
+before) and 0.092 % of all (0.090 %); Colombia stays at 8. That is the reason
+for 100.
+
+153,929 pairs of spellings were made by changing only what this issue adds: a
+suffix short or in full, joined or apart (apart only if it is separable), `#5`
+or `# 5`, and an elision with an apostrophe, a space or nothing. 150,883 shared
+no variant before, 3,472 now, at a limit of 100 (3,468 at 200, 3,467 without a
+limit). Only 1,614 pairs are from Canada and the United States, so they say
+little about the limit.
+
+- **The text as typed** costs nothing measurable.
+- **Two loose forms** for elisions, prefixes and separable suffixes: with one
+  form, 4,169 more pairs share no variant. About 4,100 of them are elisions in
+  France, Luxembourg, Italy, Portugal and Brazil; 66 are prefixes and suffixes
+  in Austria, Belgium, Switzerland, Germany and the Netherlands. The forms for
+  prefixes and suffixes are there mainly because an address must match its own
+  variants: `Dr.-Karl-Renner-Str.` without hyphens gives
+  `doktorkarlrennerstraße`, which, with only the divided form, gives only
+  `doktorkarlrenner straße` and no longer meets its address.
+- **Looking up what follows a number sign** took the Colombian pairs that share
+  no variant from 115 to 0, and left truncation in the United States, Canada
+  and Colombia as it was.
+
+A new structure for suffixes (keys read backwards) was rejected: it would need a
+new `body_version`, and a walk from each start of the token costs about as much
+per byte as finding phrases.
+
+Known limits:
+
+- A rest of one letter is too short: `Åvej` and `Å Vej` do not match.
+- The rest after a prefix, a suffix or an elision is never looked up: `l'Av.
+  Foch` does not give "avenue".
+- An inseparable suffix typed apart does not match it joined: this is most of
+  the 3,472 pairs. Norwegian `gate` and `gata` alone are 2,070 (`St. Olavs
+  gate` and `St. Olavsg.`), then Swedish `torg`, Icelandic suffixes (151 of 347
+  pairs), German `berg` and `dorf`, and Dutch and Danish `park`. The lists
+  change in #141.
+- The pairs are made from our own dictionaries, so they cannot show what these
+  lack: Swedish `Kungsg.` gives `kungsgata`, not `kungsgatan`, and `Sveav.`
+  gives `sveaväg`, not `sveavägen`; Norwegian `Storgt.` does not give
+  `storgaten` (#141).
+- `Friedhofstraße` and `Friedhof Straße` match by themselves, but not when
+  another word of the address has a prefix, a suffix or a hyphen (`Tierarzt
+  Oberlaa, Friedhofstraße 19`): one form of the marks for the whole address.
+- Elisions with different marks in one address (`d'Industrie d Ajaccio`) do
+  not match one with the same mark for all.
+- A word that ends like a suffix is split too: `Bischof` also gives `bisc hof`.
+
+Affects: [docs/spec/dictionaries.md](../spec/dictionaries.md) (Phrase lookups,
+Phrases inside a token), [plan.md](plan.md#normalization-expansion-and-language-detection)
+(Dictionary outputs and Expansion rows); refines "Text forms in expansion: as
+typed once, then only loose marks"; `addrs-dict`, `addrs-expand`; #78, #87,
+#141.
+
 ## 2026-12-27 — One pinned Rust version, in rust-toolchain.toml
 
 Context: every CI job installed the latest stable Rust. Rust 1.101.0

@@ -1,17 +1,28 @@
-//! Splits tokens for the second reading of an address: `PH1` as `PH 1`.
+//! Splits tokens for the second reading of an address: `PH1` as `PH 1`, and
+//! `Hauptstr.` as `Haupt` and `str.`.
 
 use addrs_core::normalize::is_ignored;
 use addrs_core::{Token, TokenKind};
 
 use crate::clean::is_colon;
+use addrs_dict::AffixKind;
+
+use crate::cuts::{Cut, Role};
 
 /// A token of the split text.
 #[derive(Debug, Clone, PartialEq, Eq)]
 pub(crate) struct Part {
     pub(crate) token: Token,
-    /// The token of the address that it is from, if that is split.
+    /// The place of the token of the address that it is from.
+    pub(crate) source: usize,
+    /// Whether that token is split.
     pub(crate) is_split: bool,
     pub(crate) search: Search,
+    /// What it is if it is a piece of a [`Cut`]: the cut and the piece.
+    pub(crate) cut: Option<(usize, usize)>,
+    /// Whether it touches the part before it without a space: a piece of a cut
+    /// next to another one. Between letters and digits there is a space.
+    pub(crate) touches: bool,
 }
 
 /// Whether phrases are looked up with a token.
@@ -21,18 +32,84 @@ pub(crate) enum Search {
     /// A single letter right after a number (`214E`), which is only looked up
     /// as a direction.
     Direction,
+    /// A single letter right after a number sign: only as the start of a longer
+    /// phrase. `#N°` is "number", but `#C` is not "center".
+    NotAlone,
     Never,
 }
 
-/// The tokens of `address`, with letters and digits apart, and words apart that
-/// a colon joins. `None` if no token is split.
-pub(crate) fn split(address: &str, tokens: &[Token]) -> Option<Vec<Part>> {
+impl Search {
+    /// Whether phrases are looked up from this part on, as with others.
+    pub(crate) fn is_looked_up(self) -> bool {
+        matches!(self, Search::Any | Search::NotAlone)
+    }
+}
+
+/// The tokens of `address`, with letters and digits apart, words apart that a
+/// colon joins, and the pieces of `cuts` apart. `None` if no token is split.
+///
+/// The rest of a prefix, a suffix or an elision is never looked up. What follows
+/// a number sign is (`#PH`), except a single letter by itself. Letters and
+/// digits are apart in all of them: `#4B` is `#`, `4` and `B`.
+pub(crate) fn split(address: &str, tokens: &[Token], cuts: &[Cut]) -> Option<Vec<Part>> {
     let is_plus = |at: Option<usize>| {
         let token = at.and_then(|at| tokens.get(at));
         token.and_then(|token| token.text(address)) == Some("+")
     };
     let mut out = Vec::with_capacity(tokens.len());
+    let mut cuts = cuts.iter().enumerate().peekable();
+    // The period that a suffix has, which is not looked up again.
+    let mut period = None;
     for (at, token) in tokens.iter().enumerate() {
+        if let Some((index, cut)) = cuts.next_if(|(_, cut)| cut.token == at) {
+            if cut.has_period {
+                period = Some(at + 1);
+            }
+            let is_after_sign = matches!(
+                cut.pieces.first().map(|piece| &piece.role),
+                Some(Role::Inner(inner)) if inner.kind == AffixKind::NumberSign
+            );
+            for (piece_at, piece) in cut.pieces.iter().enumerate() {
+                let touches = piece_at > 0;
+                let cut = Some((index, piece_at));
+                let parts = match piece.role {
+                    Role::Rest => split_token(address, &piece.token),
+                    _ => Vec::new(),
+                };
+                if parts.len() > 1 {
+                    out.extend(parts.into_iter().enumerate().map(|(n, part)| Part {
+                        source: at,
+                        search: if is_after_sign {
+                            part.search
+                        } else {
+                            Search::Never
+                        },
+                        touches: touches && n == 0,
+                        ..part
+                    }));
+                } else {
+                    let is_letter = || {
+                        let text = piece.token.text(address).unwrap_or("");
+                        text.chars().filter(|c| c.is_alphabetic()).count() == 1
+                            && text.chars().all(char::is_alphabetic)
+                    };
+                    let search = match piece.role {
+                        Role::Rest if is_after_sign && is_letter() => Search::NotAlone,
+                        Role::Rest if is_after_sign => Search::Any,
+                        _ => Search::Never,
+                    };
+                    out.push(Part {
+                        token: piece.token.clone(),
+                        source: at,
+                        is_split: true,
+                        search,
+                        cut,
+                        touches,
+                    });
+                }
+            }
+            continue;
+        }
         // `F8M7+C9` is a code for a place on the map.
         let is_code = is_plus(at.checked_sub(1)) || is_plus(Some(at + 1));
         let parts = match token.kind {
@@ -40,12 +117,19 @@ pub(crate) fn split(address: &str, tokens: &[Token]) -> Option<Vec<Part>> {
             _ => Vec::new(),
         };
         if parts.len() > 1 {
-            out.extend(parts);
+            out.extend(parts.into_iter().map(|part| Part { source: at, ..part }));
         } else {
             out.push(Part {
                 token: token.clone(),
+                source: at,
                 is_split: false,
-                search: Search::Any,
+                search: if period == Some(at) {
+                    Search::Never
+                } else {
+                    Search::Any
+                },
+                cut: None,
+                touches: false,
             });
         }
     }
@@ -158,6 +242,7 @@ fn part(text: &str, token: &Token, bytes: std::ops::Range<usize>, search: Search
     let own = text.get(bytes.clone()).unwrap_or("");
     let has = |is: fn(char) -> bool| own.contains(is);
     Part {
+        source: 0,
         token: Token {
             kind: match (has(char::is_alphabetic), has(char::is_numeric)) {
                 (true, true) => TokenKind::Alphanumeric,
@@ -170,5 +255,7 @@ fn part(text: &str, token: &Token, bytes: std::ops::Range<usize>, search: Search
         },
         is_split: true,
         search,
+        cut: None,
+        touches: false,
     }
 }

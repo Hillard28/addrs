@@ -14,12 +14,20 @@
 //!    more choices: the canonical form of each of its readings, and the text
 //!    as written if it may also be ordinary text (`also_literal`), or if it
 //!    was only found by reading initials without their periods (`J.R.`).
+//!    In the tokens that no phrase covers, prefixes, suffixes, elisions and
+//!    number signs are found inside the token
+//!    ([`find_inside`](addrs_dict::find_inside)): `Hauptstr.` gives
+//!    `hauptstrasse`, and `#2f` gives `number 2f`.
 //! 2. **Punctuation** is dropped, and leaves a space: `(rear)` gives `rear`.
 //!    What stays: `&`, `+`, `@`, `#` and `%`, periods inside numbers, and the
 //!    marks of the next step. `°` after a letter or a digit is written `º`.
 //! 3. **Letters with digits** give a second reading of the address, where they
 //!    are apart: `PH1` is read as `PH 1` too, and gives `penthouse 1`. A number
-//!    with two letters or more (`25th`) stays whole.
+//!    with two letters or more (`25th`) stays whole. Prefixes and separable
+//!    suffixes are apart from the rest of their token there too, or joined to
+//!    it as a hyphen is (`haupt strasse`, `hauptstrasse`); an inseparable suffix
+//!    stays joined (`hamburg`). The rest is never looked up, except what follows
+//!    a number sign (`#PH` gives `number penthouse`).
 //! 4. **Combinations.** One choice for each phrase, with the rest of the text
 //!    as it is. A replaced phrase gets a space next to a word or a number that
 //!    touches it (`St.Louis` gives `saint louis`), and so do two numbers
@@ -48,6 +56,7 @@
 
 mod clean;
 mod combinations;
+mod cuts;
 mod forms;
 mod marks;
 mod parts;
