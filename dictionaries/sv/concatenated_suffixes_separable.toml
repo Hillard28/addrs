@@ -24,16 +24,18 @@ ambiguous_with = [
 
 [[entry]]
 canonical = "gränd"
-variants = ["graend", "gr."]
+variants = ["graend", "gr.", "gr"]
 ambiguous_with = [
   { category = "concatenated_suffixes_separable", canonical = "gränden" },
+  { category = "street_types", canonical = "gränden" },
 ]
 
 [[entry]]
 canonical = "gränden"
-variants = ["graenden", "gr."]
+variants = ["graenden", "gr.", "gr"]
 ambiguous_with = [
   { category = "concatenated_suffixes_separable", canonical = "gränd" },
+  { category = "street_types", canonical = "gränd" },
 ]
 
 [[entry]]

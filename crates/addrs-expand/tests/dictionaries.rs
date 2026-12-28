@@ -245,6 +245,8 @@ fn street_abbreviations_give_every_form() {
         ("sv", "Norra v. 5", &["Norra vägen 5", "Norra väg 5"]),
         ("sv", "Södra pl. 5", &["Södra platsen 5", "Södra plats 5"]),
         ("sv", "Södra st. 5", &["Södra stigen 5", "Södra stig 5"]),
+        ("sv", "Stora gr. 5", &["Stora gränden 5", "Stora gränd 5"]),
+        ("sv", "Stora gr 5", &["Stora gränden 5", "Stora gr. 5"]),
         (
             "nb",
             "Storgt. 5",
@@ -283,13 +285,15 @@ fn suffixes_without_a_period() {
         &["af", "Vraagomsngl 5", "Vraagomsngl. 5", "Vraagomsingel 5"],
         &["af", "Gentsestwg 5", "Gentsestwg. 5", "Gentsesteenweg 5"],
         &["sv", "Flygpl 5", "Flygpl. 5", "Flygplatsen 5"],
+        &["da", "Rådhuspl 5", "Rådhuspl. 5", "Rådhuspladsen 5"],
+        &["sv", "Skolgr 5", "Skolgr. 5", "Skolgränden 5"],
+        &["sv", "Skolgr 5", "Skolgr. 5", "Skolgränd 5"],
     ] {
         assert_match(spellings[0], &spellings[1..]);
     }
     // Left out, because words and names end like this.
     for (language, word) in [
         ("af", "lincoln"),
-        ("da", "bupl"),
         ("de", "köppl"),
         ("nb", "bengt"),
         ("nb", "lufthavn"),
@@ -303,8 +307,9 @@ fn suffixes_without_a_period() {
             "{variants:?}"
         );
     }
-    // Köln, Lincoln: kept as typed too.
+    // Köln, Lincoln, and the union BUPL: kept as typed too.
     assert_all_give("nl", &["Lincoln 5"], "lincoln 5");
+    assert_all_give("da", &["BUPL"], "bupl");
 }
 
 #[test]

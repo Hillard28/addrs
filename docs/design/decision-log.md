@@ -27,7 +27,8 @@ Decision:
 
 - **An abbreviation gives the form with the article too**, as a suffix and as a word
   of its own: Swedish `g.`, `v.`, `pl.`, `st.` and Norwegian `g.`, `gt.`. Swedish
-  `gr.` (90 addresses) is new for `gränd` and `gränden`, only as a suffix.
+  `gr.` (90 addresses as a suffix) is new for `gränd` and `gränden`, and `gränden` is
+  new as a word of its own.
 - **Danish `pl.`** is "plads" and "pladsen", which was missing (`pladsen` ends a word
   1,605 times). `pl.` is there 503 times, always as a word of its own; as a suffix
   (`Rådhuspl.`) it is added because no other word ends like that. **Danish `g.` is
@@ -41,10 +42,15 @@ Decision:
   | `de` | `str` | `pl` (the names Köppl, Riepl, Appl); `wg`, `stg`, `sdlg`, `mkt` (9 uses at most) |
   | `nl` | `str`, `wg`, `stwg`, `pln`, `sngl`, `ln` | `gr` (6 uses), `mkt`, `vlt` (at most 1) |
   | `af` | `str`, `wg`, `stwg`, `pln`, `sngl` | `ln` (209 of 275 are Lincoln) |
-  | `sv` | `pl` | `g` (`väg`, `torg`), `v` (Gustav, `hov`) |
+  | `sv` | `pl`, `gr` | `g` (`väg`, `torg`), `v` (Gustav, `hov`) |
   | `nb` | | `gt` (Bengt, `stengt`, `ungt`), `vn` (`havn`, `lufthavn`) |
-  | `da` | | `pl` (no use) |
+  | `da` | `pl` | |
 
+  An abbreviation that is new with its period needs the form without it too, if no word
+  ends like it: with only `gr.`, `Skolgr. 5` and `Skolgr 5` would not match any more,
+  and the same goes for Danish `pl.`. The five words in Swedish addresses that end in
+  `gr` are all streets (`Aktörgr`), and none in Danish addresses ends in `pl`. The union
+  BUPL keeps its name as typed too, because only two letters are left before `pl`.
   Dutch `stwg` has to come with `wg`, or `Naamsestwg` is `naamsest weg`. Dutch `ln`
   keeps the text as typed too, for foreign names (Köln, Lincoln).
 - **A suffix is separable if both spellings of a street occur in one postcode**

@@ -25,16 +25,18 @@ canonical = "parken"
 
 [[entry]]
 canonical = "plads"
-variants = ["pl."]
+variants = ["pl.", "pl"]
 ambiguous_with = [
   { category = "concatenated_suffixes_separable", canonical = "pladsen" },
+  { category = "street_types", canonical = "pladsen" },
 ]
 
 [[entry]]
 canonical = "pladsen"
-variants = ["pl."]
+variants = ["pl.", "pl"]
 ambiguous_with = [
   { category = "concatenated_suffixes_separable", canonical = "plads" },
+  { category = "street_types", canonical = "plads" },
 ]
 
 [[entry]]

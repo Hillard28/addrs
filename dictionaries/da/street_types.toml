@@ -100,12 +100,18 @@ canonical = "passagen"
 [[entry]]
 canonical = "plads"
 variants = ["pl"]
-ambiguous_with = [{ category = "street_types", canonical = "pladsen" }]
+ambiguous_with = [
+  { category = "concatenated_suffixes_separable", canonical = "pladsen" },
+  { category = "street_types", canonical = "pladsen" },
+]
 
 [[entry]]
 canonical = "pladsen"
 variants = ["pl"]
-ambiguous_with = [{ category = "street_types", canonical = "plads" }]
+ambiguous_with = [
+  { category = "concatenated_suffixes_separable", canonical = "plads" },
+  { category = "street_types", canonical = "plads" },
+]
 
 [[entry]]
 canonical = "siden"
