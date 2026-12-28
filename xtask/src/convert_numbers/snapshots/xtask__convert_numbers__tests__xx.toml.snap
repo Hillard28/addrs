@@ -1,0 +1,54 @@
+---
+source: xtask/src/convert_numbers/tests.rs
+expression: text
+---
+[meta]
+language = "xx"
+sources = ["libpostal"]
+license = "MIT"
+upstream_commit = "25099c506612b34b23b1bfe286ca6321fcf06f35"
+upstream_files = ["resources/numex/xx.yaml"]
+
+[[rule]]
+kind = "cardinal"
+value = 0
+words = ["oh"]
+left = "digit"
+
+[[rule]]
+kind = "cardinal"
+value = 2
+words = ["two", "twain"]
+
+[[rule]]
+kind = "ordinal"
+value = 2
+words = ["second"]
+
+[[rule]]
+kind = "cardinal"
+value = 20
+words = ["score"]
+left = "add"
+left_words = ["und"]
+
+[[rule]]
+kind = "cardinal"
+value = 100
+words = ["hundred"]
+left = "multiply"
+right = "add"
+right_words = ["and"]
+
+[[ordinal_ending]]
+write = "st"
+number_ends_with = ["1"]
+except = ["11"]
+
+[[ordinal_ending]]
+write = "nd"
+number_ends_with = ["2"]
+
+[[ordinal_ending]]
+write = "th"
+number_ends_with = ["4", "11"]

@@ -36,6 +36,7 @@ dependencies = [
  "addrs-translit",
  "icu_normalizer",
  "thiserror",
+ "toml",
 ]
 
 [[package]]

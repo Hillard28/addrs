@@ -1,0 +1,55 @@
+---
+  whole_words_only: true
+  default_separator: ""
+  rules:
+    - 
+      name: "oh"
+      value: 0
+      type: "cardinal"
+      left: "concat_only_if_number"
+    - 
+      name: "two"
+      value: 2
+      type: "cardinal"
+      gender: "m"
+    - 
+      name: "twain"
+      value: 2
+      type: "cardinal"
+    - 
+      name: "two"
+      value: 2
+      type: "cardinal"
+      multiply_gte: 100
+    - 
+      name: "second"
+      value: 2
+      type: "ordinal"
+    - 
+      name: "score"
+      value: 20
+      type: "cardinal"
+      left: "add"
+      left_separator: "und"
+    - 
+      name: "hundred"
+      value: 100
+      type: "cardinal"
+      left: "multiply"
+      left_separator: " "
+      right: "add"
+      right_separator: " "
+  ordinal_indicators:
+    - 
+      suffixes:
+        "1":
+          - "st"
+        "2":
+          - "nd"
+          - "."
+        "4":
+          - "th"
+        "11":
+          - "th"
+  stopwords:
+    - "and"

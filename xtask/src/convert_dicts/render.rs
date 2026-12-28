@@ -62,14 +62,14 @@ fn render_entry(entry: &Entry) -> String {
     text
 }
 
-fn array<S: AsRef<str>>(items: impl IntoIterator<Item = S>) -> String {
+pub fn array<S: AsRef<str>>(items: impl IntoIterator<Item = S>) -> String {
     let items: Vec<_> = items.into_iter().map(|item| quote(item.as_ref())).collect();
     format!("[{}]", items.join(", "))
 }
 
 /// A basic string. The dictionary checks reject control characters, so
 /// nothing else needs an escape.
-fn quote(text: &str) -> String {
+pub fn quote(text: &str) -> String {
     format!("\"{}\"", text.replace('\\', "\\\\").replace('"', "\\\""))
 }
 

@@ -16,12 +16,18 @@ addrs-translit.workspace = true
 icu_normalizer = { workspace = true, features = ["compiled_data"] }
 thiserror.workspace = true
 
+# For `build.rs`, which compiles `numbers/`.
+[build-dependencies]
+icu_normalizer = { workspace = true, features = ["compiled_data"] }
+toml.workspace = true
+
 [dev-dependencies]
 # `build` compiles the dictionaries of the tests.
 addrs-dict = { workspace = true, features = ["build"] }
 criterion.workspace = true
 insta.workspace = true
 proptest.workspace = true
+toml.workspace = true
 
 [[bench]]
 name = "expand"

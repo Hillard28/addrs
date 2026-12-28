@@ -7,6 +7,7 @@ use addrs_translit::transliterate_both;
 use icu_normalizer::{ComposingNormalizerBorrowed, DecomposingNormalizerBorrowed};
 
 use crate::marks::{Shape, Shapes, before_latin, plain_hyphens};
+use crate::numbers::Numbers;
 use crate::parts::is_combining;
 
 const DOT_ABOVE: char = '\u{307}';
@@ -19,16 +20,25 @@ pub(crate) struct Place<'a> {
     /// Its primary subtag, in lowercase.
     language: String,
     country: Option<&'a str>,
+    numbers: Option<&'static Numbers>,
 }
 
 impl<'a> Place<'a> {
     pub(crate) fn new(tag: Option<&'a str>, country: Option<&'a str>) -> Self {
         let language = tag.unwrap_or("").split(['-', '_']).next().unwrap_or("");
-        Self {
+        let mut out = Self {
             tag,
             language: language.to_ascii_lowercase(),
             country,
-        }
+            numbers: None,
+        };
+        out.numbers = out.dictionary().and_then(Numbers::of);
+        out
+    }
+
+    /// The numbers written as words in the language, if it has rules for them.
+    pub(crate) fn numbers(&self) -> Option<&'static Numbers> {
+        self.numbers
     }
 
     /// The dictionary directory of the language.

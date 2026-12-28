@@ -6,7 +6,7 @@ mod convert;
 #[cfg_attr(not(test), expect(dead_code, reason = "check_source is for the tests"))]
 pub mod coverage;
 pub mod exclusions;
-mod render;
+pub mod render;
 mod source;
 mod summary;
 #[cfg(test)]
@@ -49,7 +49,11 @@ pub struct Totals {
 /// nothing else.
 pub fn run(options: &Options) -> anyhow::Result<Totals> {
     let exclusions = Exclusions::load(&options.exclusions)?;
-    check_checkout(&options.libpostal_src, &exclusions.libpostal_commit)?;
+    check_checkout(
+        &options.libpostal_src,
+        &exclusions.libpostal_commit,
+        UPSTREAM_DIR,
+    )?;
     render::check_taplo()?;
     let format = |text: &str| render::taplo(&options.taplo_config, text);
     write(
@@ -60,18 +64,18 @@ pub fn run(options: &Options) -> anyhow::Result<Totals> {
     )
 }
 
-/// Refuses a checkout at another commit, or with changed dictionaries.
-fn check_checkout(libpostal: &Path, commit: &str) -> anyhow::Result<()> {
+/// Refuses a checkout at another commit, or with changes in `folder`.
+pub fn check_checkout(libpostal: &Path, commit: &str, folder: &str) -> anyhow::Result<()> {
     let head = git(libpostal, &["rev-parse", "HEAD"])?;
     ensure!(
         head == commit,
         "{} is at commit {head}, not {commit}",
         libpostal.display()
     );
-    let changes = git(libpostal, &["status", "--porcelain", "--", UPSTREAM_DIR])?;
+    let changes = git(libpostal, &["status", "--porcelain", "--", folder])?;
     ensure!(
         changes.is_empty(),
-        "{} has local changes in {UPSTREAM_DIR}:\n{changes}",
+        "{} has local changes in {folder}:\n{changes}",
         libpostal.display()
     );
     Ok(())

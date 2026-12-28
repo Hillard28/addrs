@@ -17,6 +17,89 @@ Affects: plan sections, specs, crates or issues it touches.
 
 <!-- Entries go below this line. -->
 
+## 2026-12-28 — Numbers written as words: everything meets in the bare number
+
+Context: #78 brings the rules for numbers in words, English and German first, and
+the ordinals, for which a number with two letters or more stayed whole until now.
+Whether libpostal's rules were worth converting was open, and so was the limit of
+100 variants.
+
+Decision:
+
+- **libpostal's rules are converted**, once for each language, into
+  `crates/addrs-expand/numbers/`. The format, the reading and the conversion are in
+  [their own spec](../spec/number-words.md). They are compiled into the crate, as the
+  transliteration tables are: rules are not phrases, and in the dictionaries they
+  would have needed new versions of the lookup files.
+- **What they lacked was added by hand:** the German forms with `-n` and `-m` (`Zum
+  Ersten Sportplatz`), `siebente`, the endings `te`, `ste` and so on, four English
+  misspellings that addresses have (`nineth`, 61 addresses), and that `ein`, `eine`
+  and `einer` are articles unless more of a number follows.
+- **The ending of an ordinal is a loose mark**, as an apostrophe is. The first
+  combination has `23rd street`, all others `23 street`.
+- **Words become digits, never the other way round.**
+- **The words as written always stay as a choice**, after the digits: `Four Seasons`,
+  and Low German `Achter de Kark` ("behind the church").
+- **Numbers next to each other.** In English, two cardinals can be one number:
+  `Seventeen Eighty` is `1780`. They are given apart too, so `One Ten Mile Rd`
+  matches `1 Ten Mile Rd` and `110 Mile Rd`. An ordinal never joins the number
+  before it, and digits never join a word: `One First Street` is `1 1st street`, and
+  `20 Third St` is not `23rd st`.
+- **Letters after a number are read as if a space had been typed**, in every
+  language, and looked up like that: `12bis`, Danish `4th` ("til højre"), Dutch
+  `1071ST`. Only the endings of ordinals in the language of the expansion stay with
+  their number. The rules for single letters stay as they were. The loose forms of
+  transliterated text have letters and digits apart too, so that `2층` still matches
+  `2cheung`.
+- **The limit stays at 100.**
+
+Reason: places in the United States were joined with the official addresses that
+have the same postcode, house number and number of the street. Of 1,186,913 pairs,
+184,282 (15.5 %) spell that number differently: 143,583 have `5th` and `5`, 40,197
+`5th` and `Fifth`, 502 `Fifth` and `5`. The bare number is the only form in which all
+three meet. As a loose mark it costs at most one more form of a text, not another
+combination. Of a sample of 60,000 such pairs, 42,055 have a variant in common now,
+and none had before. In those looked at that still have none, something else differs: a
+suite or a floor that only one of them has, or another street.
+
+- **No digits to words**, because two spellings already meet in the digits. `twenty
+  third` for each `23rd` would add no match, and 8.6 % of the addresses of the United
+  States have such a number.
+- **libpostal** reads `One First Street` as `11st street`, gives only `4 seasons` and
+  `8 de kark`, and does not read `Siebente Gasse`, `Zum Ersten Sportplatz` or `3te
+  Straße`.
+- **The limit.** On the same 930,000 addresses (Overture places, 31 countries, 30,000
+  each, name in front), truncated at 100 variants, before and after: Canada 0.85 % and
+  0.85 %, United States 0.66 % and 0.66 %, India 0.28 % and 0.30 %, United Kingdom
+  0.08 % and 0.14 %, all 0.09 % and 0.10 %. So nothing had to be done about the French
+  reading of `1st Ave` in Canada (`1 saint avenue`). With a random variant of each
+  address as its second spelling, 200,000 addresses each, this many pairs have no
+  variant in common:
+
+  | | Limit 100 | Limit 200 | No limit |
+  | --- | ---: | ---: | ---: |
+  | Canada | 606 | 221 | 129 |
+  | United States | 272 | 208 | 181 |
+
+  A limit of 200 would save 449 of 400,000 pairs (0.11 %), and no country is above the
+  line of 1 %.
+
+Known limits:
+
+- `Third St` matches `Three St`: both give `3 street`. That is the cost of the loose
+  ending.
+- Until a language has its own rules (#85), its ordinals are split and looked up:
+  Spanish `2da` also gives `2 doña`. The form as typed stays.
+- A wrong ending is none: `3th` and `21th` (about 200 addresses).
+- An ending after a hyphen or a space (`5-th`, 21 addresses) is not read.
+- The inner part of a British postcode is looked up as well: `1DR` can be `1 drive`.
+  It is the same with and without the space.
+
+Affects: [plan.md](plan.md#normalization-expansion-and-language-detection)
+(Numbers written as words row); refines "Text forms in expansion: as typed once, then
+only loose marks"; `docs/spec/number-words.md`; `addrs-expand`, `xtask`, `fuzz/`,
+`NOTICE`; #85, #87, #128.
+
 ## 2026-12-28 — Suffixes and elisions: added or made separable where people write them so
 
 Context: phrases inside a token are found since #125, but the lists of suffixes and
@@ -506,7 +589,9 @@ one to judge by.
     stays: `level -1`, `-1. OG`. libpostal also gives `level 1`, which is another
     floor.
 - **Letters with digits** are split at every change, with two exceptions: a number
-  with two letters or more (`25th`, until #78), and map codes (`F8M7+C9`). Phrases are
+  with two letters or more (`25th`; since #78, only
+  [ordinals](#2026-12-28--numbers-written-as-words-everything-meets-in-the-bare-number)),
+  and map codes (`F8M7+C9`). Phrases are
   looked up in the split text, except for some single letters:
   - **Right after a number, only in English, and only N, E, S and W.** In 200,000
     addresses of the United States and Canada, 77 % of these letters are A or B, and
@@ -549,7 +634,7 @@ Known limits:
   and `1/2 Dr Smith Dr`: only the form as typed has `1/2` for the second, and only the
   first combination has that form.
 - A number with two letters or more stays whole, so `28B-C` and `28BC` do not match,
-  nor `4H-yhdistys` and `4Hyhdistys` (#78).
+  nor `4H-yhdistys` and `4Hyhdistys`. (They do since #78.)
 - Where a middle dot divides words, it does not match a space: `Café·Bar` and
   `Café Bar`, or Korean `금호·옥수` and `금호 옥수` (#164).
 - `12/14` and `12-14`; `O' Connell` and `OConnell`; Swedish `Gustav III:s` gives

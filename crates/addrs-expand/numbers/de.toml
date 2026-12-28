@@ -1,0 +1,625 @@
+[meta]
+language = "de"
+sources = ["libpostal", "addrs"]
+license = "MIT"
+upstream_commit = "25099c506612b34b23b1bfe286ca6321fcf06f35"
+upstream_files = ["resources/numex/de.yaml"]
+
+[[rule]]
+kind = "cardinal"
+value = 0
+words = ["null"]
+
+[[rule]]
+kind = "cardinal"
+value = 1
+words = ["eins"]
+
+[[rule]]
+kind = "cardinal"
+value = 1
+words = ["ein", "eine", "einen", "einer", "eines"]
+never_last = true
+
+[[rule]]
+kind = "cardinal"
+value = 2
+words = ["zwei"]
+
+[[rule]]
+kind = "cardinal"
+value = 3
+words = ["drei"]
+
+[[rule]]
+kind = "cardinal"
+value = 4
+words = ["vier"]
+
+[[rule]]
+kind = "cardinal"
+value = 5
+words = ["fünf", "funf", "fuenf"]
+
+[[rule]]
+kind = "cardinal"
+value = 6
+words = ["sechs"]
+
+[[rule]]
+kind = "cardinal"
+value = 7
+words = ["sieben"]
+
+[[rule]]
+kind = "cardinal"
+value = 8
+words = ["acht"]
+
+[[rule]]
+kind = "cardinal"
+value = 9
+words = ["neun"]
+
+[[rule]]
+kind = "cardinal"
+value = 10
+words = ["zehn"]
+
+[[rule]]
+kind = "cardinal"
+value = 11
+words = ["elf"]
+
+[[rule]]
+kind = "cardinal"
+value = 12
+words = ["zwölf", "zwolf", "zwoelf"]
+
+[[rule]]
+kind = "cardinal"
+value = 13
+words = ["dreizehn"]
+
+[[rule]]
+kind = "cardinal"
+value = 14
+words = ["vierzehn"]
+
+[[rule]]
+kind = "cardinal"
+value = 15
+words = ["fünfzehn", "funfzehn", "fuenfzehn"]
+
+[[rule]]
+kind = "cardinal"
+value = 16
+words = ["sechzehn"]
+
+[[rule]]
+kind = "cardinal"
+value = 17
+words = ["siebzehn"]
+
+[[rule]]
+kind = "cardinal"
+value = 18
+words = ["achtzehn"]
+
+[[rule]]
+kind = "cardinal"
+value = 19
+words = ["neunzehn"]
+
+[[rule]]
+kind = "cardinal"
+value = 20
+words = ["zwanzig"]
+left = "add"
+left_words = ["und"]
+
+[[rule]]
+kind = "cardinal"
+value = 30
+words = ["dreißig", "dreissig"]
+left = "add"
+left_words = ["und"]
+
+[[rule]]
+kind = "cardinal"
+value = 40
+words = ["vierzig"]
+left = "add"
+left_words = ["und"]
+
+[[rule]]
+kind = "cardinal"
+value = 50
+words = ["fünfzig", "funfzig", "fuenfzig"]
+left = "add"
+left_words = ["und"]
+
+[[rule]]
+kind = "cardinal"
+value = 60
+words = ["sechzig"]
+left = "add"
+left_words = ["und"]
+
+[[rule]]
+kind = "cardinal"
+value = 70
+words = ["siebzig"]
+left = "add"
+left_words = ["und"]
+
+[[rule]]
+kind = "cardinal"
+value = 80
+words = ["achtzig"]
+left = "add"
+left_words = ["und"]
+
+[[rule]]
+kind = "cardinal"
+value = 90
+words = ["neunzig"]
+left = "add"
+left_words = ["und"]
+
+[[rule]]
+kind = "cardinal"
+value = 100
+words = ["hundert"]
+left = "multiply"
+right = "add"
+right_words = ["und"]
+
+[[rule]]
+kind = "cardinal"
+value = 1000
+words = ["tausend"]
+left = "multiply"
+right = "add"
+right_words = ["und"]
+
+[[rule]]
+kind = "cardinal"
+value = 1000000
+words = ["million", "millionen"]
+left = "multiply"
+right = "add"
+right_words = ["und"]
+
+[[rule]]
+kind = "cardinal"
+value = 1000000000
+words = ["milliarde", "milliarden"]
+left = "multiply"
+right = "add"
+right_words = ["und"]
+
+[[rule]]
+kind = "cardinal"
+value = 1000000000000
+words = ["billion", "billionen"]
+left = "multiply"
+right = "add"
+right_words = ["und"]
+
+[[rule]]
+kind = "cardinal"
+value = 1000000000000000
+words = ["billiarde", "billiarden"]
+left = "multiply"
+right = "add"
+right_words = ["und"]
+
+[[rule]]
+kind = "ordinal"
+value = 0
+words = ["nullte", "nullter", "nulltes", "nullten", "nulltem"]
+
+[[rule]]
+kind = "ordinal"
+value = 1
+words = ["erste", "erster", "erstes", "ersten", "erstem"]
+
+[[rule]]
+kind = "ordinal"
+value = 2
+words = ["zweite", "zweiter", "zweites", "zweiten", "zweitem"]
+
+[[rule]]
+kind = "ordinal"
+value = 3
+words = ["dritte", "dritter", "drittes", "dritten", "drittem"]
+
+[[rule]]
+kind = "ordinal"
+value = 4
+words = ["vierte", "vierter", "viertes", "vierten", "viertem"]
+
+[[rule]]
+kind = "ordinal"
+value = 5
+words = [
+  "fünfte",
+  "fünfter",
+  "fünftes",
+  "fünften",
+  "fünftem",
+  "funfte",
+  "funfter",
+  "funftes",
+  "funften",
+  "funftem",
+  "fuenfte",
+  "fuenfter",
+  "fuenftes",
+  "fuenften",
+  "fuenftem",
+]
+
+[[rule]]
+kind = "ordinal"
+value = 6
+words = ["sechste", "sechster", "sechstes", "sechsten", "sechstem"]
+
+[[rule]]
+kind = "ordinal"
+value = 7
+words = [
+  "siebte",
+  "siebter",
+  "siebtes",
+  "siebten",
+  "siebtem",
+  "siebente",
+  "siebenter",
+  "siebentes",
+  "siebenten",
+  "siebentem",
+]
+
+[[rule]]
+kind = "ordinal"
+value = 8
+words = ["achte", "achter", "achtes", "achten", "achtem"]
+
+[[rule]]
+kind = "ordinal"
+value = 9
+words = ["neunte", "neunter", "neuntes", "neunten", "neuntem"]
+
+[[rule]]
+kind = "ordinal"
+value = 10
+words = ["zehnte", "zehnter", "zehntes", "zehnten", "zehntem"]
+
+[[rule]]
+kind = "ordinal"
+value = 11
+words = ["elfte", "elfter", "elftes", "elften", "elftem"]
+
+[[rule]]
+kind = "ordinal"
+value = 12
+words = [
+  "zwölfte",
+  "zwölfter",
+  "zwölftes",
+  "zwölften",
+  "zwölftem",
+  "zwolfte",
+  "zwolfter",
+  "zwolftes",
+  "zwolften",
+  "zwolftem",
+  "zwoelfte",
+  "zwoelfter",
+  "zwoelftes",
+  "zwoelften",
+  "zwoelftem",
+]
+
+[[rule]]
+kind = "ordinal"
+value = 13
+words = [
+  "dreizehnte",
+  "dreizehnter",
+  "dreizehntes",
+  "dreizehnten",
+  "dreizehntem",
+]
+
+[[rule]]
+kind = "ordinal"
+value = 14
+words = [
+  "vierzehnte",
+  "vierzehnter",
+  "vierzehntes",
+  "vierzehnten",
+  "vierzehntem",
+]
+
+[[rule]]
+kind = "ordinal"
+value = 15
+words = [
+  "fünfzehnte",
+  "fünfzehnter",
+  "fünfzehntes",
+  "fünfzehnten",
+  "fünfzehntem",
+  "funfzehnte",
+  "funfzehnter",
+  "funfzehntes",
+  "funfzehnten",
+  "funfzehntem",
+  "fuenfzehnte",
+  "fuenfzehnter",
+  "fuenfzehntes",
+  "fuenfzehnten",
+  "fuenfzehntem",
+]
+
+[[rule]]
+kind = "ordinal"
+value = 16
+words = [
+  "sechzehnte",
+  "sechzehnter",
+  "sechzehntes",
+  "sechzehnten",
+  "sechzehntem",
+]
+
+[[rule]]
+kind = "ordinal"
+value = 17
+words = [
+  "siebzehnte",
+  "siebzehnter",
+  "siebzehntes",
+  "siebzehnten",
+  "siebzehntem",
+]
+
+[[rule]]
+kind = "ordinal"
+value = 18
+words = [
+  "achtzehnte",
+  "achtzehnter",
+  "achtzehntes",
+  "achtzehnten",
+  "achtzehntem",
+]
+
+[[rule]]
+kind = "ordinal"
+value = 19
+words = [
+  "neunzehnte",
+  "neunzehnter",
+  "neunzehntes",
+  "neunzehnten",
+  "neunzehntem",
+]
+
+[[rule]]
+kind = "ordinal"
+value = 20
+words = [
+  "zwanzigste",
+  "zwanzigster",
+  "zwanzigstes",
+  "zwanzigsten",
+  "zwanzigstem",
+]
+left = "add"
+left_words = ["und"]
+
+[[rule]]
+kind = "ordinal"
+value = 30
+words = [
+  "dreißigste",
+  "dreißigster",
+  "dreißigstes",
+  "dreißigsten",
+  "dreißigstem",
+  "dreissigste",
+  "dreissigster",
+  "dreissigstes",
+  "dreissigsten",
+  "dreissigstem",
+]
+left = "add"
+left_words = ["und"]
+
+[[rule]]
+kind = "ordinal"
+value = 40
+words = [
+  "vierzigste",
+  "vierzigster",
+  "vierzigstes",
+  "vierzigsten",
+  "vierzigstem",
+]
+left = "add"
+left_words = ["und"]
+
+[[rule]]
+kind = "ordinal"
+value = 50
+words = [
+  "fünfzigste",
+  "fünfzigster",
+  "fünfzigstes",
+  "fünfzigsten",
+  "fünfzigstem",
+  "funfzigste",
+  "funfzigster",
+  "funfzigstes",
+  "funfzigsten",
+  "funfzigstem",
+  "fuenfzigste",
+  "fuenfzigster",
+  "fuenfzigstes",
+  "fuenfzigsten",
+  "fuenfzigstem",
+]
+left = "add"
+left_words = ["und"]
+
+[[rule]]
+kind = "ordinal"
+value = 60
+words = [
+  "sechzigste",
+  "sechzigster",
+  "sechzigstes",
+  "sechzigsten",
+  "sechzigstem",
+]
+left = "add"
+left_words = ["und"]
+
+[[rule]]
+kind = "ordinal"
+value = 70
+words = [
+  "siebzigste",
+  "siebzigster",
+  "siebzigstes",
+  "siebzigsten",
+  "siebzigstem",
+]
+left = "add"
+left_words = ["und"]
+
+[[rule]]
+kind = "ordinal"
+value = 80
+words = [
+  "achtzigste",
+  "achtzigster",
+  "achtzigstes",
+  "achtzigsten",
+  "achtzigstem",
+]
+left = "add"
+left_words = ["und"]
+
+[[rule]]
+kind = "ordinal"
+value = 90
+words = [
+  "neunzigste",
+  "neunzigster",
+  "neunzigstes",
+  "neunzigsten",
+  "neunzigstem",
+]
+left = "add"
+left_words = ["und"]
+
+[[rule]]
+kind = "ordinal"
+value = 100
+words = [
+  "hundertste",
+  "hundertster",
+  "hundertstes",
+  "hundertsten",
+  "hundertstem",
+]
+left = "multiply"
+
+[[rule]]
+kind = "ordinal"
+value = 1000
+words = [
+  "tausendste",
+  "tausendster",
+  "tausendstes",
+  "tausendsten",
+  "tausendstem",
+]
+left = "multiply"
+
+[[rule]]
+kind = "ordinal"
+value = 1000000
+words = [
+  "millionste",
+  "millionster",
+  "millionstes",
+  "millionsten",
+  "millionstem",
+  "millionenste",
+  "millionenster",
+  "millionenstes",
+  "millionensten",
+  "millionenstem",
+]
+left = "multiply"
+
+[[rule]]
+kind = "ordinal"
+value = 1000000000
+words = [
+  "milliardeste",
+  "milliardester",
+  "milliardestes",
+  "milliardesten",
+  "milliardestem",
+  "milliardenste",
+  "milliardenster",
+  "milliardenstes",
+  "milliardensten",
+  "milliardenstem",
+]
+left = "multiply"
+
+[[rule]]
+kind = "ordinal"
+value = 1000000000000
+words = [
+  "billionste",
+  "billionster",
+  "billionstes",
+  "billionsten",
+  "billionstem",
+  "billionenste",
+  "billionenster",
+  "billionenstes",
+  "billionensten",
+  "billionenstem",
+]
+left = "multiply"
+
+[[rule]]
+kind = "ordinal"
+value = 1000000000000000
+words = [
+  "billiardeste",
+  "billiardester",
+  "billiardestes",
+  "billiardesten",
+  "billiardestem",
+  "billiardenste",
+  "billiardenster",
+  "billiardenstes",
+  "billiardensten",
+  "billiardenstem",
+]
+left = "multiply"
+
+[[ordinal_ending]]
+read = ["te", "ter", "tes", "ten", "tem", "ste", "ster", "stes", "sten", "stem"]

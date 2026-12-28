@@ -1,0 +1,7 @@
+---
+  whole_words_only: true
+  rules:
+    - 
+      name: "eins"
+      value: 1
+      type: "cardinal"

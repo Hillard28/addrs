@@ -1,0 +1,373 @@
+[meta]
+language = "en"
+sources = ["libpostal", "addrs"]
+license = "MIT"
+upstream_commit = "25099c506612b34b23b1bfe286ca6321fcf06f35"
+upstream_files = ["resources/numex/en.yaml"]
+
+[reading]
+joins_pairs = true
+
+[[rule]]
+kind = "cardinal"
+value = 0
+words = ["zero"]
+
+[[rule]]
+kind = "cardinal"
+value = 0
+words = ["oh"]
+left = "digit"
+
+[[rule]]
+kind = "cardinal"
+value = 1
+words = ["one"]
+
+[[rule]]
+kind = "cardinal"
+value = 2
+words = ["two"]
+
+[[rule]]
+kind = "cardinal"
+value = 3
+words = ["three"]
+
+[[rule]]
+kind = "cardinal"
+value = 4
+words = ["four"]
+
+[[rule]]
+kind = "cardinal"
+value = 5
+words = ["five"]
+
+[[rule]]
+kind = "cardinal"
+value = 6
+words = ["six"]
+
+[[rule]]
+kind = "cardinal"
+value = 7
+words = ["seven"]
+
+[[rule]]
+kind = "cardinal"
+value = 8
+words = ["eight"]
+
+[[rule]]
+kind = "cardinal"
+value = 9
+words = ["nine"]
+
+[[rule]]
+kind = "cardinal"
+value = 10
+words = ["ten"]
+
+[[rule]]
+kind = "cardinal"
+value = 11
+words = ["eleven"]
+
+[[rule]]
+kind = "cardinal"
+value = 12
+words = ["twelve"]
+
+[[rule]]
+kind = "cardinal"
+value = 13
+words = ["thirteen"]
+
+[[rule]]
+kind = "cardinal"
+value = 14
+words = ["fourteen"]
+
+[[rule]]
+kind = "cardinal"
+value = 15
+words = ["fifteen"]
+
+[[rule]]
+kind = "cardinal"
+value = 16
+words = ["sixteen"]
+
+[[rule]]
+kind = "cardinal"
+value = 17
+words = ["seventeen"]
+
+[[rule]]
+kind = "cardinal"
+value = 18
+words = ["eighteen"]
+
+[[rule]]
+kind = "cardinal"
+value = 19
+words = ["nineteen"]
+
+[[rule]]
+kind = "cardinal"
+value = 20
+words = ["twenty"]
+right = "add"
+
+[[rule]]
+kind = "cardinal"
+value = 30
+words = ["thirty"]
+right = "add"
+
+[[rule]]
+kind = "cardinal"
+value = 40
+words = ["forty", "fourty"]
+right = "add"
+
+[[rule]]
+kind = "cardinal"
+value = 50
+words = ["fifty"]
+right = "add"
+
+[[rule]]
+kind = "cardinal"
+value = 60
+words = ["sixty"]
+right = "add"
+
+[[rule]]
+kind = "cardinal"
+value = 70
+words = ["seventy"]
+right = "add"
+
+[[rule]]
+kind = "cardinal"
+value = 80
+words = ["eighty"]
+right = "add"
+
+[[rule]]
+kind = "cardinal"
+value = 90
+words = ["ninety"]
+right = "add"
+
+[[rule]]
+kind = "cardinal"
+value = 100
+words = ["hundred"]
+left = "multiply"
+right = "add"
+right_words = ["and"]
+
+[[rule]]
+kind = "cardinal"
+value = 1000
+words = ["thousand"]
+left = "multiply"
+right = "add"
+right_words = ["and"]
+
+[[rule]]
+kind = "cardinal"
+value = 1000000
+words = ["million"]
+left = "multiply"
+right = "add"
+right_words = ["and"]
+
+[[rule]]
+kind = "cardinal"
+value = 1000000000
+words = ["billion"]
+left = "multiply"
+right = "add"
+right_words = ["and"]
+
+[[rule]]
+kind = "ordinal"
+value = 1
+words = ["first"]
+
+[[rule]]
+kind = "ordinal"
+value = 2
+words = ["second"]
+
+[[rule]]
+kind = "ordinal"
+value = 3
+words = ["third"]
+
+[[rule]]
+kind = "ordinal"
+value = 4
+words = ["fourth"]
+
+[[rule]]
+kind = "ordinal"
+value = 5
+words = ["fifth"]
+
+[[rule]]
+kind = "ordinal"
+value = 6
+words = ["sixth"]
+
+[[rule]]
+kind = "ordinal"
+value = 7
+words = ["seventh"]
+
+[[rule]]
+kind = "ordinal"
+value = 8
+words = ["eighth", "eigth"]
+
+[[rule]]
+kind = "ordinal"
+value = 9
+words = ["ninth", "nineth"]
+
+[[rule]]
+kind = "ordinal"
+value = 10
+words = ["tenth"]
+
+[[rule]]
+kind = "ordinal"
+value = 11
+words = ["eleventh"]
+
+[[rule]]
+kind = "ordinal"
+value = 12
+words = ["twelvth", "twelveth", "twelfth", "twelth"]
+
+[[rule]]
+kind = "ordinal"
+value = 13
+words = ["thirteenth"]
+
+[[rule]]
+kind = "ordinal"
+value = 14
+words = ["fourteenth", "forteenth"]
+
+[[rule]]
+kind = "ordinal"
+value = 15
+words = ["fifteenth"]
+
+[[rule]]
+kind = "ordinal"
+value = 16
+words = ["sixteenth"]
+
+[[rule]]
+kind = "ordinal"
+value = 17
+words = ["seventeenth"]
+
+[[rule]]
+kind = "ordinal"
+value = 18
+words = ["eighteenth"]
+
+[[rule]]
+kind = "ordinal"
+value = 19
+words = ["nineteenth", "ninteenth"]
+
+[[rule]]
+kind = "ordinal"
+value = 20
+words = ["twentieth"]
+
+[[rule]]
+kind = "ordinal"
+value = 30
+words = ["thirtieth"]
+
+[[rule]]
+kind = "ordinal"
+value = 40
+words = ["fortieth", "fourtieth"]
+
+[[rule]]
+kind = "ordinal"
+value = 50
+words = ["fiftieth"]
+
+[[rule]]
+kind = "ordinal"
+value = 60
+words = ["sixtieth"]
+
+[[rule]]
+kind = "ordinal"
+value = 70
+words = ["seventieth"]
+
+[[rule]]
+kind = "ordinal"
+value = 80
+words = ["eightieth"]
+
+[[rule]]
+kind = "ordinal"
+value = 90
+words = ["ninetieth"]
+
+[[rule]]
+kind = "ordinal"
+value = 100
+words = ["hundredth"]
+left = "multiply"
+
+[[rule]]
+kind = "ordinal"
+value = 1000
+words = ["thousandth"]
+left = "multiply"
+
+[[rule]]
+kind = "ordinal"
+value = 1000000
+words = ["millionth"]
+left = "multiply"
+
+[[rule]]
+kind = "ordinal"
+value = 1000000000
+words = ["billionth"]
+left = "multiply"
+
+[[ordinal_ending]]
+write = "th"
+number_ends_with = ["0", "4", "5", "6", "7", "8", "9", "11", "12", "13"]
+
+[[ordinal_ending]]
+write = "st"
+number_ends_with = ["1"]
+except = ["11"]
+
+[[ordinal_ending]]
+write = "nd"
+number_ends_with = ["2"]
+except = ["12"]
+
+[[ordinal_ending]]
+write = "rd"
+number_ends_with = ["3"]
+except = ["13"]

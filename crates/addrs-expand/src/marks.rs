@@ -44,6 +44,9 @@ pub(crate) const ELISION: char = '\u{2E40}';
 /// reading with letters and digits apart. It has the loose forms of a hyphen:
 /// `haupt strasse`, `hauptstrasse`.
 pub(crate) const AFFIX_JOIN: char = '\u{2E41}';
+/// Before and after the ending of an ordinal in digits: `23rd`. The ending stays
+/// or is removed, as an apostrophe is, so that `23rd St` and `23 St` meet.
+pub(crate) const ORDINAL: char = '\u{2E42}';
 /// A dot between two letters: Catalan `paral·lel`, and `Sovet·skaya`, which some
 /// transliterations write. It stays or is removed, as an apostrophe is.
 pub(crate) const MIDDLE_DOT: char = '\u{B7}';
@@ -94,7 +97,7 @@ pub(crate) struct Shape {
     /// Of the hyphens that were typed. If there are none, the forms that those
     /// which transliteration adds have in this shape.
     hyphens: &'static [Hyphens],
-    /// Whether apostrophes, middle dots and slashes stay.
+    /// Whether apostrophes, middle dots, slashes and the endings of ordinals stay.
     keeps_marks: bool,
     /// `a b` for `A.B.`, not `ab`.
     splits_initials: bool,
@@ -119,7 +122,7 @@ impl Shape {
         let has_marks = has_hyphens
             || has_initials
             || has_ranges
-            || text.contains([APOSTROPHE, MIDDLE_DOT, SLASH]);
+            || text.contains([APOSTROPHE, MIDDLE_DOT, SLASH, ORDINAL]);
         let typed = Self {
             hyphens: if has_marks || shapes == Shapes::Typed {
                 &ANY[..1]
@@ -195,6 +198,8 @@ impl Shape {
                     });
                 }
                 APOSTROPHE | MIDDLE_DOT if !self.keeps_marks => {}
+                ORDINAL if self.keeps_marks => {}
+                ORDINAL => while chars.next().is_some_and(|c| c != ORDINAL) {},
                 SLASH if !self.keeps_marks => out.push(' '),
                 FRACTION_SLASH => out.push('/'),
                 _ => out.push(c),
@@ -231,20 +236,45 @@ impl Shape {
 
     /// The forms of a transliterated text. The hyphens that it adds have the
     /// form of those that were typed. If none were, all of them have each form
-    /// that is as loose as this shape.
+    /// that is as loose as this shape. In the loose ones, letters and digits are
+    /// apart, as they are if the text is typed in Latin: `2cheung` for `2층`.
     pub(crate) fn of_latin(self, latin: &str) -> Vec<String> {
-        if !latin.contains(HYPHEN) {
-            return vec![latin.to_owned()];
-        }
         let mut out: Vec<String> = Vec::with_capacity(self.hyphens.len());
         for &hyphens in self.hyphens {
-            let form = with_hyphens(latin, hyphens);
+            let form = match hyphens {
+                Hyphens::Kept => latin.to_owned(),
+                _ => letters_apart(&with_hyphens(latin, hyphens)),
+            };
             if !out.contains(&form) {
                 out.push(form);
             }
         }
         out
     }
+}
+
+/// `text` with a space wherever a letter and a digit touch.
+fn letters_apart(text: &str) -> String {
+    let mut out = String::with_capacity(text.len() + 4);
+    let mut last: Option<char> = None;
+    for c in text.chars() {
+        let is_change = |last: char| {
+            last.is_numeric() && is_split_letter(c) || is_split_letter(last) && c.is_numeric()
+        };
+        if last.is_some_and(is_change) {
+            out.push(' ');
+        }
+        out.push(c);
+        if !is_combining(c) {
+            last = Some(c);
+        }
+    }
+    out
+}
+
+/// A letter that is split from a digit next to it. `3º` stays whole.
+fn is_split_letter(c: char) -> bool {
+    c.is_alphabetic() && !c.is_numeric() && !matches!(c, 'º' | 'ª')
 }
 
 /// What stands for a hyphen between these texts.
@@ -257,10 +287,9 @@ fn form(hyphens: Hyphens, before: &str, after: impl Iterator<Item = char>) -> Op
 }
 
 /// Whether the text would be split where a hyphen was, if it had been typed
-/// without it: `HWY-1` and `4-B`, as `HWY1` and `4B` are. `2-kerros` would not.
-/// The same rule as in [`split`](crate::split::split).
+/// without it: `HWY-1` and `2-kerros`, as `HWY1` and `2kerros` are. The same rule
+/// as in [`split`](crate::split::split).
 fn is_split_without_hyphen(before: &str, after: impl Iterator<Item = char>) -> bool {
-    let is_letter = |c: &char| c.is_alphabetic() && !c.is_numeric();
     let before = before.chars().rev().find(|&c| !is_combining(c));
     // Marks that are gone too: `843-B-piso` is `843bpiso`.
     let mut after = after
@@ -269,10 +298,10 @@ fn is_split_without_hyphen(before: &str, after: impl Iterator<Item = char>) -> b
     let Some(before) = before else {
         return false;
     };
-    if is_letter(&before) {
+    if is_split_letter(before) {
         return after.peek().is_some_and(|c| c.is_numeric());
     }
-    before.is_numeric() && after.take_while(is_letter).take(2).count() == 1
+    before.is_numeric() && after.peek().is_some_and(|&c| is_split_letter(c))
 }
 
 /// Gives each hyphen of a transliterated text this form, except where both
@@ -459,8 +488,8 @@ mod tests {
             ("4-b", "4 b"),
             ("4-b main", "4 b main"),
             ("a-b", "ab"),
-            ("2-kerros", "2kerros"),
-            ("843-b-piso", "843bpiso"),
+            ("2-kerros", "2 kerros"),
+            ("843-b-piso", "843 bpiso"),
             ("4-b-5", "4 b 5"),
         ] {
             assert_eq!(shapes(text).last().map(String::as_str), Some(removed));

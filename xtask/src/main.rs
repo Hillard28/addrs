@@ -3,6 +3,7 @@
 #![forbid(unsafe_code)]
 
 mod convert_dicts;
+mod convert_numbers;
 mod dicts;
 mod eval_data;
 
@@ -37,6 +38,27 @@ enum Task {
     /// Convert libpostal's dictionaries to TOML. Runs once: after that, the
     /// files are edited by hand. Needs git and taplo 0.10.0.
     ConvertLibpostalDicts(ConvertLibpostalDicts),
+
+    /// Convert libpostal's rules for numbers written as words to TOML. Runs
+    /// once for each language: after that, the files are edited by hand. Needs
+    /// git and taplo 0.10.0.
+    ConvertLibpostalNumbers(ConvertLibpostalNumbers),
+}
+
+#[derive(Debug, Args)]
+struct ConvertLibpostalNumbers {
+    /// A libpostal checkout, at the commit the dictionaries come from.
+    #[arg(long, value_name = "DIR")]
+    libpostal_src: PathBuf,
+
+    /// The languages to convert, divided by commas.
+    #[arg(long, value_name = "LANG", value_delimiter = ',', required = true)]
+    languages: Vec<String>,
+
+    /// The folder to write to [default: crates/addrs-expand/numbers in the
+    /// workspace].
+    #[arg(long, value_name = "DIR")]
+    out_dir: Option<PathBuf>,
 }
 
 #[derive(Debug, Args)]
@@ -95,6 +117,7 @@ fn main() -> anyhow::Result<()> {
         Task::FetchEvalData(args) => fetch_eval_data(args),
         Task::BuildDicts(args) => build_dicts(args),
         Task::ConvertLibpostalDicts(args) => convert_libpostal_dicts(args),
+        Task::ConvertLibpostalNumbers(args) => convert_libpostal_numbers(args),
     }
 }
 
@@ -138,6 +161,29 @@ fn convert_libpostal_dicts(args: ConvertLibpostalDicts) -> anyhow::Result<()> {
         options.out_dir.display(),
         totals.bytes
     );
+    Ok(())
+}
+
+fn convert_libpostal_numbers(args: ConvertLibpostalNumbers) -> anyhow::Result<()> {
+    let root = workspace_root();
+    let options = convert_numbers::Options {
+        libpostal_src: args.libpostal_src,
+        languages: args.languages,
+        taplo_config: root.join(".taplo.toml"),
+        out_dir: args
+            .out_dir
+            .unwrap_or_else(|| root.join(convert_numbers::NUMBERS)),
+    };
+    for record in convert_numbers::run(&options)? {
+        eprintln!(
+            "{}: {} names read; {} rules with {} words written to {}",
+            record.upstream,
+            record.names_read,
+            record.rules_written,
+            record.words_written,
+            options.out_dir.join(&record.output).display()
+        );
+    }
     Ok(())
 }
 

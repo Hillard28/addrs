@@ -9,7 +9,8 @@ use addrs_dict::{Category, Lookup, find_phrases};
 use crate::clean::{Edge, Piece, clean, pieces, word};
 use crate::cuts::{self, Cut, Glue, Reading, Role};
 use crate::forms::Place;
-use crate::marks::{APOSTROPHE, MIDDLE_DOT, SLASH, without_initial_periods};
+use crate::marks::{APOSTROPHE, MIDDLE_DOT, ORDINAL, SLASH, without_initial_periods};
+use crate::numbers::{Number, Numbers};
 use crate::split::{self, Search, split};
 
 /// A piece of the address, with everything that can stand in its place:
@@ -57,7 +58,8 @@ impl Choice {
 
     /// The canonical form of a phrase, [cleaned](clean).
     fn canonical(text: String) -> Self {
-        let is_mark = |c: &char| !c.is_alphanumeric() && !c.is_ascii() && is_combining(*c);
+        let is_mark =
+            |c: &char| *c == ORDINAL || !c.is_alphanumeric() && !c.is_ascii() && is_combining(*c);
         let edge = |c: Option<char>| match c {
             Some(c) if c.is_alphanumeric() && !is_unspaced(c) => Edge::Word,
             _ => Edge::Other,
@@ -123,14 +125,15 @@ pub(crate) fn readings<D: AsRef<[u8]>, const N: usize>(
         tokens,
         normalized,
     } = source;
-    let found = find(lookups, tokens, normalized, |_| true);
+    let numbers = place.numbers();
+    let found = find(lookups, numbers, source, |_| true);
     let is_level = |index| {
         // They are in order.
         let at = found.partition_point(|phrase| phrase.tokens.end <= index);
         let phrase = found.get(at);
         phrase.is_some_and(|phrase| phrase.is_level && phrase.tokens.contains(&index))
     };
-    let pieces = pieces(address, tokens, is_level);
+    let pieces = pieces(address, tokens, numbers, is_level);
     let is_covered = |index| {
         // They are in order.
         let at = found.partition_point(|phrase| phrase.tokens.end <= index);
@@ -142,16 +145,16 @@ pub(crate) fn readings<D: AsRef<[u8]>, const N: usize>(
     let typed = if cuts.is_empty() {
         parts(&found, &pieces, place)
     } else {
-        let (found, pieces) = typed_with_cuts(address, &found, &pieces, &cuts);
+        let (found, pieces) = typed_with_cuts(address, &found, &pieces, &cuts, numbers);
         parts(&found, &pieces, place)
     };
-    let Some(split) = split(address, tokens, &cuts) else {
+    let Some(split) = split(address, tokens, &cuts, numbers) else {
         return vec![typed];
     };
     let mut found = find_in_split(lookups, place, address, &split);
     found.extend(found_in_cuts(&split, &cuts));
     found.sort_by_key(|phrase| phrase.tokens.start);
-    let pieces = split_pieces(address, &split, &pieces, &cuts);
+    let pieces = split_pieces(address, &split, &pieces, &cuts, numbers);
     let apart = parts(&found, &pieces, place);
     if apart == typed {
         return vec![typed];
@@ -166,6 +169,7 @@ fn split_pieces(
     split: &[split::Part],
     pieces: &[Piece],
     cuts: &[Cut],
+    numbers: Option<&Numbers>,
 ) -> Vec<Piece> {
     let mut out = Vec::with_capacity(split.len());
     let mut last = None;
@@ -178,9 +182,13 @@ fn split_pieces(
         }
         let cut_piece = part.cut.and_then(|(cut, at)| cuts.get(cut)?.pieces.get(at));
         let mut piece = match cut_piece {
-            Some(cut_piece) => cut_piece.piece(address),
+            Some(cut_piece) => cut_piece.piece(address, numbers),
             None => {
-                let mut piece = word(part.token.kind, part.token.text(address).unwrap_or(""));
+                let mut piece = word(
+                    part.token.kind,
+                    part.token.text(address).unwrap_or(""),
+                    numbers,
+                );
                 if part.token.kind == TokenKind::Punctuation {
                     piece.text.clear();
                 }
@@ -203,6 +211,7 @@ fn typed_with_cuts(
     found: &[Found],
     pieces: &[Piece],
     cuts: &[Cut],
+    numbers: Option<&Numbers>,
 ) -> (Vec<Found>, Vec<Piece>) {
     let mut out = Vec::with_capacity(pieces.len() + 2 * cuts.len());
     let mut out_found = Vec::with_capacity(found.len() + cuts.len());
@@ -227,7 +236,7 @@ fn typed_with_cuts(
                     inner.keeps_written,
                 ));
             }
-            out.push(cut_piece.piece(address));
+            out.push(cut_piece.piece(address, numbers));
         }
     }
     moved.push(out.len());
@@ -281,14 +290,19 @@ struct Found {
     is_level: bool,
 }
 
-/// The phrases in `tokens`, with the readings of the categories that
-/// `has_category` picks.
+/// The phrases of `source`, with the readings of the categories that
+/// `has_category` picks, and its numbers written as words.
 fn find<D: AsRef<[u8]>, const N: usize>(
     lookups: [&Lookup<D>; N],
-    tokens: &[Token],
-    normalized: &NormalizedTokens,
+    numbers: Option<&Numbers>,
+    source: Source<'_>,
     has_category: impl Fn(Category) -> bool,
 ) -> Vec<Found> {
+    let Source {
+        address,
+        tokens,
+        normalized,
+    } = source;
     let mut out = Vec::new();
     for phrase in find_phrases(lookups, tokens, normalized) {
         // This is the place that knows the category of each reading, which
@@ -309,7 +323,35 @@ fn find<D: AsRef<[u8]>, const N: usize>(
             glue: Vec::new(),
         });
     }
+    if let Some(numbers) = numbers {
+        for number in numbers.find(address, tokens, normalized) {
+            add_number(&mut out, number);
+        }
+    }
     out
+}
+
+/// Adds a number to the phrases, which are in order. Where it shares a token with
+/// one, the longer of the two counts, or both if they are the same tokens.
+fn add_number(found: &mut Vec<Found>, number: Number) {
+    let start = found.partition_point(|phrase| phrase.tokens.end <= number.tokens.start);
+    let end = found.partition_point(|phrase| phrase.tokens.start < number.tokens.end);
+    let shared = found.get_mut(start..end).unwrap_or_default();
+    if let [phrase] = shared
+        && phrase.tokens == number.tokens
+    {
+        phrase.canonical.extend(number.digits);
+        phrase.keeps_written = true;
+    } else if shared.iter().all(|p| p.tokens.len() < number.tokens.len()) {
+        let number = Found {
+            tokens: number.tokens,
+            canonical: number.digits,
+            glue: Vec::new(),
+            keeps_written: true,
+            is_level: false,
+        };
+        found.splice(start..end, [number]);
+    }
 }
 
 impl Found {
@@ -359,7 +401,12 @@ fn find_in_split<D: AsRef<[u8]>, const N: usize>(
         if is_direction || stretch.iter().all(|part| part.search.is_looked_up()) {
             let normalized = normalize_tokens(address, &tokens);
             let has_category = |category| !is_direction || category == Category::Directionals;
-            for mut found in find(lookups, &tokens, &normalized, has_category) {
+            let source = Source {
+                address,
+                tokens: &tokens,
+                normalized: &normalized,
+            };
+            for mut found in find(lookups, place.numbers(), source, has_category) {
                 let is_alone = |found: &Found| match stretch.get(found.tokens.clone()) {
                     Some([part]) => part.search == Search::NotAlone,
                     _ => false,

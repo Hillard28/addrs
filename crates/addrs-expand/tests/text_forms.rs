@@ -175,10 +175,7 @@ fn letters_with_digits() {
     assert_gives("en", "Apt4B", &["apartment 4 b"]);
     assert_match("en", &["Apt4B", "Apt 4B", "Apartment 4 B"]);
     assert_match("de", &["Hauptplatz 5a", "Hauptplatz 5 A", "Hauptplatz 5/A"]);
-    // Numbers with two letters or more, and map codes, stay whole.
-    assert_eq!(variants("en", "25th"), ["25th"]);
-    assert_eq!(variants("fr", "1er"), ["1er"]);
-    assert_eq!(variants("fr", "12bis"), ["12bis"]);
+    // Ordinals (`tests/numbers.rs`) and map codes stay whole.
     assert_eq!(variants("en", "F8M7+C9"), ["f8m7+c9"]);
     assert_match("pt", &["Rua Sá N.º16", "Rua Sá n.º 16"]);
 
