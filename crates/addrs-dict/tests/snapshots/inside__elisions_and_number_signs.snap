@@ -1,0 +1,80 @@
+---
+source: crates/addrs-dict/tests/inside.rs
+assertion_line: 164
+expression: out
+---
+== fr
+l'Avenue
+  token 0, tokens 0..1
+    prefix [l'] Elision, characters 0..2
+        elisions: l'
+    rest [Avenue] characters 2..8
+l’Avenue
+  token 0, tokens 0..1
+    prefix [l’] Elision, characters 0..2
+        elisions: l'
+    rest [Avenue] characters 2..8
+L'ÉGLISE
+  token 0, tokens 0..1
+    prefix [L'] Elision, characters 0..2
+        elisions: l'
+    rest [ÉGLISE] characters 2..8
+d'8
+l'
+Qu'Elle
+  token 0, tokens 0..1
+    prefix [Qu'] Elision, characters 0..3
+        elisions: qu'
+    rest [Elle] characters 3..7
+== it
+dall'Orto
+  token 0, tokens 0..1
+    prefix [dall'] Elision, characters 0..5
+        elisions: dall'
+    rest [Orto] characters 5..9
+Sant'Anna
+  token 0, tokens 0..1
+    prefix [Sant'] Elision, characters 0..5
+        elisions: sant'
+    rest [Anna] characters 5..9
+dell'8
+== en
+#5
+  token 0, tokens 0..1
+    prefix [#] NumberSign, characters 0..1
+        number: number
+        street_types: number
+    rest [5] characters 1..2
+Apt #4B
+  token 2, tokens 2..3
+    prefix [#] NumberSign, characters 4..5
+        number: number
+        street_types: number
+    rest [4B] characters 5..7
+#B
+  token 0, tokens 0..1
+    prefix [#] NumberSign, characters 0..1
+        number: number
+        street_types: number
+    rest [B] characters 1..2
+##5
+  token 1, tokens 1..2
+    prefix [#] NumberSign, characters 1..2
+        number: number
+        street_types: number
+    rest [5] characters 2..3
+＃5
+  token 0, tokens 0..1
+    prefix [＃] NumberSign, characters 0..1
+        number: number
+        street_types: number
+    rest [5] characters 1..2
+#A.B. 5
+== de
+#5
+  token 0, tokens 0..1
+    prefix [#] NumberSign, characters 0..1
+        number: nummer
+    rest [5] characters 1..2
+== ja
+#5

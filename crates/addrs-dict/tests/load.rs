@@ -9,7 +9,7 @@ use addrs_dict::{Category, Dictionaries, Invalid, LoadError, Reference, Rule, So
 const TAPLO_RULE: &str = "f1";
 /// Fixtures that belong to no rule: what is not checked, and what
 /// `compile.rs` and `phrases.rs` compile.
-const OTHERS: [&str; 4] = ["skipped", "build", "phrases", "plain-forms"];
+const OTHERS: [&str; 5] = ["skipped", "build", "phrases", "plain-forms", "inside"];
 
 fn workspace() -> PathBuf {
     Path::new(env!("CARGO_MANIFEST_DIR")).join("../..")

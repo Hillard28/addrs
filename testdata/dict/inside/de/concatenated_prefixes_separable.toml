@@ -1,0 +1,11 @@
+[meta]
+language = "de"
+category = "concatenated_prefixes_separable"
+sources = ["addrs"]
+license = "MIT OR Apache-2.0"
+
+[[entry]]
+canonical = "hinter"
+
+[[entry]]
+canonical = "vorder"

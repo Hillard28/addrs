@@ -536,7 +536,7 @@ is tokenized, and each token is normalized on its own
 - **Which phrase is found.** The longest one that starts at a token, from
   left to right. The search goes on after it, so phrases do not overlap.
 - **Where a phrase starts and ends.** Where tokens do. `straße` is not found
-  in `Hauptstraße`; phrases inside a token are a separate lookup (#125).
+  in `Hauptstraße`; phrases inside a token are a separate lookup, below.
 - **Whitespace** in the text matches one space.
 - **Numbers.** Two number tokens with nothing between them are not one
   number: `12½` is `12` and `1/2`, and does not match `121/2`.
@@ -590,6 +590,68 @@ Such spellings need a variant.
 Single letters joined by slashes that no phrase has as a whole give nothing,
 although each may mean something: `N/W` is neither "north" and "west" nor
 "northwest", and `C/A Coruña` is not a "calle". `C/ A Coruña` is.
+
+### Phrases inside a token
+
+How prefixes, suffixes, elisions and the number sign are found inside a token
+(`addrs_dict::find_inside`), with the same lookup files and match form as
+phrase lookups. One token is searched at a time. A caller searches only
+tokens that no phrase covers: a phrase that is the whole token is the better
+match.
+
+- **Which tokens.** Tokens of letters, with or without digits, for all four
+  kinds; numbers only for the number sign (`#5` is a number token). A token
+  with a period inside it (initials) is not searched.
+- **What is found where.**
+
+  | Kind | Where | Readings |
+  | --- | --- | --- |
+  | Suffix | At the end | `concatenated_suffixes_separable`, `concatenated_suffixes_inseparable` |
+  | Prefix | At the start | `concatenated_prefixes_separable` |
+  | Elision | At the start | `elisions` |
+  | Number sign | At the start, the key `#` | Every reading of `#` |
+
+  A key counts only if it has a reading of its kind, and a result has only
+  those readings.
+- **Which one.** The longest suffix, except one that may be literal (below),
+  which counts only if no other suffix fits: `Postwg.` is `post` and `wg.`, not
+  `po` and `stwg.`. Then the longest prefix, elision or number sign that ends
+  where the suffix starts or before. With an inseparable suffix, that includes
+  the whole token before it: `Oberdorf` has `ober` and `dorf`.
+- **The rest** is what a prefix or a suffix leaves of the token, the other
+  part included. Letters are counted, not characters. A part is **short**
+  when it has fewer letters than the canonical form of each of its readings
+  (`str.` and `str` for `straße`, `g.` for `gata`); a period does not make it
+  short.
+
+  | Part | The rest needs |
+  | --- | --- |
+  | Prefix or suffix of one letter that is short (`g.`) | 3 letters |
+  | Any other prefix or suffix (`str.`, `gasse`) | 2 letters |
+  | Elision | A letter or a digit |
+  | Number sign | Anything |
+
+  So `Storg.` is `stor` and `g.`, `Austr.` is `au` and `str.`, and `Mgr.` and
+  `Åvej` are not split.
+- **May be literal.** A prefix or suffix of one letter, and a short one whose
+  rest has two letters, may also be meant as the token is written: `Weth.`
+  (`h.` for "hof"), `Distr.` (`str.`). The result says so.
+- **A period** right after the token belongs to the suffix, which is looked up
+  both with and without it: `Hauptstr.` has `str.`.
+- **Accents** may be left out, through the keys for [plain forms](#plain-forms):
+  `Storvagen` has `vägen`.
+- **Inside a character.** A part never starts or ends inside a character that
+  the match form writes as several: `ß` is `ss` there, and `Fuß` has no suffix
+  `s`.
+
+A result has the token, with the period after it if the suffix has it, the
+stored range and readings of the prefix and of the suffix, and the stored
+range of the rest between them, if there is one.
+
+Known limits: a rest of one letter is too short, so `Åvej` is not `å` and `vej`
+(about 10,500 Danish addresses), and neither is `Mgr.` `m` and `gr.` (about
+6,800 Dutch ones). A word that ends like a suffix is split
+too (`Bischof`).
 
 ### Parquet export: `dictionaries.zstd.parquet`
 

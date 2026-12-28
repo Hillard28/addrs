@@ -291,7 +291,7 @@ fn order() {
         variants("fr", "Rue de l'Hay-les-Roses 4B"),
         [
             "rue de l'hay-les-roses 4b",
-            "rue de lhay les roses 4 b",
+            "rue de l hay les roses 4 b",
             "rue de lhaylesroses 4 b",
         ]
     );
@@ -306,6 +306,91 @@ fn order() {
             "4 b smithjones saint",
         ]
     );
+}
+
+/// Phrases inside a token: prefixes, suffixes, elisions and the number sign.
+#[test]
+fn phrases_inside_a_token() {
+    assert_gives("de", "Marktstrasse", &["marktstrasse", "markt strasse"]);
+    assert_gives("de", "Hauptstr. 5", &["hauptstrasse 5", "haupt strasse 5"]);
+    assert_gives("en", "#2f", &["number 2f", "number 2 f"]);
+    assert_gives("en", "#PH", &["number ph", "number penthouse"]);
+    assert_gives("fr", "l'Église", &["l'eglise", "l eglise", "leglise"]);
+    assert_gives("fr", "l’Église", &["l'eglise", "l eglise", "leglise"]);
+    // An inseparable suffix stays joined, with each of its meanings.
+    assert_gives("de", "Hambg.", &["hamburg", "hamberg"]);
+    assert_no_words("de", "Hambg.", &["burg", "berg"]);
+    // The text as typed is kept where it may be meant.
+    assert_gives("nl", "Weth.", &["weth", "wet hof"]);
+    assert_gives("de", "Distr.", &["distr", "di strasse"]);
+    // The rest is never looked up.
+    assert_no_words("de", "Oberst", &["straße", "strasse", "sankt"]);
+    // Too short a rest.
+    assert_no_words("nl", "Mgr. Nolenslaan", &["gracht"]);
+    // One form of hyphens for the whole address, elisions included.
+    assert_gives(
+        "fr",
+        "Rue de l'Hay-les-Roses",
+        &["rue de l hay les roses", "rue de lhaylesroses"],
+    );
+}
+
+/// What people type for a phrase inside a token, short or in full, joined or
+/// apart.
+#[test]
+fn phrases_inside_a_token_match() {
+    assert_match(
+        "de",
+        &["Austr. 3", "Austraße 3", "Au Straße 3", "Au-Str. 3"],
+    );
+    assert_match(
+        "de",
+        &[
+            "Hauptstr. 5",
+            "Hauptstraße 5",
+            "Haupt Straße 5",
+            "HAUPTSTRASSE 5",
+        ],
+    );
+    assert_match(
+        "fi",
+        &[
+            "Mannerheimint. 1",
+            "Mannerheimintie 1",
+            "Mannerheimin tie 1",
+        ],
+    );
+    // Swedish `g.` is only `gata`, not `gatan`.
+    assert_match("sv", &["Storg. 4", "Storgata 4", "Stor gata 4"]);
+    assert_match("nb", &["Storg. 4", "Storgata 4"]);
+    for other in ["Rue de l Eglise", "Rue de Leglise", "rue de l’église"] {
+        assert_match("fr", &["Rue de l'Église", other]);
+    }
+    assert_match(
+        "de",
+        &["Oberdorfstr. 2", "Oberdorf Str. 2", "Ober Dorfstraße 2"],
+    );
+    assert_match("nl", &["Hoofdstr. 4B", "Hoofdstraat 4 b", "Hoofdstraat 4B"]);
+    assert_match("en", &["Apt #5", "Apt # 5", "Apt Number 5"]);
+    // What follows a number sign is looked up, but a single letter only as the
+    // start of a longer phrase.
+    assert_match("en", &["12 Main St #PH", "12 Main St # PH"]);
+    assert_match("en", &["12 Main St #STE 5", "12 Main St # STE 5"]);
+    assert_match("en", &["12 Main St #BSMT", "12 Main St # BSMT"]);
+    assert_match("es", &["Cra. 17 #N° 9 - 31", "Cra. 17 # N° 9 - 31"]);
+    assert_no_words("en", "12 Main St #C", &["center"]);
+    assert_match("da", &["Bygade 3", "By Gade 3"]);
+    // Plain forms: the suffix typed without its accents.
+    assert_match("sv", &["Storvagen 1", "Storvägen 1", "Stor vägen 1"]);
+}
+
+/// Known limits of phrases inside a token.
+#[test]
+fn phrases_inside_a_token_known_limits() {
+    // A rest of one letter is too short.
+    assert_no_match("da", "Åvej 3", "Å Vej 3");
+    // The rest is not looked up.
+    assert_no_words("fr", "l'Av. Foch", &["avenue"]);
 }
 
 /// Two ways to write an address meet in the loosest form of the first

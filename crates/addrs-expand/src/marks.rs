@@ -8,11 +8,13 @@
 //! only loose marks:
 //! two ways to write it meet there, whatever marks each of them has. Mixtures
 //! are left out. `Rue de l'Hay-les-Roses` gives `rue de l'hay-les-roses`,
-//! `rue de lhay les roses` and `rue de lhaylesroses`, but not
+//! `rue de l hay les roses` and `rue de lhaylesroses`, but not
 //! `rue de l'hay les roses`.
 //!
 //! Three kinds have two loose forms, because no single one is where all ways
-//! to write them meet: hyphens (`champs elysees`, `champselysees`), initials
+//! to write them meet: hyphens (`champs elysees`, `champselysees`), with the
+//! apostrophe of an elision and what divides a prefix or a separable suffix
+//! from the rest of its token among them (`l eglise`, `leglise`), initials
 //! (`a b` for `A. B.`, `ab` for `AB`) and hyphens with spaces around them
 //! between numbers (`12-14` for `12-14`, `12 14` for `12, 14`).
 
@@ -33,6 +35,13 @@ const SPLIT_HYPHEN: char = '\u{2012}';
 pub(crate) const SPACED_RANGE: char = '\u{2013}';
 /// An apostrophe between two letters.
 pub(crate) const APOSTROPHE: char = '\'';
+/// The apostrophe of an elision, which has the forms of a hyphen: `l'eglise`,
+/// `l eglise`, `leglise`.
+pub(crate) const ELISION: char = '\u{2E40}';
+/// Between a prefix or a separable suffix and the rest of its token, in the
+/// reading with letters and digits apart. It has the loose forms of a hyphen:
+/// `haupt strasse`, `hauptstrasse`.
+pub(crate) const AFFIX_JOIN: char = '\u{2E41}';
 /// A dot between two letters: Catalan `paral·lel`, and `Sovet·skaya`, which some
 /// transliterations write. It stays or is removed, as an apostrophe is.
 pub(crate) const MIDDLE_DOT: char = '\u{B7}';
@@ -99,7 +108,10 @@ impl Shape {
         const LOOSE: [Hyphens; 2] = [Hyphens::Spaces, Hyphens::Removed];
         const ANY: [Hyphens; 3] = [Hyphens::Kept, Hyphens::Spaces, Hyphens::Removed];
 
-        let has_hyphens = text.contains(HYPHEN);
+        // One search each is faster than one for all three.
+        let has_hyphens = [HYPHEN, ELISION, AFFIX_JOIN]
+            .iter()
+            .any(|&c| text.contains(c));
         let has_initials = has_initials(text);
         let has_ranges = text.contains(SPACED_RANGE);
         let has_marks = has_hyphens
@@ -165,6 +177,11 @@ impl Shape {
                 HYPHEN => match form(self.hyphens[0], &out, chars.clone()) {
                     Some(' ') if self.hyphens[0] == Hyphens::Removed => out.push(SPLIT_HYPHEN),
                     form => out.extend(form),
+                },
+                ELISION | AFFIX_JOIN => match self.hyphens[0] {
+                    Hyphens::Kept if c == ELISION => out.push(APOSTROPHE),
+                    Hyphens::Spaces => out.push(' '),
+                    Hyphens::Kept | Hyphens::Removed => {}
                 },
                 SPACED_RANGE => {
                     out.truncate(out.trim_end().len());
@@ -245,7 +262,7 @@ fn is_split_without_hyphen(before: &str, after: impl Iterator<Item = char>) -> b
     let before = before.chars().rev().find(|&c| !is_combining(c));
     // Marks that are gone too: `843-B-piso` is `843bpiso`.
     let mut after = after
-        .filter(|&c| !is_combining(c) && !matches!(c, APOSTROPHE | HYPHEN))
+        .filter(|&c| !is_combining(c) && !matches!(c, APOSTROPHE | ELISION | AFFIX_JOIN | HYPHEN))
         .peekable();
     let Some(before) = before else {
         return false;

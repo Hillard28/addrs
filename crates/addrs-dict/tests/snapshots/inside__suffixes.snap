@@ -1,0 +1,84 @@
+---
+source: crates/addrs-dict/tests/inside.rs
+assertion_line: 104
+expression: "render(\"de\",\n&[\"Marktstrasse\", \"Hauptstraße 5\", \"Hauptstr. 5\", \"HAUPTSTR.5\",\n\"Hauptstraße.\", \"Austr.\", \"Austraße\", \"Hambg.\", \"Hamburg\", \"Oberdorf\",\n\"Oberdorfstr.\", \"Hinterdorfstraße\", \"Kbg.\", \"Wstr.\", \"Oberst\", \"Distr.\",\n\"J.Str.\",])"
+---
+Marktstrasse
+  token 0, tokens 0..1
+    rest [Markt] characters 0..5
+    suffix [strasse] Suffix, characters 5..12
+        concatenated_suffixes_separable: straße
+Hauptstraße 5
+  token 0, tokens 0..1
+    rest [Haupt] characters 0..5
+    suffix [straße] Suffix, characters 5..11
+        concatenated_suffixes_separable: straße
+Hauptstr. 5
+  token 0, tokens 0..2
+    rest [Haupt] characters 0..5
+    suffix [str.] Suffix, characters 5..9
+        concatenated_suffixes_separable: straße
+HAUPTSTR.5
+  token 0, tokens 0..2
+    rest [HAUPT] characters 0..5
+    suffix [STR.] Suffix, characters 5..9
+        concatenated_suffixes_separable: straße
+Hauptstraße.
+  token 0, tokens 0..2
+    rest [Haupt] characters 0..5
+    suffix [straße.] Suffix, characters 5..12
+        concatenated_suffixes_separable: straße
+Austr.
+  token 0, tokens 0..2
+    rest [Au] characters 0..2
+    suffix [str.] Suffix, characters 2..6, may be literal
+        concatenated_suffixes_separable: straße
+Austraße
+  token 0, tokens 0..1
+    rest [Au] characters 0..2
+    suffix [straße] Suffix, characters 2..8
+        concatenated_suffixes_separable: straße
+Hambg.
+  token 0, tokens 0..2
+    rest [Ham] characters 0..3
+    suffix [bg.] Suffix, characters 3..6
+        concatenated_suffixes_inseparable: berg
+        concatenated_suffixes_inseparable: burg
+Hamburg
+  token 0, tokens 0..1
+    rest [Ham] characters 0..3
+    suffix [burg] Suffix, characters 3..7
+        concatenated_suffixes_inseparable: burg
+Oberdorf
+  token 0, tokens 0..1
+    prefix [Ober] Prefix, characters 0..4
+        concatenated_prefixes_separable: ober
+    suffix [dorf] Suffix, characters 4..8
+        concatenated_suffixes_inseparable: dorf
+Oberdorfstr.
+  token 0, tokens 0..2
+    prefix [Ober] Prefix, characters 0..4
+        concatenated_prefixes_separable: ober
+    rest [dorf] characters 4..8
+    suffix [str.] Suffix, characters 8..12
+        concatenated_suffixes_separable: straße
+Hinterdorfstraße
+  token 0, tokens 0..1
+    prefix [Hinter] Prefix, characters 0..6
+        concatenated_prefixes_separable: hinter
+    rest [dorf] characters 6..10
+    suffix [straße] Suffix, characters 10..16
+        concatenated_suffixes_separable: straße
+Kbg.
+Wstr.
+Oberst
+  token 0, tokens 0..1
+    prefix [Ober] Prefix, characters 0..4
+        concatenated_prefixes_separable: ober
+    rest [st] characters 4..6
+Distr.
+  token 0, tokens 0..2
+    rest [Di] characters 0..2
+    suffix [str.] Suffix, characters 2..6, may be literal
+        concatenated_suffixes_separable: straße
+J.Str.
