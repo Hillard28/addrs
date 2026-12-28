@@ -1,0 +1,117 @@
+[meta]
+language = "el"
+category = "synonyms"
+sources = ["addrs"]
+license = "MIT OR Apache-2.0"
+
+[[entry]]
+canonical = "εθνική"
+variants = ["εθν"]
+ambiguous_with = [{ category = "synonyms", canonical = "εθνικής" }]
+
+[[entry]]
+canonical = "ethniki"
+variants = ["ethn"]
+ambiguous_with = [{ category = "synonyms", canonical = "ethnikis" }]
+
+[[entry]]
+canonical = "εθνικής"
+variants = ["εθν"]
+ambiguous_with = [{ category = "synonyms", canonical = "εθνική" }]
+
+[[entry]]
+canonical = "ethnikis"
+variants = ["ethn"]
+ambiguous_with = [{ category = "synonyms", canonical = "ethniki" }]
+
+[[entry]]
+canonical = "αντιστάσεως"
+variants = ["αντίστασης"]
+
+[[entry]]
+canonical = "antistaseos"
+variants = ["antistasis"]
+
+[[entry]]
+canonical = "μεγάλου"
+variants = ["μεγ"]
+
+[[entry]]
+canonical = "megalou"
+variants = ["meg"]
+
+[[entry]]
+canonical = "αδελφών"
+variants = ["αφών", "αφων"]
+
+[[entry]]
+canonical = "adelfon"
+variants = ["afon"]
+
+[[entry]]
+canonical = "αδελφοί"
+variants = ["αφοί", "αφοι"]
+
+[[entry]]
+canonical = "adelfoi"
+variants = ["adelfi", "afoi", "afi"]
+ambiguous_with = [{ category = "synonyms", canonical = "adelfi" }]
+
+[[entry]]
+canonical = "adelfi"
+variants = ["adelfoi", "afoi", "afi"]
+ambiguous_with = [{ category = "synonyms", canonical = "adelfoi" }]
+
+[[entry]]
+canonical = "ηρώων"
+variants = ["ηρ"]
+
+[[entry]]
+canonical = "iroon"
+variants = ["ir"]
+
+[[entry]]
+canonical = "παλαιά"
+variants = ["παλ"]
+ambiguous_with = [{ category = "synonyms", canonical = "παλαιάς" }]
+
+[[entry]]
+canonical = "palaia"
+variants = ["palea", "pal"]
+ambiguous_with = [
+  { category = "synonyms", canonical = "palaias" },
+  { category = "synonyms", canonical = "palea" },
+  { category = "synonyms", canonical = "paleas" },
+]
+
+[[entry]]
+canonical = "palea"
+variants = ["palaia", "pal"]
+ambiguous_with = [
+  { category = "synonyms", canonical = "palaia" },
+  { category = "synonyms", canonical = "palaias" },
+  { category = "synonyms", canonical = "paleas" },
+]
+
+[[entry]]
+canonical = "παλαιάς"
+variants = ["παλ"]
+ambiguous_with = [{ category = "synonyms", canonical = "παλαιά" }]
+
+[[entry]]
+canonical = "palaias"
+variants = ["paleas", "pal"]
+ambiguous_with = [
+  { category = "synonyms", canonical = "palaia" },
+  { category = "synonyms", canonical = "palea" },
+  { category = "synonyms", canonical = "paleas" },
+]
+
+[[entry]]
+canonical = "paleas"
+variants = ["palaias", "pal"]
+ambiguous_with = [
+  { category = "synonyms", canonical = "palaia" },
+  { category = "synonyms", canonical = "palaias" },
+  { category = "synonyms", canonical = "palea" },
+]

@@ -19,3 +19,121 @@ ambiguous_with = [{ category = "place_names", canonical = "politechniou" }]
 canonical = "politechniou"
 variants = ["polytechneíou", "polytechneiou"]
 ambiguous_with = [{ category = "place_names", canonical = "polytechneíou" }]
+
+[[entry]]
+canonical = "ιερός ναός"
+variants = ["ι.ν", "ι. ν", "ιν"]
+
+[[entry]]
+canonical = "ieros naos"
+variants = ["i.n", "i. n", "in"]
+also_literal = ["in"]
+
+[[entry]]
+canonical = "βιομηχανική περιοχή"
+variants = ["βι.πε", "βι. πε", "βιπε"]
+
+[[entry]]
+canonical = "viomichaniki periochi"
+variants = ["vi.pe", "vi. pe", "vipe", "bi.pe", "bi. pe", "bipe"]
+
+[[entry]]
+canonical = "νοσοκομείο"
+
+[[entry]]
+canonical = "nosokomeio"
+variants = ["nosokomio"]
+ambiguous_with = [{ category = "place_names", canonical = "nosokomio" }]
+
+[[entry]]
+canonical = "nosokomio"
+variants = ["nosokomeio"]
+ambiguous_with = [{ category = "place_names", canonical = "nosokomeio" }]
+
+[[entry]]
+canonical = "αεροδρόμιο"
+
+[[entry]]
+canonical = "aerodromio"
+
+[[entry]]
+canonical = "λιμάνι"
+
+[[entry]]
+canonical = "limani"
+
+[[entry]]
+canonical = "σταθμός"
+
+[[entry]]
+canonical = "stathmos"
+
+[[entry]]
+canonical = "σχολείο"
+
+[[entry]]
+canonical = "scholeio"
+variants = ["scholio"]
+ambiguous_with = [{ category = "place_names", canonical = "scholio" }]
+
+[[entry]]
+canonical = "scholio"
+variants = ["scholeio"]
+ambiguous_with = [{ category = "place_names", canonical = "scholeio" }]
+
+[[entry]]
+canonical = "πανεπιστήμιο"
+
+[[entry]]
+canonical = "panepistimio"
+
+[[entry]]
+canonical = "εμπορικό κέντρο"
+
+[[entry]]
+canonical = "emporiko kentro"
+
+[[entry]]
+canonical = "φαρμακείο"
+
+[[entry]]
+canonical = "farmakeio"
+variants = ["farmakio"]
+ambiguous_with = [{ category = "place_names", canonical = "farmakio" }]
+
+[[entry]]
+canonical = "farmakio"
+variants = ["farmakeio"]
+ambiguous_with = [{ category = "place_names", canonical = "farmakeio" }]
+
+[[entry]]
+canonical = "ξενοδοχείο"
+
+[[entry]]
+canonical = "xenodocheio"
+variants = ["xenodochio"]
+ambiguous_with = [{ category = "place_names", canonical = "xenodochio" }]
+
+[[entry]]
+canonical = "xenodochio"
+variants = ["xenodocheio"]
+ambiguous_with = [{ category = "place_names", canonical = "xenodocheio" }]
+
+[[entry]]
+canonical = "εκκλησία"
+
+[[entry]]
+canonical = "ekklisia"
+
+[[entry]]
+canonical = "μουσείο"
+
+[[entry]]
+canonical = "mouseio"
+variants = ["mousio"]
+ambiguous_with = [{ category = "place_names", canonical = "mousio" }]
+
+[[entry]]
+canonical = "mousio"
+variants = ["mouseio"]
+ambiguous_with = [{ category = "place_names", canonical = "mouseio" }]

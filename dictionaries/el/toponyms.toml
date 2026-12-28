@@ -1,0 +1,42 @@
+[meta]
+language = "el"
+category = "toponyms"
+sources = ["addrs"]
+license = "MIT OR Apache-2.0"
+
+[[entry]]
+canonical = "θεσσαλονίκη"
+variants = ["θεσ/νίκη"]
+
+[[entry]]
+canonical = "thessaloniki"
+variants = ["thes/niki"]
+
+[[entry]]
+canonical = "θεσσαλονίκης"
+variants = ["θεσ/νίκης"]
+
+[[entry]]
+canonical = "thessalonikis"
+variants = ["thes/nikis"]
+
+[[entry]]
+canonical = "ελλάδα"
+variants = ["ελλάς"]
+
+[[entry]]
+canonical = "ellada"
+variants = ["ellas"]
+
+[[entry]]
+canonical = "κύπρος"
+
+[[entry]]
+canonical = "kypros"
+variants = ["kipros"]
+ambiguous_with = [{ category = "toponyms", canonical = "kipros" }]
+
+[[entry]]
+canonical = "kipros"
+variants = ["kypros"]
+ambiguous_with = [{ category = "toponyms", canonical = "kypros" }]
