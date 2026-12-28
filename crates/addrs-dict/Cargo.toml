@@ -45,6 +45,10 @@ name = "phrases"
 required-features = ["build"]
 
 [[test]]
+name = "inside"
+required-features = ["build"]
+
+[[test]]
 name = "plain_forms"
 required-features = ["build"]
 

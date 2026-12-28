@@ -14,6 +14,7 @@
 //! | `T` | The canonical forms, UTF-8 |
 //! | to end | The FST. A key's value is its position among the keys |
 
+mod inside;
 mod phrases;
 #[cfg(test)]
 mod tests;
@@ -28,6 +29,7 @@ use fst::Streamer as _;
 use toml::{Table, Value};
 
 use crate::category::Category;
+pub use inside::{Affix, AffixKind, Inside, find_inside};
 pub use phrases::{Phrase, Phrases, find_phrases};
 
 /// The first bytes of every lookup file.

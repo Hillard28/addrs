@@ -1,0 +1,38 @@
+---
+source: crates/addrs-dict/tests/inside.rs
+expression: "render_in(&FIXTURE, \"de\",\n&[\"Hauptxstr\", \"Abxstr\", \"Hausq\", \"Abcq\", \"Abq\", \"Fuß\", \"Fuss\",\n\"Vorderhintergasse\",])"
+---
+Hauptxstr
+  token 0, tokens 0..1
+    rest [Haupt] characters 0..5
+    suffix [xstr] Suffix, characters 5..9
+        concatenated_suffixes_separable: xstraße
+Abxstr
+  token 0, tokens 0..1
+    rest [Ab] characters 0..2
+    suffix [xstr] Suffix, characters 2..6, may be literal
+        concatenated_suffixes_separable: xstraße
+Hausq
+  token 0, tokens 0..1
+    rest [Haus] characters 0..4
+    suffix [q] Suffix, characters 4..5, may be literal
+        concatenated_suffixes_separable: quelle
+Abcq
+  token 0, tokens 0..1
+    rest [Abc] characters 0..3
+    suffix [q] Suffix, characters 3..4, may be literal
+        concatenated_suffixes_separable: quelle
+Abq
+Fuß
+Fuss
+  token 0, tokens 0..1
+    rest [Fus] characters 0..3
+    suffix [s] Suffix, characters 3..4, may be literal
+        concatenated_suffixes_separable: s
+Vorderhintergasse
+  token 0, tokens 0..1
+    prefix [Vorder] Prefix, characters 0..6
+        concatenated_prefixes_separable: vorder
+    rest [hinter] characters 6..12
+    suffix [gasse] Suffix, characters 12..17
+        concatenated_suffixes_separable: gasse

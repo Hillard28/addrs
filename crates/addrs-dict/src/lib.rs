@@ -1,7 +1,8 @@
 //! Address dictionaries for addrs: TOML schema, checks, FST compile and lookups
 //!
 //! [`Lookup`] reads a lookup file (`en.fst`), the compiled dictionaries of
-//! one language, and [`find_phrases`] finds its phrases in tokenized text.
+//! one language, and [`find_phrases`] finds its phrases in tokenized text;
+//! [`find_inside`] finds them inside a token (`Hauptstraße`, `l'Avenue`, `#5`).
 //! That is all a program that uses dictionaries needs.
 //!
 //! The `build` feature adds the other side: `load` reads a `dictionaries/`
@@ -43,7 +44,8 @@ pub use dictionary::{Dictionaries, DictionaryFile, Entry, Meta, Reference, Sourc
 #[cfg(feature = "build")]
 pub use load::load;
 pub use lookup::{
-    Checks, Header, HeaderSource, Lookup, MAGIC, OpenError, Phrase, Phrases, Reading, find_phrases,
+    Affix, AffixKind, Checks, Header, HeaderSource, Inside, Lookup, MAGIC, OpenError, Phrase,
+    Phrases, Reading, find_inside, find_phrases,
 };
 #[cfg(feature = "build")]
 pub use problem::{EntryName, Invalid, LoadError, Problem, Rule, Skipped};

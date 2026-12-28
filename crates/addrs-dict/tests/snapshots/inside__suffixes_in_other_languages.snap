@@ -1,0 +1,93 @@
+---
+source: crates/addrs-dict/tests/inside.rs
+assertion_line: 148
+expression: out
+---
+== nl
+Hoofdstr. 4B
+  token 0, tokens 0..2
+    rest [Hoofd] characters 0..5
+    suffix [str.] Suffix, characters 5..9
+        concatenated_suffixes_separable: straat
+Kerkstraat
+  token 0, tokens 0..1
+    rest [Kerk] characters 0..4
+    suffix [straat] Suffix, characters 4..10
+        concatenated_suffixes_separable: straat
+Mgr.
+Weth.
+  token 0, tokens 0..2
+    rest [Wet] characters 0..3
+    suffix [h.] Suffix, characters 3..5, may be literal
+        concatenated_suffixes_separable: hof
+Postwg.
+  token 0, tokens 0..2
+    rest [Post] characters 0..4
+    suffix [wg.] Suffix, characters 4..7
+        concatenated_suffixes_separable: weg
+== sv
+Storgatan
+  token 0, tokens 0..1
+    rest [Stor] characters 0..4
+    suffix [gatan] Suffix, characters 4..9
+        concatenated_suffixes_separable: gatan
+Storg.
+  token 0, tokens 0..2
+    rest [Stor] characters 0..4
+    suffix [g.] Suffix, characters 4..6, may be literal
+        concatenated_suffixes_separable: gata
+Storvagen
+  token 0, tokens 0..1
+    rest [Stor] characters 0..4
+    suffix [vagen] Suffix, characters 4..9
+        concatenated_suffixes_separable: vägen
+Ågatan
+== nb
+Storgata
+  token 0, tokens 0..1
+    rest [Stor] characters 0..4
+    suffix [gata] Suffix, characters 4..8
+        concatenated_suffixes_inseparable: gata
+Storg.
+  token 0, tokens 0..2
+    rest [Stor] characters 0..4
+    suffix [g.] Suffix, characters 4..6, may be literal
+        concatenated_suffixes_inseparable: gata
+        concatenated_suffixes_inseparable: gate
+Ludv.
+  token 0, tokens 0..2
+    rest [Lud] characters 0..3
+    suffix [v.] Suffix, characters 3..5, may be literal
+        concatenated_suffixes_separable: veg
+        concatenated_suffixes_separable: vegen
+        concatenated_suffixes_separable: vei
+        concatenated_suffixes_separable: veien
+== da
+Nørregade
+  token 0, tokens 0..1
+    rest [Nørre] characters 0..5
+    suffix [gade] Suffix, characters 5..9
+        concatenated_suffixes_separable: gade
+Norregaard
+  token 0, tokens 0..1
+    rest [Norre] characters 0..5
+    suffix [gaard] Suffix, characters 5..10
+        concatenated_suffixes_inseparable: gård
+Åvej
+Bygade
+  token 0, tokens 0..1
+    rest [By] characters 0..2
+    suffix [gade] Suffix, characters 2..6
+        concatenated_suffixes_separable: gade
+== fi
+Mannerheimintie
+  token 0, tokens 0..1
+    rest [Mannerheimin] characters 0..12
+    suffix [tie] Suffix, characters 12..15
+        concatenated_suffixes_separable: tie
+Mannerheimint.
+  token 0, tokens 0..2
+    rest [Mannerheimin] characters 0..12
+    suffix [t.] Suffix, characters 12..14, may be literal
+        concatenated_suffixes_separable: tie
+Rak.

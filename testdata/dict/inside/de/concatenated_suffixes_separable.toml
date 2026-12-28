@@ -1,0 +1,19 @@
+[meta]
+language = "de"
+category = "concatenated_suffixes_separable"
+sources = ["addrs"]
+license = "MIT OR Apache-2.0"
+
+[[entry]]
+canonical = "xstraße"
+variants = ["xstr"]
+
+[[entry]]
+canonical = "quelle"
+variants = ["q"]
+
+[[entry]]
+canonical = "s"
+
+[[entry]]
+canonical = "gasse"
