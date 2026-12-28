@@ -9,6 +9,10 @@ upstream_files = [
 ]
 
 [[entry]]
+canonical = "allé"
+variants = ["alle"]
+
+[[entry]]
 canonical = "banen"
 
 [[entry]]
@@ -45,6 +49,9 @@ variants = ["straede"]
 
 [[entry]]
 canonical = "torv"
+
+[[entry]]
+canonical = "vænget"
 
 [[entry]]
 canonical = "vej"

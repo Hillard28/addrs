@@ -9,6 +9,22 @@ upstream_files = [
 ]
 
 [[entry]]
+canonical = "baan"
+
+[[entry]]
+canonical = "bos"
+
+[[entry]]
+canonical = "boulevard"
+
+[[entry]]
+canonical = "dijk"
+variants = ["dk.", "dk"]
+
+[[entry]]
+canonical = "dreef"
+
+[[entry]]
 canonical = "gracht"
 variants = ["gr."]
 
@@ -17,9 +33,22 @@ canonical = "hof"
 variants = ["h."]
 
 [[entry]]
+canonical = "kaai"
+
+[[entry]]
+canonical = "kade"
+variants = ["kd.", "kd"]
+
+[[entry]]
+canonical = "kamp"
+
+[[entry]]
 canonical = "laan"
 variants = ["ln.", "ln"]
 also_literal = ["ln"]
+
+[[entry]]
+canonical = "laantje"
 
 [[entry]]
 canonical = "lange"
@@ -40,8 +69,14 @@ canonical = "markt"
 variants = ["mkt."]
 
 [[entry]]
+canonical = "pad"
+
+[[entry]]
 canonical = "park"
 variants = ["pk."]
+
+[[entry]]
+canonical = "passage"
 
 [[entry]]
 canonical = "plein"
@@ -52,12 +87,18 @@ canonical = "singel"
 variants = ["sngl.", "sngl"]
 
 [[entry]]
+canonical = "steeg"
+
+[[entry]]
 canonical = "straat"
 variants = ["str.", "str"]
 
 [[entry]]
 canonical = "steenweg"
 variants = ["stwg.", "stwg"]
+
+[[entry]]
+canonical = "vaart"
 
 [[entry]]
 canonical = "verlengde"
@@ -68,5 +109,14 @@ canonical = "vliet"
 variants = ["vlt."]
 
 [[entry]]
+canonical = "wal"
+
+[[entry]]
 canonical = "weg"
 variants = ["wg.", "wg"]
+
+[[entry]]
+canonical = "werf"
+
+[[entry]]
+canonical = "zijde"

@@ -10,12 +10,12 @@ upstream_files = [
 ]
 
 [[entry]]
-canonical = "allè"
-variants = ["alle"]
+canonical = "allé"
+variants = ["allè", "alle"]
 
 [[entry]]
-canonical = "allèen"
-variants = ["alleen"]
+canonical = "alléen"
+variants = ["allèen", "alleen"]
 
 [[entry]]
 canonical = "bakken"
@@ -68,6 +68,9 @@ canonical = "park"
 [[entry]]
 canonical = "plassen"
 variants = ["pl"]
+ambiguous_with = [
+  { category = "concatenated_suffixes_separable", canonical = "plass" },
+]
 
 [[entry]]
 canonical = "stortorget"

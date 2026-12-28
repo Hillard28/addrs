@@ -17,6 +17,120 @@ Affects: plan sections, specs, crates or issues it touches.
 
 <!-- Entries go below this line. -->
 
+## 2026-12-28 — Common street words as suffixes: listed first, then checked by counts
+
+Context: libpostal's lists of suffixes lack many words that people write both joined
+and apart, so `Kesselse Dijk` and `Kesselsedijk` shared no variant (#175). "Suffixes
+and elisions: added or made separable where people write them so" (#170) changed only
+suffixes that were listed already.
+
+Decision:
+
+- **The words come from general knowledge, not from the counts.** 292 words for the
+  five languages were written down first. Overture addresses (2026-11-18.0) then only
+  decided which of them to add.
+- **A word becomes a separable suffix if** at least 3 streets have both spellings in
+  one postcode, it ends more street names than names of towns in place addresses, it
+  does not mostly end other words, and it does not lose more matches of whole
+  addresses than it adds. 42 words are new (number of streets):
+
+  | | Separable |
+  | --- | --- |
+  | `de` | `ring` 78, `park` 68, `promenade` 35, `kamp` 27, `graben` 25, `passage` 18, `ufer` 18, `wall` 14, `mühle` 13, `höhe` 11, `chaussee` 10, `deich` 9, `kai` 9, `steig` 8, `zeile` 6, `bogen` 5, `pfad` 5, `stieg` 5, `winkel` 5, `twiete` 4 |
+  | `nl` | `baan` 46, `dijk` 24, `kade` 16, `boulevard` 12, `pad` 12, `dreef` 11, `steeg` 10, `passage` 9, `vaart` 5, `kamp` 4, `wal` 4, `bos` 3, `kaai` 3, `laantje` 3, `werf` 3, `zijde` 3 |
+  | `sv` | `torget` 9, `leden` 3 |
+  | `nb` | `plass` 7, `torget` 3 |
+  | `da` | `allé` 16 (with `alle`), `vænget` 3 |
+
+- **Left out**, though at least 3 streets have both spellings:
+
+  | | Streets | Reason |
+  | --- | ---: | --- |
+  | `de` `feld`, `bach`, `tal`, `see` | 45, 34, 15, 8 | They end 3 to 8 times as many names of towns as of streets (Bielefeld, Offenbach, Wuppertal), like `berg` and `dorf` |
+  | `de` `garten` | 20 | In whole addresses it adds 1 match and loses 2 |
+  | `de` `tor`, `gang` | 11, 4 | Mostly other words: Viktor, Motor; Wolfgang, Eingang |
+  | `nl` `poort` | 4 | Towns: Nieuwpoort, Santpoort |
+  | `sv` `strand` | 4 | Towns: Hunnebostrand |
+  | `sv` `gård` | 3 | Mostly other words: `trädgård`, `kyrkogård` |
+
+  The other words of the list have at most 2 such streets.
+- **Norwegian `plass` stays**, although it ends 663 words in names of places
+  (`badeplass`, `flyplass`) and only 77 streets, a higher ratio than that of Swedish
+  `gård` (5,413 to 1,543). Streets with `plass` are normally written apart, 1,691
+  times in the same addresses, so the 77 are the exception that the suffix is for.
+  With both spellings, there are 0.4 names for each street with `plass`, and 1.6 with
+  `gård`. In whole addresses `plass` adds 13 matches and loses none.
+- **Abbreviations**, each with and without its period: Dutch `kd.` for `kade` (45
+  addresses) and `dk.` for `dijk` (10), and German `prom.` for `promenade` (277:
+  `Südprom`, `Bloch-Bauer-Prom`). Left out are Dutch `plnts` (5 addresses) and German
+  `gr` (8), and `ch` and `all`, which end other words (`Bach`, `hall`).
+- **Norwegian `pl.` and `pl` are "plass" and "plassen"**, inside a word and as a word
+  of its own. They were only "plassen", which is a word of its own 8 times. Three
+  words in names end in `pl`: `dipl` and `simpl` (2 each), and `badepl`, which is
+  `badeplass`.
+- **Norwegian `allé` and `alléen` are the standard forms.** libpostal has `allè` and
+  `allèen`, a misspelling, so `Kirkeallé` and `Kirke allé` did not match. Place
+  addresses have `allé` 1,705 times and `allè` 38 times. libpostal's forms stay as
+  variants.
+
+Street names in place addresses that are not spelled like an official street of the
+same postcode, and how many share a variant with one (Germany: a quarter of the
+postcodes):
+
+| | Names | Before | After |
+| --- | ---: | ---: | ---: |
+| Germany | 13,374 | 8,741 | 8,766 |
+| Austria | 28,529 | 17,097 | 17,176 |
+| Switzerland | 32,699 | 5,592 | 5,627 |
+| Netherlands | 18,647 | 4,524 | 4,665 |
+| Belgium | 27,675 | 4,819 | 4,867 |
+| Norway | 15,623 | 1,454 | 1,465 |
+| Denmark | 8,323 | 3,183 | 3,206 |
+
+362 are new and none is lost. **Street names alone hide the losses**, so whole
+addresses were compared too: the same name of the place in front and the same town
+behind, with the two spellings of the street between them. Only places whose street
+matches an official one before or after are counted. Sweden has no official addresses,
+so there the spellings of other places in the postcode were used, and a pair of
+spellings counts from both sides.
+
+| | Addresses | New | Lost |
+| --- | ---: | ---: | ---: |
+| Germany | 132,314 | 121 | 7 |
+| Austria | 54,858 | 320 | 7 |
+| Switzerland | 16,835 | 78 | 2 |
+| Netherlands | 18,203 | 354 | 0 |
+| Belgium | 17,569 | 183 | 0 |
+| Norway | 4,055 | 14 | 0 |
+| Denmark | 12,349 | 27 | 1 |
+| Sweden | 119,808 | 193 | 0 |
+
+By suffix, the matches that need it and those that come back without it: `park` 27 and
+6, `ring` 32 and 4, `graben` 4 and 3, `ufer` 3 and 3, `mühle` 10 and 2, `höhe` 6 and
+1, `kai` 5 and 1, Danish `allé` 24 and 1. No other loses any.
+
+Truncated at 100 variants, of 30,000 addresses of places with the name in front:
+Germany 20 → 22. Austria (12), Switzerland (8), Denmark (3), Norway (3), Belgium (1),
+the Netherlands (1) and Sweden (0) do not change. The mean number of variants grows by
+0.08 at most (Germany 6.10 → 6.18, the Netherlands 2.34 → 2.42).
+
+Known limits:
+
+- **A suffix in the name can hide a match of the street.** `Friedhofstraße 5` and
+  `Friedhof Straße 5` match, but with `Einkaufspassage` in front of both they no
+  longer do. `Friedhof` has the suffix `hof`, so the form in common, `friedhof straße`,
+  is the joined one of `Friedhof Straße` and the divided one of `Friedhofstraße`. An
+  address has one form of the marks for all its words, so the name is
+  `einkaufspassage` in one and `einkaufs passage` in the other: see [Phrases inside a
+  token](#2026-12-27--phrases-inside-a-token-rests-elisions-as-hyphens-the-number-sign).
+  The 17 that are lost are of this kind.
+- Other words that end like a suffix get a second form: `Catering` is also `cate ring`,
+  `Moerdijk` is `moer dijk`. The text as typed stays.
+- The Danish town `Bredballe` is also read as `bredb allé`.
+
+Affects: `dictionaries/`, `addrs-expand` (tests); refines "Suffixes and elisions: added
+or made separable where people write them so"; #125, #170, #175.
+
 ## 2026-12-28 — Numbers written as words: everything meets in the bare number
 
 Context: #78 brings the rules for numbers in words, English and German first, and
