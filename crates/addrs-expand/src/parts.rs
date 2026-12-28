@@ -8,6 +8,7 @@ use addrs_dict::{Category, Lookup, find_phrases};
 
 use crate::clean::{Edge, Piece, clean, pieces, word};
 use crate::cuts::{self, Cut, Glue, Reading, Role};
+use crate::elisions;
 use crate::forms::Place;
 use crate::marks::{APOSTROPHE, MIDDLE_DOT, ORDINAL, SLASH, without_initial_periods};
 use crate::numbers::{Number, Numbers};
@@ -308,7 +309,13 @@ fn find<D: AsRef<[u8]>, const N: usize>(
         // This is the place that knows the category of each reading, which
         // root expansion (#128) needs to leave phrases out.
         let mut readings: Vec<_> = phrase.readings().collect();
-        readings.retain(|reading| has_category(reading.category));
+        let after = tokens
+            .get(phrase.tokens().end.saturating_sub(1))
+            .and_then(|last| address.get(last.bytes.end..))
+            .unwrap_or("");
+        readings.retain(|reading| {
+            has_category(reading.category) && elisions::is_read(lookups, reading, after)
+        });
         if readings.is_empty() {
             continue;
         }

@@ -643,3 +643,58 @@ fn cyrillic_phrases_have_only_letters_of_their_language() {
         assert!(foreign.is_empty(), "{language}: {foreign:?}");
     }
 }
+
+/// `S.` and `S'` are "sant'" too, before a vowel or a `j`.
+#[test]
+fn italian_saints() {
+    for spellings in [
+        &[
+            "Via Sant'Antonio 8",
+            "Via Sant’Antonio 8",
+            "Via Sant' Antonio 8",
+            "Via Sant Antonio 8",
+            "Via S. Antonio 8",
+            "Via S.Antonio 8",
+            "Via S Antonio 8",
+            "Via S'Antonio 8",
+            "Via S' Antonio 8",
+        ][..],
+        &["Via Sant'Anna 4", "Via S. Anna 4"],
+        &["Via Sant'Angelo 2", "Via S. Àngelo 2", "Via S'Àngelo 2"],
+        &["Via Sant'Jacopo 3", "Via S. Jacopo 3", "Via S'Jacopo 3"],
+        &["Via San Giovanni 8", "Via S. Giovanni 8"],
+        &["Via Santa Anna 4", "Via S. Anna 4"],
+    ] {
+        assert_match("it", spellings);
+    }
+    // Known limit: only `Sant'Antonio` matches the name in one word.
+    assert_match("it", &["Via Santantonio 8", "Via Sant'Antonio 8"]);
+    assert!(!share("it", "Via Santantonio 8", "Via S. Antonio 8"));
+
+    // Before anything else, the variants are those without "sant'".
+    assert_eq!(
+        variants("it", "Via S. Giovanni 8"),
+        [
+            "via strada giovanni 8",
+            "via sud giovanni 8",
+            "via san giovanni 8",
+            "via santa giovanni 8",
+            "via santo giovanni 8",
+            "via s giovanni 8",
+        ]
+    );
+    assert_eq!(
+        variants("it", "Scala S - Edificio A"),
+        [
+            "scala strada edificio a",
+            "scala sud edificio a",
+            "scala san edificio a",
+            "scala santa edificio a",
+            "scala santo edificio a",
+            "scala s edificio a",
+        ]
+    );
+    // The article of Sardinian names stays as typed.
+    assert_all_give("it", &["Via S'Arrulloni 5"], "via s'arrulloni 5");
+    assert_match("it", &["Via S'Arrulloni 5", "Via S Arrulloni 5"]);
+}

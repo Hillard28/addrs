@@ -9,13 +9,17 @@
 //! (`hamburg`). So is a separable one if the
 //! word with the suffix written out is a phrase: `Hoofdstr.` gives
 //! `hoofdstraat`, as `Hoofdstraat` does. The apostrophe of an elision is a mark
-//! with the forms of a hyphen: `l'eglise`, `l eglise`, `leglise`.
+//! with the forms of a hyphen: `l'eglise`, `l eglise`, `leglise`. An elision that
+//! can also be short for another one gives that too, before a vowel or a `j`:
+//! `S'Antonio` gives `sant antonio` and `santantonio` besides `s antonio` and
+//! `santonio`.
 
 use addrs_core::normalize::StoredRange;
 use addrs_core::{NormalizedTokens, Token, TokenKind, normalize};
 use addrs_dict::{Affix, AffixKind, Category, Lookup, find_inside};
 
 use crate::clean::{Piece, clean, word};
+use crate::elisions;
 use crate::marks::{AFFIX_JOIN, ELISION};
 use crate::numbers::Numbers;
 
@@ -40,12 +44,10 @@ pub(crate) struct CutPiece {
 pub(crate) enum Role {
     /// What a prefix or a suffix leaves. It is never looked up.
     Rest,
-    /// Its apostrophe has the forms of a hyphen.
-    Elision,
     Inner(Inner),
 }
 
-/// A prefix, a suffix or a number sign, with its choices.
+/// A prefix, an elision, a suffix or a number sign, with its choices.
 #[derive(Debug, Clone, PartialEq, Eq)]
 pub(crate) struct Inner {
     pub(crate) kind: AffixKind,
@@ -88,6 +90,8 @@ impl Inner {
             .iter()
             .map(|(text, is_apart)| match (reading, self.kind) {
                 (_, AffixKind::NumberSign) => (text.clone(), Glue::default()),
+                // Its apostrophe has the forms of a hyphen.
+                (_, AffixKind::Elision) => (format!("{text}{ELISION}"), glued(false)),
                 (Reading::Typed, AffixKind::Prefix) => (text.clone(), glued(false)),
                 (Reading::Typed, _) => (text.clone(), glued(true)),
                 (Reading::Apart, AffixKind::Suffix) if !is_apart && is_after_rest => {
@@ -105,7 +109,7 @@ impl CutPiece {
     pub(crate) fn piece(&self, address: &str, numbers: Option<&Numbers>) -> Piece {
         let text = self.token.text(address).unwrap_or("");
         let mut piece = word(self.token.kind, text, numbers);
-        if self.role == Role::Elision {
+        if matches!(&self.role, Role::Inner(inner) if inner.kind == AffixKind::Elision) {
             // `word` drops an apostrophe at the end of a word.
             piece.text.push(ELISION);
         }
@@ -132,13 +136,9 @@ pub(crate) fn cuts<D: AsRef<[u8]>, const N: usize>(
         };
         let mut pieces = Vec::with_capacity(3);
         if let Some(prefix) = inside.prefix() {
-            let role = match prefix.kind() {
-                AffixKind::Elision => Role::Elision,
-                _ => Role::Inner(inner(lookups, address, token, prefix)),
-            };
             pieces.push(CutPiece {
                 token: piece_of(address, token, prefix.stored()),
-                role,
+                role: Role::Inner(inner(lookups, address, token, prefix)),
             });
         }
         if let Some(rest) = inside.rest() {
@@ -170,6 +170,10 @@ fn inner<D: AsRef<[u8]>, const N: usize>(
     found: &Affix<'_, D, N>,
 ) -> Inner {
     let mut readings: Vec<_> = found.readings().collect();
+    if found.kind() == AffixKind::Elision {
+        let after = address.get(found.stored().bytes.end..).unwrap_or("");
+        readings.retain(|reading| elisions::is_read(lookups, reading, after));
+    }
     // Stable, so that readings of one category stay in the dictionary's order.
     readings.sort_by_key(|reading| reading.category);
     // What comes before a suffix in the token.
@@ -185,7 +189,9 @@ fn inner<D: AsRef<[u8]>, const N: usize>(
             }
             _ => true,
         };
-        let text = clean(reading.canonical);
+        let mut text = clean(reading.canonical);
+        // The apostrophe of an elision leaves a space, but here it is a mark.
+        text.truncate(text.trim_end().len());
         if !canonical.iter().any(|(other, _)| *other == text) {
             canonical.push((text, is_apart));
         }

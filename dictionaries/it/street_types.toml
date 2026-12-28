@@ -1,7 +1,7 @@
 [meta]
 language = "it"
 category = "street_types"
-sources = ["libpostal"]
+sources = ["libpostal", "addrs"]
 license = "MIT"
 upstream_commit = "25099c506612b34b23b1bfe286ca6321fcf06f35"
 upstream_files = [
@@ -439,6 +439,7 @@ also_literal = ["s"]
 ambiguous_with = [
   { category = "directionals", canonical = "sud" },
   { category = "personal_titles", canonical = "san" },
+  { category = "personal_titles", canonical = "sant'" },
   { category = "personal_titles", canonical = "santa" },
   { category = "personal_titles", canonical = "santo" },
 ]

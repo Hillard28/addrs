@@ -90,7 +90,7 @@ impl Visible {
     }
 }
 
-fn is_period(c: char) -> bool {
+pub(crate) fn is_period(c: char) -> bool {
     matches!(c, '.' | '\u{2024}' | '\u{FE52}' | '\u{FF0E}')
 }
 

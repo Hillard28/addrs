@@ -19,6 +19,11 @@
 //!    ([`find_inside`](addrs_dict::find_inside)): `Hauptstr.` gives
 //!    `hauptstrasse`, and `#2f` gives `number 2f`.
 //!
+//!    An abbreviation of an elision is read as it only before a word that starts
+//!    with a vowel or a `j`: `S. Antonio` gives `sant antonio` too, but
+//!    `S. Giovanni` does not give `sant giovanni`. Inside a token it is the same:
+//!    `S'Antonio` gives `sant antonio`.
+//!
 //!    Numbers written as words are found too, in the languages that have rules
 //!    for them (`docs/spec/number-words.md`): `Twenty-Third` gives `23rd`, or the
 //!    words as written. Digits never become words.
@@ -62,6 +67,7 @@
 mod clean;
 mod combinations;
 mod cuts;
+mod elisions;
 mod forms;
 mod marks;
 mod numbers;
