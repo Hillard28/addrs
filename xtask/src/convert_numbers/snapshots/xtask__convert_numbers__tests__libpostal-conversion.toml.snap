@@ -1,0 +1,43 @@
+---
+source: xtask/src/convert_numbers/tests.rs
+expression: text
+---
+libpostal_commit = "25099c506612b34b23b1bfe286ca6321fcf06f35"
+
+[[file]]
+upstream = "resources/numex/xx.yaml"
+output = "xx.toml"
+output_sha256 = "66667e8458e6051f7973714a994fa9fd12c2db4e961fb81cfb07ecd422d8fa12"
+names_read = 7
+words_written = 6
+rules_written = 5
+endings_read = 5
+endings_written = 4
+
+[[file.dropped]]
+reason = "repeated_word"
+count = 1
+
+[[file.dropped]]
+reason = "no_letters"
+count = 1
+
+[[file.left_out]]
+field = "default_separator"
+count = 1
+
+[[file.left_out]]
+field = "gender"
+count = 1
+
+[[file.left_out]]
+field = "left_separator"
+count = 1
+
+[[file.left_out]]
+field = "multiply_gte"
+count = 1
+
+[[file.left_out]]
+field = "right_separator"
+count = 1

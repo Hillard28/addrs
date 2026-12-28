@@ -8,9 +8,10 @@ use addrs_core::tokenize::is_unspaced;
 use addrs_core::{Normalized, Token, TokenKind, normalize, tokenize};
 
 use crate::marks::{
-    APOSTROPHE, FIXED_HYPHEN, FRACTION_SLASH, HYPHEN, MIDDLE_DOT, PERIOD, SLASH, SPACED_RANGE,
-    UNSPACED_HYPHEN,
+    APOSTROPHE, FIXED_HYPHEN, FRACTION_SLASH, HYPHEN, MIDDLE_DOT, ORDINAL, PERIOD, SLASH,
+    SPACED_RANGE, UNSPACED_HYPHEN,
 };
+use crate::numbers::Numbers;
 use crate::parts::is_combining;
 
 /// The Greek numeral sign (`Γ΄`). It is typed for an apostrophe, and the other
@@ -122,12 +123,14 @@ pub(crate) fn is_colon(c: char) -> bool {
     matches!(c, ':' | '\u{FE13}' | '\u{FE55}' | '\u{FF1A}')
 }
 
-/// Each token as it is written in a variant, one piece per token. `is_level`
+/// Each token as it is written in a variant, one piece per token. `numbers` are
+/// those of the language, for the endings of ordinals. `is_level`
 /// tells which tokens are a word for a floor, next to which a hyphen can be a
 /// minus.
 pub(crate) fn pieces(
     address: &str,
     tokens: &[Token],
+    numbers: Option<&Numbers>,
     is_level: impl Fn(usize) -> bool,
 ) -> Vec<Piece> {
     let mut visible = Vec::with_capacity(tokens.len());
@@ -157,7 +160,7 @@ pub(crate) fn pieces(
                 .write(mark, &is_level),
                 edge: Edge::Other,
             },
-            None => word(token.kind, &token.text),
+            None => word(token.kind, &token.text, numbers),
         });
     }
     out.resize_with(tokens.len(), nothing);
@@ -170,14 +173,21 @@ pub(crate) fn clean(text: &str) -> String {
     if text.chars().all(|c| c.is_alphanumeric() || c == ' ') {
         return text.to_owned();
     }
-    let pieces = pieces(text, &tokenize(text), |_| false);
+    let pieces = pieces(text, &tokenize(text), None, |_| false);
     pieces.into_iter().map(|piece| piece.text).collect()
 }
 
-/// A token that is not punctuation.
-pub(crate) fn word(kind: TokenKind, text: &str) -> Piece {
+/// A token that is not punctuation. The ending of an ordinal (`23rd`) gets a
+/// mark on both sides.
+pub(crate) fn word(kind: TokenKind, text: &str, numbers: Option<&Numbers>) -> Piece {
     let edge = Edge::of_token(kind, text);
+    let ending = numbers
+        .filter(|_| kind == TokenKind::Alphanumeric)
+        .and_then(|numbers| text.split_at_checked(numbers.ordinal_ending(text)?));
     let text = match kind {
+        _ if let Some((digits, ending)) = ending => {
+            format!("{digits}{ORDINAL}{}{ORDINAL}", inside(ending))
+        }
         TokenKind::Word | TokenKind::Number | TokenKind::Alphanumeric => inside(text),
         _ => text.to_owned(),
     };

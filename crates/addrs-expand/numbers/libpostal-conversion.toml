@@ -1,0 +1,53 @@
+libpostal_commit = "25099c506612b34b23b1bfe286ca6321fcf06f35"
+
+[[file]]
+upstream = "resources/numex/de.yaml"
+output = "de.toml"
+output_sha256 = "20bf681ba2c644f41d0da10764c3d1e48c11f6703ca333741e8d8367364c48a5"
+names_read = 193
+words_written = 193
+rules_written = 68
+endings_read = 10
+endings_written = 0
+
+[[file.dropped]]
+reason = "no_letters"
+count = 10
+
+[[file.left_out]]
+field = "default_separator"
+count = 1
+
+[[file.left_out]]
+field = "gender"
+count = 3
+
+[[file.left_out]]
+field = "left_separator"
+count = 8
+
+[[file.left_out]]
+field = "multiply_gte"
+count = 2
+
+[[file.left_out]]
+field = "right_separator"
+count = 10
+
+[[file]]
+upstream = "resources/numex/en.yaml"
+output = "en.toml"
+output_sha256 = "d8e41fe475381f294f079daba7869d1ca64fe5fc135bbcf1f7098fa5ca25fbdb"
+names_read = 69
+words_written = 69
+rules_written = 64
+endings_read = 13
+endings_written = 13
+
+[[file.left_out]]
+field = "multiply_gte"
+count = 1
+
+[[file.left_out]]
+field = "right_separator"
+count = 9

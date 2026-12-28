@@ -18,12 +18,16 @@
 //!    number signs are found inside the token
 //!    ([`find_inside`](addrs_dict::find_inside)): `Hauptstr.` gives
 //!    `hauptstrasse`, and `#2f` gives `number 2f`.
+//!
+//!    Numbers written as words are found too, in the languages that have rules
+//!    for them (`docs/spec/number-words.md`): `Twenty-Third` gives `23rd`, or the
+//!    words as written. Digits never become words.
 //! 2. **Punctuation** is dropped, and leaves a space: `(rear)` gives `rear`.
 //!    What stays: `&`, `+`, `@`, `#` and `%`, periods inside numbers, and the
 //!    marks of the next step. `°` after a letter or a digit is written `º`.
 //! 3. **Letters with digits** give a second reading of the address, where they
-//!    are apart: `PH1` is read as `PH 1` too, and gives `penthouse 1`. A number
-//!    with two letters or more (`25th`) stays whole. Prefixes and separable
+//!    are apart: `PH1` is read as `PH 1` too, and gives `penthouse 1`. An
+//!    ordinal of the language (`25th`) stays whole. Prefixes and separable
 //!    suffixes are apart from the rest of their token there too, or joined to
 //!    it as a hyphen is (`haupt strasse`, `hauptstrasse`); an inseparable suffix
 //!    stays joined (`hamburg`). The rest is never looked up, except what follows
@@ -34,8 +38,9 @@
 //!    (`12½`), but not next to a script without spaces (`中山路12号`).
 //! 5. **Marks.** The first combination is given with its marks as they were
 //!    typed. After that, all marks are loose, in every combination: letters and
-//!    digits are apart, apostrophes are gone (`oconnell`), and a slash between
-//!    numbers is a space (`3 25`). Three kinds of marks have two loose forms
+//!    digits are apart, apostrophes are gone (`oconnell`), an ordinal has no
+//!    ending (`23` for `23rd`), and a slash between numbers is a space (`3 25`).
+//!    Three kinds of marks have two loose forms
 //!    each, one for the whole address: hyphens (`champs elysees`,
 //!    `champselysees`), initials (`a b`, `ab`), and a hyphen with spaces around
 //!    it between numbers (`12-14`, `12 14`). Two ways to write an address meet
@@ -59,6 +64,7 @@ mod combinations;
 mod cuts;
 mod forms;
 mod marks;
+mod numbers;
 mod parts;
 mod split;
 

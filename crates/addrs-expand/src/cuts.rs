@@ -17,6 +17,7 @@ use addrs_dict::{Affix, AffixKind, Category, Lookup, find_inside};
 
 use crate::clean::{Piece, clean, word};
 use crate::marks::{AFFIX_JOIN, ELISION};
+use crate::numbers::Numbers;
 
 /// A token with phrases inside it.
 #[derive(Debug, Clone, PartialEq, Eq)]
@@ -101,9 +102,9 @@ impl Inner {
 
 impl CutPiece {
     /// The piece as it is written in a variant.
-    pub(crate) fn piece(&self, address: &str) -> Piece {
+    pub(crate) fn piece(&self, address: &str, numbers: Option<&Numbers>) -> Piece {
         let text = self.token.text(address).unwrap_or("");
-        let mut piece = word(self.token.kind, text);
+        let mut piece = word(self.token.kind, text, numbers);
         if self.role == Role::Elision {
             // `word` drops an apostrophe at the end of a word.
             piece.text.push(ELISION);

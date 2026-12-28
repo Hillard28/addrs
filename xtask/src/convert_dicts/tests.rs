@@ -10,7 +10,8 @@ use tempfile::TempDir;
 use super::exclusions::{Exclusions, Scope};
 use super::summary::{DropReason, Dropped, FileRecord, Merged, Summary};
 use super::{
-    EXCLUSIONS, Totals, check_checkout, convert, coverage, render, source, summary, write,
+    EXCLUSIONS, Totals, UPSTREAM_DIR, check_checkout, convert, coverage, render, source, summary,
+    write,
 };
 use crate::eval_data::tools::git;
 use crate::workspace_root;
@@ -334,7 +335,8 @@ fn repository_dictionaries_match_libpostal() {
     let libpostal = std::env::var_os("ADDRS_LIBPOSTAL_SRC").expect("ADDRS_LIBPOSTAL_SRC is set");
     let libpostal = PathBuf::from(libpostal);
     let (dictionaries, list) = repository();
-    check_checkout(&libpostal, &list.libpostal_commit).expect("is the converted commit");
+    check_checkout(&libpostal, &list.libpostal_commit, UPSTREAM_DIR)
+        .expect("is the converted commit");
     coverage::check_source(&dictionaries, &list, &libpostal).expect("matches");
 }
 
@@ -388,13 +390,13 @@ fn refuses_another_commit_and_local_changes() {
     run(&["commit", "--quiet", "-m", "init"]);
 
     let head = git(tmp.path(), &["rev-parse", "HEAD"]).expect("has a commit");
-    check_checkout(tmp.path(), &head).expect("is clean");
-    let err = message(check_checkout(tmp.path(), &"0".repeat(40)));
+    check_checkout(tmp.path(), &head, UPSTREAM_DIR).expect("is clean");
+    let err = message(check_checkout(tmp.path(), &"0".repeat(40), UPSTREAM_DIR));
     assert!(err.contains(&head), "{err}");
     // Files outside the dictionaries don't matter.
     fs::write(tmp.path().join("Makefile"), "a").expect("writes");
-    check_checkout(tmp.path(), &head).expect("the dictionaries are clean");
+    check_checkout(tmp.path(), &head, UPSTREAM_DIR).expect("the dictionaries are clean");
     fs::write(dictionaries.join("new.txt"), "a").expect("writes");
-    let err = message(check_checkout(tmp.path(), &head));
+    let err = message(check_checkout(tmp.path(), &head, UPSTREAM_DIR));
     assert!(err.contains("local changes"), "{err}");
 }

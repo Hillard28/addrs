@@ -18,12 +18,13 @@ flowchart LR
   build --> pq["dictionaries.zstd.parquet<br/>DuckDB queries, datagen"]
 ```
 
-Not covered here: rules for numbers written as words (#78 decides their
-format), and the accent-free, plain-ASCII, Arabic and Hebrew forms of the
-address text, which the plan's Unicode normalization row adds at expansion
-time. Those are made by code. The accent-free and plain-ASCII forms of the
-phrases themselves are covered here: the build makes them, so a dictionary
-need not list them (see [Plain forms](#plain-forms)).
+Not covered here: rules for numbers written as words, which have
+[a spec of their own](number-words.md), and the accent-free, plain-ASCII,
+Arabic and Hebrew forms of the address text, which the plan's Unicode
+normalization row adds at expansion time. Those are made by code. The
+accent-free and plain-ASCII forms of the phrases themselves are covered here:
+the build makes them, so a dictionary need not list them (see
+[Plain forms](#plain-forms)).
 
 ## Terms
 

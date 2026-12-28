@@ -104,7 +104,7 @@ ICU 1.8.1 to ICU 57.1 © 1995-2016 International Business Machines Corporation a
 
 --------------------------------------------------------------------------------
 
-libpostal dictionaries
+libpostal dictionaries and number rules
 
 The files under dictionaries/ whose `sources` include "libpostal" are converted
 from the dictionaries of libpostal (https://github.com/openvenues/libpostal,
@@ -112,8 +112,14 @@ resources/dictionaries) at commit 25099c506612b34b23b1bfe286ca6321fcf06f35.
 Their text is normalized, repeated lines are merged, and some lines are left
 out: configs/libpostal-exclusions.toml lists them, and
 dictionaries/libpostal-conversion.toml counts what was converted. Files edited
-since then also name "addrs" in their `sources`. libpostal is licensed under the
-MIT license:
+since then also name "addrs" in their `sources`.
+
+The rules for numbers written as words in crates/addrs-expand/numbers/ whose
+`sources` include "libpostal" are converted from those of the same commit
+(resources/numex). libpostal-conversion.toml in that folder counts what was
+converted.
+
+libpostal is licensed under the MIT license:
 
 The MIT License (MIT)
 

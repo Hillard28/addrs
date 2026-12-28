@@ -8,6 +8,7 @@ use crate::clean::is_colon;
 use addrs_dict::AffixKind;
 
 use crate::cuts::{Cut, Role};
+use crate::numbers::Numbers;
 
 /// A token of the split text.
 #[derive(Debug, Clone, PartialEq, Eq)]
@@ -45,13 +46,19 @@ impl Search {
     }
 }
 
-/// The tokens of `address`, with letters and digits apart, words apart that a
+/// The tokens of `address`, with letters and digits apart except in ordinals,
+/// words apart that a
 /// colon joins, and the pieces of `cuts` apart. `None` if no token is split.
 ///
 /// The rest of a prefix, a suffix or an elision is never looked up. What follows
 /// a number sign is (`#PH`), except a single letter by itself. Letters and
 /// digits are apart in all of them: `#4B` is `#`, `4` and `B`.
-pub(crate) fn split(address: &str, tokens: &[Token], cuts: &[Cut]) -> Option<Vec<Part>> {
+pub(crate) fn split(
+    address: &str,
+    tokens: &[Token],
+    cuts: &[Cut],
+    numbers: Option<&Numbers>,
+) -> Option<Vec<Part>> {
     let is_plus = |at: Option<usize>| {
         let token = at.and_then(|at| tokens.get(at));
         token.and_then(|token| token.text(address)) == Some("+")
@@ -73,7 +80,7 @@ pub(crate) fn split(address: &str, tokens: &[Token], cuts: &[Cut]) -> Option<Vec
                 let touches = piece_at > 0;
                 let cut = Some((index, piece_at));
                 let parts = match piece.role {
-                    Role::Rest => split_token(address, &piece.token),
+                    Role::Rest => split_token(address, &piece.token, numbers),
                     _ => Vec::new(),
                 };
                 if parts.len() > 1 {
@@ -113,7 +120,9 @@ pub(crate) fn split(address: &str, tokens: &[Token], cuts: &[Cut]) -> Option<Vec
         // `F8M7+C9` is a code for a place on the map.
         let is_code = is_plus(at.checked_sub(1)) || is_plus(Some(at + 1));
         let parts = match token.kind {
-            TokenKind::Word | TokenKind::Alphanumeric if !is_code => split_token(address, token),
+            TokenKind::Word | TokenKind::Alphanumeric if !is_code => {
+                split_token(address, token, numbers)
+            }
             _ => Vec::new(),
         };
         if parts.len() > 1 {
@@ -153,7 +162,7 @@ struct Run {
     end: usize,
 }
 
-fn split_token(address: &str, token: &Token) -> Vec<Part> {
+fn split_token(address: &str, token: &Token, numbers: Option<&Numbers>) -> Vec<Part> {
     let Some(text) = token.text(address) else {
         return Vec::new();
     };
@@ -170,11 +179,14 @@ fn split_token(address: &str, token: &Token) -> Vec<Part> {
         let changes = words.len() - 1;
         let mut start = 0;
         for (at, run) in words.iter().enumerate() {
-            // A number with two letters or more can be an ordinal (`25th`), and
-            // one with `º` is. The suffixes of ordinals come with #78.
+            // Ordinals stay whole: those of the language (`25th`), and in every
+            // language those with `º`.
             let is_end = words.get(at + 1).is_none_or(|next| {
                 let is_sign = text[next.start..].starts_with(['º', 'ª']);
-                run.class != Class::Digits || !(is_sign || next.letters > 1)
+                let is_ordinal = || {
+                    numbers.is_some_and(|n| n.ordinal_ending(&text[run.start..next.end]).is_some())
+                };
+                run.class != Class::Digits || !(is_sign || is_ordinal())
             });
             if !is_end {
                 continue;
