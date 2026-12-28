@@ -1,7 +1,7 @@
 [meta]
 language = "da"
 category = "street_types"
-sources = ["libpostal"]
+sources = ["libpostal", "addrs"]
 license = "MIT"
 upstream_commit = "25099c506612b34b23b1bfe286ca6321fcf06f35"
 upstream_files = [
@@ -99,6 +99,19 @@ canonical = "passagen"
 
 [[entry]]
 canonical = "plads"
+variants = ["pl"]
+ambiguous_with = [
+  { category = "concatenated_suffixes_separable", canonical = "pladsen" },
+  { category = "street_types", canonical = "pladsen" },
+]
+
+[[entry]]
+canonical = "pladsen"
+variants = ["pl"]
+ambiguous_with = [
+  { category = "concatenated_suffixes_separable", canonical = "plads" },
+  { category = "street_types", canonical = "plads" },
+]
 
 [[entry]]
 canonical = "siden"

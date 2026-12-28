@@ -17,6 +17,119 @@ Affects: plan sections, specs, crates or issues it touches.
 
 <!-- Entries go below this line. -->
 
+## 2026-12-28 — Suffixes and elisions: added or made separable where people write them so
+
+Context: phrases inside a token are found since #125, but the lists of suffixes and
+elisions came from libpostal with gaps: Swedish `g.` was only "gata", Dutch `pln.`
+was "plain", and `St. Olavs gate` did not match `St. Olavsgate` (#170).
+
+Decision:
+
+- **An abbreviation gives the form with the article too**, as a suffix and as a word
+  of its own: Swedish `g.`, `v.`, `pl.`, `st.` and Norwegian `g.`, `gt.`. Swedish
+  `gr.` (90 addresses as a suffix) is new for `gränd` and `gränden`, and `gränden` is
+  new as a word of its own.
+- **Danish `pl.`** is "plads" and "pladsen", which was missing (`pladsen` ends a word
+  1,605 times). `pl.` is there 503 times, always as a word of its own; as a suffix
+  (`Rådhuspl.`) it is added because no other word ends like that. **Danish `g.` is
+  left out:** in 421,846 addresses it never stands for "gade" inside a word, and
+  `opg.` is "opgang".
+- **A suffix without its period** is listed only if words and names do not end like
+  it:
+
+  | | Added | Left out |
+  | --- | --- | --- |
+  | `de` | `str` | `pl` (the names Köppl, Riepl, Appl); `wg`, `stg`, `sdlg`, `mkt` (9 uses at most) |
+  | `nl` | `str`, `wg`, `stwg`, `pln`, `sngl`, `ln` | `gr` (6 uses), `mkt`, `vlt` (at most 1) |
+  | `af` | `str`, `wg`, `stwg`, `pln`, `sngl` | `ln` (209 of 275 are Lincoln) |
+  | `sv` | `pl`, `gr` | `g` (`väg`, `torg`), `v` (Gustav, `hov`) |
+  | `nb` | | `gt` (Bengt, `stengt`, `ungt`), `vn` (`havn`, `lufthavn`) |
+  | `da` | `pl` | |
+
+  An abbreviation that is new with its period needs the form without it too, if no word
+  ends like it: with only `gr.`, `Skolgr. 5` and `Skolgr 5` would not match any more,
+  and the same goes for Danish `pl.`. The five words in Swedish addresses that end in
+  `gr` are all streets (`Aktörgr`), and none in Danish addresses ends in `pl`. The union
+  BUPL keeps its name as typed too, because only two letters are left before `pl`.
+  Dutch `stwg` has to come with `wg`, or `Naamsestwg` is `naamsest weg`. Dutch `ln`
+  keeps the text as typed too, for foreign names (Köln, Lincoln).
+- **A suffix is separable if both spellings of a street occur in one postcode**
+  (place addresses and official streets together, number of streets):
+
+  | | Now separable | Stays inseparable |
+  | --- | --- | --- |
+  | `nb` | `gate` 145, `gata` 21, `svingen` 3, `gaten` 2, `bakken` 2 | `park` 1 |
+  | `sv` | `torg` 10, `gränd` 10 (and `gränden`), `plan` 7 | |
+  | `is` | `vegur` 12, `gata` 7, `hlíð` 3, `braut` 3, `torg` 2, `gerði` 2, `stræti` 1 | |
+  | `nl` | `park` 11, and 5 in Belgium | `berg` 2 |
+  | `da` | `parken` 5 | `park` 0 |
+
+  `stræti` is there as the word for "street"; Iceland has few addresses. **Danish
+  `park`** ends a word 563 times and is a word of its own 476 times, but these are
+  different places. **Dutch `park`** has more such streets than `singel` (8) and
+  `hof` (4), which were separable already. Dutch `berg` and German `berg`, `burg` and
+  `dorf` stay as they are: they mostly end names of places (`Hamburg`).
+- **The Icelandic file of separable suffixes is ours** (`sources = ["addrs"]`).
+  libpostal has no such file, so an entry of libpostal's cannot be moved there: L7
+  wants the name of the upstream file, and C5 the file it was converted to. The
+  entries are the plain words, written by us. libpostal's variants `hlio` and `geroi`
+  (`ð` read as `o`) are therefore no longer found inside words. They are still found
+  as whole words. `straeti`, `hlid` and `gerdi` are plain forms, which the build
+  makes.
+- **Elisions:** Catalan `d'`, `s'`, `n'`, as in the place addresses of the
+  Catalan-speaking provinces (35,273, 1,367 and 376), Italian `l'`, `all'`, `nell'`,
+  `sull'`, `coll'`, `un'`, `s'`, and Occitan `d'`. **Occitan `s'` and `n'` are left
+  out:** in Catalan they are articles, in Occitan pronouns before a verb. None is in
+  the addresses of the Val d'Aran, where `d'` is there 156 times.
+- **`l'aquila` is a phrase of its own**, so its apostrophe is not the one of an
+  elision. It has `l aquila` and `l' aquila` as variants.
+
+Truncated at 100 variants, of 30,000 addresses of places with the name in front, on
+the final dictionaries:
+
+| | Before | After | Mean variants |
+| --- | ---: | ---: | --- |
+| Sweden (`sv`) | 2 | 3 | 4.77 → 4.95 |
+| Norway (`nb`) | 1 | 1 | 3.55 → 3.88 |
+
+Iceland (19,186 addresses) has none, with 2.95 → 3.88 variants. In Denmark, Germany,
+Austria, Switzerland, the Netherlands, Belgium, Italy, Catalonia and South Africa the
+number truncated did not change.
+
+The street names in place addresses that are not spelled like an official street
+(Overture addresses) of the same postcode, and how many share a variant with one:
+
+| | Names | Before | After |
+| --- | ---: | ---: | ---: |
+| Netherlands | 29,207 | 6,323 | 6,642 |
+| Norway | 15,795 | 1,216 | 1,465 |
+| Denmark | 8,560 | 3,034 | 3,190 |
+| Germany (a quarter of the postcodes) | 13,572 | 8,652 | 8,751 |
+| Iceland | 1,750 | 114 | 136 |
+| Catalan-speaking provinces of Spain | 115,297 | 4,598 | 4,618 |
+
+868 are new, and 3 are lost. **Sweden and Italy are not in it:**
+Overture has no official addresses for Sweden, and those for Italy have no postcodes.
+Their entries, and those of `af` and `oc`, were checked only by pairs of spellings and
+by truncation (`oc` only by pairs).
+
+Known limits:
+
+- The 3 lost are `Stationsplein Zuid-West` and `Stationsplein-ZW`, in three postcodes.
+  `plein` is a suffix now, and an address has one form of the marks for all of them:
+  see [Phrases inside a
+  token](#2026-12-27--phrases-inside-a-token-rests-elisions-as-hyphens-the-number-sign).
+- German `mstr` is "meister": `Friseurmstr` now gives `friseurmstrasse`, as
+  `Friseurmstr.` did.
+- Readings are sorted by their standard form, so the first variant of `Kungsg.` is
+  `kungsgata`, although `gatan` is more common.
+- Many common words are in no list yet, such as Dutch `dijk` and German `ring` (#175).
+- `S. Antonio` and `Sant'Antonio` do not match (#174).
+
+Affects: `dictionaries/`, `addrs-dict` and `addrs-expand` (tests); refines "Phrases
+inside a token: rests, elisions as hyphens, the number sign"; #78, #87, #125, #170,
+#174, #175.
+
 ## 2026-12-28 — Our own dictionary entries: when the text as typed stays too
 
 Context: #141 adds common forms that libpostal's dictionaries lack or get wrong

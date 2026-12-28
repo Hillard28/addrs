@@ -1,7 +1,7 @@
 [meta]
 language = "is"
 category = "concatenated_suffixes_inseparable"
-sources = ["libpostal"]
+sources = ["libpostal", "addrs"]
 license = "MIT"
 upstream_commit = "25099c506612b34b23b1bfe286ca6321fcf06f35"
 upstream_files = [
@@ -19,21 +19,11 @@ canonical = "borg"
 canonical = "borgir"
 
 [[entry]]
-canonical = "braut"
-
-[[entry]]
 canonical = "byggð"
 variants = ["byggo"]
 
 [[entry]]
 canonical = "fell"
-
-[[entry]]
-canonical = "gata"
-
-[[entry]]
-canonical = "gerði"
-variants = ["geroi"]
 
 [[entry]]
 canonical = "grund"
@@ -47,10 +37,6 @@ variants = ["hals"]
 
 [[entry]]
 canonical = "hjalli"
-
-[[entry]]
-canonical = "hlíð"
-variants = ["hlio"]
 
 [[entry]]
 canonical = "holt"
@@ -78,14 +64,7 @@ canonical = "sel"
 canonical = "sendi"
 
 [[entry]]
-canonical = "stræti"
-variants = ["straeti"]
-
-[[entry]]
 canonical = "teigur"
-
-[[entry]]
-canonical = "torg"
 
 [[entry]]
 canonical = "tún"
@@ -96,9 +75,6 @@ canonical = "vangur"
 
 [[entry]]
 canonical = "vegi"
-
-[[entry]]
-canonical = "vegur"
 
 [[entry]]
 canonical = "vellir"

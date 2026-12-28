@@ -1,0 +1,26 @@
+[meta]
+language = "is"
+category = "concatenated_suffixes_separable"
+sources = ["addrs"]
+license = "MIT OR Apache-2.0"
+
+[[entry]]
+canonical = "braut"
+
+[[entry]]
+canonical = "gata"
+
+[[entry]]
+canonical = "gerði"
+
+[[entry]]
+canonical = "hlíð"
+
+[[entry]]
+canonical = "stræti"
+
+[[entry]]
+canonical = "torg"
+
+[[entry]]
+canonical = "vegur"

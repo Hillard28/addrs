@@ -1,7 +1,7 @@
 [meta]
 language = "nb"
 category = "street_types"
-sources = ["libpostal"]
+sources = ["libpostal", "addrs"]
 license = "MIT"
 upstream_commit = "25099c506612b34b23b1bfe286ca6321fcf06f35"
 upstream_files = [
@@ -36,16 +36,28 @@ canonical = "flate"
 canonical = "gata"
 variants = ["g", "gt"]
 also_literal = ["g"]
-ambiguous_with = [{ category = "street_types", canonical = "gate" }]
+ambiguous_with = [
+  { category = "street_types", canonical = "gate" },
+  { category = "street_types", canonical = "gaten" },
+]
 
 [[entry]]
 canonical = "gate"
 variants = ["g", "gt"]
 also_literal = ["g"]
-ambiguous_with = [{ category = "street_types", canonical = "gata" }]
+ambiguous_with = [
+  { category = "street_types", canonical = "gata" },
+  { category = "street_types", canonical = "gaten" },
+]
 
 [[entry]]
 canonical = "gaten"
+variants = ["g", "gt"]
+also_literal = ["g"]
+ambiguous_with = [
+  { category = "street_types", canonical = "gata" },
+  { category = "street_types", canonical = "gate" },
+]
 
 [[entry]]
 canonical = "lia"

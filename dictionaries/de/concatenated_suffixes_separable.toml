@@ -1,7 +1,7 @@
 [meta]
 language = "de"
 category = "concatenated_suffixes_separable"
-sources = ["libpostal"]
+sources = ["libpostal", "addrs"]
 license = "MIT"
 upstream_commit = "25099c506612b34b23b1bfe286ca6321fcf06f35"
 upstream_files = [
@@ -59,7 +59,7 @@ variants = ["stg."]
 
 [[entry]]
 canonical = "straße"
-variants = ["str.", "strasse"]
+variants = ["str.", "strasse", "str"]
 
 [[entry]]
 canonical = "weg"

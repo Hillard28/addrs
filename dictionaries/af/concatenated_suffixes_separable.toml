@@ -1,7 +1,7 @@
 [meta]
 language = "af"
 category = "concatenated_suffixes_separable"
-sources = ["libpostal"]
+sources = ["libpostal", "addrs"]
 license = "MIT"
 upstream_commit = "25099c506612b34b23b1bfe286ca6321fcf06f35"
 upstream_files = [
@@ -39,22 +39,22 @@ canonical = "pad"
 
 [[entry]]
 canonical = "plein"
-variants = ["pln."]
+variants = ["pln.", "pln"]
 
 [[entry]]
 canonical = "singel"
-variants = ["sngl."]
+variants = ["sngl.", "sngl"]
 
 [[entry]]
 canonical = "sloot"
 
 [[entry]]
 canonical = "straat"
-variants = ["str."]
+variants = ["str.", "str"]
 
 [[entry]]
 canonical = "steenweg"
-variants = ["stwg."]
+variants = ["stwg.", "stwg"]
 
 [[entry]]
 canonical = "verlengde"
@@ -66,4 +66,4 @@ variants = ["vlt."]
 
 [[entry]]
 canonical = "weg"
-variants = ["wg."]
+variants = ["wg.", "wg"]

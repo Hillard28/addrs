@@ -1,7 +1,7 @@
 [meta]
 language = "nl"
 category = "concatenated_suffixes_separable"
-sources = ["libpostal"]
+sources = ["libpostal", "addrs"]
 license = "MIT"
 upstream_commit = "25099c506612b34b23b1bfe286ca6321fcf06f35"
 upstream_files = [
@@ -18,7 +18,8 @@ variants = ["h."]
 
 [[entry]]
 canonical = "laan"
-variants = ["ln."]
+variants = ["ln.", "ln"]
+also_literal = ["ln"]
 
 [[entry]]
 canonical = "lange"
@@ -39,20 +40,24 @@ canonical = "markt"
 variants = ["mkt."]
 
 [[entry]]
-canonical = "plain"
-variants = ["pln."]
+canonical = "park"
+variants = ["pk."]
+
+[[entry]]
+canonical = "plein"
+variants = ["pln.", "pln"]
 
 [[entry]]
 canonical = "singel"
-variants = ["sngl."]
+variants = ["sngl.", "sngl"]
 
 [[entry]]
 canonical = "straat"
-variants = ["str."]
+variants = ["str.", "str"]
 
 [[entry]]
 canonical = "steenweg"
-variants = ["stwg."]
+variants = ["stwg.", "stwg"]
 
 [[entry]]
 canonical = "verlengde"
@@ -64,4 +69,4 @@ variants = ["vlt."]
 
 [[entry]]
 canonical = "weg"
-variants = ["wg."]
+variants = ["wg.", "wg"]

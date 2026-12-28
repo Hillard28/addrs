@@ -1,6 +1,6 @@
 ---
 source: crates/addrs-dict/tests/inside.rs
-assertion_line: 148
+assertion_line: 157
 expression: out
 ---
 == nl
@@ -36,6 +36,7 @@ Storg.
     rest [Stor] characters 0..4
     suffix [g.] Suffix, characters 4..6, may be literal
         concatenated_suffixes_separable: gata
+        concatenated_suffixes_separable: gatan
 Storvagen
   token 0, tokens 0..1
     rest [Stor] characters 0..4
@@ -47,13 +48,14 @@ Storgata
   token 0, tokens 0..1
     rest [Stor] characters 0..4
     suffix [gata] Suffix, characters 4..8
-        concatenated_suffixes_inseparable: gata
+        concatenated_suffixes_separable: gata
 Storg.
   token 0, tokens 0..2
     rest [Stor] characters 0..4
     suffix [g.] Suffix, characters 4..6, may be literal
-        concatenated_suffixes_inseparable: gata
-        concatenated_suffixes_inseparable: gate
+        concatenated_suffixes_separable: gata
+        concatenated_suffixes_separable: gate
+        concatenated_suffixes_separable: gaten
 Ludv.
   token 0, tokens 0..2
     rest [Lud] characters 0..3

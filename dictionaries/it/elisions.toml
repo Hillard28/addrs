@@ -1,10 +1,16 @@
 [meta]
 language = "it"
 category = "elisions"
-sources = ["libpostal"]
+sources = ["libpostal", "addrs"]
 license = "MIT"
 upstream_commit = "25099c506612b34b23b1bfe286ca6321fcf06f35"
 upstream_files = ["resources/dictionaries/it/elisions.txt"]
+
+[[entry]]
+canonical = "all'"
+
+[[entry]]
+canonical = "coll'"
 
 [[entry]]
 canonical = "d'"
@@ -16,4 +22,19 @@ canonical = "dall'"
 canonical = "dell'"
 
 [[entry]]
+canonical = "l'"
+
+[[entry]]
+canonical = "nell'"
+
+[[entry]]
+canonical = "s'"
+
+[[entry]]
 canonical = "sant'"
+
+[[entry]]
+canonical = "sull'"
+
+[[entry]]
+canonical = "un'"
