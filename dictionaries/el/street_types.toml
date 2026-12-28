@@ -8,27 +8,356 @@ upstream_files = ["resources/dictionaries/el/street_types.txt"]
 
 [[entry]]
 canonical = "οδός"
+variants = ["οδ"]
 
 [[entry]]
 canonical = "odós"
-variants = ["odos", "odhos"]
+variants = ["odos", "odhos", "od"]
 
 [[entry]]
 canonical = "λεωφόρος"
+variants = ["λεωφ", "λ"]
+also_literal = ["λ"]
 
 [[entry]]
 canonical = "leoforos"
+variants = ["leof", "l"]
+also_literal = ["l"]
 
 [[entry]]
 canonical = "πλατεία"
-variants = ["πλατεια"]
+variants = ["πλατεια", "πλ", "πλατ"]
 
 [[entry]]
 canonical = "plateía"
-variants = ["plateia", "platia"]
+variants = ["plateia", "platia", "pl", "plat"]
 ambiguous_with = [{ category = "street_types", canonical = "platia" }]
 
 [[entry]]
 canonical = "platia"
-variants = ["plateía", "plateia"]
+variants = ["plateía", "plateia", "pl", "plat"]
 ambiguous_with = [{ category = "street_types", canonical = "plateía" }]
+
+[[entry]]
+canonical = "πάροδος"
+variants = ["πάρ", "παρ"]
+
+[[entry]]
+canonical = "parodos"
+variants = ["par"]
+
+[[entry]]
+canonical = "εθνική οδός"
+variants = [
+  "ε.ο",
+  "ε. ο",
+  "εο",
+  "εθν. οδός",
+  "εθν οδός",
+  "εθν. οδ",
+  "εθν οδ",
+  "εθνική οδ",
+]
+ambiguous_with = [{ category = "street_types", canonical = "εθνικής οδού" }]
+
+[[entry]]
+canonical = "ethniki odos"
+variants = [
+  "e.o",
+  "e. o",
+  "eo",
+  "ethn. odos",
+  "ethn odos",
+  "ethn. od",
+  "ethn od",
+  "ethniki od",
+]
+ambiguous_with = [{ category = "street_types", canonical = "ethnikis odou" }]
+
+[[entry]]
+canonical = "εθνικής οδού"
+variants = [
+  "ε.ο",
+  "ε. ο",
+  "εο",
+  "εθν. οδού",
+  "εθν οδού",
+  "εθν. οδ",
+  "εθν οδ",
+  "εθνικής οδ",
+]
+ambiguous_with = [{ category = "street_types", canonical = "εθνική οδός" }]
+
+[[entry]]
+canonical = "ethnikis odou"
+variants = [
+  "e.o",
+  "e. o",
+  "eo",
+  "ethn. odou",
+  "ethn odou",
+  "ethn. od",
+  "ethn od",
+  "ethnikis od",
+]
+ambiguous_with = [{ category = "street_types", canonical = "ethniki odos" }]
+
+[[entry]]
+canonical = "παλαιά εθνική οδός"
+variants = ["π.ε.ο", "π. ε. ο", "πεο"]
+ambiguous_with = [
+  { category = "street_types", canonical = "παλαιάς εθνικής οδού" },
+]
+
+[[entry]]
+canonical = "palaia ethniki odos"
+variants = ["palea ethniki odos", "p.e.o", "p. e. o", "peo"]
+ambiguous_with = [
+  { category = "street_types", canonical = "palaias ethnikis odou" },
+  { category = "street_types", canonical = "palea ethniki odos" },
+  { category = "street_types", canonical = "paleas ethnikis odou" },
+]
+
+[[entry]]
+canonical = "palea ethniki odos"
+variants = ["palaia ethniki odos", "p.e.o", "p. e. o", "peo"]
+ambiguous_with = [
+  { category = "street_types", canonical = "palaia ethniki odos" },
+  { category = "street_types", canonical = "palaias ethnikis odou" },
+  { category = "street_types", canonical = "paleas ethnikis odou" },
+]
+
+[[entry]]
+canonical = "παλαιάς εθνικής οδού"
+variants = ["π.ε.ο", "π. ε. ο", "πεο"]
+ambiguous_with = [
+  { category = "street_types", canonical = "παλαιά εθνική οδός" },
+]
+
+[[entry]]
+canonical = "palaias ethnikis odou"
+variants = ["paleas ethnikis odou", "p.e.o", "p. e. o", "peo"]
+ambiguous_with = [
+  { category = "street_types", canonical = "palaia ethniki odos" },
+  { category = "street_types", canonical = "palea ethniki odos" },
+  { category = "street_types", canonical = "paleas ethnikis odou" },
+]
+
+[[entry]]
+canonical = "paleas ethnikis odou"
+variants = ["palaias ethnikis odou", "p.e.o", "p. e. o", "peo"]
+ambiguous_with = [
+  { category = "street_types", canonical = "palaia ethniki odos" },
+  { category = "street_types", canonical = "palaias ethnikis odou" },
+  { category = "street_types", canonical = "palea ethniki odos" },
+]
+
+[[entry]]
+canonical = "επαρχιακή οδός"
+variants = [
+  "επ.ο",
+  "επ. ο",
+  "επο",
+  "επ.οδ",
+  "επ. οδ",
+  "εποδ",
+  "επαρ. οδ",
+  "επαρ οδ",
+  "επαρ. οδός",
+  "επαρ οδός",
+  "επ οδ",
+  "επαρχ. οδ",
+  "επαρχ οδ",
+  "επαρχ. οδός",
+  "επαρχ οδός",
+  "επ. οδός",
+  "επ οδός",
+  "επαρχιακή οδ",
+]
+ambiguous_with = [{ category = "street_types", canonical = "επαρχιακής οδού" }]
+
+[[entry]]
+canonical = "eparchiaki odos"
+variants = [
+  "ep.o",
+  "ep. o",
+  "epo",
+  "ep.od",
+  "ep. od",
+  "epod",
+  "epar. od",
+  "epar od",
+  "epar. odos",
+  "epar odos",
+  "ep od",
+  "eparch. od",
+  "eparch od",
+  "eparch. odos",
+  "eparch odos",
+  "ep. odos",
+  "ep odos",
+  "eparchiaki od",
+]
+ambiguous_with = [{ category = "street_types", canonical = "eparchiakis odou" }]
+
+[[entry]]
+canonical = "επαρχιακής οδού"
+variants = [
+  "επ.ο",
+  "επ. ο",
+  "επο",
+  "επ.οδ",
+  "επ. οδ",
+  "εποδ",
+  "επαρ. οδ",
+  "επαρ οδ",
+  "επαρ. οδού",
+  "επαρ οδού",
+  "επ οδ",
+  "επαρχ. οδ",
+  "επαρχ οδ",
+  "επαρχ. οδού",
+  "επαρχ οδού",
+  "επ. οδού",
+  "επ οδού",
+  "επαρχιακής οδ",
+]
+ambiguous_with = [{ category = "street_types", canonical = "επαρχιακή οδός" }]
+
+[[entry]]
+canonical = "eparchiakis odou"
+variants = [
+  "ep.o",
+  "ep. o",
+  "epo",
+  "ep.od",
+  "ep. od",
+  "epod",
+  "epar. od",
+  "epar od",
+  "epar. odou",
+  "epar odou",
+  "ep od",
+  "eparch. od",
+  "eparch od",
+  "eparch. odou",
+  "eparch odou",
+  "ep. odou",
+  "ep odou",
+  "eparchiakis od",
+]
+ambiguous_with = [{ category = "street_types", canonical = "eparchiaki odos" }]
+
+[[entry]]
+canonical = "περιφερειακός"
+
+[[entry]]
+canonical = "perifereiakos"
+variants = ["periferiakos"]
+ambiguous_with = [{ category = "street_types", canonical = "periferiakos" }]
+
+[[entry]]
+canonical = "periferiakos"
+variants = ["perifereiakos"]
+ambiguous_with = [{ category = "street_types", canonical = "perifereiakos" }]
+
+[[entry]]
+canonical = "περιφερειακή"
+variants = ["περιφ"]
+ambiguous_with = [{ category = "street_types", canonical = "περιφερειακής" }]
+
+[[entry]]
+canonical = "perifereiaki"
+variants = ["periferiaki", "perif"]
+ambiguous_with = [
+  { category = "street_types", canonical = "perifereiakis" },
+  { category = "street_types", canonical = "periferiaki" },
+  { category = "street_types", canonical = "periferiakis" },
+]
+
+[[entry]]
+canonical = "periferiaki"
+variants = ["perifereiaki", "perif"]
+ambiguous_with = [
+  { category = "street_types", canonical = "perifereiaki" },
+  { category = "street_types", canonical = "perifereiakis" },
+  { category = "street_types", canonical = "periferiakis" },
+]
+
+[[entry]]
+canonical = "περιφερειακής"
+variants = ["περιφ"]
+ambiguous_with = [{ category = "street_types", canonical = "περιφερειακή" }]
+
+[[entry]]
+canonical = "perifereiakis"
+variants = ["periferiakis", "perif"]
+ambiguous_with = [
+  { category = "street_types", canonical = "perifereiaki" },
+  { category = "street_types", canonical = "periferiaki" },
+  { category = "street_types", canonical = "periferiakis" },
+]
+
+[[entry]]
+canonical = "periferiakis"
+variants = ["perifereiakis", "perif"]
+ambiguous_with = [
+  { category = "street_types", canonical = "perifereiaki" },
+  { category = "street_types", canonical = "perifereiakis" },
+  { category = "street_types", canonical = "periferiaki" },
+]
+
+[[entry]]
+canonical = "δρόμος"
+
+[[entry]]
+canonical = "dromos"
+
+[[entry]]
+canonical = "πεζόδρομος"
+
+[[entry]]
+canonical = "pezodromos"
+
+[[entry]]
+canonical = "στοά"
+
+[[entry]]
+canonical = "stoa"
+
+[[entry]]
+canonical = "ακτή"
+
+[[entry]]
+canonical = "akti"
+
+[[entry]]
+canonical = "παραλία"
+
+[[entry]]
+canonical = "paralia"
+
+[[entry]]
+canonical = "παραλιακή"
+
+[[entry]]
+canonical = "paraliaki"
+
+[[entry]]
+canonical = "τέρμα"
+
+[[entry]]
+canonical = "terma"
+
+[[entry]]
+canonical = "γέφυρα"
+
+[[entry]]
+canonical = "gefyra"
+variants = ["gefira"]
+ambiguous_with = [{ category = "street_types", canonical = "gefira" }]
+
+[[entry]]
+canonical = "gefira"
+variants = ["gefyra"]
+ambiguous_with = [{ category = "street_types", canonical = "gefyra" }]

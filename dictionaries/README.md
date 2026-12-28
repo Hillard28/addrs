@@ -28,6 +28,9 @@ In `uk` and `bg`, a Latin phrase needs both spellings that transliteration gives
 (`vulytsya` and `vulytsia`), as two entries with the same abbreviations. So does one
 in `el` (`plateía` and `platia`). The same file has a test for that too.
 
+Write an abbreviation with periods inside in three forms, without its last period:
+`ε.ο`, `ε. ο` and `εο`. Otherwise `Ε.Ο` or `ΕΟ` is not found.
+
 Most files were converted from libpostal once, by
 `cargo xtask convert-libpostal-dicts`, and are edited by hand since then. When
 you first edit such a file, change its `sources` to `["libpostal", "addrs"]`

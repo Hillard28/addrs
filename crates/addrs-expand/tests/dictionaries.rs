@@ -713,7 +713,7 @@ fn phrases_match_in_both_latin_spellings() {
     for (language, letters, name, at_least) in [
         ("bg", CYRILLIC, "Търново", 50),
         ("uk", CYRILLIC, "Київ", 100),
-        ("el", GREEK, "Κύπρου", 40),
+        ("el", GREEK, "Κύπρου", 250),
     ] {
         let both = |text: &str| {
             let latin = addrs_translit::transliterate_both(text, Some(language), None);
@@ -832,4 +832,285 @@ fn greek_in_latin() {
     assert!(!share("el", "Kyprou 5", "Kiprou 5"));
     assert!(!share("el", "Κύπρου 5, Πειραιάς", "Kyprou 5, Pireas"));
     assert!(!share("el", "Θάσος", "Thassos"));
+}
+
+/// The abbreviation, the full form, and both in Latin letters, all in the
+/// standard spelling and so with one variant in common.
+#[test]
+fn greek_abbreviations() {
+    for spellings in [
+        // Streets.
+        [
+            "Λεωφ. Συγγρού 5",
+            "Λεωφόρος Συγγρού 5",
+            "Leof. Syngrou 5",
+            "Leoforos Syngrou 5",
+        ],
+        [
+            "Λ. Αθηνών 5",
+            "Λεωφόρος Αθηνών 5",
+            "L. Athinon 5",
+            "Leoforos Athinon 5",
+        ],
+        ["Οδ. Ερμού 5", "Οδός Ερμού 5", "Od. Ermou 5", "Odos Ermou 5"],
+        [
+            "Πλ. Βικτωρίας 5",
+            "Πλατεία Βικτωρίας 5",
+            "Pl. Viktorias 5",
+            "Plateia Viktorias 5",
+        ],
+        [
+            "Πάρ. Ερμού 5",
+            "Πάροδος Ερμού 5",
+            "Par. Ermou 5",
+            "Parodos Ermou 5",
+        ],
+        [
+            "5ο χλμ. Ε.Ο. Λαμίας",
+            "5ο χιλιόμετρο Εθνικής Οδού Λαμίας",
+            "5o km E.O. Lamias",
+            "5o chiliometro Ethnikis Odou Lamias",
+        ],
+        [
+            "Επ.Ο. Λαμίας",
+            "Επαρχιακή Οδός Λαμίας",
+            "Ep. Odos Lamias",
+            "Eparchiaki Odos Lamias",
+        ],
+        [
+            "Επαρ.Οδ. Λαμίας",
+            "Επαρχιακή Οδός Λαμίας",
+            "Epar.Od. Lamias",
+            "Eparchiaki Odos Lamias",
+        ],
+        [
+            "Επαρ. Οδού Λαμίας",
+            "Επαρχιακής Οδού Λαμίας",
+            "Epar Odou Lamias",
+            "Eparchiakis Odou Lamias",
+        ],
+        [
+            "Π.Ε.Ο. Λαμίας",
+            "Παλαιά Εθνική Οδός Λαμίας",
+            "P.E.O. Lamias",
+            "Palaia Ethniki Odos Lamias",
+        ],
+        [
+            "ΠΕΟ Λαμίας",
+            "Παλαιάς Εθνικής Οδού Λαμίας",
+            "PEO Lamias",
+            "Paleas Ethnikis Odou Lamias",
+        ],
+        // Titles.
+        [
+            "Στρ. Μακρυγιάννη 5",
+            "Στρατηγού Μακρυγιάννη 5",
+            "Str. Makrygianni 5",
+            "Stratigou Makrygianni 5",
+        ],
+        [
+            "Βασ. Σοφίας 5",
+            "Βασιλίσσης Σοφίας 5",
+            "Vas. Sofias 5",
+            "Vasilissis Sofias 5",
+        ],
+        [
+            "Αρχ. Μακαρίου 5",
+            "Αρχιεπισκόπου Μακαρίου 5",
+            "Arch. Makariou 5",
+            "Archiepiskopou Makariou 5",
+        ],
+        // Common words of street names.
+        [
+            "Εθν. Αντιστάσεως 5",
+            "Εθνικής Αντίστασης 5",
+            "Ethn. Antistaseos 5",
+            "Ethnikis Antistasis 5",
+        ],
+        [
+            "Μεγ. Αλεξάνδρου 5",
+            "Μεγάλου Αλεξάνδρου 5",
+            "Meg. Alexandrou 5",
+            "Megalou Alexandrou 5",
+        ],
+        [
+            "Ηρ. Πολυτεχνείου 5",
+            "Ηρώων Πολυτεχνείου 5",
+            "Ir. Polytechneiou 5",
+            "Iroon Polytechneiou 5",
+        ],
+        // Places.
+        [
+            "ΒΙ.ΠΕ. Λαμίας",
+            "Βιομηχανική Περιοχή Λαμίας",
+            "VI.PE. Lamias",
+            "Viomichaniki Periochi Lamias",
+        ],
+        [
+            "Ερμού 5, Θεσ/νίκη",
+            "Ερμού 5, Θεσσαλονίκη",
+            "Ermou 5, Thes/niki",
+            "Ermou 5, Thessaloniki",
+        ],
+        // Given names.
+        [
+            "Κων/νου Καραμανλή 5",
+            "Κωνσταντίνου Καραμανλή 5",
+            "Kon/nou Karamanli 5",
+            "Konstantinou Karamanli 5",
+        ],
+        [
+            "Γεωρ. Σεφέρη 5",
+            "Γεωργίου Σεφέρη 5",
+            "Geor. Seferi 5",
+            "Georgiou Seferi 5",
+        ],
+        [
+            "Θεοδ. Κολοκοτρώνη 5",
+            "Θεοδώρου Κολοκοτρώνη 5",
+            "Theod. Kolokotroni 5",
+            "Theodorou Kolokotroni 5",
+        ],
+        [
+            "Χαρ. Τρικούπη 5",
+            "Χαριλάου Τρικούπη 5",
+            "Char. Trikoupi 5",
+            "Charilaou Trikoupi 5",
+        ],
+        [
+            "Ελ. Βενιζέλου 5",
+            "Ελευθερίου Βενιζέλου 5",
+            "El. Venizelou 5",
+            "Eleftheriou Venizelou 5",
+        ],
+    ] {
+        assert_match("el", &spellings);
+        let capitals = spellings.map(str::to_uppercase);
+        for (capitals, spelling) in capitals.iter().zip(spellings) {
+            assert_match("el", &[capitals, spelling]);
+        }
+    }
+    // Both spellings of "building".
+    assert_match("el", &["Κτίριο 5", "Κτήριο 5", "Ktirio 5"]);
+}
+
+/// People leave out the last period, the space or both.
+#[test]
+fn greek_abbreviations_with_periods_inside() {
+    for (forms, full) in [
+        (
+            ["ε.ο", "ε.ο.", "ε. ο", "ε. ο.", "εο"],
+            &["εθνική οδός", "εθνικής οδού"][..],
+        ),
+        (
+            ["επ.ο", "επ.ο.", "επ. ο", "επ. ο.", "επο"],
+            &["επαρχιακή οδός", "επαρχιακής οδού"],
+        ),
+        (
+            ["επ.οδ", "επ.οδ.", "επ. οδ", "επ. οδ.", "εποδ"],
+            &["επαρχιακή οδός", "επαρχιακής οδού"],
+        ),
+        (
+            ["επαρ.οδ", "επαρ.οδ.", "επαρ. οδ", "επαρ. οδ.", "επαρ οδ"],
+            &["επαρχιακή οδός", "επαρχιακής οδού"],
+        ),
+        (
+            ["π.ε.ο", "π.ε.ο.", "π. ε. ο", "π. ε. ο.", "πεο"],
+            &["παλαιά εθνική οδός", "παλαιάς εθνικής οδού"],
+        ),
+        (
+            ["βι.πε", "βι.πε.", "βι. πε", "βι. πε.", "βιπε"],
+            &["βιομηχανική περιοχή"],
+        ),
+        (["ι.ν", "ι.ν.", "ι. ν", "ι. ν.", "ιν"], &["ιερός ναός"]),
+        (["e.o", "e.o.", "e. o", "e. o.", "eo"], &["ethniki odos"]),
+        (
+            ["ep.o", "ep.o.", "ep. o", "ep. o.", "epo"],
+            &["eparchiaki odos"],
+        ),
+        (
+            ["epar.od", "epar.od.", "epar. od", "epar. od.", "epar od"],
+            &["eparchiaki odos", "eparchiakis odou"],
+        ),
+        (
+            ["p.e.o", "p.e.o.", "p. e. o", "p. e. o.", "peo"],
+            &[
+                "palaia ethniki odos",
+                "palea ethniki odos",
+                "palaias ethnikis odou",
+                "paleas ethnikis odou",
+            ],
+        ),
+        (
+            ["vi.pe", "vi.pe.", "vi. pe", "vi. pe.", "vipe"],
+            &["viomichaniki periochi"],
+        ),
+        (["i.n", "i.n.", "i. n", "i. n.", "in"], &["ieros naos"]),
+    ] {
+        for form in forms {
+            for full in full {
+                for name in ["λαμίας", "5"] {
+                    let expected = format!("{full} {name}");
+                    let typed = format!("{form} {name}");
+                    assert_all_give("el", &[&typed, &typed.to_uppercase()], &expected);
+                }
+            }
+        }
+    }
+}
+
+#[test]
+fn greek_saints() {
+    for (abbreviated, full) in [
+        ("Αγ. Δημητρίου 5", "Αγίου Δημητρίου 5"),
+        ("Αγ. Σοφίας 5", "Αγίας Σοφίας 5"),
+        ("Αγ. Αναργύρων 5", "Αγίων Αναργύρων 5"),
+        ("Αγ. Νικόλαος", "Άγιος Νικόλαος"),
+        ("Αγ. Παρασκευή", "Αγία Παρασκευή"),
+        ("Αγ. Θεόδωροι", "Άγιοι Θεόδωροι"),
+        ("Άγ. Νικόλαος", "Αγ. Νικόλαος"),
+        ("Άγ. Νικόλαος", "Άγιος Νικόλαος"),
+        ("Αγ. Θεόδωροι", "Agii Theodori"),
+        ("Ag. Theodori", "Άγιοι Θεόδωροι"),
+        ("Ag. Theodoroi", "Agioi Theodoroi"),
+        ("Ag. Dimitriou 5", "Αγίου Δημητρίου 5"),
+        ("Ayiou Andreou 5", "Agiou Andreou 5"),
+        ("Ayia Napa", "Αγ. Νάπα"),
+    ] {
+        assert_match("el", &[abbreviated, full]);
+    }
+    // Known limit: a saint's street in a town named after a saint, both
+    // abbreviated, has more variants than fit.
+    let options = Options {
+        languages: &["el"],
+        ..Options::default()
+    };
+    let address = "Αγ. Δημητρίου 5, Αγ. Παρασκευή";
+    assert!(EXPANDER.expand(address, &options).is_truncated());
+}
+
+/// A short form that is also an ordinary word stays as typed too. Single letters
+/// are mostly initials, so only `Λ.` has a meaning.
+#[test]
+fn greek_short_forms_that_may_be_literal() {
+    for (address, as_typed) in [
+        ("Λ. Αθηνών 5", "λ αθηνών 5"),
+        ("El Alamein 5", "el alamein 5"),
+        ("Ermou Str. 5", "ermou str 5"),
+        ("Ap. 5", "ap 5"),
+        ("Ermou 5 in Athina", "ermou 5 in athina"),
+    ] {
+        assert_all_give("el", &[address], as_typed);
+    }
+    assert_match("el", &["Ελ Αλαμέιν 5", "El Alamein 5"]);
+    for initial in ["Κ", "Ν", "Δ", "Π", "Γ"] {
+        let given = variants("el", &format!("{initial}. Παλαμά 5"));
+        let letter = initial.to_lowercase();
+        let greek = given.iter().filter(|v| !v.is_ascii());
+        let mut greek = greek.filter(|v| v.starts_with(|c| ('α'..='ω').contains(&c)));
+        assert!(
+            greek.all(|v| v.starts_with(&format!("{letter} "))),
+            "{given:?}"
+        );
+    }
 }

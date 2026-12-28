@@ -1,0 +1,51 @@
+[meta]
+language = "el"
+category = "qualifiers"
+sources = ["addrs"]
+license = "MIT OR Apache-2.0"
+
+[[entry]]
+canonical = "χιλιόμετρο"
+variants = ["χλμ", "χιλ", "χμ"]
+
+[[entry]]
+canonical = "chiliometro"
+variants = ["chlm", "chil", "chm", "km", "klm", "xlm"]
+
+[[entry]]
+canonical = "δήμος"
+
+[[entry]]
+canonical = "dimos"
+
+[[entry]]
+canonical = "νομός"
+
+[[entry]]
+canonical = "nomos"
+
+[[entry]]
+canonical = "περιφέρεια"
+
+[[entry]]
+canonical = "perifereia"
+variants = ["periferia"]
+ambiguous_with = [{ category = "qualifiers", canonical = "periferia" }]
+
+[[entry]]
+canonical = "periferia"
+variants = ["perifereia"]
+ambiguous_with = [{ category = "qualifiers", canonical = "perifereia" }]
+
+[[entry]]
+canonical = "κοινότητα"
+
+[[entry]]
+canonical = "koinotita"
+variants = ["kinotita"]
+ambiguous_with = [{ category = "qualifiers", canonical = "kinotita" }]
+
+[[entry]]
+canonical = "kinotita"
+variants = ["koinotita"]
+ambiguous_with = [{ category = "qualifiers", canonical = "koinotita" }]

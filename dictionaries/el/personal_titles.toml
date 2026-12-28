@@ -1,29 +1,334 @@
 [meta]
 language = "el"
 category = "personal_titles"
-sources = ["libpostal"]
+sources = ["libpostal", "addrs"]
 license = "MIT"
 upstream_commit = "25099c506612b34b23b1bfe286ca6321fcf06f35"
 upstream_files = ["resources/dictionaries/el/personal_titles.txt"]
 
 [[entry]]
 canonical = "αγίου"
-variants = ["αγιου"]
+variants = ["αγιου", "αγ", "άγ"]
+ambiguous_with = [
+  { category = "personal_titles", canonical = "άγιοι" },
+  { category = "personal_titles", canonical = "άγιος" },
+  { category = "personal_titles", canonical = "αγία" },
+  { category = "personal_titles", canonical = "αγίας" },
+  { category = "personal_titles", canonical = "αγίων" },
+]
 
 [[entry]]
 canonical = "agiou"
+variants = ["ag", "ayiou"]
+ambiguous_with = [
+  { category = "personal_titles", canonical = "agia" },
+  { category = "personal_titles", canonical = "agias" },
+  { category = "personal_titles", canonical = "agii" },
+  { category = "personal_titles", canonical = "agioi" },
+  { category = "personal_titles", canonical = "agion" },
+  { category = "personal_titles", canonical = "agios" },
+]
 
 [[entry]]
 canonical = "αγίας"
-variants = ["αγιας"]
+variants = ["αγιας", "αγ", "άγ"]
+ambiguous_with = [
+  { category = "personal_titles", canonical = "άγιοι" },
+  { category = "personal_titles", canonical = "άγιος" },
+  { category = "personal_titles", canonical = "αγία" },
+  { category = "personal_titles", canonical = "αγίου" },
+  { category = "personal_titles", canonical = "αγίων" },
+]
 
 [[entry]]
-canonical = "agías"
+canonical = "agias"
+variants = ["agías", "ag", "ayias"]
+ambiguous_with = [
+  { category = "personal_titles", canonical = "agia" },
+  { category = "personal_titles", canonical = "agii" },
+  { category = "personal_titles", canonical = "agioi" },
+  { category = "personal_titles", canonical = "agion" },
+  { category = "personal_titles", canonical = "agios" },
+  { category = "personal_titles", canonical = "agiou" },
+]
 
 [[entry]]
 canonical = "στρατηγού"
-variants = ["στρατηγου"]
+variants = ["στρατηγου", "στρ", "στρατ"]
+also_literal = ["στρ"]
+ambiguous_with = [{ category = "personal_titles", canonical = "στρατάρχου" }]
 
 [[entry]]
-canonical = "stratigoú"
-variants = ["stratigou"]
+canonical = "stratigou"
+variants = ["stratigoú", "str", "strat"]
+also_literal = ["str"]
+ambiguous_with = [{ category = "personal_titles", canonical = "stratarchou" }]
+
+[[entry]]
+canonical = "αγίων"
+variants = ["αγ", "άγ"]
+ambiguous_with = [
+  { category = "personal_titles", canonical = "άγιοι" },
+  { category = "personal_titles", canonical = "άγιος" },
+  { category = "personal_titles", canonical = "αγία" },
+  { category = "personal_titles", canonical = "αγίας" },
+  { category = "personal_titles", canonical = "αγίου" },
+]
+
+[[entry]]
+canonical = "agion"
+variants = ["ag", "ayion"]
+ambiguous_with = [
+  { category = "personal_titles", canonical = "agia" },
+  { category = "personal_titles", canonical = "agias" },
+  { category = "personal_titles", canonical = "agii" },
+  { category = "personal_titles", canonical = "agioi" },
+  { category = "personal_titles", canonical = "agios" },
+  { category = "personal_titles", canonical = "agiou" },
+]
+
+[[entry]]
+canonical = "άγιος"
+variants = ["αγ", "άγ"]
+ambiguous_with = [
+  { category = "personal_titles", canonical = "άγιοι" },
+  { category = "personal_titles", canonical = "αγία" },
+  { category = "personal_titles", canonical = "αγίας" },
+  { category = "personal_titles", canonical = "αγίου" },
+  { category = "personal_titles", canonical = "αγίων" },
+]
+
+[[entry]]
+canonical = "agios"
+variants = ["ag", "ayios"]
+ambiguous_with = [
+  { category = "personal_titles", canonical = "agia" },
+  { category = "personal_titles", canonical = "agias" },
+  { category = "personal_titles", canonical = "agii" },
+  { category = "personal_titles", canonical = "agioi" },
+  { category = "personal_titles", canonical = "agion" },
+  { category = "personal_titles", canonical = "agiou" },
+]
+
+[[entry]]
+canonical = "αγία"
+variants = ["αγ", "άγ"]
+ambiguous_with = [
+  { category = "personal_titles", canonical = "άγιοι" },
+  { category = "personal_titles", canonical = "άγιος" },
+  { category = "personal_titles", canonical = "αγίας" },
+  { category = "personal_titles", canonical = "αγίου" },
+  { category = "personal_titles", canonical = "αγίων" },
+]
+
+[[entry]]
+canonical = "agia"
+variants = ["ag", "ayia"]
+ambiguous_with = [
+  { category = "personal_titles", canonical = "agias" },
+  { category = "personal_titles", canonical = "agii" },
+  { category = "personal_titles", canonical = "agioi" },
+  { category = "personal_titles", canonical = "agion" },
+  { category = "personal_titles", canonical = "agios" },
+  { category = "personal_titles", canonical = "agiou" },
+]
+
+[[entry]]
+canonical = "άγιοι"
+variants = ["αγ", "άγ"]
+ambiguous_with = [
+  { category = "personal_titles", canonical = "άγιος" },
+  { category = "personal_titles", canonical = "αγία" },
+  { category = "personal_titles", canonical = "αγίας" },
+  { category = "personal_titles", canonical = "αγίου" },
+  { category = "personal_titles", canonical = "αγίων" },
+]
+
+[[entry]]
+canonical = "agioi"
+variants = ["agii", "ag", "ayioi", "ayii"]
+ambiguous_with = [
+  { category = "personal_titles", canonical = "agia" },
+  { category = "personal_titles", canonical = "agias" },
+  { category = "personal_titles", canonical = "agii" },
+  { category = "personal_titles", canonical = "agion" },
+  { category = "personal_titles", canonical = "agios" },
+  { category = "personal_titles", canonical = "agiou" },
+]
+
+[[entry]]
+canonical = "agii"
+variants = ["agioi", "ag", "ayioi", "ayii"]
+ambiguous_with = [
+  { category = "personal_titles", canonical = "agia" },
+  { category = "personal_titles", canonical = "agias" },
+  { category = "personal_titles", canonical = "agioi" },
+  { category = "personal_titles", canonical = "agion" },
+  { category = "personal_titles", canonical = "agios" },
+  { category = "personal_titles", canonical = "agiou" },
+]
+
+[[entry]]
+canonical = "οσίου"
+
+[[entry]]
+canonical = "osiou"
+
+[[entry]]
+canonical = "οσίας"
+
+[[entry]]
+canonical = "osias"
+
+[[entry]]
+canonical = "στρατάρχου"
+variants = ["στρ", "στρατ"]
+also_literal = ["στρ"]
+ambiguous_with = [{ category = "personal_titles", canonical = "στρατηγού" }]
+
+[[entry]]
+canonical = "stratarchou"
+variants = ["str", "strat"]
+also_literal = ["str"]
+ambiguous_with = [{ category = "personal_titles", canonical = "stratigou" }]
+
+[[entry]]
+canonical = "ναυάρχου"
+
+[[entry]]
+canonical = "navarchou"
+
+[[entry]]
+canonical = "συνταγματάρχου"
+
+[[entry]]
+canonical = "syntagmatarchou"
+variants = ["sintagmatarchou"]
+ambiguous_with = [
+  { category = "personal_titles", canonical = "sintagmatarchou" },
+]
+
+[[entry]]
+canonical = "sintagmatarchou"
+variants = ["syntagmatarchou"]
+ambiguous_with = [
+  { category = "personal_titles", canonical = "syntagmatarchou" },
+]
+
+[[entry]]
+canonical = "ταγματάρχου"
+variants = ["ταγμ"]
+
+[[entry]]
+canonical = "tagmatarchou"
+variants = ["tagm"]
+
+[[entry]]
+canonical = "λοχαγού"
+variants = ["λοχ"]
+
+[[entry]]
+canonical = "lochagou"
+variants = ["loch"]
+
+[[entry]]
+canonical = "καπετάν"
+variants = ["καπ"]
+
+[[entry]]
+canonical = "kapetan"
+variants = ["kap"]
+
+[[entry]]
+canonical = "βασιλέως"
+variants = ["βασ", "βασιλ"]
+ambiguous_with = [{ category = "personal_titles", canonical = "βασιλίσσης" }]
+
+[[entry]]
+canonical = "vasileos"
+variants = ["vas", "vasil"]
+ambiguous_with = [{ category = "personal_titles", canonical = "vasilissis" }]
+
+[[entry]]
+canonical = "βασιλίσσης"
+variants = ["βασ", "βασιλ"]
+ambiguous_with = [{ category = "personal_titles", canonical = "βασιλέως" }]
+
+[[entry]]
+canonical = "vasilissis"
+variants = ["vas", "vasil"]
+ambiguous_with = [{ category = "personal_titles", canonical = "vasileos" }]
+
+[[entry]]
+canonical = "προφήτη"
+variants = ["προφ"]
+ambiguous_with = [{ category = "personal_titles", canonical = "προφήτου" }]
+
+[[entry]]
+canonical = "profiti"
+variants = ["prof"]
+ambiguous_with = [{ category = "personal_titles", canonical = "profitou" }]
+
+[[entry]]
+canonical = "προφήτου"
+variants = ["προφ"]
+ambiguous_with = [{ category = "personal_titles", canonical = "προφήτη" }]
+
+[[entry]]
+canonical = "profitou"
+variants = ["prof"]
+ambiguous_with = [{ category = "personal_titles", canonical = "profiti" }]
+
+[[entry]]
+canonical = "αποστόλου"
+variants = ["απ", "αποστ"]
+also_literal = ["απ"]
+
+[[entry]]
+canonical = "apostolou"
+variants = ["ap", "apost"]
+also_literal = ["ap"]
+
+[[entry]]
+canonical = "αρχιεπισκόπου"
+variants = ["αρχ"]
+
+[[entry]]
+canonical = "archiepiskopou"
+variants = ["arch"]
+
+[[entry]]
+canonical = "μητροπολίτου"
+variants = ["μητρ"]
+
+[[entry]]
+canonical = "mitropolitou"
+variants = ["mitr"]
+
+[[entry]]
+canonical = "επισκόπου"
+
+[[entry]]
+canonical = "episkopou"
+
+[[entry]]
+canonical = "πατριάρχου"
+variants = ["πατρ"]
+
+[[entry]]
+canonical = "patriarchou"
+variants = ["patr"]
+
+[[entry]]
+canonical = "καθηγητού"
+variants = ["καθ"]
+
+[[entry]]
+canonical = "kathigitou"
+variants = ["kath"]
+
+[[entry]]
+canonical = "προέδρου"
+
+[[entry]]
+canonical = "proedrou"

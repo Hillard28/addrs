@@ -1,0 +1,137 @@
+[meta]
+language = "el"
+category = "given_names"
+sources = ["addrs"]
+license = "MIT OR Apache-2.0"
+
+[[entry]]
+canonical = "κωνσταντίνου"
+variants = ["κων/νου", "κωνστ", "κων"]
+
+[[entry]]
+canonical = "konstantinou"
+variants = ["kon/nou", "konst", "kon"]
+
+[[entry]]
+canonical = "κωνσταντίνος"
+variants = ["κων/νος"]
+
+[[entry]]
+canonical = "konstantinos"
+variants = ["kon/nos"]
+
+[[entry]]
+canonical = "γεωργίου"
+variants = ["γεωρ", "γεωργ"]
+
+[[entry]]
+canonical = "georgiou"
+variants = ["geor", "georg"]
+
+[[entry]]
+canonical = "ιωάννου"
+variants = ["ιωαν"]
+
+[[entry]]
+canonical = "ioannou"
+variants = ["ioan"]
+
+[[entry]]
+canonical = "δημητρίου"
+variants = ["δημ"]
+
+[[entry]]
+canonical = "dimitriou"
+variants = ["dim"]
+
+[[entry]]
+canonical = "νικολάου"
+variants = ["νικ"]
+
+[[entry]]
+canonical = "nikolaou"
+variants = ["nik"]
+
+[[entry]]
+canonical = "αλεξάνδρου"
+variants = ["αλεξ", "αλ"]
+also_literal = ["αλ"]
+
+[[entry]]
+canonical = "alexandrou"
+variants = ["alex", "al"]
+also_literal = ["al"]
+
+[[entry]]
+canonical = "ελευθερίου"
+variants = ["ελευθ", "ελ"]
+also_literal = ["ελ"]
+
+[[entry]]
+canonical = "eleftheriou"
+variants = ["elefth", "el"]
+also_literal = ["el"]
+
+[[entry]]
+canonical = "αθανασίου"
+variants = ["αθαν", "αθ"]
+
+[[entry]]
+canonical = "athanasiou"
+variants = ["athan", "ath"]
+
+[[entry]]
+canonical = "παναγιώτη"
+variants = ["παν"]
+ambiguous_with = [{ category = "given_names", canonical = "παναγή" }]
+
+[[entry]]
+canonical = "panagioti"
+variants = ["pan"]
+ambiguous_with = [{ category = "given_names", canonical = "panagi" }]
+
+[[entry]]
+canonical = "παναγή"
+variants = ["παν"]
+ambiguous_with = [{ category = "given_names", canonical = "παναγιώτη" }]
+
+[[entry]]
+canonical = "panagi"
+variants = ["pan"]
+ambiguous_with = [{ category = "given_names", canonical = "panagioti" }]
+
+[[entry]]
+canonical = "χαραλάμπους"
+variants = ["χαρ"]
+ambiguous_with = [{ category = "given_names", canonical = "χαριλάου" }]
+
+[[entry]]
+canonical = "charalampous"
+variants = ["char"]
+ambiguous_with = [{ category = "given_names", canonical = "charilaou" }]
+
+[[entry]]
+canonical = "χαριλάου"
+variants = ["χαρ"]
+ambiguous_with = [{ category = "given_names", canonical = "χαραλάμπους" }]
+
+[[entry]]
+canonical = "charilaou"
+variants = ["char"]
+ambiguous_with = [{ category = "given_names", canonical = "charalampous" }]
+
+[[entry]]
+canonical = "θεοδώρου"
+variants = ["θεοδ"]
+
+[[entry]]
+canonical = "theodorou"
+variants = ["theod"]
+
+[[entry]]
+canonical = "εμμανουήλ"
+variants = ["εμμ", "εμ"]
+
+[[entry]]
+canonical = "emmanouil"
+variants = ["emm", "em"]

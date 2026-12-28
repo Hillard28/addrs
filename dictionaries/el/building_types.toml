@@ -1,0 +1,44 @@
+[meta]
+language = "el"
+category = "building_types"
+sources = ["addrs"]
+license = "MIT OR Apache-2.0"
+
+[[entry]]
+canonical = "κτίριο"
+variants = ["κτήριο"]
+
+[[entry]]
+canonical = "ktirio"
+
+[[entry]]
+canonical = "πολυκατοικία"
+
+[[entry]]
+canonical = "polykatoikia"
+variants = ["polikatikia"]
+ambiguous_with = [{ category = "building_types", canonical = "polikatikia" }]
+
+[[entry]]
+canonical = "polikatikia"
+variants = ["polykatoikia"]
+ambiguous_with = [{ category = "building_types", canonical = "polykatoikia" }]
+
+[[entry]]
+canonical = "συγκρότημα"
+
+[[entry]]
+canonical = "sygkrotima"
+variants = ["sigkrotima"]
+ambiguous_with = [{ category = "building_types", canonical = "sigkrotima" }]
+
+[[entry]]
+canonical = "sigkrotima"
+variants = ["sygkrotima"]
+ambiguous_with = [{ category = "building_types", canonical = "sygkrotima" }]
+
+[[entry]]
+canonical = "μέγαρο"
+
+[[entry]]
+canonical = "megaro"
