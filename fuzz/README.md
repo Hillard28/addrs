@@ -24,11 +24,25 @@ cargo install cargo-fuzz
 
 ## Running
 
-From the repository root:
+From a scratch folder outside the repository, because the workers write their logs
+(`fuzz-<n>.log`) to the current folder:
 
 ```sh
-cargo +nightly fuzz run <target> -- -max_total_time=600
+cargo +nightly fuzz run --fuzz-dir <repository>/fuzz <target> <seeds> -- \
+  -jobs=4 -workers=4 -max_total_time=150
 ```
+
+How long to run:
+
+| When | Time |
+| --- | --- |
+| The code changed | 150 s with 4 workers, as above |
+| Only dictionaries changed | 60 s (`-max_total_time=60`) |
+| Phase 1 gate (#90) | 600 s for each target (`-max_total_time=600`) |
+
+`<seeds>` is a small folder of inputs to start from, and new ones are added to it.
+Without it, the run loads the whole local corpus in `fuzz/corpus/<target>/`, which
+takes over a minute. Run it in the background while doing other work.
 
 A run that finds a failing input stops and writes it to
 `fuzz/artifacts/<target>/`, with the command that replays it. Add that input

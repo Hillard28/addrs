@@ -17,6 +17,69 @@ Affects: plan sections, specs, crates or issues it touches.
 
 <!-- Entries go below this line. -->
 
+## 2026-12-28 — Italian saints: `S.` is "sant'" only before a vowel or a `j`
+
+Context: `S.` gave "san", "santa" and "santo", but not "sant'", so `Via S. Antonio` and
+`Via Sant'Antonio` shared no variant (#174). libpostal has the same gap.
+
+Decision:
+
+- **`s` is a variant of the title `sant'`, and `s'` of the elision `sant'`.** `s` is in
+  `personal_titles` and not in `elisions`, because an elision is cut off the start of a
+  word: there, `s` would be found in every word that starts with it, such as `Sassari`.
+- **An abbreviation of an elision is read as it only before a vowel or a `j`**, in a word
+  of two letters or more. Only a period, an apostrophe and spaces can be between them,
+  and no line break. So `S. Giovanni`, `Scala S - Edificio A`, `5 S; Empoli` and
+  `S.a.s.` keep the variants they had. `j` counts because people write `Sant'Jacopo` (26
+  addresses) as often as `S. Jacopo` (27). The rule is in `addrs-expand`. It is for every
+  language, but only Italian has such abbreviations.
+- **`S'Antonio` stays as typed too.** Before a vowel, `S'` is mostly the article of
+  Sardinian names (`S'Arrulloni`): about 13 of 232 are saints.
+
+Reason, from the place addresses of Italy (Overture 2026-11-18.0, 3.8 million):
+
+| Written | Addresses |
+| --- | ---: |
+| `S.` before a consonant other than `j` | 31,414 |
+| `S.` before a vowel | 2,526 |
+| `S.` before `j` | 91 |
+
+2,526 is the number in the issue, and all three are counted like it: `S.` at the start,
+or after a space, a comma or an opening bracket, before a word of three letters or more.
+The plan for this change had 2,783, which also counted `S.` right after any other
+character. Most of those 257 are the second half of `S.S. Appia`, a state road.
+
+Of the 2,526, with `S.` replaced by `Sant'`, 2,503 pairs share a variant now, and none
+did before. In the other 23, `S.` is mostly part of a longer phrase (`V. S.`, `Str. S.`,
+`S. S. Aurelia`).
+
+Truncated at 100 variants:
+
+| | Addresses | Before | After | Mean variants |
+| --- | ---: | ---: | ---: | --- |
+| `it`, places with the name in front | 30,000 | 2 | 2 | 2.151 → 2.154 |
+| `it`, `S.` before a vowel | 2,526 | 5 | 7 | 7.71 → 8.95 |
+| `it`, `S.` before a consonant | 23,306 | 24 | 24 | 7.041 → 7.044 |
+
+In the last row, 12 addresses changed, those that also have a saint with a vowel or a
+`j`. With the entries alone and no rule, 5 of the 30,000 would be truncated, because of
+stray letters (`s, o, L, o`). Nothing changed in 200,000 addresses of nine other
+countries.
+
+Known limits:
+
+- `S. Antonio` does not match `Santantonio` in one word (308 addresses have such a
+  form). `Sant'Antonio` does.
+- The same gap elsewhere, only written down here (#179): Portuguese `S. António` and
+  `Santo António`, `Sant'Ana` and `Sant Ana`; Catalan `S. Antoni` and `Sant Antoni`;
+  Italian `S.ta` and `Sta.`, which are "stazione" and "società", and `S.to`, which is
+  "stretto". Spanish has none: `S.`, `Sta.` and `Sto.` all match.
+
+Affects: [docs/spec/dictionaries.md](../spec/dictionaries.md#abbreviations-of-elisions),
+`dictionaries/it/`, `addrs-core` (`is_line_break` is public), `addrs-expand`; refines
+"Suffixes and elisions: added or made separable where people write them so"; #92, #170,
+#174, #179.
+
 ## 2026-12-28 — Common street words as suffixes: listed first, then checked by counts
 
 Context: libpostal's lists of suffixes lack many words that people write both joined

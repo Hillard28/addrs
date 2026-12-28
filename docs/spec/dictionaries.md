@@ -654,6 +654,21 @@ Known limits: a rest of one letter is too short, so `Åvej` is not `å` and `vej
 6,800 Dutch ones). A word that ends like a suffix is split
 too (`Bischof`).
 
+### Abbreviations of elisions
+
+An elision is only written before a vowel. So a variant of an entry whose canonical
+form is also an entry of the language's `elisions` is read as that form only before a
+word of two letters or more that starts with a vowel or a `j`, with nothing but a
+period, an apostrophe and spaces (no line break) between them: Italian `S. Antonio` is
+also "Sant'Antonio", and `S. Giovanni` is not. The lookups give the reading
+everywhere. Whoever uses it checks what follows, as `addrs-expand` does.
+
+A variant without an apostrophe (`s` for `sant'`, in `personal_titles`) is written
+apart from the next word: `S. Antonio`, never `sAntonio`. One with an apostrophe (`s'`,
+in `elisions`) is joined to it, as the elision is. The Parquet export has the row `s` /
+`sant'` without either condition, so a query that puts abbreviations into addresses
+has to add both.
+
 ### Parquet export: `dictionaries.zstd.parquet`
 
 One file per build, covering every directory, ZSTD-compressed. One row per

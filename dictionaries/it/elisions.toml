@@ -29,9 +29,12 @@ canonical = "nell'"
 
 [[entry]]
 canonical = "s'"
+ambiguous_with = [{ category = "elisions", canonical = "sant'" }]
 
 [[entry]]
 canonical = "sant'"
+variants = ["s'"]
+ambiguous_with = [{ category = "elisions", canonical = "s'" }]
 
 [[entry]]
 canonical = "sull'"

@@ -190,7 +190,7 @@ pub(super) fn mid_letter_for(c: char) -> Option<char> {
 }
 
 /// Whether `c` starts a new line.
-pub(super) fn is_line_break(c: char) -> bool {
+pub fn is_line_break(c: char) -> bool {
     matches!(
         c,
         '\n' | '\r' | '\u{B}' | '\u{C}' | '\u{85}' | '\u{2028}' | '\u{2029}'
