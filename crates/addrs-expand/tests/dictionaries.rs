@@ -348,6 +348,164 @@ fn suffixes_that_people_also_write_apart() {
     assert!(!share("de", "Ham Burg", "Hamburg"));
 }
 
+/// Street words that libpostal's lists of suffixes lack.
+#[test]
+fn common_street_words_joined_and_apart() {
+    for (language, streets) in [
+        (
+            "de",
+            &[
+                "Ellen Bogen",
+                "Havel Chaussee",
+                "Oster Deich",
+                "Schlüchter Graben",
+                "Turracher Höhe",
+                "Gisela Kai",
+                "Königs Kamp",
+                "Lamberts Mühle",
+                "Süd Park",
+                "Rathaus Passage",
+                "Bauern Pfad",
+                "Hafen Promenade",
+                "Nord Ring",
+                "Kirch Steig",
+                "Muse Stieg",
+                "Holsten Twiete",
+                "Adenauer Ufer",
+                "Kloster Wall",
+                "Hasen Winkel",
+                "Garten Zeile",
+            ][..],
+        ),
+        (
+            "nl",
+            &[
+                "Gentse Baan",
+                "Beijers Bos",
+                "Arena Boulevard",
+                "Kesselse Dijk",
+                "Korte Dreef",
+                "Waalse Kaai",
+                "Nieuwe Kade",
+                "Lange Kamp",
+                "Julia Laantje",
+                "Zwarte Pad",
+                "Noord Passage",
+                "Oude Steeg",
+                "Brugse Vaart",
+                "Friese Wal",
+                "Hoge Werf",
+                "Smalle Zijde",
+            ],
+        ),
+        ("sv", &["Söder Leden", "Kungs Torget"]),
+        ("nb", &["Carl Berners Plass", "Rådhus Torget"]),
+        ("da", &["Vester Allé", "Øster Vænget"]),
+    ] {
+        for street in streets {
+            let (start, word) = street.rsplit_once(' ').expect("has two words");
+            let joined = format!("{start}{} 5", word.to_lowercase());
+            assert_match(language, &[&format!("{street} 5"), &joined]);
+        }
+    }
+    for spellings in [
+        &["de", "Südprom 5", "Südprom. 5", "Südpromenade 5"][..],
+        &["de", "Südprom 5", "Süd Promenade 5"],
+        &["de", "Bloch-Bauer-Prom 5", "Bloch-Bauer-Promenade 5"],
+        &["de", "An der Prom. 5", "An der Promenade 5"],
+        &["nl", "Sumatrakd 5", "Sumatrakd. 5", "Sumatrakade 5"],
+        &["nl", "Sumatrakd 5", "Sumatra Kade 5"],
+        &["nl", "Havendk 5", "Havendk. 5", "Havendijk 5"],
+        &["nl", "Havendk 5", "Haven Dijk 5"],
+        &["da", "Vester Alle 5", "Vesteralle 5", "Vesterallé 5"],
+    ] {
+        assert_match(spellings[0], &spellings[1..]);
+    }
+}
+
+/// `pl.` is "plass" and "plassen", and `plassen` stays inseparable.
+#[test]
+fn norwegian_squares_and_avenues() {
+    for short in ["Rådhus pl. 1", "Rådhus pl 1", "Rådhuspl. 1", "Rådhuspl 1"] {
+        assert_match("nb", &[short, "Rådhus plass 1"]);
+    }
+    for short in ["Rådhuspl. 1", "Rådhuspl 1"] {
+        assert_match("nb", &[short, "Rådhusplass 1"]);
+        assert_match("nb", &[short, "Rådhusplassen 1"]);
+    }
+    for short in ["Rådhus pl. 1", "Rådhus pl 1"] {
+        assert_match("nb", &[short, "Rådhus plassen 1"]);
+    }
+    // libpostal has only `allè`, a misspelling.
+    for word in ["allé", "alléen"] {
+        let plain = word.replace('é', "e");
+        let grave = word.replace('é', "è");
+        let spellings = [
+            format!("Kirke{word} 5"),
+            format!("Kirke {word} 5"),
+            format!("Kirke{plain} 5"),
+            format!("Kirke {plain} 5"),
+            format!("Kirke{grave} 5"),
+        ];
+        assert_match("nb", &spellings.each_ref().map(String::as_str));
+        for spelling in &spellings {
+            assert_all_give("nb", &[spelling], &format!("kirke {word} 5"));
+        }
+    }
+}
+
+/// Left out of the suffixes, because towns, names and other words end like
+/// this.
+#[test]
+fn words_that_only_look_like_streets() {
+    for (language, words) in [
+        (
+            "de",
+            &[
+                "Bielefeld",
+                "Offenbach",
+                "Wuppertal",
+                "Bodensee",
+                "Viktor",
+                "Wolfgang",
+                "Weingarten",
+            ][..],
+        ),
+        ("nl", &["Nieuwpoort"]),
+        ("sv", &["Hunnebostrand", "Trädgård"]),
+    ] {
+        for word in words {
+            let variants = variants(language, word);
+            assert!(variants.iter().all(|v| !v.contains(' ')), "{variants:?}");
+        }
+    }
+}
+
+/// Known limit: an address has one form of the marks for all its words. The
+/// name has a suffix, so `Friedhof` apart from `Straße` is divided with it.
+#[test]
+fn a_suffix_in_the_name_can_hide_a_match_of_the_street() {
+    for (language, name, joined, apart) in [
+        (
+            "de",
+            "Einkaufspassage",
+            "Friedhofstraße 5",
+            "Friedhof Straße 5",
+        ),
+        (
+            "de",
+            "Müller-Catering",
+            "Stadtparkstraße 5",
+            "Stadtpark Straße 5",
+        ),
+        ("nl", "Hotel Zeedijk", "Kerkhofstraat 5", "Kerkhof Straat 5"),
+    ] {
+        assert_match(language, &[joined, apart]);
+        let [joined, apart] = [joined, apart].map(|street| format!("{name}, {street}"));
+        assert!(!share(language, &joined, &apart), "{joined} and {apart}");
+    }
+}
+
 #[test]
 fn elisions() {
     for spellings in [

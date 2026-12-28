@@ -39,6 +39,9 @@ ambiguous_with = [
 ]
 
 [[entry]]
+canonical = "leden"
+
+[[entry]]
 canonical = "plan"
 
 [[entry]]
@@ -75,6 +78,9 @@ ambiguous_with = [
 
 [[entry]]
 canonical = "torg"
+
+[[entry]]
+canonical = "torget"
 
 [[entry]]
 canonical = "väg"

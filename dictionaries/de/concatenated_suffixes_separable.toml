@@ -12,6 +12,9 @@ upstream_files = [
 canonical = "allee"
 
 [[entry]]
+canonical = "bogen"
+
+[[entry]]
 canonical = "brücke"
 variants = ["br.", "brucke", "bruecke"]
 
@@ -21,13 +24,31 @@ variants = ["bgm."]
 ambiguous_with = [{ category = "personal_titles", canonical = "bürgermeister" }]
 
 [[entry]]
+canonical = "chaussee"
+
+[[entry]]
 canonical = "damm"
+
+[[entry]]
+canonical = "deich"
 
 [[entry]]
 canonical = "gasse"
 
 [[entry]]
+canonical = "graben"
+
+[[entry]]
 canonical = "hof"
+
+[[entry]]
+canonical = "höhe"
+
+[[entry]]
+canonical = "kai"
+
+[[entry]]
+canonical = "kamp"
 
 [[entry]]
 canonical = "kreuz"
@@ -38,12 +59,31 @@ canonical = "markt"
 variants = ["mkt."]
 
 [[entry]]
+canonical = "mühle"
+
+[[entry]]
+canonical = "park"
+
+[[entry]]
+canonical = "passage"
+
+[[entry]]
+canonical = "pfad"
+
+[[entry]]
 canonical = "platz"
 variants = ["pl."]
 
 [[entry]]
+canonical = "promenade"
+variants = ["prom.", "prom"]
+
+[[entry]]
 canonical = "quelle"
 variants = ["qu", "q."]
+
+[[entry]]
+canonical = "ring"
 
 [[entry]]
 canonical = "rundwanderweg"
@@ -54,6 +94,12 @@ canonical = "siedlung"
 variants = ["sdlg."]
 
 [[entry]]
+canonical = "steig"
+
+[[entry]]
+canonical = "stieg"
+
+[[entry]]
 canonical = "stiege"
 variants = ["stg."]
 
@@ -62,9 +108,24 @@ canonical = "straße"
 variants = ["str.", "strasse", "str"]
 
 [[entry]]
+canonical = "twiete"
+
+[[entry]]
+canonical = "ufer"
+
+[[entry]]
+canonical = "wall"
+
+[[entry]]
 canonical = "weg"
 variants = ["w."]
 
 [[entry]]
 canonical = "wiese"
 variants = ["ws."]
+
+[[entry]]
+canonical = "winkel"
+
+[[entry]]
+canonical = "zeile"

@@ -28,7 +28,10 @@ canonical = "park"
 
 [[entry]]
 canonical = "plassen"
-variants = ["pl."]
+variants = ["pl.", "pl"]
+ambiguous_with = [
+  { category = "concatenated_suffixes_separable", canonical = "plass" },
+]
 
 [[entry]]
 canonical = "stredet"
