@@ -15,7 +15,13 @@ variants = ["ал"]
 
 [[entry]]
 canonical = "alleya"
-variants = ["al"]
+variants = ["al", "alleia"]
+ambiguous_with = [{ category = "street_types", canonical = "alleia" }]
+
+[[entry]]
+canonical = "alleia"
+variants = ["al", "alleya"]
+ambiguous_with = [{ category = "street_types", canonical = "alleya" }]
 
 [[entry]]
 canonical = "бульвар"
@@ -51,7 +57,7 @@ variants = ["пров"]
 
 [[entry]]
 canonical = "provulok"
-variants = ["pro"]
+variants = ["prov", "pro"]
 
 [[entry]]
 canonical = "площа"
@@ -68,6 +74,13 @@ ambiguous_with = [{ category = "street_types", canonical = "проспект" }]
 
 [[entry]]
 canonical = "proyizd"
+variants = ["pr-d", "proizd"]
+ambiguous_with = [{ category = "street_types", canonical = "proizd" }]
+
+[[entry]]
+canonical = "proizd"
+variants = ["pr-d", "proyizd"]
+ambiguous_with = [{ category = "street_types", canonical = "proyizd" }]
 
 [[entry]]
 canonical = "проспект"
@@ -76,7 +89,7 @@ ambiguous_with = [{ category = "street_types", canonical = "проїзд" }]
 
 [[entry]]
 canonical = "prospekt"
-variants = ["pr", "prkt", "pr-t"]
+variants = ["prosp", "pr", "prkt", "pr-t", "pr-kt", "p-t"]
 
 [[entry]]
 canonical = "лінія"
@@ -84,12 +97,12 @@ variants = ["лін"]
 
 [[entry]]
 canonical = "liniya"
-variants = ["lin"]
+variants = ["lin", "liniia"]
 ambiguous_with = [{ category = "street_types", canonical = "liniia" }]
 
 [[entry]]
 canonical = "liniia"
-variants = ["lin"]
+variants = ["lin", "liniya"]
 ambiguous_with = [{ category = "street_types", canonical = "liniya" }]
 
 [[entry]]
@@ -115,4 +128,10 @@ variants = ["вул"]
 
 [[entry]]
 canonical = "vulytsya"
-variants = ["vul"]
+variants = ["vul", "vulytsia"]
+ambiguous_with = [{ category = "street_types", canonical = "vulytsia" }]
+
+[[entry]]
+canonical = "vulytsia"
+variants = ["vul", "vulytsya"]
+ambiguous_with = [{ category = "street_types", canonical = "vulytsya" }]

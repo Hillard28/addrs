@@ -519,7 +519,8 @@ fn with_the_dictionaries_of_the_repository() {
         ("uk", "вул. Кам'янецька 5", "vulytsya kam'yanetska 5"),
         ("uk", "вул. Кам’янецька 5", "vulytsya kam'yanetska 5"),
         ("uk", "вул. Камʼянецька 5", "vulytsya kam'yanetska 5"),
-        ("uk", "vul. Kam'yanetska 5", "vulytsya kam'yanetska 5"),
+        ("uk", "vul. Kam'yanetska 5", "vulytsia kam'yanetska 5"),
+        ("uk", "vul. Kam'yanetska 5", "vulytsya kamyanetska 5"),
         ("be", "улица Ленина 5", "ulitsa lenina 5"),
         ("uk", "улица Shell этаж", "ulitsa shell etazh"),
         ("sr", "Краља Петра І 5", "kralja petra i 5"),
@@ -740,7 +741,7 @@ fn the_soft_sign_matches_the_dictionaries() {
         ("uk", "близько", "blyzʹko"),
     ] {
         let latin = addrs_translit::transliterate_both(cyrillic, Some("uk"), None);
-        let latin = latin.expect("has a form");
+        let latin = latin.expect("has a form").usual;
         assert_eq!(latin.text, phrase);
         let without_marks = latin.without_marks.expect("has a mark");
         let options = Options {

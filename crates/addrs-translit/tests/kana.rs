@@ -309,7 +309,7 @@ fn words() {
         assert_eq!(latin.as_deref(), Some(expected), "{text}");
     }
     let both = transliterate_both("コンウェイ しんいち", Some("ja"), None).expect("has a form");
-    assert_eq!(both.without_marks.as_deref(), Some("konwei shinichi"));
+    assert_eq!(both.usual.without_marks.as_deref(), Some("konwei shinichi"));
 }
 
 /// These are for #143: `ー` in a text with kanji, or in a Latin run.

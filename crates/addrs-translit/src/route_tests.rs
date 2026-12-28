@@ -337,7 +337,8 @@ fn whole_texts() {
 #[test]
 fn without_the_marks_that_were_added() {
     let both = |text: &str, language| {
-        let latin = transliterate_both(text, Some(language), None).expect("has a form");
+        let latin = transliterate_both(text, Some(language), None);
+        let latin = latin.expect("has a form").usual;
         assert_eq!(
             Some(&latin.text),
             transliterate(text, Some(language), None).as_ref()
@@ -420,7 +421,7 @@ fn without_marks_if_nothing_can_stand_in() {
     let text = format!("O’Connell {private}, Казань");
     let latin = transliterate_both(&text, Some("ru"), None).expect("has a form");
     let expected = format!("OConnell {private}, Kazan");
-    assert_eq!(latin.without_marks, Some(expected));
+    assert_eq!(latin.usual.without_marks, Some(expected));
 }
 
 proptest! {
@@ -443,6 +444,7 @@ proptest! {
     ) {
         let text = to_nfc(pieces.concat());
         if let Some(latin) = transliterate_both(&text, Some(language), None) {
+            let latin = latin.usual;
             let count = |text: &str, mark: char| text.matches(mark).count();
             let is_added = MARKS.iter().any(|&m| count(&latin.text, m) > count(&text, m));
             match latin.without_marks {

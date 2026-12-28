@@ -119,8 +119,10 @@ impl<'a> Place<'a> {
         let Some(latin) = transliterate_both(&text, self.tag, self.country) else {
             return true;
         };
-        [Some(latin.text), latin.without_marks]
+        [Some(latin.usual), latin.other]
             .into_iter()
+            .flatten()
+            .flat_map(|spelling| [Some(spelling.text), spelling.without_marks])
             .flatten()
             .flat_map(|latin| shape.of_latin(&latin))
             .all(|latin| each_plain_form(finish(&plain_hyphens(&latin)), None, add))

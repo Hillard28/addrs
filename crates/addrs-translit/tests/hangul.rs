@@ -307,8 +307,8 @@ fn known_limits() {
 #[test]
 fn has_no_form_without_marks() {
     let latin = transliterate_both("종로구 5-7", Some("ko"), None).expect("has a form");
-    assert_eq!(latin.text, "jongno-gu 5-7");
-    assert_eq!(latin.without_marks, None);
+    assert_eq!(latin.usual.text, "jongno-gu 5-7");
+    assert_eq!(latin.usual.without_marks, None);
 }
 
 proptest! {

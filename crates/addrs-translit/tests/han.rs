@@ -256,7 +256,7 @@ fn known_limits() {
 fn has_a_form_without_apostrophes() {
     let both = |text| {
         let latin = transliterate_both(text, Some("zh"), None).expect("has a form");
-        (latin.text, latin.without_marks)
+        (latin.usual.text, latin.usual.without_marks)
     };
     let expected =
         |text: &str, without: Option<&str>| (text.to_owned(), without.map(str::to_owned));

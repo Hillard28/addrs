@@ -7,6 +7,7 @@ expression: "render(&[\"uk\"],\n&[\"вул. Кам’янецька 5\",\n\"ву
     vulytsya kam\'yanetsʹka 5
     vulytsya kam\'yanets\'ka 5
     vulytsya kam\'yanetska 5
+    vulytsia kamianetska 5
     вулиця камянецька 5
     vulytsya kamyanetsʹka 5
     vulytsya kamyanets\'ka 5
@@ -16,6 +17,7 @@ expression: "render(&[\"uk\"],\n&[\"вул. Кам’янецька 5\",\n\"ву
     vulytsya kam\'yanetsʹka 5 druzhba
     vulytsya kam\'yanets\'ka 5 druzhba
     vulytsya kam\'yanetska 5 druzhba
+    vulytsia kamianetska 5 druzhba
     вулиця камянецька 5 дружба
     vulytsya kamyanetsʹka 5 druzhba
     vulytsya kamyanets\'ka 5 druzhba

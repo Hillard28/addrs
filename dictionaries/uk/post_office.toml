@@ -1,7 +1,7 @@
 [meta]
 language = "uk"
 category = "post_office"
-sources = ["libpostal"]
+sources = ["libpostal", "addrs"]
 license = "MIT"
 upstream_commit = "25099c506612b34b23b1bfe286ca6321fcf06f35"
 upstream_files = ["resources/dictionaries/uk/post_office.txt"]
@@ -13,3 +13,13 @@ variants = ["а / с"]
 [[entry]]
 canonical = "abonementnykh skrynʹka"
 variants = ["abonementnykh skrynka", "a / s"]
+ambiguous_with = [
+  { category = "post_office", canonical = "abonementna skrynka" },
+]
+
+[[entry]]
+canonical = "abonementna skrynka"
+variants = ["a / s"]
+ambiguous_with = [
+  { category = "post_office", canonical = "abonementnykh skrynʹka" },
+]

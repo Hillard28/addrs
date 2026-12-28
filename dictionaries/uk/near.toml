@@ -1,7 +1,7 @@
 [meta]
 language = "uk"
 category = "near"
-sources = ["libpostal"]
+sources = ["libpostal", "addrs"]
 license = "MIT"
 upstream_commit = "25099c506612b34b23b1bfe286ca6321fcf06f35"
 upstream_files = ["resources/dictionaries/uk/near.txt"]
@@ -11,6 +11,13 @@ canonical = "біля"
 
 [[entry]]
 canonical = "bilya"
+variants = ["bilia"]
+ambiguous_with = [{ category = "near", canonical = "bilia" }]
+
+[[entry]]
+canonical = "bilia"
+variants = ["bilya"]
+ambiguous_with = [{ category = "near", canonical = "bilya" }]
 
 [[entry]]
 canonical = "близько"
@@ -18,6 +25,7 @@ canonical = "близько"
 [[entry]]
 canonical = "blyzʹko"
 variants = ["blyzko"]
+also_literal = ["blyzko"]
 
 [[entry]]
 canonical = "навколо"
@@ -60,6 +68,13 @@ canonical = "поруч зі мною"
 
 [[entry]]
 canonical = "poruch zi mnoyu"
+variants = ["poruch zi mnoiu"]
+ambiguous_with = [{ category = "near", canonical = "poruch zi mnoiu" }]
+
+[[entry]]
+canonical = "poruch zi mnoiu"
+variants = ["poruch zi mnoyu"]
+ambiguous_with = [{ category = "near", canonical = "poruch zi mnoyu" }]
 
 [[entry]]
 canonical = "тут"

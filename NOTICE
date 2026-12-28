@@ -36,6 +36,11 @@ Geographical Names publishes
 (https://www.gov.uk/government/publications/romanization-systems, Crown
 copyright, Open Government Licence v3.0,
 https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/).
+The tables cyrillic-uk-national.toml and cyrillic-bg-national.toml are our own,
+written from Resolution No. 55 of the Cabinet of Ministers of Ukraine of 27
+January 2010 and from the Transliteration Act of Bulgaria of 2009. What the
+Bulgarian one has for two spellings from before 1945 is from CLDR's rules, as
+comments in the table say.
 
 addrs-translit contains a romanization table for Greek
 (crates/addrs-translit/tables/greek.toml). It is made from CLDR's

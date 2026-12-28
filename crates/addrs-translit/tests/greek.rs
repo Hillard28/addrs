@@ -266,7 +266,7 @@ fn the_un_system() {
     }
     // The table writes no mark between letters that people leave out.
     let latin = transliterate_both("Ταϋγέτου · Κωσ/νου", Some("el"), None);
-    assert_eq!(latin.expect("has a form").without_marks, None);
+    assert_eq!(latin.expect("has a form").usual.without_marks, None);
 }
 
 /// Words of the alphabet, each in small letters, in capitals or with one

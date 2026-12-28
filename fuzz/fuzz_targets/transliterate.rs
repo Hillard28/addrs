@@ -1,13 +1,13 @@
 //! Transliteration of any string, through the routing and through the table
-//! engine: no panic, a form is in NFC, not blank, not the text itself and has
-//! no letter outside Latin, composed and decomposed text give the same, and
+//! engine: no panic, a form in either spelling is in NFC, not blank, not the text
+//! itself and has no letter outside Latin, composed and decomposed text give the same, and
 //! Latin text has no form.
 
 #![no_main]
 
 use std::sync::LazyLock;
 
-use addrs_translit::{Table, tables, transliterate};
+use addrs_translit::{Table, tables, transliterate, transliterate_both};
 use icu_normalizer::{ComposingNormalizerBorrowed, DecomposingNormalizerBorrowed};
 use icu_properties::CodePointMapData;
 use icu_properties::props::{GeneralCategory, GeneralCategoryGroup, Script};
@@ -61,17 +61,30 @@ fuzz_target!(|input: (u8, &str)| {
     let (composed, decomposed) = (nfc.normalize(text), nfd.normalize(text));
 
     let form = transliterate(text, language, country);
-    if let Some(form) = &form {
-        assert!(nfc.is_normalized(form));
-        assert!(!form.trim().is_empty());
-        assert_ne!(*form, composed);
-        assert!(!form.chars().any(is_letter_outside_latin));
+    let both = transliterate_both(text, language, country);
+    assert_eq!(both.as_ref().map(|latin| &latin.usual.text), form.as_ref());
+    if let Some(latin) = &both {
+        assert_ne!(latin.other.as_ref(), Some(&latin.usual));
+        for spelling in [Some(&latin.usual), latin.other.as_ref()]
+            .into_iter()
+            .flatten()
+        {
+            assert_ne!(spelling.text, composed);
+            for form in [Some(&spelling.text), spelling.without_marks.as_ref()]
+                .into_iter()
+                .flatten()
+            {
+                assert!(nfc.is_normalized(form));
+                assert!(!form.trim().is_empty());
+                assert!(!form.chars().any(is_letter_outside_latin));
+            }
+        }
     }
     if text.is_ascii() {
         assert_eq!(form, None);
     }
-    assert_eq!(transliterate(&composed, language, country), form);
-    assert_eq!(transliterate(&decomposed, language, country), form);
+    assert_eq!(transliterate_both(&composed, language, country), both);
+    assert_eq!(transliterate_both(&decomposed, language, country), both);
 
     for table in TABLES.iter().chain(tables()) {
         let form = table.transliterate(text);

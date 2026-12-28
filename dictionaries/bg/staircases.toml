@@ -1,7 +1,7 @@
 [meta]
 language = "bg"
 category = "staircases"
-sources = ["libpostal"]
+sources = ["libpostal", "addrs"]
 license = "MIT"
 upstream_commit = "25099c506612b34b23b1bfe286ca6321fcf06f35"
 upstream_files = ["resources/dictionaries/bg/staircases.txt"]
@@ -11,4 +11,10 @@ canonical = "стълбище"
 
 [[entry]]
 canonical = "stŭlbishte"
-variants = ["stulbishte"]
+variants = ["stulbishte", "stalbishte"]
+ambiguous_with = [{ category = "staircases", canonical = "stalbishte" }]
+
+[[entry]]
+canonical = "stalbishte"
+variants = ["stulbishte", "stŭlbishte"]
+ambiguous_with = [{ category = "staircases", canonical = "stŭlbishte" }]

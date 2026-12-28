@@ -1,7 +1,7 @@
 [meta]
 language = "uk"
 category = "level_types_standalone"
-sources = ["libpostal"]
+sources = ["libpostal", "addrs"]
 license = "MIT"
 upstream_commit = "25099c506612b34b23b1bfe286ca6321fcf06f35"
 upstream_files = ["resources/dictionaries/uk/level_types_standalone.txt"]
@@ -12,7 +12,17 @@ variants = ["перш пов"]
 
 [[entry]]
 canonical = "pershyy poverkh"
-variants = ["persh pov"]
+variants = ["persh pov", "pershyi poverkh"]
+ambiguous_with = [
+  { category = "level_types_standalone", canonical = "pershyi poverkh" },
+]
+
+[[entry]]
+canonical = "pershyi poverkh"
+variants = ["persh pov", "pershyy poverkh"]
+ambiguous_with = [
+  { category = "level_types_standalone", canonical = "pershyy poverkh" },
+]
 
 [[entry]]
 canonical = "нижній поверх"
@@ -20,4 +30,14 @@ variants = ["ниж пов"]
 
 [[entry]]
 canonical = "nyzhniy poverkh"
-variants = ["nyzh pov"]
+variants = ["nyzh pov", "nyzhnii poverkh"]
+ambiguous_with = [
+  { category = "level_types_standalone", canonical = "nyzhnii poverkh" },
+]
+
+[[entry]]
+canonical = "nyzhnii poverkh"
+variants = ["nyzh pov", "nyzhniy poverkh"]
+ambiguous_with = [
+  { category = "level_types_standalone", canonical = "nyzhniy poverkh" },
+]
