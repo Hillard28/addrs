@@ -131,6 +131,11 @@ spelling: `χ` as h would lose more of them than it gains. See the decision log,
 Sanskrit, `src/schwa.rs` first writes a virama where a vowel is silent, so the
 table reads `मार्ग्` and gives `mārg`. A change to what is silent belongs there.
 
+`devanagari-everyday.toml` is the other spelling of the whole text, as people type it:
+`śimlā` and `shimla`. It reads the same text, so its whole words end in the virama that
+`schwa.rs` writes. As for Greek, a change to it needs counts from whole addresses. See
+the decision log, "Everyday Devanagari: one more spelling, chosen by counts".
+
 ## Halfwidth kana
 
 `ｷﾞ` is two characters, and neither NFC nor NFD makes `ギ` of it. With

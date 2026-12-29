@@ -1,0 +1,383 @@
+# SPDX-License-Identifier: (MIT OR Apache-2.0) AND Unicode-3.0
+#
+# Devanagari to Latin as people write it from day to day: `Chandigarh`, `Shimla`,
+# `Chowk`, `Jaipur`, `Laxmi`. For every language written in it.
+#
+# No standard has this spelling. The changes from `devanagari.toml` are ours: rules
+# and words from general knowledge, checked by counting which spellings the Latin
+# addresses of places in India and Nepal have. All else is as there, so from the
+# CLDR transform `und-Latn-t-und-deva`, as compiled into ICU4X. Copyright ©
+# 2020-2024 Unicode, Inc. Licensed under the Unicode License V3, whose text is in
+# NOTICE.
+#
+# This is the other spelling, next to that of `devanagari.toml`. `src/schwa.rs` has
+# written a virama where a vowel is silent before this table reads the text, except
+# in Sanskrit. The reasons, the counts and what was left out are in the decision
+# log, "Everyday Devanagari: one more spelling, chosen by counts".
+source = "CLDR, und-Latn-t-und-deva, from icu_experimental 0.7.0 (ICU4X 2.4 data), with the changes that make it the everyday spelling"
+license = "(MIT OR Apache-2.0) AND Unicode-3.0"
+form = "nfc"
+
+[classes]
+# As in `devanagari.toml`: after a consonant, these take the place of its `a`.
+no_a = "ािीुूृॄॢॣॅॆेैॉॊोौॕ\u094D\u093C\u200C\u200D"
+consonants = "कखगघङचछजझञटठडढणतथदधनपफबभमयरलवशषसहळऩऱऴ\u093C"
+consonants_but_y = "कखगघङचछजझञटठडढणतथदधनपफबभमरलवशषसहळऩऱऴ"
+labial = "पफबभम"
+long_a = "ा"
+i = "िीइई"
+digits = "0123456789०१२३४५६७८९"
+
+# Whole words that follow no rule, as `schwa.rs` leaves them. A digit ends a word.
+[[rules]]
+before = "start"
+after = ["end", "digits"]
+[rules.letters]
+"चौक\u094D" = "chowk"
+"चौकी" = "chowki"
+"वाला" = "wala"
+"वाली" = "wali"
+"वाले" = "wale"
+"वार\u094Dड\u094D" = "ward"
+"वाडी" = "wadi"
+
+# `Goregaon`, `Gurgaon`: the word for village, also at the end of a name.
+[[rules]]
+after = ["end", "digits"]
+[rules.letters]
+"गाव\u094D" = "gaon"
+"गांव\u094D" = "gaon"
+"गाँव\u094D" = "gaon"
+
+# `व` is w before `a` and `ā` inside a word (`Swami`, `Bhawan`), and v everywhere
+# else (`Varanasi`, `Devi`, `Shiv`). Names that start with `Shiv` keep the v:
+# `Shivaji`, `Shivam`.
+[[rules]]
+before = "start"
+after = "long_a"
+letters = { "शिव" = "shiv" }
+
+[[rules]]
+before = "start"
+after = "!no_a"
+letters = { "शिव" = "shiva" }
+
+[[rules]]
+before = "!start"
+after = "long_a"
+letters = { "व" = "w" }
+
+[[rules]]
+before = "!start"
+after = "!no_a"
+letters = { "व" = "wa" }
+
+# `य` in `-iyā-` has no form (`Deoria`), but the first syllable of a word keeps it:
+# `Siya`, `Miyan`, `Siyaram`. So do `Priya` and `Kriya`, also at the end of a word.
+[[rules]]
+before = "start"
+after = "long_a"
+[rules.letters]
+"किय" = "kiy"
+"खिय" = "khiy"
+"गिय" = "giy"
+"घिय" = "ghiy"
+"चिय" = "chiy"
+"छिय" = "chhiy"
+"जिय" = "jiy"
+"झिय" = "jhiy"
+"टिय" = "tiy"
+"ठिय" = "thiy"
+"डिय" = "diy"
+"ढिय" = "dhiy"
+"तिय" = "tiy"
+"थिय" = "thiy"
+"दिय" = "diy"
+"धिय" = "dhiy"
+"निय" = "niy"
+"पिय" = "piy"
+"बिय" = "biy"
+"भिय" = "bhiy"
+"मिय" = "miy"
+"रिय" = "riy"
+"लिय" = "liy"
+"शिय" = "shiy"
+"सिय" = "siy"
+"हिय" = "hiy"
+"ज\u093Cिय" = "ziy"
+
+[[rules]]
+after = "long_a"
+letters = { "प\u094Dरिय" = "priy", "क\u094Dरिय" = "kriy" }
+
+[[rules]]
+before = "i"
+after = "long_a"
+letters = { "य" = "" }
+
+# `Jaipur`, `Raigarh`.
+[[rules]]
+after = "consonants_but_y"
+letters = { "य\u094D" = "i" }
+
+[[rules]]
+after = "labial"
+letters = { "ं" = "m", "ँ" = "m" }
+
+[[rules]]
+after = "no_a"
+[rules.letters]
+"क" = "k"
+"ख" = "kh"
+"ग" = "g"
+"घ" = "gh"
+"ङ" = "n"
+"च" = "ch"
+"छ" = "chh"
+"ज" = "j"
+"झ" = "jh"
+"ञ" = "n"
+"ट" = "t"
+"ठ" = "th"
+"ड" = "d"
+"ढ" = "dh"
+"ण" = "n"
+"त" = "t"
+"थ" = "th"
+"द" = "d"
+"ध" = "dh"
+"न" = "n"
+"प" = "p"
+"फ" = "f"
+"ब" = "b"
+"भ" = "bh"
+"म" = "m"
+"य" = "y"
+"र" = "r"
+"ल" = "l"
+"व" = "v"
+"श" = "sh"
+"ष" = "sh"
+"स" = "s"
+"ह" = "h"
+"ळ" = "l"
+"क\u093C" = "q"
+"ख\u093C" = "kh"
+"ग\u093C" = "gh"
+"ज\u093C" = "z"
+"ड\u093C" = "r"
+"ढ\u093C" = "rh"
+"ऩ" = "n"
+"फ\u093C" = "f"
+"य\u093C" = "y"
+"ऱ" = "r"
+"ल\u093C" = "l"
+"स\u093C" = "sh"
+"ऴ" = "l"
+"च\u094Dछ" = "chh"
+"श\u094Dच" = "sch"
+"ष\u094Dठ" = "sth"
+"ज\u094Dञ" = "gy"
+"लक\u094Dष\u094Dम" = "laxm"
+
+# A nukta on any other letter, and zero-width joiners, have no form. After a
+# consonant they have its `a`, unless a sign or a virama follows. Two in a row are
+# a key, so that the character before it is the consonant.
+[[rules]]
+after = "no_a"
+[rules.letters]
+"\u093C" = ""
+"\u200C" = ""
+"\u200D" = ""
+"\u093C\u093C" = ""
+"\u093C\u200C" = ""
+"\u093C\u200D" = ""
+"\u200C\u093C" = ""
+"\u200C\u200C" = ""
+"\u200C\u200D" = ""
+"\u200D\u093C" = ""
+"\u200D\u200C" = ""
+"\u200D\u200D" = ""
+
+[[rules]]
+before = "consonants"
+[rules.letters]
+"\u093C" = "a"
+"\u200C" = "a"
+"\u200D" = "a"
+"\u093C\u093C" = "a"
+"\u093C\u200C" = "a"
+"\u093C\u200D" = "a"
+"\u200C\u093C" = "a"
+"\u200C\u200C" = "a"
+"\u200C\u200D" = "a"
+"\u200D\u093C" = "a"
+"\u200D\u200C" = "a"
+"\u200D\u200D" = "a"
+
+[letters]
+"क" = "ka"
+"ख" = "kha"
+"ग" = "ga"
+"घ" = "gha"
+"ङ" = "na"
+"च" = "cha"
+"छ" = "chha"
+"ज" = "ja"
+"झ" = "jha"
+"ञ" = "na"
+"ट" = "ta"
+"ठ" = "tha"
+"ड" = "da"
+"ढ" = "dha"
+"ण" = "na"
+"त" = "ta"
+"थ" = "tha"
+"द" = "da"
+"ध" = "dha"
+"न" = "na"
+"प" = "pa"
+"फ" = "fa"
+"ब" = "ba"
+"भ" = "bha"
+"म" = "ma"
+"य" = "ya"
+"र" = "ra"
+"ल" = "la"
+"व" = "va"
+"श" = "sha"
+"ष" = "sha"
+"स" = "sa"
+"ह" = "ha"
+"ळ" = "la"
+"क\u093C" = "qa"
+"ख\u093C" = "kha"
+"ग\u093C" = "gha"
+"ज\u093C" = "za"
+"ड\u093C" = "ra"
+"ढ\u093C" = "rha"
+"ऩ" = "na"
+"फ\u093C" = "fa"
+"य\u093C" = "ya"
+"ऱ" = "ra"
+"ल\u093C" = "la"
+"स\u093C" = "sha"
+"ऴ" = "la"
+"च\u094Dछ" = "chha"
+"श\u094Dच" = "scha"
+"ष\u094Dठ" = "stha"
+"ज\u094Dञ" = "gya"
+"लक\u094Dष\u094Dम" = "laxma"
+
+# Vowels, without the marks for long ones.
+"अ" = "a"
+"आ" = "a"
+"इ" = "i"
+"ई" = "i"
+"उ" = "u"
+"ऊ" = "u"
+"ऋ" = "ri"
+"ॠ" = "ri"
+"ऌ" = "li"
+"ॡ" = "li"
+"ऍ" = "a"
+"ऎ" = "e"
+"ए" = "e"
+"ऐ" = "ai"
+"ऑ" = "o"
+"ऒ" = "o"
+"ओ" = "o"
+"औ" = "au"
+"ॲ" = "a"
+
+# Vowel signs.
+"ा" = "a"
+"ि" = "i"
+"ी" = "i"
+"ु" = "u"
+"ू" = "u"
+"ृ" = "ri"
+"ॄ" = "ri"
+"ॢ" = "li"
+"ॣ" = "li"
+"ॅ" = "a"
+"ॆ" = "e"
+"े" = "e"
+"ै" = "ai"
+"ॉ" = "o"
+"ॊ" = "o"
+"ो" = "o"
+"ौ" = "au"
+
+# Vowels typed as two signs, or as a letter and a sign, that look the same
+# as one.
+"ाे" = "o"
+"ाै" = "au"
+"ाॅ" = "o"
+"ाॕ" = "o"
+"ॅा" = "o"
+"ेा" = "o"
+"अा" = "a"
+"अाे" = "o"
+"अाै" = "au"
+"अाॅ" = "o"
+"अॅ" = "a"
+"अ\u200Dॅ" = "a"
+"अॉ" = "o"
+"अे" = "e"
+"अै" = "ai"
+"अो" = "o"
+"अौ" = "au"
+"आॅ" = "o"
+"आे" = "o"
+"आै" = "au"
+"एे" = "ai"
+
+# A sign of other languages that is typed for `ॅ`, and a rare letter.
+"ॕ" = "a"
+"ऄ" = "a"
+
+# Other signs. The avagraha has no form: nobody types it in Latin.
+"\u094D" = ""
+"ं" = "n"
+"ँ" = "n"
+"ँं" = "n"
+"ः" = "h"
+"ऽ" = ""
+"ॐ" = "om"
+"ॽ" = ""
+
+# With the two rules above.
+"\u093C" = ""
+"\u200C" = ""
+"\u200D" = ""
+"\u093C\u093C" = ""
+"\u093C\u200C" = ""
+"\u093C\u200D" = ""
+"\u200C\u093C" = ""
+"\u200C\u200C" = ""
+"\u200C\u200D" = ""
+"\u200D\u093C" = ""
+"\u200D\u200C" = ""
+"\u200D\u200D" = ""
+
+# Accents of Vedic texts.
+"\u0951" = ""
+"\u0952" = ""
+"\u0953" = ""
+"\u0954" = ""
+
+# Punctuation and digits.
+"।" = "."
+"॥" = "."
+"॰" = "."
+"०" = "0"
+"१" = "1"
+"२" = "2"
+"३" = "3"
+"४" = "4"
+"५" = "5"
+"६" = "6"
+"७" = "7"
+"८" = "8"
+"९" = "9"

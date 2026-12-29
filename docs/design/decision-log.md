@@ -17,6 +17,146 @@ Affects: plan sections, specs, crates or issues it touches.
 
 <!-- Entries go below this line. -->
 
+## 2026-12-28 — Everyday Devanagari: one more spelling, chosen by counts
+
+Context: the Devanagari table follows ISO 15919, so without accents `चंडीगढ़` gave
+`candigarh`, `शिमला` `simla` and `चौक` `cauk`, which nobody types (#154). libpostal has only
+the standard with every vowel (`simala`, `jayapura`), and forms with letters missing (`शमल`).
+
+Decision:
+
+- **One everyday spelling for the whole text**, next to the standard one, as for
+  [Greek](#2026-12-28--everyday-greek-one-more-spelling-chosen-by-counts):
+  `devanagari-everyday.toml`, in plain ASCII. The standard table, and what is compared
+  with ICU4X, do not change. The step for
+  [silent vowels](#2026-12-25--silent-vowels-in-devanagari-a-step-before-the-table) comes
+  first, except in Sanskrit, which gets the same table with every vowel (`marga`).
+- **Letters:** `च` ch, `छ` and `च्छ` chh, `श` and `ष` sh, `क्ष` ksh, `ज्ञ` gy, `फ` f, `ग़` gh,
+  `ृ` ri, `ँ` and a final `ं` n, `ॅ` a. `श्च` stays sch (`paschim`) and `ष्ठ` sth.
+- **`व` is w before `a` and `ā` inside a word** (`swami`, `bhawan`), and v at its start,
+  before other vowels and with none (`varanasi`, `devi`, `dev`). Names that start with
+  `शिव` keep the v (`shivaji`, `shivam`): it was counted 10,218 times, and w 224 times.
+- **`य` is i before a consonant** (`jaipur`, `raigarh`), and has no form in `-iyā-`
+  (`ghaziabad`, `purnia`). The first syllable of a word keeps it (`siya`, `miyan`,
+  `siyaram`), and so do `प्रिया` and `क्रिया`, also at the end of a word (`supriya`). In such
+  words y was counted 1,447 times, and no y 376 times.
+- **Words that follow no rule:** `chowk`, `chowki`, `wala`, `wali`, `wale`, `ward` and `wadi`
+  as whole words, `gaon` for `गाव`, `गांव` and `गाँव` at the end of a word, and `laxm-` in
+  `laxmi` and `laxman`.
+- **One table for all languages.** Marathi writes some of it in its own way (`krupa`,
+  `dnyaneshwar`, `wakad`). A table of its own would cover 1,897 more of the 234,510
+  addresses in Maharashtra, 0.8 %.
+- **Latin phrases in `dictionaries/hi` have both spellings:** `daksin`, `pascim`, `purv`
+  and `srimati` were missing. The test that writes every phrase in both has Hindi too.
+- **Cities whose English name follows no rule** (`Delhi`, `Lucknow`, `Noida`) go in the
+  dictionary, not in the table, so that `Dilli` and `Delhi` meet as well (#187).
+- **License** `(MIT OR Apache-2.0) AND Unicode-3.0`: the changes are ours, all else is
+  from CLDR's rules, through `devanagari.toml`.
+
+**Where the words come from.** The rules and words are general knowledge, and the counts
+decided which to keep. `chowk`, `laxmi` and `ward` are from the issue. `chowki`, `wala`,
+`wali` and `wadi` were put on the list only after the first counts had shown them.
+`ward` could not be counted, because it was taken for an English word.
+
+Reason, from the Latin addresses of places in India and Nepal (Overture 2026-11-18.0,
+distinct street and locality). Each word is read as a word in the Devanagari names and
+addresses there, and common English words are passed over. "Effect" is on the addresses in
+which each of the other words of four letters or more was found: 580,715 in the Hindi-speaking
+states, 234,510 in Maharashtra and 30,722 in Nepal. It is how many more are written wholly
+in one of the two spellings because the change is in the table.
+
+| Change | Standard | Everyday | Effect: Hindi | Maharashtra | Nepal |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| `श`, `ष` as sh | 17,180 | 237,562 | +48,798 | +29,407 | +949 |
+| `व` as w, as above | 48,973 | 169,760 | +38,653 | +15,974 | +1,938 |
+| `य` as i before a consonant | 4,494 | 60,998 | +31,304 | +602 | −4 |
+| `च` as ch | 4,341 | 105,496 | +22,435 | +10,983 | +1,428 |
+| `-iyā-` as ia | 13,807 | 36,891 | +12,712 | +475 | −83 |
+| `ग़` as gh | 207 | 22,485 | +11,653 | +69 | 0 |
+| `चौक` as chowk | 0 | 38,421 | +11,629 | +5,112 | +1,174 |
+| `फ` as f | 10,033 | 32,179 | +10,079 | +338 | +15 |
+| `ृ` as ri | 237 | 19,346 | +5,395 | +1,552 | +155 |
+| `ँ`, final `ं` as n | 1,655 | 16,190 | +4,559 | +266 | +448 |
+| `गाव`, `गांव` as gaon | 97 | 23,842 | +2,802 | +7,637 | +2 |
+| `छ` as chh | 5,922 | 14,046 | +2,406 | +2,140 | +177 |
+| `क्ष` as ksh | 80 | 5,333 | +1,615 | +587 | +44 |
+| `laxm-` | 4 | 7,447 | +1,558 | +1,662 | +42 |
+| `wala`, `wali`, `wale` | 155 | 3,356 | +854 | +33 | 0 |
+| `ज्ञ` as gy | 23 | 1,446 | +581 | +81 | +6 |
+| `चौकी` as chowki | 0 | 1,373 | +500 | +126 | 0 |
+| `वाडी` as wadi | 36 | 1,404 | 0 | +481 | 0 |
+
+Left out, with the effect that each would have:
+
+| Change | Standard | Everyday | Hindi | Maharashtra | Nepal |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| `ी` at the end as ee | 435,083 | 10,029 | −52,177 | −28,821 | −1,908 |
+| `ी` inside a word as ee | 140,481 | 33,375 | −20,973 | −1,813 | −347 |
+| `ू` as oo | 106,672 | 12,648 | −10,023 | −10,150 | +1 |
+| `ड़` as d | 47,221 | 10,426 | −9,387 | +239 | +1 |
+| `ृ` as ru | 237 | 4,827 | −5,368 | +314 | −156 |
+| `व` as w at the start, before `ā` | 13,258 | 5,940 | −2,247 | +1,127 | +1 |
+| `व` as w at the start, before `a` | 13,223 | 5,937 | −881 | +430 | +4 |
+| `ज्ञ` as dny | 23 | 362 | −583 | +76 | −6 |
+| `च्च` as ch | | | +88 | +48 | 0 |
+
+`च्च` is written in three ways (`kachi`, `kacchi`, `kachchi`), none of them much more than
+the others. The rule for `-iyā-` costs 83 addresses in Nepal (`bardiya`), and gains more
+than 13,000 in India.
+
+In all, the share written wholly in one of the two spellings goes
+
+| | Before | After | With the cities in a dictionary |
+| --- | ---: | ---: | ---: |
+| Hindi-speaking states | 16 % | 42 % | 59 % |
+| Maharashtra | 24 % | 49 % | 52 % |
+| Nepal | 23 % | 40 % | 58 % |
+
+Pairs that share a variant in `expand`, with the language and English:
+
+| | Pairs | Before | After |
+| --- | ---: | ---: | ---: |
+| Names of places, Hindi | 19,669 | 6,826 | 9,304 |
+| Names of places, Marathi | 1,890 | 813 | 1,266 |
+| Names of places, Nepali | 6,234 | 2,564 | 3,515 |
+| Names of streets, Hindi | 1,106 | 121 | 219 |
+| Names of streets, Marathi | 1,017 | 126 | 218 |
+| Names of streets, Nepali | 1,215 | 235 | 356 |
+| Made-up street and town, all three | 30,000 | 2,058 | 4,669 |
+| Typed addresses, Hindi | 30,000 | 7,109 | 18,256 |
+| Typed addresses, Marathi | 30,000 | 7,250 | 16,103 |
+| Typed addresses, Nepali | 20,629 | 7,577 | 13,168 |
+
+- **Typed addresses** are real Latin ones. Their Devanagari side was made from the Latin,
+  word by word, with the English words left in Latin. So the rows show which spellings are
+  covered, not how well two sources match, and nothing about addresses with `रोड`.
+- In the other rows, many Latin names are translations: `Road` for `मार्ग` or `रोड`.
+- No pair that matched before is lost.
+
+Truncated at 100 variants, and the time. The limit stays at 100.
+
+| Texts | Number | Truncated before | After | Time |
+| --- | ---: | ---: | ---: | ---: |
+| Addresses with the name in front, mostly Latin | 120,000 | 294 | 297 | no clear change |
+| Names and addresses in Devanagari | 120,505 | 143 | 194 | +8 to 9 % |
+| Devanagari side of the typed addresses | 80,629 | 470 | 703 | +8 to 9 % |
+
+The mean number of variants of the texts in Devanagari goes from 5.1 to 6.1.
+
+Known limits:
+
+- **An address that mixes the two spellings does not match** (`Siv Chowk, Chandigarh`).
+  92,400 of the 580,715 addresses in the Hindi-speaking states write one letter in two
+  ways, counting every way that was seen, also those in neither table (`Pooja`, `Geeta`).
+- Nor does one with a change that is not in the table: `Pooja`, `Beed`, `Krupa`.
+- Two Latin spellings of a name, `Simla` and `Shimla`, do not match each other.
+- `रोड` is `rod`, and `mr` and `ne` have no dictionaries (#187).
+- `सिंह` is `sinh`, not `Singh` (#187).
+
+Affects: [plan.md](plan.md#normalization-expansion-and-language-detection)
+(Transliteration row); `addrs-translit` (table, `route`), `dictionaries/hi`, `fuzz/`,
+`NOTICE`; #187.
+
 ## 2026-12-28 — Our own Greek entries: six forms for `Αγ.`, one single letter
 
 Context: the Greek abbreviations in libpostal's dictionaries came from the OpenStreetMap
@@ -1658,7 +1798,8 @@ Known limits:
   #24: the table is the same, but a step before it takes them out. See
   [silent vowels](#2026-12-25--silent-vowels-in-devanagari-a-step-before-the-table).)
 - One table gives one spelling, that of the standard. People write `ch` for `c`,
-  and `sh` for `ś` and `ṣ` (#154).
+  and `sh` for `ś` and `ṣ`. (Since #154, they have
+  [a table of their own](#2026-12-28--everyday-devanagari-one-more-spelling-chosen-by-counts).)
 - `।` after Latin text stays as typed (`Hardware ।`), because it belongs to no
   script and so to the Latin part. 24 texts.
 - Three nuktas or joiners in a row can lose the `a` of the consonant before them,

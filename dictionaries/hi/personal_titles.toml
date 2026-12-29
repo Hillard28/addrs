@@ -1,7 +1,7 @@
 [meta]
 language = "hi"
 category = "personal_titles"
-sources = ["libpostal"]
+sources = ["libpostal", "addrs"]
 license = "MIT"
 upstream_commit = "25099c506612b34b23b1bfe286ca6321fcf06f35"
 upstream_files = ["resources/dictionaries/hi/personal_titles.txt"]
@@ -67,7 +67,7 @@ canonical = "shah"
 
 [[entry]]
 canonical = "shrimati"
-variants = ["smt", "srimathi", "श्रीमती"]
+variants = ["smt", "srimathi", "srimati", "श्रीमती"]
 
 [[entry]]
 canonical = "shri"

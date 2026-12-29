@@ -191,7 +191,6 @@ fn texts_without_another_spelling() {
         ("sr", "Краља Петра"),
         ("ja", "しんいち"),
         ("zh", "西安"),
-        ("hi", "मार्ग"),
         // A letter that the language lacks: the generic table reads it all.
         ("uk", "Київ, этаж 2"),
         ("bg", "София, этаж 2"),
