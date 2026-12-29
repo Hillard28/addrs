@@ -1,7 +1,7 @@
 [meta]
 language = "uk"
 category = "unit_types_numbered"
-sources = ["libpostal"]
+sources = ["libpostal", "addrs"]
 license = "MIT"
 upstream_commit = "25099c506612b34b23b1bfe286ca6321fcf06f35"
 upstream_files = ["resources/dictionaries/uk/unit_types_numbered.txt"]
@@ -19,18 +19,22 @@ ambiguous_with = [{ category = "qualifiers", canonical = "kvartal" }]
 [[entry]]
 canonical = "кабінет"
 variants = ["каб", "к-т", "к"]
+ambiguous_with = [{ category = "building_types", canonical = "корпус" }]
 
 [[entry]]
 canonical = "kabinet"
 variants = ["kab", "k-t", "k"]
+ambiguous_with = [{ category = "building_types", canonical = "korpus" }]
 
 [[entry]]
 canonical = "кімната"
-variants = ["км"]
+variants = ["кім"]
+also_literal = ["кім"]
 
 [[entry]]
 canonical = "kimnata"
-variants = ["km"]
+variants = ["kim"]
+also_literal = ["kim"]
 
 [[entry]]
 canonical = "літера"
@@ -47,3 +51,24 @@ variants = ["оф"]
 [[entry]]
 canonical = "ofis"
 variants = ["of"]
+
+[[entry]]
+canonical = "приміщення"
+variants = ["прим"]
+also_literal = ["прим"]
+
+[[entry]]
+canonical = "prymishchennya"
+variants = ["prym", "prymishchennia"]
+also_literal = ["prym"]
+ambiguous_with = [
+  { category = "unit_types_numbered", canonical = "prymishchennia" },
+]
+
+[[entry]]
+canonical = "prymishchennia"
+variants = ["prym", "prymishchennya"]
+also_literal = ["prym"]
+ambiguous_with = [
+  { category = "unit_types_numbered", canonical = "prymishchennya" },
+]

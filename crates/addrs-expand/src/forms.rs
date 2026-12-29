@@ -36,6 +36,11 @@ impl<'a> Place<'a> {
         out
     }
 
+    /// The primary subtag of the language, in lowercase. Empty if there is none.
+    pub(crate) fn language(&self) -> &str {
+        &self.language
+    }
+
     /// The numbers written as words in the language, if it has rules for them.
     pub(crate) fn numbers(&self) -> Option<&'static Numbers> {
         self.numbers

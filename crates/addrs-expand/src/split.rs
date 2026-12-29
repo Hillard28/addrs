@@ -4,11 +4,12 @@
 use addrs_core::normalize::is_ignored;
 use addrs_core::{Token, TokenKind};
 
+use crate::buildings;
 use crate::clean::is_colon;
 use addrs_dict::AffixKind;
 
 use crate::cuts::{Cut, Role};
-use crate::numbers::Numbers;
+use crate::forms::Place;
 
 /// A token of the split text.
 #[derive(Debug, Clone, PartialEq, Eq)]
@@ -22,7 +23,8 @@ pub(crate) struct Part {
     /// What it is if it is a piece of a [`Cut`]: the cut and the piece.
     pub(crate) cut: Option<(usize, usize)>,
     /// Whether it touches the part before it without a space: a piece of a cut
-    /// next to another one. Between letters and digits there is a space.
+    /// next to another one, or the letter of a building after that of the house
+    /// number (`23Ак1`). Between letters and digits there is a space.
     pub(crate) touches: bool,
 }
 
@@ -33,6 +35,9 @@ pub(crate) enum Search {
     /// A single letter right after a number (`214E`), which is only looked up
     /// as a direction.
     Direction,
+    /// A letter that can stand for a building, with a number after it and a house
+    /// number before it (`15с2`, `23Ак1`), which is only looked up as that.
+    Building,
     /// A single letter right after a number sign: only as the start of a longer
     /// phrase. `#N°` is "number", but `#C` is not "center".
     NotAlone,
@@ -57,7 +62,7 @@ pub(crate) fn split(
     address: &str,
     tokens: &[Token],
     cuts: &[Cut],
-    numbers: Option<&Numbers>,
+    place: &Place<'_>,
 ) -> Option<Vec<Part>> {
     let is_plus = |at: Option<usize>| {
         let token = at.and_then(|at| tokens.get(at));
@@ -80,7 +85,7 @@ pub(crate) fn split(
                 let touches = piece_at > 0;
                 let cut = Some((index, piece_at));
                 let parts = match piece.role {
-                    Role::Rest => split_token(address, &piece.token, numbers),
+                    Role::Rest => split_token(address, &piece.token, place),
                     _ => Vec::new(),
                 };
                 if parts.len() > 1 {
@@ -91,7 +96,7 @@ pub(crate) fn split(
                         } else {
                             Search::Never
                         },
-                        touches: touches && n == 0,
+                        touches: part.touches || (touches && n == 0),
                         ..part
                     }));
                 } else {
@@ -121,7 +126,7 @@ pub(crate) fn split(
         let is_code = is_plus(at.checked_sub(1)) || is_plus(Some(at + 1));
         let parts = match token.kind {
             TokenKind::Word | TokenKind::Alphanumeric if !is_code => {
-                split_token(address, token, numbers)
+                split_token(address, token, place)
             }
             _ => Vec::new(),
         };
@@ -162,7 +167,7 @@ struct Run {
     end: usize,
 }
 
-fn split_token(address: &str, token: &Token, numbers: Option<&Numbers>) -> Vec<Part> {
+fn split_token(address: &str, token: &Token, place: &Place<'_>) -> Vec<Part> {
     let Some(text) = token.text(address) else {
         return Vec::new();
     };
@@ -184,11 +189,28 @@ fn split_token(address: &str, token: &Token, numbers: Option<&Numbers>) -> Vec<P
             let is_end = words.get(at + 1).is_none_or(|next| {
                 let is_sign = text[next.start..].starts_with(['º', 'ª']);
                 let is_ordinal = || {
-                    numbers.is_some_and(|n| n.ordinal_ending(&text[run.start..next.end]).is_some())
+                    place
+                        .numbers()
+                        .is_some_and(|n| n.ordinal_ending(&text[run.start..next.end]).is_some())
                 };
                 run.class != Class::Digits || !(is_sign || is_ordinal())
             });
             if !is_end {
+                continue;
+            }
+            let building = (start == at && at > 0 && at < changes)
+                .then(|| building_letter(&text[run.start..run.end], run.letters, place))
+                .flatten();
+            if let Some(letter) = building {
+                let letter = run.start + letter;
+                if letter > run.start {
+                    out.push(part(text, token, run.start..letter, Search::Never));
+                }
+                out.push(Part {
+                    touches: letter > run.start,
+                    ..part(text, token, letter..run.end, Search::Building)
+                });
+                start = at + 1;
                 continue;
             }
             let search = if at > start || run.letters != 1 || changes == 0 {
@@ -209,6 +231,17 @@ fn split_token(address: &str, token: &Token, numbers: Option<&Numbers>) -> Vec<P
         }
     }
     out
+}
+
+/// Where the letter that can stand for a building starts in `run`, the letters
+/// between two numbers: it is the only one, or it follows that of the house number
+/// (`Ак` in `23Ак1`).
+fn building_letter(run: &str, letters: usize, place: &Place<'_>) -> Option<usize> {
+    if letters > 2 {
+        return None;
+    }
+    let at = run.rfind(char::is_alphabetic)?;
+    buildings::is_letter(place.language(), run.get(at..)?).then_some(at)
 }
 
 /// The runs of letters and of digits in a token, and the colons between them.

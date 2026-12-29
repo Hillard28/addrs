@@ -77,3 +77,91 @@ ambiguous_with = [
   { category = "place_names", canonical = "mahazyn" },
   { category = "qualifiers", canonical = "mikrorayon" },
 ]
+
+[[entry]]
+canonical = "село"
+variants = ["с"]
+also_literal = ["с"]
+ambiguous_with = [{ category = "directionals", canonical = "схід" }]
+
+[[entry]]
+canonical = "selo"
+variants = ["s"]
+also_literal = ["s"]
+ambiguous_with = [{ category = "directionals", canonical = "skhid" }]
+
+[[entry]]
+canonical = "селище"
+variants = ["сел"]
+also_literal = ["сел"]
+
+[[entry]]
+canonical = "selyshche"
+variants = ["sel"]
+also_literal = ["sel"]
+
+[[entry]]
+canonical = "селище міського типу"
+variants = ["смт"]
+also_literal = ["смт"]
+
+[[entry]]
+canonical = "selyshche miskoho typu"
+variants = ["smt"]
+also_literal = ["smt"]
+
+[[entry]]
+canonical = "територія"
+variants = ["тер"]
+also_literal = ["тер"]
+
+[[entry]]
+canonical = "terytoriya"
+variants = ["ter", "terytoriia"]
+also_literal = ["ter"]
+ambiguous_with = [{ category = "qualifiers", canonical = "terytoriia" }]
+
+[[entry]]
+canonical = "terytoriia"
+variants = ["ter", "terytoriya"]
+also_literal = ["ter"]
+ambiguous_with = [{ category = "qualifiers", canonical = "terytoriya" }]
+
+[[entry]]
+canonical = "територіальна громада"
+variants = ["тг"]
+also_literal = ["тг"]
+
+[[entry]]
+canonical = "terytorialna hromada"
+
+[[entry]]
+canonical = "об'єднана територіальна громада"
+variants = ["отг"]
+also_literal = ["отг"]
+
+[[entry]]
+canonical = "ob'yednana terytorialna hromada"
+variants = ["oth", "obiednana terytorialna hromada"]
+also_literal = ["oth"]
+ambiguous_with = [
+  { category = "qualifiers", canonical = "obiednana terytorialna hromada" },
+]
+
+[[entry]]
+canonical = "obiednana terytorialna hromada"
+variants = ["oth", "ob'yednana terytorialna hromada"]
+also_literal = ["oth"]
+ambiguous_with = [
+  { category = "qualifiers", canonical = "ob'yednana terytorialna hromada" },
+]
+
+[[entry]]
+canonical = "кілометр"
+variants = ["км"]
+also_literal = ["км"]
+
+[[entry]]
+canonical = "kilometr"
+variants = ["km"]
+also_literal = ["km"]

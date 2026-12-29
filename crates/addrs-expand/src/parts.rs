@@ -7,6 +7,7 @@ use addrs_core::{NormalizedTokens, Token, TokenKind, normalize_tokens};
 use addrs_dict::{Category, Lookup, find_phrases};
 
 use crate::blocks;
+use crate::buildings;
 use crate::clean::{Edge, Piece, clean, pieces, word};
 use crate::cuts::{self, Cut, Glue, Reading, Role};
 use crate::elisions;
@@ -153,7 +154,7 @@ pub(crate) fn readings<D: AsRef<[u8]>, const N: usize>(
         let (found, pieces) = typed_with_cuts(address, &found, &pieces, &cuts, numbers);
         parts(&found, &pieces, place)
     };
-    let Some(split) = split(address, tokens, &cuts, numbers) else {
+    let Some(split) = split(address, tokens, &cuts, place) else {
         return vec![typed];
     };
     let mut found = find_in_split(lookups, place, address, &split);
@@ -326,12 +327,18 @@ fn find<D: AsRef<[u8]>, const N: usize>(
         // This is the place that knows the category of each reading, which
         // root expansion (#128) needs to leave phrases out.
         let mut readings: Vec<_> = phrase.readings().collect();
+        let typed = tokens
+            .get(phrase.tokens())
+            .and_then(|tokens| address.get(tokens.first()?.bytes.start..tokens.last()?.bytes.end))
+            .unwrap_or("");
         let after = tokens
             .get(phrase.tokens().end.saturating_sub(1))
             .and_then(|last| address.get(last.bytes.end..))
             .unwrap_or("");
         readings.retain(|reading| {
-            has_category(reading.category) && elisions::is_read(lookups, reading, after)
+            has_category(reading.category)
+                && elisions::is_read(lookups, reading, after)
+                && buildings::is_read(reading, typed, after)
         });
         if readings.is_empty() {
             continue;
@@ -450,9 +457,14 @@ fn find_in_split<D: AsRef<[u8]>, const N: usize>(
                 .is_some_and(|text| place.is_direction(text)),
             _ => false,
         };
-        if is_direction || stretch.iter().all(|part| part.search.is_looked_up()) {
+        let is_building = matches!(stretch, [part] if part.search == Search::Building);
+        if is_direction || is_building || stretch.iter().all(|part| part.search.is_looked_up()) {
             let normalized = normalize_tokens(address, &tokens);
-            let has_category = |category| !is_direction || category == Category::Directionals;
+            let has_category = |category| match (is_direction, is_building) {
+                (true, _) => category == Category::Directionals,
+                (_, true) => category == Category::BuildingTypes,
+                _ => true,
+            };
             let source = Source {
                 address,
                 tokens: &tokens,
@@ -467,7 +479,7 @@ fn find_in_split<D: AsRef<[u8]>, const N: usize>(
                     continue;
                 }
                 found.tokens = start + found.tokens.start..start + found.tokens.end;
-                found.keeps_written |= is_direction;
+                found.keeps_written |= is_direction || is_building;
                 out.push(found);
             }
         }

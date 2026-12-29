@@ -55,10 +55,13 @@ ambiguous_with = [{ category = "unit_types_numbered", canonical = "kvartira" }]
 
 [[entry]]
 canonical = "микрорайон"
-variants = ["мкр", "мкрн", "мкр-н"]
+variants = ["мкр", "мкрн", "мкр-н", "микр", "м-н"]
+also_literal = ["м-н"]
 
 [[entry]]
 canonical = "mikrorayon"
+variants = ["mkr", "mkrn", "mkr-n", "mikr", "m-n", "mikroraion"]
+also_literal = ["m-n"]
 
 [[entry]]
 canonical = "область"
@@ -98,11 +101,17 @@ also_literal = ["g"]
 
 [[entry]]
 canonical = "городской посёлок"
-variants = ["гп"]
+variants = ["гп", "г.п", "г. п"]
+ambiguous_with = [
+  { category = "qualifiers", canonical = "городское поселение" },
+]
 
 [[entry]]
-canonical = "gorodskoy posolok"
-variants = ["gp"]
+canonical = "gorodskoy poselok"
+variants = ["gp", "gorodskoy posolok", "g.p", "g. p"]
+ambiguous_with = [
+  { category = "qualifiers", canonical = "gorodskoye poseleniye" },
+]
 
 [[entry]]
 canonical = "район"
@@ -127,17 +136,154 @@ variants = ["s / s", "sel'sovet", "selskiy sovet", "selsovet"]
 
 [[entry]]
 canonical = "посёлок"
-variants = ["поселок", "пос"]
+variants = ["поселок", "пос", "п"]
+also_literal = ["п"]
 ambiguous_with = [{ category = "qualifiers", canonical = "посблок" }]
 
 [[entry]]
-canonical = "posolok"
-variants = ["pos"]
+canonical = "poselok"
+variants = ["pos", "posolok", "p"]
+also_literal = ["p"]
 
 [[entry]]
 canonical = "посёлок городско́го ти́па"
 variants = ["пгт", "посёлок городского типа", "поселок городского типа"]
 
 [[entry]]
-canonical = "posolok gorodskógo típa"
+canonical = "poselok gorodskogo tipa"
 variants = ["pgt", "posolok gorodskogo tipa"]
+
+[[entry]]
+canonical = "село"
+variants = ["с"]
+also_literal = ["с"]
+ambiguous_with = [
+  { category = "building_types", canonical = "строение" },
+  { category = "directionals", canonical = "север" },
+]
+
+[[entry]]
+canonical = "selo"
+variants = ["s"]
+also_literal = ["s"]
+ambiguous_with = [
+  { category = "building_types", canonical = "stroyeniye" },
+  { category = "directionals", canonical = "sever" },
+]
+
+[[entry]]
+canonical = "станица"
+variants = ["ст-ца"]
+
+[[entry]]
+canonical = "stanitsa"
+variants = ["st-tsa"]
+
+[[entry]]
+canonical = "хутор"
+
+[[entry]]
+canonical = "khutor"
+
+[[entry]]
+canonical = "край"
+
+[[entry]]
+canonical = "kray"
+variants = ["krai"]
+
+[[entry]]
+canonical = "республика"
+variants = ["респ"]
+
+[[entry]]
+canonical = "respublika"
+variants = ["resp"]
+
+[[entry]]
+canonical = "территория"
+variants = ["тер", "терр"]
+
+[[entry]]
+canonical = "territoriya"
+variants = ["ter", "terr", "territoria"]
+
+[[entry]]
+canonical = "рабочий посёлок"
+variants = ["рп", "р.п", "р. п"]
+
+[[entry]]
+canonical = "rabochiy poselok"
+variants = ["rp", "r.p", "r. p"]
+
+[[entry]]
+canonical = "городское поселение"
+variants = ["гп", "г.п", "г. п", "г/п"]
+ambiguous_with = [{ category = "qualifiers", canonical = "городской посёлок" }]
+
+[[entry]]
+canonical = "gorodskoye poseleniye"
+variants = ["gp", "g.p", "g. p", "g/p"]
+ambiguous_with = [{ category = "qualifiers", canonical = "gorodskoy poselok" }]
+
+[[entry]]
+canonical = "сельское поселение"
+variants = ["с.п", "с. п", "с/п"]
+also_literal = ["с.п", "с. п"]
+
+[[entry]]
+canonical = "selskoye poseleniye"
+variants = ["s.p", "s. p", "s/p"]
+also_literal = ["s.p", "s. p"]
+
+[[entry]]
+canonical = "городской округ"
+variants = ["г.о", "г. о"]
+
+[[entry]]
+canonical = "gorodskoy okrug"
+variants = ["g.o", "g. o"]
+
+[[entry]]
+canonical = "муниципальный округ"
+variants = ["м.о", "м. о"]
+also_literal = ["м.о", "м. о"]
+
+[[entry]]
+canonical = "munitsipalnyy okrug"
+variants = ["m.o", "m. o"]
+also_literal = ["m.o", "m. o"]
+
+[[entry]]
+canonical = "муниципальный район"
+variants = ["м.р-н", "м. р-н"]
+
+[[entry]]
+canonical = "munitsipalnyy rayon"
+variants = ["m.r-n", "m. r-n"]
+
+[[entry]]
+canonical = "автономный округ"
+variants = ["а.о", "а. о"]
+also_literal = ["а.о", "а. о"]
+
+[[entry]]
+canonical = "avtonomnyy okrug"
+variants = ["a.o", "a. o"]
+also_literal = ["a.o", "a. o"]
+
+[[entry]]
+canonical = "слобода"
+variants = ["сл"]
+
+[[entry]]
+canonical = "sloboda"
+variants = ["sl"]
+
+[[entry]]
+canonical = "километр"
+variants = ["км"]
+
+[[entry]]
+canonical = "kilometr"
+variants = ["km"]

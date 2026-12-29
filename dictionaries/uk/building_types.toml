@@ -1,0 +1,17 @@
+[meta]
+language = "uk"
+category = "building_types"
+sources = ["addrs"]
+license = "MIT OR Apache-2.0"
+
+[[entry]]
+canonical = "корпус"
+variants = ["корп", "к"]
+also_literal = ["корп", "к"]
+ambiguous_with = [{ category = "unit_types_numbered", canonical = "кабінет" }]
+
+[[entry]]
+canonical = "korpus"
+variants = ["korp", "k"]
+also_literal = ["korp", "k"]
+ambiguous_with = [{ category = "unit_types_numbered", canonical = "kabinet" }]

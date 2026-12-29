@@ -50,6 +50,15 @@ fn assert_match(language: &str, spellings: &[&str]) {
     }
 }
 
+/// No variant has one of `words`, in any place.
+#[track_caller]
+fn assert_no_words(language: &str, address: &str, words: &[&str]) {
+    for variant in variants(language, address) {
+        let has = |word: &&str| format!(" {variant} ").contains(&format!(" {word} "));
+        assert!(!words.iter().any(has), "{address}: {variant}");
+    }
+}
+
 /// Each address gives `expected`, among others.
 #[track_caller]
 fn assert_all_give(language: &str, addresses: &[&str], expected: &str) {
@@ -117,6 +126,217 @@ fn cyrillic_streets() {
         let has_rest = |v: &String| v.split([' ', '-']).any(|word| word == "т" || word == "t");
         assert!(!variants.iter().any(has_rest), "{variants:?}");
     }
+}
+
+/// Words for buildings and areas, against their full forms.
+#[test]
+fn russian_and_ukrainian_buildings_and_areas() {
+    for (language, short, full, latin) in [
+        (
+            "ru",
+            "ул. Ленина 5, стр. 1",
+            "улица Ленина 5 строение 1",
+            "ulitsa Lenina 5 stroenie 1",
+        ),
+        (
+            "ru",
+            "ул. Ленина 5 корп. 1",
+            "улица Ленина 5 корпус 1",
+            "ul. Lenina 5 korp. 1",
+        ),
+        (
+            "ru",
+            "ул. Ленина зд. 5",
+            "улица Ленина здание 5",
+            "ul. Lenina zd. 5",
+        ),
+        (
+            "ru",
+            "ш. Киевское, влд. 5",
+            "шоссе Киевское владение 5",
+            "shosse Kiyevskoye vl. 5",
+        ),
+        (
+            "ru",
+            "ш. Киевское, вл. 5",
+            "шоссе Киевское владение 5",
+            "shosse Kiyevskoye vladenie 5",
+        ),
+        (
+            "ru",
+            "пр. Ленина, соор. 5",
+            "проспект Ленина сооружение 5",
+            "pr. Lenina soor. 5",
+        ),
+        (
+            "ru",
+            "ул. Мира, двлд 5",
+            "улица Мира домовладение 5",
+            "ul. Mira dvld 5",
+        ),
+        ("ru", "с. Кошки", "село Кошки", "selo Koshki"),
+        ("ru", "п. Шушары", "посёлок Шушары", "pos. Shushary"),
+        (
+            "ru",
+            "ст-ца Динская",
+            "станица Динская",
+            "stanitsa Dinskaya",
+        ),
+        (
+            "ru",
+            "Респ. Карелия",
+            "Республика Карелия",
+            "Respublika Kareliya",
+        ),
+        (
+            "ru",
+            "тер. Восток",
+            "территория Восток",
+            "territoriya Vostok",
+        ),
+        ("ru", "м-н Кедровка", "микрорайон Кедровка", "mkr. Kedrovka"),
+        (
+            "ru",
+            "р. п. Маркова",
+            "рабочий посёлок Маркова",
+            "rp Markova",
+        ),
+        ("ru", "г.п. Мга", "городской посёлок Мга", "gp Mga"),
+        ("ru", "г.п. Мга", "городское поселение Мга", "g. p. Mga"),
+        (
+            "ru",
+            "с.п. Ершово",
+            "сельское поселение Ершово",
+            "s.p. Yershovo",
+        ),
+        ("ru", "г. о. Химки", "городской округ Химки", "g.o. Khimki"),
+        (
+            "ru",
+            "м.о. Химки",
+            "муниципальный округ Химки",
+            "m.o. Khimki",
+        ),
+        ("ru", "МКАД 23 км", "МКАД 23 километр", "MKAD 23 km"),
+        (
+            "uk",
+            "вул. Садова 5 корп. 2",
+            "вулиця Садова 5 корпус 2",
+            "vul. Sadova 5 korp. 2",
+        ),
+        ("uk", "с. Зубра", "село Зубра", "selo Zubra"),
+        (
+            "uk",
+            "смт Рокитне",
+            "селище міського типу Рокитне",
+            "smt Rokytne",
+        ),
+        (
+            "uk",
+            "вул. Садова 5 прим. 2",
+            "вулиця Садова 5 приміщення 2",
+            "vul. Sadova 5 prym. 2",
+        ),
+        ("uk", "Одеса, 7 км", "Одеса 7 кілометр", "Odesa 7 km"),
+        (
+            "uk",
+            "вул. Садова 5, кім. 7",
+            "вулиця Садова 5 кімната 7",
+            "vul. Sadova 5 kim. 7",
+        ),
+    ] {
+        assert_match(language, &[short, full]);
+        assert_match(language, &[short, latin]);
+        assert_match(language, &[full, latin]);
+    }
+    // A person's initials.
+    assert_all_give("ru", &["ул. С.П. Титова"], "улица сп титова");
+    // Companies, or the Moscow region: only with periods are they areas.
+    for address in ["АО Ромашка", "Лента СП", "МО Истра"] {
+        assert_no_words("ru", address, &["округ", "поселение"]);
+    }
+    // `км` was a room.
+    assert_no_words("uk", "7 км", &["кімната", "kimnata"]);
+}
+
+/// `с` is a building only before a number: in both scripts.
+#[test]
+fn russian_letter_of_a_building() {
+    assert_match(
+        "ru",
+        &[
+            "15 с 2",
+            "15 с. 2",
+            "15 стр. 2",
+            "15 строение 2",
+            "15 stroyeniye 2",
+        ],
+    );
+    assert_match(
+        "ru",
+        &["15 s 2", "15 стр. 2", "15 строение 2", "15 stroyeniye 2"],
+    );
+    assert_match("ru", &["Арбат 36, с1", "Арбат 36 стр. 1", "Arbat 36, s1"]);
+    for address in ["с. Кошки", "s. Koshki", "Кошки с.", "ул. С. Перовской 5"]
+    {
+        assert_no_words("ru", address, &["строение", "stroyeniye"]);
+    }
+    for address in ["15 с 2", "с. Кошки", "15с2"] {
+        let typed = address.replace('.', "").to_lowercase();
+        assert!(variants("ru", address).contains(&typed), "{address}");
+    }
+}
+
+/// `15с2` and `5к1`: a letter between two numbers is only a building.
+#[test]
+fn letters_of_buildings_between_numbers() {
+    for (letter, short, full, latin) in [
+        ("с", "стр.", "строение", "stroyeniye"),
+        ("s", "str.", "строение", "stroyeniye"),
+        ("к", "корп.", "корпус", "korpus"),
+        ("k", "korp.", "корпус", "korpus"),
+    ] {
+        for number in ["15", "15/3"] {
+            let joined = format!("Арбат {number}{letter}2");
+            assert_match(
+                "ru",
+                &[
+                    &joined,
+                    &joined.to_uppercase(),
+                    &format!("Арбат {number} {letter} 2"),
+                ],
+            );
+            for word in [short, full, latin] {
+                assert_match("ru", &[&joined, &format!("Арбат {number} {word} 2")]);
+            }
+        }
+        // The house number has a letter of its own.
+        for word in [letter, short, full, latin] {
+            let apart = format!("Арбат 23А {word} 1");
+            assert_match("ru", &[&format!("Арбат 23А{letter}1"), &apart]);
+        }
+        // As typed, its letters are together too.
+        let joined = format!("Арбат 23А{letter}1");
+        assert_match("ru", &[&joined, &format!("Арбат 23 А{letter} 1")]);
+    }
+    assert_match("ru", &["Арбат 97к1с2", "Арбат 97 корп. 1 стр. 2"]);
+    assert_match(
+        "uk",
+        &[
+            "вул. Садова 5к1",
+            "вул. Садова 5 корп. 1",
+            "vul. Sadova 5k1",
+        ],
+    );
+    // Not a room, a village or the north, and nothing without numbers on both sides.
+    let others = ["кабинет", "село", "север", "корпус", "строение", "kabinet"];
+    assert_no_words("ru", "15с2", &others[..4]);
+    assert_no_words("ru", "15к2", &others[..3]);
+    for address in ["15абс2", "2с", "15д2"] {
+        assert_no_words("ru", address, &["корпус", "строение", "дом"]);
+    }
+    // Codes, in other languages.
+    assert_no_words("en", "W1K3", &["korpus"]);
+    assert_eq!(variants("en", "15k2"), ["15k2", "15 k 2"]);
 }
 
 /// `р-н` and `обл` led to words that do not exist.

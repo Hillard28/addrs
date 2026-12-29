@@ -669,6 +669,27 @@ in `elisions`) is joined to it, as the elision is. The Parquet export has the ro
 `sant'` without either condition, so a query that puts abbreviations into addresses
 has to add both.
 
+### Letters that stand for a building
+
+Russian addresses write "строение" as `с` and "корпус" as `к`, often joined to the
+numbers: `15с2`, `5к1`, `97к1с1`. Whoever uses the lookups checks what is around the
+letter, as `addrs-expand` does. The rules hold for Cyrillic and Latin letters (`с`,
+`к`, `s`, `k`):
+
+- **`с` before a number.** A variant `с` or `s` of an entry in `building_types` is read
+  as that entry only before a number, with nothing but a period and spaces (no line
+  break) between them: `15 с 2` is "15 строение 2", and `с. Кошки` is not a "строение".
+  Its other readings ("село", "север") do not depend on what follows. `к` has no such
+  condition: `корпус А` is written `к. А` too.
+- **Joined to the numbers.** In Russian and Ukrainian, one of the four letters between
+  two numbers in one token is looked up, and only its readings in `building_types`
+  count. The text as typed always stays too. The house number may have a letter of its
+  own: `23Ак1` is number 23А, "корпус" 1. In every other language, and with every other
+  letter, a single letter between two numbers is part of a code and is not looked up.
+
+The Parquet export has the row `с` / `строение` without the condition, so a query that
+puts abbreviations into addresses has to add it.
+
 ### Parquet export: `dictionaries.zstd.parquet`
 
 One file per build, covering every directory, ZSTD-compressed. One row per

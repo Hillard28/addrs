@@ -22,7 +22,8 @@
 //!    An abbreviation of an elision is read as it only before a word that starts
 //!    with a vowel or a `j`: `S. Antonio` gives `sant antonio` too, but
 //!    `S. Giovanni` does not give `sant giovanni`. Inside a token it is the same:
-//!    `S'Antonio` gives `sant antonio`.
+//!    `S'Antonio` gives `sant antonio`. In the same way, a Russian `с` is a
+//!    building (`строение`) only before a number: `15 с 2`, but not `с. Кошки`.
 //!
 //!    Numbers written as words are found too, in the languages that have rules
 //!    for them (`docs/spec/number-words.md`): `Twenty-Third` gives `23rd`, or the
@@ -39,7 +40,9 @@
 //!    suffixes are apart from the rest of their token there too, or joined to
 //!    it as a hyphen is (`haupt strasse`, `hauptstrasse`); an inseparable suffix
 //!    stays joined (`hamburg`). The rest is never looked up, except what follows
-//!    a number sign (`#PH` gives `number penthouse`).
+//!    a number sign (`#PH` gives `number penthouse`), and in Russian and
+//!    Ukrainian the letter of a building between two numbers: `15с2` gives
+//!    `15 строение 2`, and `23Ак1` gives `23 а корпус 1`.
 //! 4. **Combinations.** One choice for each phrase, with the rest of the text
 //!    as it is. A replaced phrase gets a space next to a word or a number that
 //!    touches it (`St.Louis` gives `saint louis`), and so do two numbers
@@ -69,6 +72,7 @@
 #![forbid(unsafe_code)]
 
 mod blocks;
+mod buildings;
 mod clean;
 mod combinations;
 mod cuts;

@@ -184,11 +184,11 @@ variants = ["dnp"]
 
 [[entry]]
 canonical = "дачный посёлок"
-variants = ["дп"]
+variants = ["дп", "д.п", "д. п"]
 
 [[entry]]
 canonical = "dachnyy poselok"
-variants = ["dp"]
+variants = ["dp", "d.p", "d. p"]
 
 [[entry]]
 canonical = "гаражно-строительный кооператив"
