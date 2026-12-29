@@ -128,8 +128,10 @@ Of the overlaps, 20 are the brand `하우스토리`, which no split gives. The o
 `un` is also counted where it is not `유엔`. The other 55 words are not typed in either
 spelling. Most of them are in names of businesses, or protect a shorter word.
 
-The expansions of 60,000 addresses in Hangul take about 10 % longer. Truncated at 100
-variants: 1 of 60,000 before and after, and 2 of 60,000 names of businesses.
+Transliteration of Hangul takes 59 ns per character, where it took 26, against 327 for
+libpostal. `expand` takes as long as before on 60,000 addresses in Hangul, and about 3 %
+longer on 60,000 names of businesses. Truncated at 100 variants, before and after: 1 of the
+addresses, and 2 of the names.
 
 Still missed:
 
