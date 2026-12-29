@@ -56,7 +56,7 @@ canonical = "rishi"
 
 [[entry]]
 canonical = "sahib"
-variants = ["saheb", "sahab", "साहिब", "साहब"]
+variants = ["saheb", "sahab", "साहिब", "साहब", "साहेब"]
 
 [[entry]]
 canonical = "sant"

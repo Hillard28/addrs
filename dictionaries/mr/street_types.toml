@@ -31,7 +31,7 @@ variants = ["पथ"]
 
 [[entry]]
 canonical = "galli"
-variants = ["gali", "gully", "गल्ली"]
+variants = ["gali", "gully", "गल्ली", "गली"]
 
 [[entry]]
 canonical = "rasta"

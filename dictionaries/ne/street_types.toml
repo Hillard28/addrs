@@ -19,7 +19,7 @@ variants = ["hwy", "haive", "हाइवे"]
 
 [[entry]]
 canonical = "marg"
-variants = ["marga", "मार्ग"]
+variants = ["marga", "मार्ग", "मार्गा"]
 
 [[entry]]
 canonical = "path"
@@ -27,7 +27,7 @@ variants = ["पथ"]
 
 [[entry]]
 canonical = "galli"
-variants = ["gali", "गल्ली"]
+variants = ["gali", "गल्ली", "गली"]
 
 [[entry]]
 canonical = "sadak"
@@ -52,4 +52,4 @@ variants = ["rajmarga", "राजमार्ग"]
 
 [[entry]]
 canonical = "tole"
-variants = ["tol", "टोल"]
+variants = ["tol", "टोल", "तोल"]

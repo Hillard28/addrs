@@ -33,6 +33,12 @@ Devanagari phrases, both of those spellings and the abbreviations (`road` with `
 `rod` and `रोड`). A word that labels a number or an area has the English form if people
 nearly always type the English word in Latin letters (`district` for `जिला`).
 
+When such an entry gets a Latin spelling that transliteration also gives for another
+Devanagari spelling of the word, add that spelling too: `gali` in the entry `galli` needs
+`गली`, or `गली` and `Gali` no longer match. Compare the matches before and after with the
+local language alone as well as with English, which keeps the text as typed and so hides
+such losses.
+
 Write an abbreviation with periods inside in three forms, without its last period:
 `ε.ο`, `ε. ο` and `εο`. Otherwise `Ε.Ο` or `ΕΟ` is not found.
 

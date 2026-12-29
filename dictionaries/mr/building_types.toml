@@ -14,7 +14,7 @@ variants = ["tavar", "tawar", "tovar", "towar", "टावर", "टॉवर"]
 
 [[entry]]
 canonical = "bazaar"
-variants = ["bazar", "baazar", "bajar", "बाजार", "बाज़ार"]
+variants = ["bazar", "baazar", "bajar", "बाजार", "बाज़ार", "बजार"]
 
 [[entry]]
 canonical = "station"

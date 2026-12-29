@@ -8,7 +8,7 @@ upstream_files = ["resources/dictionaries/hi/street_types.txt"]
 
 [[entry]]
 canonical = "bazaar"
-variants = ["bazar", "baazar", "bajar", "बाजार", "बाज़ार"]
+variants = ["bazar", "baazar", "bajar", "बाजार", "बाज़ार", "बजार"]
 
 [[entry]]
 canonical = "marg"
@@ -49,7 +49,7 @@ variants = ["पथ"]
 
 [[entry]]
 canonical = "gali"
-variants = ["gully", "galli", "गली"]
+variants = ["gully", "galli", "गली", "गल्ली"]
 
 [[entry]]
 canonical = "sadak"

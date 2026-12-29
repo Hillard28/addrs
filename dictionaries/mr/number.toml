@@ -20,4 +20,4 @@ variants = [
   "क्रमांक",
   "क्र",
 ]
-also_literal = ["nan"]
+also_literal = ["nan", "nam"]

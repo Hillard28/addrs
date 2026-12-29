@@ -30,7 +30,7 @@ variants = ["maharastra", "महाराष्ट्र"]
 
 [[entry]]
 canonical = "nashik"
-variants = ["nasik", "नाशिक"]
+variants = ["nasik", "नाशिक", "नासिक"]
 
 [[entry]]
 canonical = "pune"

@@ -970,6 +970,17 @@ fn devanagari_entries() {
             &["शिव मार्ग", "Shiva Marga", "Shiv Marg", "Siv Marg"],
         ),
         (&["ne"], &["बुद्ध चोक", "Buddha Chowk", "Buddh Chok"]),
+        // An entry with a Latin spelling has the Devanagari spelling that gives it, or
+        // the two would no longer match.
+        (
+            &["hi", "mr", "ne"],
+            &["गली नं ५", "गल्ली नं ५", "Gali No 5", "Galli No 5"],
+        ),
+        (&["ne"], &["पृथ्वी मार्गा", "पृथ्वी मार्ग", "Prithvi Marga"]),
+        (&["mr"], &["नासिक", "नाशिक", "Nasik", "Nashik"]),
+        // So do words that only share a Latin form with a phrase.
+        (&["hi", "mr", "ne"], &["नाम", "Nam"]),
+        (&["ne"], &["वाडा", "Vada"]),
     ] {
         for language in languages {
             assert_match(language, spellings);
@@ -995,8 +1006,10 @@ fn devanagari_short_forms_that_may_be_literal() {
         ("hi", "Raj Nagar", "raj nagar"),
         ("hi", "Lal Bag", "lal bag"),
         ("hi", "Ist Floor", "ist floor"),
+        ("hi", "Nam 5", "nam 5"),
         ("mr", "Tal Naka", "tal naka"),
         ("ne", "St Xavier", "st xavier"),
+        ("ne", "Vada 5", "vada 5"),
     ] {
         assert_all_give(language, &[address], as_typed);
     }

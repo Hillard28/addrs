@@ -7,4 +7,4 @@ license = "MIT OR Apache-2.0"
 [[entry]]
 canonical = "number"
 variants = ["no", "num", "#", "nam", "nan", "nambar", "नं", "नम्बर", "नंबर"]
-also_literal = ["nan"]
+also_literal = ["nan", "nam"]

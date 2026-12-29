@@ -14,7 +14,7 @@ variants = ["नगर"]
 
 [[entry]]
 canonical = "gaun"
-variants = ["gau", "gaum", "गाउँ"]
+variants = ["gau", "gaum", "गाउँ", "गाउ"]
 
 [[entry]]
 canonical = "mahanagarpalika"
@@ -57,4 +57,5 @@ variants = [
   "गा.पा",
   "गा. पा",
   "गापा",
+  "गाउपालिका",
 ]

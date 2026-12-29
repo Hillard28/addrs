@@ -6,7 +6,7 @@ license = "MIT OR Apache-2.0"
 
 [[entry]]
 canonical = "bazaar"
-variants = ["bazar", "bajar", "बजार", "बाजार"]
+variants = ["bazar", "bajar", "बजार", "बाजार", "बाज़ार"]
 
 [[entry]]
 canonical = "bus park"
