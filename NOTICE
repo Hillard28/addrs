@@ -111,7 +111,7 @@ ICU 1.8.1 to ICU 57.1 © 1995-2016 International Business Machines Corporation a
 
 --------------------------------------------------------------------------------
 
-libpostal dictionaries and number rules
+libpostal dictionaries, number rules and test cases
 
 The files under dictionaries/ whose `sources` include "libpostal" are converted
 from the dictionaries of libpostal (https://github.com/openvenues/libpostal,
@@ -125,6 +125,11 @@ The rules for numbers written as words in crates/addrs-expand/numbers/ whose
 `sources` include "libpostal" are converted from those of the same commit
 (resources/numex). libpostal-conversion.toml in that folder counts what was
 converted.
+
+The checks in testdata/expand/libpostal.toml, and the inputs in
+testdata/expand/root-inputs.toml, are from the tests of the same commit
+(test/test_expand.c). testdata/expand/disagreements.toml has what libpostal gives
+for some of them.
 
 libpostal is licensed under the MIT license:
 

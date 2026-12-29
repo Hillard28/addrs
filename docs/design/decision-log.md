@@ -17,6 +17,46 @@ Affects: plan sections, specs, crates or issues it touches.
 
 <!-- Entries go below this line. -->
 
+## 2026-12-29 — libpostal's expand tests: the pass rule and three verdicts
+
+Context: #87 ports the checks of libpostal's `test/test_expand.c`. The plan says that
+each disagreement is logged and judged by hand, but not when a case passes, or what
+the log looks like. 15 of the 89 checks are about ordinary expansion, and 74 about
+root expansion, which comes in v1.1.
+
+Decision:
+
+- **Pass rule.** A case passes if its expected text is among our variants, exactly
+  and in any place, and the limit left none out. Other variants, ours or libpostal's,
+  do not matter.
+- **Cases.** The 15 checks; the 68 other inputs of the root checks, with full
+  expansions of our own; and 40 addresses of our own in two spellings each, which must
+  both give the expected text. They are in `testdata/expand/`, and each file says where
+  its texts come from. The suite also checks how many cases each file has.
+- **Log.** `testdata/expand/disagreements.toml` has the texts that we do not give, all
+  variants of both sides, a verdict and the reason. The verdicts:
+  - `ours`: we are right, or differ on purpose.
+  - `libpostal`: libpostal is right, and an issue is to change ours.
+  - `pending`: not judged as a difference. An issue brings the text.
+- **The log can't go out of date.** The suite fails if a missing text has no entry, if
+  a text in an entry is given now, even if others of that entry are still missing, and
+  if our variants in an entry are not those of today.
+- **The Phase 1 gate.** A `pending` entry holds up #90 only if its issue blocks #90.
+  So the three entries for #85 do, and the one for #197 does not.
+- **Judged as `ours`:** libpostal with all its options off gives the text as typed,
+  and we have no such options. `1L` is not "1 left" and `1G` not "1 ground", because a
+  single letter right after a number is looked up only if it is N, E, S or W ([Text
+  forms in
+  expansion](#2026-12-25--text-forms-in-expansion-as-typed-once-then-only-loose-marks)).
+
+Reason: libpostal's checks ask for one text and nothing else, so a stricter rule would
+test what libpostal never promised. Comparing whole sets was rejected: the two differ on
+purpose in much that is no mistake, such as mixtures of typed and loose marks. Without
+the check of our own variants, a verdict could be about an output that is long gone.
+
+Affects: [plan.md](plan.md#relationship-to-libpostal) (Behavioral target row);
+`addrs-expand` (tests), `testdata/expand`, `NOTICE`; #85, #87, #90, #128, #197.
+
 ## 2026-12-29 — Japanese block numbers: words as typed once, then hyphens
 
 Context: `港区芝5丁目7番1号` and `港区芝5-7-1` are both everyday ways to write one address, and

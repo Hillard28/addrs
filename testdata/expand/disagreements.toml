@@ -1,0 +1,110 @@
+# The expected texts of libpostal.toml, root-inputs.toml and own.toml that we do
+# not give. crates/addrs-expand/tests/cases.rs fails for each one that is not
+# here, and for each one here that we do give.
+#
+# expected   Only the texts that are missing. Each has to be in one of the files.
+# libpostal  All variants that libpostal gives.
+# ours       All variants that we give. The suite compares them with today's.
+# verdict    "ours": we are right, or differ on purpose.
+#            "libpostal": libpostal is right, and `issue` is to change ours.
+#            "pending": not judged as a difference. `issue` brings the text, and
+#            has to remove it here. Such an entry holds up the Phase 1 gate (#90)
+#            only if its issue blocks #90.
+#
+# libpostal's variants are from libpostal_expand_address at commit
+# 25099c506612b34b23b1bfe286ca6321fcf06f35, with its default data, its default
+# options and the languages given here. A comment says where that is different.
+
+[[disagreement]]
+input = "Quatre vingt douze Ave des Champs-Élysées"
+languages = ["fr"]
+expected = [
+  "92 avenue des champs-elysees",
+  "92 avenue des champs elysees",
+  "92 avenue des champselysees",
+]
+libpostal = [
+  "92 avenue des champs-elysees",
+  "92 avenue des champs elysees",
+  "92 avenue des champselysees",
+]
+ours = [
+  "quatre vingt douze avenue des champs-élysées",
+  "quatre vingt douze avenue des champs-elysees",
+  "quatre vingt douze avenue des champs élysées",
+  "quatre vingt douze avenue des champs elysees",
+  "quatre vingt douze avenue des champsélysées",
+  "quatre vingt douze avenue des champselysees",
+]
+verdict = "pending"
+issue = 85
+reason = "French has no rules for numbers written as words yet."
+
+[[disagreement]]
+input = "V XX Sett"
+languages = ["it"]
+expected = ["via 20 settembre"]
+libpostal = [
+  "via xx settembre",
+  "via 20 settembre",
+  "v xx settembre",
+  "520 settembre",
+]
+ours = ["via xx settembre", "v xx settembre"]
+verdict = "pending"
+issue = 85
+reason = "Roman numerals are not read yet."
+
+[[disagreement]]
+input = "C/ Ocho"
+languages = ["es"]
+expected = ["calle 8"]
+libpostal = ["calle 8"]
+ours = ["calle ocho"]
+verdict = "pending"
+issue = 85
+reason = "Spanish has no rules for numbers written as words yet."
+
+[[disagreement]]
+# With every option of libpostal off.
+input = "120 E 96th St New York"
+languages = ["en"]
+expected = ["120 E 96th St New York"]
+libpostal = ["120 E 96th St New York", "120 E 96 St New York"]
+ours = [
+  "120 east 96th street new york",
+  "120 east 96 street new york",
+  "120 e 96 street new york",
+  "120 east 96 saint new york",
+  "120 e 96 saint new york",
+]
+verdict = "ours"
+reason = "Our expansion has no such options: variants are always in lowercase, with their abbreviations written out."
+
+[[disagreement]]
+input = "1L"
+languages = ["en"]
+expected = ["1 left"]
+libpostal = ["1l", "1 level", "1 lane", "1 l", "1 left"]
+ours = ["1l", "1 l"]
+verdict = "ours"
+reason = "A single letter right after a number is looked up only if it is N, E, S or W: most of them are units. See \"Text forms in expansion\" in the decision log."
+
+[[disagreement]]
+input = "1G"
+languages = ["en"]
+expected = ["1 ground"]
+libpostal = ["1g", "1 g", "1 ground"]
+ours = ["1g", "1 g"]
+verdict = "ours"
+reason = "As for `1L`."
+
+[[disagreement]]
+input = "C. de l'Hospital, 4"
+languages = ["ca"]
+expected = ["carrer de l hospital 4"]
+libpostal = ["c de lhospital 4"]
+ours = ["c de l'hospital 4", "c de l hospital 4", "c de lhospital 4"]
+verdict = "pending"
+issue = 197
+reason = "The Catalan dictionary does not have `C.` for \"carrer\"."

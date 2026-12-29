@@ -1,0 +1,359 @@
+# The inputs of the 74 checks of root expansion in libpostal's
+# test/test_expand.c, with what full expansion has to give. Root expansion itself
+# comes in v1.1 (#128).
+#
+# The inputs are from libpostal (https://github.com/openvenues/libpostal, MIT, see
+# NOTICE) at commit 25099c506612b34b23b1bfe286ca6321fcf06f35, each once: 69. One of
+# them, `C/ Ocho`, is in libpostal.toml already, so 68 are here.
+#
+# `expected` is ours, not libpostal's. It was written AFTER our output and
+# libpostal's for these inputs had been seen, so these cases guard against
+# changes. They are no independent test.
+#
+# `libpostal_expected` is there where libpostal's own check expects a reading of an
+# abbreviation, which is no matter of root expansion, and we do not give it.
+#
+# `languages` are the ones libpostal's check passes, or English where it passes
+# none and detects them.
+
+[[case]]
+input = "Malcolm X Blvd"
+languages = ["en"]
+expected = "malcolm x boulevard"
+
+[[case]]
+input = "E 106th St"
+languages = ["en"]
+expected = "east 106 street"
+
+[[case]]
+input = "S Park Ave"
+languages = ["en"]
+expected = "south park avenue"
+
+[[case]]
+input = "Park South"
+languages = ["en"]
+expected = "park south"
+
+[[case]]
+input = "Rev Dr. MLK Dr S"
+languages = ["en"]
+expected = "reverend doctor martin luther king junior drive south"
+
+[[case]]
+input = "Rev Dr. Martin Luther King Jr Dr S"
+languages = ["en"]
+expected = "reverend doctor martin luther king junior drive south"
+
+[[case]]
+input = "East 6th Street"
+languages = ["en"]
+expected = "east 6 street"
+
+[[case]]
+input = "Avenue B"
+languages = ["en"]
+expected = "avenue b"
+
+[[case]]
+input = "Avenue C"
+languages = ["en"]
+expected = "avenue c"
+
+[[case]]
+input = "Avenue D"
+languages = ["en"]
+expected = "avenue d"
+
+[[case]]
+input = "Avenue E"
+languages = ["en"]
+expected = "avenue e"
+
+[[case]]
+input = "Avenue N"
+languages = ["en"]
+expected = "avenue n"
+
+[[case]]
+input = "U St SE"
+languages = ["en"]
+expected = "u street southeast"
+
+[[case]]
+input = "S Park"
+languages = ["en"]
+expected = "south park"
+
+[[case]]
+input = "Park S"
+languages = ["en"]
+expected = "park south"
+
+[[case]]
+input = "Avenue Rd"
+languages = ["en"]
+expected = "avenue road"
+
+[[case]]
+input = "Broadway"
+languages = ["en"]
+expected = "broadway"
+
+[[case]]
+input = "E Broadway"
+languages = ["en"]
+expected = "east broadway"
+
+[[case]]
+input = "E Center St"
+languages = ["en"]
+expected = "east center street"
+
+[[case]]
+input = "E Ctr St"
+languages = ["en"]
+expected = "east center street"
+
+[[case]]
+input = "E Center Street"
+languages = ["en"]
+expected = "east center street"
+
+[[case]]
+input = "E Ctr Street"
+languages = ["en"]
+expected = "east center street"
+
+[[case]]
+input = "Center St E"
+languages = ["en"]
+expected = "center street east"
+
+[[case]]
+input = "Ctr St E"
+languages = ["en"]
+expected = "center street east"
+
+[[case]]
+input = "Center Street E"
+languages = ["en"]
+expected = "center street east"
+
+[[case]]
+input = "Ctr Street E"
+languages = ["en"]
+expected = "center street east"
+
+[[case]]
+input = "W. UNION STREET"
+languages = ["en", "es"]
+expected = "west union street"
+
+[[case]]
+input = "1A"
+languages = ["en"]
+expected = "1 a"
+
+[[case]]
+input = "A1"
+languages = ["en"]
+expected = "a 1"
+
+[[case]]
+input = "1"
+languages = ["en"]
+expected = "1"
+
+[[case]]
+input = "# 1"
+languages = ["en"]
+expected = "number 1"
+
+[[case]]
+input = "No. 1"
+languages = ["en"]
+expected = "number 1"
+
+[[case]]
+input = "House No. 1"
+languages = ["en"]
+expected = "house number 1"
+
+[[case]]
+input = "House #1"
+languages = ["en"]
+expected = "house number 1"
+
+[[case]]
+input = "1st Fl"
+languages = ["en"]
+expected = "1 floor"
+
+[[case]]
+input = "1st Floor"
+languages = ["en"]
+expected = "1 floor"
+
+[[case]]
+input = "First Fl"
+languages = ["en"]
+expected = "1 floor"
+
+[[case]]
+input = "First Floor"
+languages = ["en"]
+expected = "1 floor"
+
+[[case]]
+input = "2nd Fl"
+languages = ["en"]
+expected = "2 floor"
+
+[[case]]
+input = "2nd Floor"
+languages = ["en"]
+expected = "2 floor"
+
+[[case]]
+input = "Second Fl"
+languages = ["en"]
+expected = "2 floor"
+
+[[case]]
+input = "Second Floor"
+languages = ["en"]
+expected = "2 floor"
+
+[[case]]
+input = "Fl #1"
+languages = ["en"]
+expected = "floor number 1"
+
+[[case]]
+input = "Fl No. 1"
+languages = ["en"]
+expected = "floor number 1"
+
+[[case]]
+input = "Floor No. 1"
+languages = ["en"]
+expected = "floor number 1"
+
+[[case]]
+input = "SB 1"
+languages = ["en"]
+expected = "sub basement 1"
+
+[[case]]
+input = "Bsmt"
+languages = ["en"]
+expected = "basement"
+
+[[case]]
+input = "Bsmt 1"
+languages = ["en"]
+expected = "basement 1"
+
+[[case]]
+input = "1G"
+languages = ["en"]
+expected = "1 g"
+libpostal_expected = "1 ground"
+
+[[case]]
+input = "G"
+languages = ["en"]
+expected = "ground"
+
+[[case]]
+input = "Apt 101"
+languages = ["en"]
+expected = "apartment 101"
+
+[[case]]
+input = "Apt No 101"
+languages = ["en"]
+expected = "apartment number 101"
+
+[[case]]
+input = "Apt #101"
+languages = ["en"]
+expected = "apartment number 101"
+
+[[case]]
+input = "Apartment 101"
+languages = ["en"]
+expected = "apartment 101"
+
+[[case]]
+input = "Apartment #101"
+languages = ["en"]
+expected = "apartment number 101"
+
+[[case]]
+input = "Ste 101"
+languages = ["en"]
+expected = "suite 101"
+
+[[case]]
+input = "Ste No 101"
+languages = ["en"]
+expected = "suite number 101"
+
+[[case]]
+input = "Ste #101"
+languages = ["en"]
+expected = "suite number 101"
+
+[[case]]
+input = "Suite 101"
+languages = ["en"]
+expected = "suite 101"
+
+[[case]]
+input = "Suite #101"
+languages = ["en"]
+expected = "suite number 101"
+
+[[case]]
+input = "PH 1"
+languages = ["en"]
+expected = "penthouse 1"
+
+[[case]]
+input = "PH1"
+languages = ["en"]
+expected = "penthouse 1"
+
+[[case]]
+input = "Penthouse 1"
+languages = ["en"]
+expected = "penthouse 1"
+
+[[case]]
+input = "1L"
+languages = ["en"]
+expected = "1 l"
+libpostal_expected = "1 left"
+
+[[case]]
+input = "1F"
+languages = ["en"]
+expected = "1 f"
+
+[[case]]
+input = "1R"
+languages = ["en"]
+expected = "1 r"
+
+[[case]]
+input = "PO Box 1234"
+languages = ["en"]
+expected = "post office box 1234"
+
+[[case]]
+input = "PO Box #1234"
+languages = ["en"]
+expected = "post office box number 1234"
