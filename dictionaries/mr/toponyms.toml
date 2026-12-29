@@ -1,0 +1,120 @@
+[meta]
+language = "mr"
+category = "toponyms"
+sources = ["addrs"]
+license = "MIT OR Apache-2.0"
+
+[[entry]]
+canonical = "delhi"
+variants = ["dilli", "दिल्ली"]
+
+[[entry]]
+canonical = "bhayandar"
+variants = ["bhayander", "bhaindar", "भाईंदर", "भायंदर"]
+
+[[entry]]
+canonical = "ahmednagar"
+variants = ["ahmadnagar", "अहमदनगर"]
+
+[[entry]]
+canonical = "bombay"
+variants = ["bombe", "बॉम्बे"]
+
+[[entry]]
+canonical = "goa"
+variants = ["gova", "gowa", "गोवा"]
+
+[[entry]]
+canonical = "maharashtra"
+variants = ["maharastra", "महाराष्ट्र"]
+
+[[entry]]
+canonical = "nashik"
+variants = ["nasik", "नाशिक", "नासिक"]
+
+[[entry]]
+canonical = "pune"
+variants = ["poona", "पुणे"]
+
+[[entry]]
+canonical = "solapur"
+variants = ["sholapur", "सोलापूर"]
+
+[[entry]]
+canonical = "amravati"
+variants = ["amaravati", "amrawati", "अमरावती"]
+
+[[entry]]
+canonical = "yavatmal"
+variants = ["yeotmal", "yawatmal", "यवतमाळ"]
+
+[[entry]]
+canonical = "wardha"
+variants = ["vardha", "वर्धा"]
+
+[[entry]]
+canonical = "washim"
+variants = ["vasim", "vashim", "वाशिम"]
+
+[[entry]]
+canonical = "osmanabad"
+variants = ["usmanabad", "उस्मानाबाद"]
+
+[[entry]]
+canonical = "dombivli"
+variants = ["dombivali", "dombiwali", "डोंबिवली"]
+
+[[entry]]
+canonical = "lonavala"
+variants = ["lonavla", "lonawala", "लोणावळा"]
+
+[[entry]]
+canonical = "borivali"
+variants = ["borivli", "boriwali", "बोरीवली"]
+
+[[entry]]
+canonical = "kandivali"
+variants = ["kandivli", "kandiwali", "कांदिवली"]
+
+[[entry]]
+canonical = "bandra"
+variants = ["vandre", "वांद्रे", "बांद्रा"]
+
+[[entry]]
+canonical = "worli"
+variants = ["varli", "वरळी"]
+
+[[entry]]
+canonical = "byculla"
+variants = ["bhayakhla", "भायखळा"]
+
+[[entry]]
+canonical = "parel"
+variants = ["paral", "परळ"]
+
+[[entry]]
+canonical = "santacruz"
+variants = ["santa cruz", "santakrujh", "सांताक्रुझ"]
+
+[[entry]]
+canonical = "hinjewadi"
+variants = [
+  "hinjawadi",
+  "hinjvadi",
+  "hinjwadi",
+  "hinjevadi",
+  "हिंजवडी",
+  "हिंजेवाडी",
+]
+
+[[entry]]
+canonical = "deccan"
+variants = ["dekkan", "डेक्कन"]
+
+[[entry]]
+canonical = "beed"
+variants = ["bid", "बीड"]
+
+[[entry]]
+canonical = "wakad"
+variants = ["vakad", "वाकड"]

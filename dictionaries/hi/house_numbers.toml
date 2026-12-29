@@ -1,0 +1,9 @@
+[meta]
+language = "hi"
+category = "house_numbers"
+sources = ["addrs"]
+license = "MIT OR Apache-2.0"
+
+[[entry]]
+canonical = "house number"
+variants = ["h.no", "h. no", "h no", "hno", "house no"]

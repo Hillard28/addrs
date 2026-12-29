@@ -17,6 +17,130 @@ Affects: plan sections, specs, crates or issues it touches.
 
 <!-- Entries go below this line. -->
 
+## 2026-12-29 — Entries for Hindi, Marathi and Nepali: when a word gets its English form
+
+Context: `hi` had 6 small files from libpostal, and `mr` and `ne` none. `रोड` gave `rod` and
+`दिल्ली` `dilli`, so neither met `Road` or `Delhi`, which no rule of letters can change
+(#187).
+
+Decision:
+
+- **One entry holds everything:** the standard form in Latin letters, as in `hi` before
+  (`mandir`), with the Devanagari phrases, both Latin spellings that transliteration gives
+  and the abbreviations. An English word has its English form, so `रोड`, `Rod` and `Rd`
+  give `road`, as `Rd` does in `en`.
+- **English abbreviations are in all three languages too.** Each language is expanded by
+  itself, so `Rd, Dilli` would not become `road delhi` if only `en` had `rd`.
+- **A word that labels a number or an area gets the English form when people nearly always
+  type the English word in Latin letters.** So `नं`, `क्र`, `क्रमांक` and `संख्या` give
+  `number`, Nepali `वडा` gives `ward`, and `जिला`, `जिल्हा` and `जिल्ला` give `district`.
+  Words that are typed as they sound keep their own form: `सड़क`, `मार्ग`, `नगर`.
+
+  | In Latin addresses | English word | Word as it sounds |
+  | --- | ---: | ---: |
+  | Nepali, `Ward` / `Wada`, `Woda` | 709 | 18 |
+  | Hindi, `Dist`, `Distt` / `Zila`, `Jila`, `Jilla` | 8,770 | 840 |
+  | Marathi, the same | 6,088 | 40 |
+
+  With `Zilla`, `Jilha` and `Zilha`, which is often `Zilla Parishad`, it is 284 in Marathi.
+
+- **An entry with a Latin spelling also has the Devanagari spelling that gives it.** With
+  `gali` in the entry `galli` but not `गली`, `Gali` becomes `galli` and `गली` stays `gali`,
+  so the two no longer match. Where the Devanagari is another word, the Latin form is kept
+  as typed too: `nam` (`नं`, but also `नाम`) and Nepali `vada` (`वडा`, but also `वाडा`).
+- **Nepali has the full spelling as well:** `marga`, `shiva` and `buddha`, next to `marg`,
+  `shiv` and `buddh`. This settles what
+  [silent vowels](#2026-12-25--silent-vowels-in-devanagari-a-step-before-the-table) left
+  open for these three words.
+- **Short forms that are also words or names stay as typed too:** `ji` (`जि.`), `raj`
+  (`राज.`), `up`, `get` (`गेट`), `bag` (`बाग`), `tal`, `ist`
+  (`ईस्ट`, but `Ist Floor` is "1st").
+- **`सिंह` as `singh` is in the everyday table**, so that it covers names that end in it.
+  Its counts are in
+  [Everyday Devanagari](#2026-12-28--everyday-devanagari-one-more-spelling-chosen-by-counts).
+
+**Where the words come from.** General knowledge. A list of 306 lines was written before any
+new count, and counts then only removed from it. An entry stayed if one of its Devanagari
+forms is in 5 texts or more, or an additional Latin form in 20 or more of every fourth
+address. A form that was found nowhere was left out. Not chosen blind:
+
+- 22 cities and `Haryana`, counted in #154, and `Ghaziabad`, `Purnia` and `Deoria`, which
+  were examples in its entry. `Thane` was counted too, but needs no entry.
+- `marga`, `shiva` and `buddha`, noticed in the counts of #24.
+- `Beed`, `Wakad` and `Narsimhapur`, noticed in counts, as approved exceptions.
+- Other spellings of words already on the list, noticed in counts, as an approved exception:
+  `बजार`, `गल्ली`, `साहेब` (`hi`), `गली`, `नासिक`, `बजार` (`mr`), and `बाज़ार`, `मार्गा`, `गली`,
+  `गाउ`, `गाउपालिका`, `बिरगंज`, `बीरगन्ज`, `सहिद`, `तोल` (`ne`).
+
+Left out:
+
+| | Reason |
+| --- | --- |
+| `कर्नल` "colonel" | Its Latin form is the city `Karnal`: 1,892 of every fourth address |
+| Marathi `प.` "west" and `पू.` "east" | Mostly `जि. प.`, a district council, and an honorific |
+| `मकान नं`, `घर नं` as phrases | The entry for `नं` covers them |
+| `kharka` | Noticed only in counts |
+
+Pairs that share a variant in `expand`, main against this change, the table included. The
+samples are those of Everyday Devanagari. "With English" passes the language and `en`,
+"local alone" only the language. English keeps the text as typed, so it hides losses: the
+first version of the entries lost 4 pairs with English, but 1,076 without it.
+
+| | Pairs | With English | | Local alone | |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| | | Before | After | Before | After |
+| Names of places, Hindi | 19,669 | 9,304 | 9,448 | 9,301 | 9,443 |
+| Names of places, Marathi | 1,890 | 1,266 | 1,329 | 1,266 | 1,329 |
+| Names of places, Nepali | 6,234 | 3,515 | 3,775 | 3,515 | 3,772 |
+| Names of places, other states | 2,157 | 1,021 | 1,047 | 1,021 | 1,047 |
+| Names of streets, Hindi | 1,106 | 219 | 469 | 217 | 468 |
+| Names of streets, Marathi | 1,017 | 218 | 290 | 218 | 290 |
+| Names of streets, Nepali | 1,215 | 356 | 517 | 356 | 517 |
+| Made-up street and town, Hindi | 10,000 | 1,008 | 2,337 | 996 | 2,329 |
+| Made-up street and town, Marathi | 10,000 | 1,605 | 2,246 | 1,605 | 2,246 |
+| Made-up street and town, Nepali | 10,000 | 2,056 | 3,194 | 2,056 | 3,194 |
+| Typed addresses, Hindi | 30,000 | 18,256 | 18,954 | 17,711 | 18,927 |
+| Typed addresses, Marathi | 30,000 | 16,103 | 17,680 | 16,084 | 17,655 |
+| Typed addresses, Nepali | 20,629 | 13,168 | 14,051 | 13,168 | 14,038 |
+| Lost, of 143,917 | | | 4 | | 74 |
+
+With English, all four are lost through `singh`: `Pratapsinh` three times and `Narsinh` once,
+in Maharashtra, where `narsinh` (19) is about as common as `narsingh` (13). In the
+Hindi-speaking states it is 1 against 179, and all languages share the table.
+
+The other 70 have a Devanagari spelling that no entry has, next to a Latin one that an entry
+has: `Rae बरेली` (13), `पुड़बा` for `Purba` (11), `गल्लि` (9), and `वडा` for the town `Vada` in
+Maharashtra (9). Most are in the typed addresses, whose Devanagari side was made from the
+Latin.
+
+Truncated at 100 variants:
+
+| Texts | Number | With English | | Local alone | |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| | | Before | After | Before | After |
+| In Devanagari, Hindi | 66,616 | 87 | 94 | 0 | 5 |
+| In Devanagari, Marathi | 20,307 | 66 | 69 | 0 | 2 |
+| In Devanagari, Nepali | 14,612 | 5 | 5 | 0 | 0 |
+| In Devanagari, other states | 18,970 | 36 | 35 | 0 | 4 |
+| Mostly Latin, all four | 120,000 | 297 | 302 | 0 | 0 |
+| Devanagari side of the typed addresses | 80,629 | 703 | 707 | 0 | 0 |
+
+With English, the mean number of variants of the texts in Devanagari goes from 6.1 to 7.4.
+They take about 4 % longer, and the mostly Latin ones about 13 %. With the local language
+alone it is 8 % and 19 %.
+
+Known limits:
+
+- **Words that are written both ways** do not match their English translation: `पश्चिम` and
+  `West` (`Bandra West`), Nepali `नगरपालिका` and `Municipality`, `मकान नं` and `House No`
+  (#190).
+- **The old and the new name of a renamed city** do not match: `Allahabad` and `Prayagraj`
+  (#189).
+- An entry is a whole word: `चार बाग` is `char bagh`, but `चारबाग` is `charbag`.
+
+Affects: `dictionaries/hi`, `dictionaries/mr`, `dictionaries/ne`, `dictionaries/README.md`,
+`addrs-translit` (everyday table), `addrs-expand` (tests); #189, #190.
+
 ## 2026-12-28 — Everyday Devanagari: one more spelling, chosen by counts
 
 Context: the Devanagari table follows ISO 15919, so without accents `चंडीगढ़` gave
@@ -48,6 +172,9 @@ Decision:
   addresses in Maharashtra, 0.8 %.
 - **Latin phrases in `dictionaries/hi` have both spellings:** `daksin`, `pascim`, `purv`
   and `srimati` were missing. The test that writes every phrase in both has Hindi too.
+- **`सिंह` is singh** at the end of a word (`singh`, `ramsingh`) and before `प`, `फ`, `ब`,
+  `भ` and `म` (`narsinghpur`, `singhbhum`), but not in `सिंहगड` (`sinhgad`). Added with
+  #187. In Sanskrit it stays `sinha`.
 - **Cities whose English name follows no rule** (`Delhi`, `Lucknow`, `Noida`) go in the
   dictionary, not in the table, so that `Dilli` and `Delhi` meet as well (#187).
 - **License** `(MIT OR Apache-2.0) AND Unicode-3.0`: the changes are ours, all else is
@@ -85,6 +212,8 @@ in one of the two spellings because the change is in the table.
 | `ज्ञ` as gy | 23 | 1,446 | +581 | +81 | +6 |
 | `चौकी` as chowki | 0 | 1,373 | +500 | +126 | 0 |
 | `वाडी` as wadi | 36 | 1,404 | 0 | +481 | 0 |
+| `सिंह` as singh, at the end (#187) | 14 | 7,283 | +2,589 | +363 | +8 |
+| `सिंह` as singh, before `प` to `म` (#187) | 0 | 990 | +520 | +3 | 0 |
 
 Left out, with the effect that each would have:
 
@@ -148,10 +277,10 @@ Known limits:
 - **An address that mixes the two spellings does not match** (`Siv Chowk, Chandigarh`).
   92,400 of the 580,715 addresses in the Hindi-speaking states write one letter in two
   ways, counting every way that was seen, also those in neither table (`Pooja`, `Geeta`).
-- Nor does one with a change that is not in the table: `Pooja`, `Beed`, `Krupa`.
+- Nor does one with a change that is not in the table: `Pooja`, `Krupa`.
 - Two Latin spellings of a name, `Simla` and `Shimla`, do not match each other.
-- `रोड` is `rod`, and `mr` and `ne` have no dictionaries (#187).
-- `सिंह` is `sinh`, not `Singh` (#187).
+- `Narsinh` and `Pratapsinh`, which some write in Maharashtra, match only next to words in
+  the standard spelling: 4 of 143,917 pairs lost their match when `सिंह` became `singh`.
 
 Affects: [plan.md](plan.md#normalization-expansion-and-language-detection)
 (Transliteration row); `addrs-translit` (table, `route`), `dictionaries/hi`, `fuzz/`,

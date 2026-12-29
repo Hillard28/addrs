@@ -1,0 +1,72 @@
+[meta]
+language = "mr"
+category = "place_names"
+sources = ["addrs"]
+license = "MIT OR Apache-2.0"
+
+[[entry]]
+canonical = "apartments"
+variants = ["apts"]
+
+[[entry]]
+canonical = "office"
+variants = ["ophis", "ofis", "ऑफिस"]
+
+[[entry]]
+canonical = "market"
+variants = ["mkt", "मार्केट"]
+
+[[entry]]
+canonical = "complex"
+variants = [
+  "kompleks",
+  "kampleks",
+  "kompaleks",
+  "कॉम्प्लेक्स",
+  "काम्प्लेक्स",
+  "कॉम्पलेक्स",
+]
+
+[[entry]]
+canonical = "plaza"
+variants = ["plaja", "plajha", "प्लाजा", "प्लाज़ा", "प्लाझा"]
+
+[[entry]]
+canonical = "mall"
+variants = ["mol", "मॉल"]
+
+[[entry]]
+canonical = "center"
+variants = ["centre", "sentar", "सेंटर", "सेन्टर"]
+
+[[entry]]
+canonical = "garden"
+variants = ["gdn", "gardan", "गार्डन"]
+
+[[entry]]
+canonical = "school"
+variants = ["skul", "स्कूल", "स्कुल"]
+
+[[entry]]
+canonical = "vidyalay"
+variants = ["vidyalaya", "विद्यालय"]
+
+[[entry]]
+canonical = "college"
+variants = ["kolej", "कॉलेज"]
+
+[[entry]]
+canonical = "hospital"
+variants = ["hosp", "haspital", "हॉस्पिटल", "हास्पिटल"]
+
+[[entry]]
+canonical = "hotel"
+variants = ["hotal", "हॉटेल", "होटल"]
+
+[[entry]]
+canonical = "bank"
+variants = ["baink", "bamk", "बैंक", "बँक"]
+
+[[entry]]
+canonical = "court"
+variants = ["kort", "कोर्ट"]

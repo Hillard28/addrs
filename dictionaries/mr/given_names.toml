@@ -1,0 +1,9 @@
+[meta]
+language = "mr"
+category = "given_names"
+sources = ["addrs"]
+license = "MIT OR Apache-2.0"
+
+[[entry]]
+canonical = "subhash"
+variants = ["subhas", "सुभाष"]

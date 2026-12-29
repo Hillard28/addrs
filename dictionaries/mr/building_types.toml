@@ -1,0 +1,76 @@
+[meta]
+language = "mr"
+category = "building_types"
+sources = ["addrs"]
+license = "MIT OR Apache-2.0"
+
+[[entry]]
+canonical = "building"
+variants = ["bldg", "bilding", "बिल्डिंग"]
+
+[[entry]]
+canonical = "tower"
+variants = ["tavar", "tawar", "tovar", "towar", "टावर", "टॉवर"]
+
+[[entry]]
+canonical = "bazaar"
+variants = ["bazar", "baazar", "bajar", "बाजार", "बाज़ार", "बजार"]
+
+[[entry]]
+canonical = "station"
+variants = ["stn", "stesan", "steshan", "स्टेशन"]
+
+[[entry]]
+canonical = "railway station"
+variants = [
+  "rly station",
+  "rly stn",
+  "railway stn",
+  "relve stesan",
+  "relve steshan",
+  "रेलवे स्टेशन",
+  "रेल्वे स्टेशन",
+]
+
+[[entry]]
+canonical = "police station"
+variants = [
+  "p.s",
+  "polis stesan",
+  "polis steshan",
+  "पोलीस स्टेशन",
+  "पोलिस स्टेशन",
+]
+
+[[entry]]
+canonical = "bus stand"
+variants = ["bas staind", "bas stamd", "bas stand", "बस स्टैंड", "बस स्टँड"]
+
+[[entry]]
+canonical = "bus stop"
+variants = ["bas stop", "बस स्टॉप"]
+
+[[entry]]
+canonical = "mandir"
+variants = ["mandeer", "मंदिर", "मन्दिर", "मंदीर"]
+
+[[entry]]
+canonical = "house"
+variants = ["haus", "हाउस", "हाऊस"]
+
+[[entry]]
+canonical = "bhawan"
+variants = ["bhavan", "भवन"]
+
+[[entry]]
+canonical = "niwas"
+variants = ["nivas", "निवास"]
+
+[[entry]]
+canonical = "post office"
+variants = ["p.o", "p. o", "post ophis", "post ofis", "पोस्ट ऑफिस"]
+
+[[entry]]
+canonical = "post"
+variants = ["po", "पोस्ट", "पो"]
+also_literal = ["po"]

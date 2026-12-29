@@ -49,6 +49,13 @@ after = ["end", "digits"]
 "गांव\u094D" = "gaon"
 "गाँव\u094D" = "gaon"
 
+# `Singh`, also at the end of a name (`Ramsingh`), and before `p`, `f`, `b`, `bh` and
+# `m` (`Narsinghpur`, `Singhbhum`). Not before others: `Sinhagad`. Sanskrit has no
+# virama here, so it keeps `sinha`.
+[[rules]]
+after = ["end", "digits", "labial"]
+letters = { "सिंह\u094D" = "singh" }
+
 # `व` is w before `a` and `ā` inside a word (`Swami`, `Bhawan`), and v everywhere
 # else (`Varanasi`, `Devi`, `Shiv`). Names that start with `Shiv` keep the v:
 # `Shivaji`, `Shivam`.

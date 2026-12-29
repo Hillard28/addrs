@@ -1,0 +1,117 @@
+[meta]
+language = "ne"
+category = "toponyms"
+sources = ["addrs"]
+license = "MIT OR Apache-2.0"
+
+[[entry]]
+canonical = "kathmandu"
+variants = [
+  "kathmadaum",
+  "kathmadaun",
+  "kathmandau",
+  "kathmadau",
+  "काठमांडू",
+  "काठमाडौं",
+  "काठमाडौँ",
+  "काठमाण्डौ",
+  "काठमाडौ",
+  "काठमाण्डू",
+  "काठमान्डु",
+]
+
+[[entry]]
+canonical = "biratnagar"
+variants = ["viratnagar", "विराटनगर", "बिराटनगर"]
+
+[[entry]]
+canonical = "birgunj"
+variants = [
+  "birganj",
+  "virganj",
+  "वीरगञ्ज",
+  "वीरगंज",
+  "वीरगन्ज",
+  "बीरगञ्ज",
+  "बिरगञ्ज",
+  "बिरगंज",
+  "बीरगन्ज",
+]
+
+[[entry]]
+canonical = "nepalgunj"
+variants = ["nepalganj", "नेपालगञ्ज", "नेपालगंज", "नेपालगन्ज"]
+
+[[entry]]
+canonical = "bhairahawa"
+variants = ["bhairawa", "bhairahwa", "bhairahava", "भैरहवा"]
+
+[[entry]]
+canonical = "hetauda"
+variants = ["hetaunda", "hetaumda", "हेटौंडा", "हेटौडा", "हेटौँडा"]
+
+[[entry]]
+canonical = "dhangadhi"
+variants = ["dhangarhi", "धनगढी", "धनगढ़ी"]
+
+[[entry]]
+canonical = "birtamod"
+variants = ["birtamode", "virtamod", "बिर्तामोड", "विर्तामोड"]
+
+[[entry]]
+canonical = "baneshwor"
+variants = [
+  "baneshwar",
+  "banesvar",
+  "vanesvar",
+  "vaneshwar",
+  "बानेश्वर",
+  "वानेश्वर",
+]
+
+[[entry]]
+canonical = "koteshwor"
+variants = ["koteshwar", "kotesvar", "कोटेश्वर"]
+
+[[entry]]
+canonical = "lazimpat"
+variants = ["lajimpat", "लाजिम्पाट"]
+
+[[entry]]
+canonical = "maharajgunj"
+variants = ["maharajganj", "महाराजगञ्ज", "महाराजगंज", "महाराजगन्ज"]
+
+[[entry]]
+canonical = "chabahil"
+variants = ["cabahil", "cavahil", "chawahil", "चाबहिल", "चावहिल"]
+
+[[entry]]
+canonical = "pulchowk"
+variants = ["pulchok", "pulcok", "पुल्चोक"]
+
+[[entry]]
+canonical = "new road"
+variants = ["newroad", "nyurod", "न्युरोड"]
+
+[[entry]]
+canonical = "durbar marg"
+variants = [
+  "durbarmarg",
+  "durbar marga",
+  "darbar marg",
+  "darbarmarg",
+  "दरबार मार्ग",
+  "दरबारमार्ग",
+]
+
+[[entry]]
+canonical = "singha durbar"
+variants = [
+  "singhadurbar",
+  "singh durbar",
+  "sinhadarbar",
+  "sinh darbar",
+  "singh darbar",
+  "सिंहदरबार",
+  "सिंह दरबार",
+]

@@ -1,0 +1,18 @@
+[meta]
+language = "mr"
+category = "near"
+sources = ["addrs"]
+license = "MIT OR Apache-2.0"
+
+[[entry]]
+canonical = "javal"
+variants = ["jawal", "जवळ"]
+
+[[entry]]
+canonical = "samor"
+variants = ["समोर"]
+
+[[entry]]
+canonical = "mage"
+variants = ["मागे"]
+also_literal = ["mage"]

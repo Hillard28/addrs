@@ -1,0 +1,73 @@
+[meta]
+language = "mr"
+category = "personal_titles"
+sources = ["addrs"]
+license = "MIT OR Apache-2.0"
+
+[[entry]]
+canonical = "doctor"
+variants = ["dr", "do", "doktar", "डॉ", "डॉक्टर"]
+also_literal = ["do"]
+
+[[entry]]
+canonical = "pandit"
+variants = ["pt", "pam", "pan", "पंडित", "पं"]
+also_literal = ["pan"]
+
+[[entry]]
+canonical = "shri"
+variants = ["shree", "sri", "श्री"]
+
+[[entry]]
+canonical = "shrimati"
+variants = ["smt", "srimati", "श्रीमती"]
+
+[[entry]]
+canonical = "swami"
+variants = ["svami", "स्वामी"]
+
+[[entry]]
+canonical = "sant"
+variants = ["संत"]
+
+[[entry]]
+canonical = "guru"
+variants = ["गुरु", "गुरू"]
+
+[[entry]]
+canonical = "maharaja"
+variants = ["maharaj", "महाराजा", "महाराज"]
+
+[[entry]]
+canonical = "raja"
+variants = ["राजा"]
+
+[[entry]]
+canonical = "saheb"
+variants = ["sahib", "sahab", "साहेब"]
+
+[[entry]]
+canonical = "shahid"
+variants = ["shaheed", "sahid", "शहीद"]
+
+[[entry]]
+canonical = "captain"
+variants = ["capt", "keptan", "kaptan", "कॅप्टन"]
+
+[[entry]]
+canonical = "professor"
+variants = ["prof", "prophesar", "profesar", "pro", "प्रोफेसर", "प्रो"]
+also_literal = ["pro"]
+
+[[entry]]
+canonical = "swargiya"
+variants = ["sva", "swa", "स्व"]
+also_literal = ["sva", "swa"]
+
+[[entry]]
+canonical = "chhatrapati"
+variants = ["chatrapati", "छत्रपती", "छत्रपति"]
+
+[[entry]]
+canonical = "mahatma"
+variants = ["महात्मा"]

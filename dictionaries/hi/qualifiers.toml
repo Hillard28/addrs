@@ -1,7 +1,7 @@
 [meta]
 language = "hi"
 category = "qualifiers"
-sources = ["libpostal"]
+sources = ["libpostal", "addrs"]
 license = "MIT"
 upstream_commit = "25099c506612b34b23b1bfe286ca6321fcf06f35"
 upstream_files = ["resources/dictionaries/hi/qualifiers.txt"]
@@ -12,7 +12,100 @@ variants = ["नगर"]
 
 [[entry]]
 canonical = "colony"
+variants = ["koloni", "kaloni", "कॉलोनी", "कालोनी", "कोलोनी"]
 
 [[entry]]
 canonical = "cantonment"
-variants = ["cantt"]
+variants = [
+  "cantt",
+  "cant",
+  "kaint",
+  "kaintonment",
+  "कैंट",
+  "कैन्ट",
+  "कैंटोनमेंट",
+]
+also_literal = ["cant"]
+
+[[entry]]
+canonical = "society"
+variants = ["soc", "sosayti", "sosaiti", "सोसायटी", "सोसाइटी"]
+
+[[entry]]
+canonical = "enclave"
+variants = ["enklev", "एन्क्लेव", "एंक्लेव"]
+
+[[entry]]
+canonical = "extension"
+variants = ["extn", "ext", "eksatensan", "eksatenshan", "एक्सटेंशन"]
+
+[[entry]]
+canonical = "estate"
+variants = ["estet", "istet", "एस्टेट", "इस्टेट"]
+
+[[entry]]
+canonical = "area"
+variants = ["eriya", "eria", "एरिया"]
+
+[[entry]]
+canonical = "industrial"
+variants = ["indl", "indastriyal", "इंडस्ट्रियल"]
+
+[[entry]]
+canonical = "bagh"
+variants = ["baag", "bag", "बाग", "बाग़"]
+also_literal = ["bag"]
+
+[[entry]]
+canonical = "mohalla"
+variants = ["mohallah", "muhalla", "मोहल्ला", "मुहल्ला"]
+
+[[entry]]
+canonical = "gaon"
+variants = ["gav", "ganv", "gamv", "गांव", "गाँव"]
+
+[[entry]]
+canonical = "city"
+variants = ["siti", "सिटी"]
+
+[[entry]]
+canonical = "town"
+variants = ["taun", "टाउन"]
+
+[[entry]]
+canonical = "township"
+variants = ["taunsip", "taunship", "टाउनशिप"]
+
+[[entry]]
+canonical = "camp"
+variants = ["kaimp", "कैंप", "कैम्प"]
+
+[[entry]]
+canonical = "place"
+variants = ["ples", "प्लेस"]
+
+[[entry]]
+canonical = "tehsil"
+variants = ["tahsil", "teh", "tah", "तहसील"]
+
+[[entry]]
+canonical = "district"
+variants = [
+  "dist",
+  "distt",
+  "jila",
+  "zila",
+  "zilla",
+  "jilla",
+  "distrikt",
+  "ji",
+  "डिस्ट्रिक्ट",
+  "जिला",
+  "ज़िला",
+  "जि",
+]
+also_literal = ["ji"]
+
+[[entry]]
+canonical = "village post office"
+variants = ["v.p.o", "v. p. o", "vpo"]

@@ -1,0 +1,13 @@
+[meta]
+language = "hi"
+category = "level_types_numbered"
+sources = ["addrs"]
+license = "MIT OR Apache-2.0"
+
+[[entry]]
+canonical = "floor"
+variants = ["phlor", "flor", "फ्लोर"]
+
+[[entry]]
+canonical = "manzil"
+variants = ["manjil", "मंजिल", "मंज़िल"]

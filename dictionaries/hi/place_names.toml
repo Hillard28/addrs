@@ -1,0 +1,86 @@
+[meta]
+language = "hi"
+category = "place_names"
+sources = ["addrs"]
+license = "MIT OR Apache-2.0"
+
+[[entry]]
+canonical = "apartments"
+variants = ["apts"]
+
+[[entry]]
+canonical = "market"
+variants = ["mkt", "markit", "मार्केट", "मार्किट"]
+
+[[entry]]
+canonical = "complex"
+variants = [
+  "kompleks",
+  "kampleks",
+  "kompaleks",
+  "कॉम्प्लेक्स",
+  "काम्प्लेक्स",
+  "कॉम्पलेक्स",
+  "कम्प्लेक्स",
+]
+
+[[entry]]
+canonical = "plaza"
+variants = ["plaja", "प्लाजा", "प्लाज़ा"]
+
+[[entry]]
+canonical = "mall"
+variants = ["mol", "mal", "मॉल", "माल"]
+also_literal = ["mal"]
+
+[[entry]]
+canonical = "center"
+variants = ["centre", "sentar", "सेंटर", "सेन्टर", "सेण्टर"]
+
+[[entry]]
+canonical = "garden"
+variants = ["gdn", "gardan", "गार्डन"]
+
+[[entry]]
+canonical = "airport"
+variants = ["eyarport", "earport", "एयरपोर्ट", "एअरपोर्ट"]
+
+[[entry]]
+canonical = "school"
+variants = ["skul", "स्कूल", "स्कुल"]
+
+[[entry]]
+canonical = "vidyalaya"
+variants = ["vidyalay", "vidhyalaya", "विद्यालय"]
+
+[[entry]]
+canonical = "college"
+variants = ["kolej", "kalej", "कॉलेज", "कालेज"]
+
+[[entry]]
+canonical = "university"
+variants = ["yunivarsiti", "yuniwarsiti", "यूनिवर्सिटी"]
+
+[[entry]]
+canonical = "vishwavidyalaya"
+variants = ["vishvavidyalaya", "visvavidyalaya", "विश्वविद्यालय"]
+
+[[entry]]
+canonical = "hospital"
+variants = ["hosp", "haspital", "हॉस्पिटल", "हास्पिटल", "हस्पिटल"]
+
+[[entry]]
+canonical = "hotel"
+variants = ["hotal", "होटल", "होटेल"]
+
+[[entry]]
+canonical = "bank"
+variants = ["baink", "bamk", "बैंक", "बँक"]
+
+[[entry]]
+canonical = "court"
+variants = ["kort", "कोर्ट"]
+
+[[entry]]
+canonical = "gurudwara"
+variants = ["gurdwara", "gurudvara", "गुरुद्वारा"]

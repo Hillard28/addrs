@@ -1,0 +1,9 @@
+[meta]
+language = "mr"
+category = "postcodes"
+sources = ["addrs"]
+license = "MIT OR Apache-2.0"
+
+[[entry]]
+canonical = "pin code"
+variants = ["pincode", "pin", "pin kod", "pinkod", "पिन कोड", "पिनकोड", "पिन"]

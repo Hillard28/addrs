@@ -1,7 +1,7 @@
 [meta]
 language = "hi"
 category = "building_types"
-sources = ["libpostal"]
+sources = ["libpostal", "addrs"]
 license = "MIT"
 upstream_commit = "25099c506612b34b23b1bfe286ca6321fcf06f35"
 upstream_files = ["resources/dictionaries/hi/building_types.txt"]
@@ -12,12 +12,73 @@ variants = ["मन्दिर", "मंदिर"]
 
 [[entry]]
 canonical = "station"
+variants = ["stn", "stesan", "steshan", "स्टेशन"]
 
 [[entry]]
 canonical = "police station"
+variants = ["p.s", "pulis stesan", "pulis steshan", "पुलिस स्टेशन"]
 
 [[entry]]
 canonical = "post office"
+variants = [
+  "p.o",
+  "p. o",
+  "po",
+  "post ophis",
+  "post ofis",
+  "post aphis",
+  "post afis",
+  "पोस्ट ऑफिस",
+  "पोस्ट आफिस",
+]
+ambiguous_with = [{ category = "building_types", canonical = "post" }]
 
 [[entry]]
 canonical = "office"
+variants = ["ophis", "ofis", "aphis", "afis", "ऑफिस", "आफिस"]
+
+[[entry]]
+canonical = "building"
+variants = ["bldg", "bilding", "बिल्डिंग"]
+
+[[entry]]
+canonical = "tower"
+variants = ["tavar", "tawar", "tovar", "towar", "टावर", "टॉवर"]
+
+[[entry]]
+canonical = "railway station"
+variants = [
+  "rly station",
+  "rly stn",
+  "railway stn",
+  "relve stesan",
+  "relve steshan",
+  "रेलवे स्टेशन",
+  "रेल्वे स्टेशन",
+]
+
+[[entry]]
+canonical = "bus stand"
+variants = ["bus stnd", "bas staind", "बस स्टैंड", "बस स्टैण्ड"]
+
+[[entry]]
+canonical = "bus stop"
+variants = ["bas stop", "बस स्टॉप"]
+
+[[entry]]
+canonical = "house"
+variants = ["haus", "हाउस", "हाऊस"]
+
+[[entry]]
+canonical = "bhawan"
+variants = ["bhavan", "भवन"]
+
+[[entry]]
+canonical = "niwas"
+variants = ["nivas", "निवास"]
+
+[[entry]]
+canonical = "post"
+variants = ["po", "पोस्ट", "पो"]
+also_literal = ["po"]
+ambiguous_with = [{ category = "building_types", canonical = "post office" }]

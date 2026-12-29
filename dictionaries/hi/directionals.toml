@@ -20,4 +20,24 @@ variants = ["poorav", "purv", "purva", "पूर्व"]
 
 [[entry]]
 canonical = "paschim"
-variants = ["pascim", "पश्चिम"]
+variants = ["pascim", "pashchim", "पश्चिम"]
+
+[[entry]]
+canonical = "east"
+variants = ["e", "ist", "ईस्ट"]
+also_literal = ["e", "ist"]
+
+[[entry]]
+canonical = "west"
+variants = ["w", "vest", "वेस्ट"]
+also_literal = ["w"]
+
+[[entry]]
+canonical = "north"
+variants = ["n", "narth", "नॉर्थ", "नार्थ"]
+also_literal = ["n"]
+
+[[entry]]
+canonical = "south"
+variants = ["s", "sauth", "साउथ"]
+also_literal = ["s"]

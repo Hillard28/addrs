@@ -1,0 +1,43 @@
+[meta]
+language = "mr"
+category = "unit_types_numbered"
+sources = ["addrs"]
+license = "MIT OR Apache-2.0"
+
+[[entry]]
+canonical = "plot"
+variants = ["plat", "प्लॉट", "प्लाट"]
+
+[[entry]]
+canonical = "block"
+variants = ["blk", "blok", "ब्लॉक"]
+
+[[entry]]
+canonical = "sector"
+variants = ["sec", "sektar", "सेक्टर"]
+also_literal = ["sec"]
+
+[[entry]]
+canonical = "phase"
+variants = ["phej", "fej", "phes", "fes", "फेज", "फेस"]
+
+[[entry]]
+canonical = "ward"
+variants = ["vard", "वार्ड"]
+
+[[entry]]
+canonical = "prabhag"
+variants = ["प्रभाग"]
+
+[[entry]]
+canonical = "shop"
+variants = ["sop", "sap", "shap", "शॉप", "शाप"]
+
+[[entry]]
+canonical = "apartment"
+variants = ["apt", "अपार्टमेंट"]
+also_literal = ["apt"]
+
+[[entry]]
+canonical = "wing"
+variants = ["ving", "विंग"]

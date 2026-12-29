@@ -1,11 +1,27 @@
 [meta]
 language = "hi"
 category = "people"
-sources = ["libpostal"]
+sources = ["libpostal", "addrs"]
 license = "MIT"
 upstream_commit = "25099c506612b34b23b1bfe286ca6321fcf06f35"
 upstream_files = ["resources/dictionaries/hi/people.txt"]
 
 [[entry]]
 canonical = "mahatma gandhi"
-variants = ["mg", "m g"]
+variants = [
+  "mg",
+  "m g",
+  "m.g",
+  "m. g",
+  "mahatma gamdhi",
+  "emji",
+  "em.ji",
+  "em. ji",
+  "em ji",
+  "महात्मा गांधी",
+  "महात्मा गाँधी",
+  "एमजी",
+  "एम.जी",
+  "एम. जी",
+  "एम जी",
+]

@@ -1,20 +1,159 @@
 [meta]
 language = "hi"
 category = "street_types"
-sources = ["libpostal"]
+sources = ["libpostal", "addrs"]
 license = "MIT"
 upstream_commit = "25099c506612b34b23b1bfe286ca6321fcf06f35"
 upstream_files = ["resources/dictionaries/hi/street_types.txt"]
 
 [[entry]]
 canonical = "bazaar"
-variants = ["bazar"]
+variants = ["bazar", "baazar", "bajar", "बाजार", "बाज़ार", "बजार"]
 
 [[entry]]
 canonical = "marg"
+variants = ["मार्ग"]
 
 [[entry]]
 canonical = "flyover"
+variants = [
+  "fly over",
+  "phlaiovar",
+  "flaiowar",
+  "phlai ovar",
+  "flai owar",
+  "फ्लाईओवर",
+  "फ्लाई ओवर",
+]
 
 [[entry]]
-canonical = "रोड"
+canonical = "road"
+variants = ["rd", "rod", "रोड"]
+
+[[entry]]
+canonical = "street"
+variants = ["st", "strit", "स्ट्रीट"]
+also_literal = ["st"]
+
+[[entry]]
+canonical = "lane"
+variants = ["ln", "len", "लेन"]
+
+[[entry]]
+canonical = "highway"
+variants = ["hwy", "haive", "hayve", "हाईवे", "हाइवे", "हायवे"]
+
+[[entry]]
+canonical = "path"
+variants = ["पथ"]
+
+[[entry]]
+canonical = "gali"
+variants = ["gully", "galli", "गली", "गल्ली"]
+
+[[entry]]
+canonical = "sadak"
+variants = ["sarak", "सड़क"]
+
+[[entry]]
+canonical = "rasta"
+variants = ["raasta", "रास्ता"]
+
+[[entry]]
+canonical = "chowk"
+variants = ["chauk", "chouk", "cauk", "चौक"]
+
+[[entry]]
+canonical = "chauraha"
+variants = ["chouraha", "cauraha", "चौराहा"]
+
+[[entry]]
+canonical = "tiraha"
+variants = ["तिराहा"]
+
+[[entry]]
+canonical = "bypass"
+variants = [
+  "by pass",
+  "bye pass",
+  "baipas",
+  "baypas",
+  "bai pas",
+  "बाईपास",
+  "बाइपास",
+  "बायपास",
+  "बाई पास",
+]
+
+[[entry]]
+canonical = "expressway"
+variants = [
+  "express way",
+  "eksapresve",
+  "eksapres ve",
+  "एक्सप्रेसवे",
+  "एक्सप्रेस वे",
+]
+
+[[entry]]
+canonical = "cross"
+variants = ["kros", "kras", "क्रॉस", "क्रास"]
+
+[[entry]]
+canonical = "bridge"
+variants = ["brij", "ब्रिज"]
+
+[[entry]]
+canonical = "circle"
+variants = ["sarkal", "sarkil", "सर्कल", "सर्किल"]
+
+[[entry]]
+canonical = "square"
+variants = ["sq", "skvayar", "skwayar", "स्क्वायर"]
+
+[[entry]]
+canonical = "junction"
+variants = ["jn", "janksan", "jankshan", "जंक्शन"]
+also_literal = ["jn"]
+
+[[entry]]
+canonical = "corner"
+variants = ["kornar", "karnar", "कॉर्नर", "कार्नर"]
+
+[[entry]]
+canonical = "gate"
+variants = ["get", "गेट"]
+also_literal = ["get"]
+
+[[entry]]
+canonical = "national highway"
+variants = [
+  "nh",
+  "n.h",
+  "n. h",
+  "nesnal haive",
+  "neshnal haive",
+  "enaec",
+  "enaech",
+  "en.ec",
+  "en.ech",
+  "en. ec",
+  "en. ech",
+  "नेशनल हाईवे",
+  "एनएच",
+  "एन.एच",
+  "एन. एच",
+]
+
+[[entry]]
+canonical = "rajmarg"
+variants = ["राजमार्ग"]
+
+[[entry]]
+canonical = "mod"
+variants = ["mor", "मोड़", "मोड"]
+also_literal = ["mor"]
+
+[[entry]]
+canonical = "phatak"
+variants = ["fatak", "फाटक"]

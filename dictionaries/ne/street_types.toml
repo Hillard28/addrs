@@ -1,0 +1,55 @@
+[meta]
+language = "ne"
+category = "street_types"
+sources = ["addrs"]
+license = "MIT OR Apache-2.0"
+
+[[entry]]
+canonical = "road"
+variants = ["rd", "rod", "रोड"]
+
+[[entry]]
+canonical = "street"
+variants = ["st"]
+also_literal = ["st"]
+
+[[entry]]
+canonical = "highway"
+variants = ["hwy", "haive", "हाइवे"]
+
+[[entry]]
+canonical = "marg"
+variants = ["marga", "मार्ग", "मार्गा"]
+
+[[entry]]
+canonical = "path"
+variants = ["पथ"]
+
+[[entry]]
+canonical = "galli"
+variants = ["gali", "गल्ली", "गली"]
+
+[[entry]]
+canonical = "sadak"
+variants = ["सडक"]
+
+[[entry]]
+canonical = "chowk"
+variants = ["chok", "chauk", "cok", "cauk", "चोक", "चौक"]
+
+[[entry]]
+canonical = "bypass"
+variants = ["by pass", "baipas", "bai pas", "बाईपास", "बाइपास", "बाई पास"]
+
+[[entry]]
+canonical = "gate"
+variants = ["get", "गेट"]
+also_literal = ["get"]
+
+[[entry]]
+canonical = "rajmarg"
+variants = ["rajmarga", "राजमार्ग"]
+
+[[entry]]
+canonical = "tole"
+variants = ["tol", "टोल", "तोल"]
