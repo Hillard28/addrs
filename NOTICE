@@ -51,7 +51,8 @@ changes is our own, as a comment in the table says.
 addrs-translit contains a romanization table for Devanagari
 (crates/addrs-translit/tables/devanagari.toml). It is made from CLDR's
 transliteration rules, taken from ICU4X's compiled data; comments in the table
-mark what is our own.
+mark what is our own. The table devanagari-everyday.toml starts from it. What it
+changes is our own, as a comment in the table says.
 
 addrs-translit contains a romanization table for Han
 (crates/addrs-translit/tables/han.toml). The readings in its [readings] part are

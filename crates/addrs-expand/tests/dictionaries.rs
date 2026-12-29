@@ -708,12 +708,14 @@ fn italian_saints() {
 fn phrases_match_in_both_latin_spellings() {
     const CYRILLIC: RangeInclusive<char> = '\u{400}'..='\u{52F}';
     const GREEK: RangeInclusive<char> = '\u{370}'..='\u{3FF}';
+    const DEVANAGARI: RangeInclusive<char> = '\u{900}'..='\u{97F}';
     let mut no_match = BTreeSet::new();
     // The two spellings of each name differ.
     for (language, letters, name, at_least) in [
         ("bg", CYRILLIC, "Търново", 50),
         ("uk", CYRILLIC, "Київ", 100),
         ("el", GREEK, "Κύπρου", 250),
+        ("hi", DEVANAGARI, "शिमला", 14),
     ] {
         let both = |text: &str| {
             let latin = addrs_translit::transliterate_both(text, Some(language), None);
@@ -722,9 +724,9 @@ fn phrases_match_in_both_latin_spellings() {
             let other = latin
                 .other
                 .map_or_else(|| usual.clone(), |other| other.text);
-            // Hardly anyone types the marks of the Greek standard.
+            // Hardly anyone types the marks of these two standards.
             let usual = match language {
-                "el" => Normalized::visible(&usual).accent_free().text().to_owned(),
+                "el" | "hi" => Normalized::visible(&usual).accent_free().text().to_owned(),
                 _ => usual,
             };
             BTreeSet::from([usual, other])
@@ -832,6 +834,50 @@ fn greek_in_latin() {
     assert!(!share("el", "Kyprou 5", "Kiprou 5"));
     assert!(!share("el", "Κύπρου 5, Πειραιάς", "Kyprou 5, Pireas"));
     assert!(!share("el", "Θάσος", "Thassos"));
+}
+
+#[test]
+fn devanagari_in_latin() {
+    for (language, devanagari, standard, everyday) in [
+        ("hi", "चंडीगढ़", "Candigarh", "Chandigarh"),
+        ("hi", "शिमला", "Simla", "Shimla"),
+        ("hi", "चौक", "Cauk", "Chowk"),
+        ("hi", "विहार", "Vihar", "Vihar"),
+        (
+            "hi",
+            "स्वामी विवेकानंद मार्ग ५, जयपुर",
+            "Svami Vivekanand Marg 5, Jaypur",
+            "Swami Vivekanand Marg 5, Jaipur",
+        ),
+        (
+            "hi",
+            "पश्चिम विहार, चंडीगढ़",
+            "Pascim Vihar, Candigarh",
+            "Paschim Vihar, Chandigarh",
+        ),
+        (
+            "mr",
+            "शिवाजी चौक, गोरेगाव",
+            "Sivaji Cauk, Goregav",
+            "Shivaji Chowk, Goregaon",
+        ),
+        (
+            "ne",
+            "वार्ड ५, रत्न चौक",
+            "Vard 5, Ratna Cauk",
+            "Ward 5, Ratna Chowk",
+        ),
+    ] {
+        assert_match(language, &[devanagari, standard]);
+        assert_match(language, &[devanagari, everyday]);
+    }
+    // Two Latin spellings of a phrase meet, also next to either name.
+    assert_match("hi", &["Purv Vihar", "Poorva Vihar", "Purva Vihar"]);
+    // Known limits: two Latin spellings of a name do not match each other, nor do
+    // both in one address, nor a change that is not in the everyday spelling.
+    assert!(!share("hi", "Simla", "Shimla"));
+    assert!(!share("hi", "शिव चौक, चंडीगढ़", "Siv Chowk, Chandigarh"));
+    assert!(!share("hi", "पूजा", "Pooja"));
 }
 
 /// The abbreviation, the full form, and both in Latin letters, all in the

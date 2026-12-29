@@ -45,6 +45,7 @@ const CYRILLIC_TABLES: &[(&str, &str)] = &[
 const OTHER_TABLES: &[(&str, &str)] = &[
     ("cyrillic-bg", "cyrillic-bg-national"),
     ("cyrillic-uk", "cyrillic-uk-national"),
+    ("devanagari", "devanagari-everyday"),
     ("greek", "greek-everyday"),
 ];
 
@@ -269,9 +270,10 @@ pub struct Latin {
     /// What [`transliterate`] gives: `Bolʹshaya`, `Sovet·skaya`, `Kyyiv`.
     pub usual: Spelling,
     /// The whole text in the other spelling that people use: the national one of
-    /// Ukraine and Bulgaria (`Kyiv`), or the everyday one of Greek (`Pireas`),
-    /// which has no accents. A script that has no other is written as usual.
-    /// `None` if no script of the text has one, or if it is the same.
+    /// Ukraine and Bulgaria (`Kyiv`), or the everyday one of Greek (`Pireas`) and
+    /// Devanagari (`Shimla`), which has no accents. A script that has no other is
+    /// written as usual. `None` if no script of the text has one, or if it is the
+    /// same.
     pub other: Option<Spelling>,
 }
 
