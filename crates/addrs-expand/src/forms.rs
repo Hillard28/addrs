@@ -51,6 +51,23 @@ impl<'a> Place<'a> {
         }
     }
 
+    /// Whether Han text is Japanese: if the language is, or if the country is Japan
+    /// and the language is not another one that is written in Han.
+    pub(crate) fn is_japanese(&self) -> bool {
+        let region = || {
+            let subtags = self.tag.unwrap_or("").split(['-', '_']).skip(1);
+            subtags.into_iter().find(|subtag| subtag.len() == 2)
+        };
+        match self.language.as_str() {
+            "ja" => true,
+            "zh" | "ko" | "yue" => false,
+            _ => self
+                .country
+                .or_else(region)
+                .is_some_and(|country| country.eq_ignore_ascii_case("JP")),
+        }
+    }
+
     /// Whether `letter`, right after a number, can be a direction: `214E`.
     ///
     /// Only in English, where that is common. Elsewhere, and with other letters,

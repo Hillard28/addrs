@@ -17,6 +17,82 @@ Affects: plan sections, specs, crates or issues it touches.
 
 <!-- Entries go below this line. -->
 
+## 2026-12-29 — Japanese block numbers: words as typed once, then hyphens
+
+Context: `港区芝5丁目7番1号` and `港区芝5-7-1` are both everyday ways to write one address, and
+shared no variant (#143). Nor do they in libpostal, which gives `港区 芝 5丁目 7番 1号` for the
+first. It also reads the numerals in names: `8 王 子市` for `八王子市`.
+
+Decision:
+
+- **The words are a loose mark**, as the [ending of an
+  ordinal](#2026-12-28--numbers-written-as-words-everything-meets-in-the-bare-number) is. The
+  first combination has `5丁目7番1号`, all others `5-7-1`. That is at most one more form of a
+  text, and no more combinations.
+- **Between two numbers** `丁目`, `番`, `番地`, `番地の` and `番の` are a hyphen, and so is `の`, `ノ`
+  or `之` between digits (`33の1`). A hyphen or spaces after `丁目` belong to it. After `番` and
+  `番地`, a space only does if the next number has `号`: otherwise it mostly divides
+  (`43番地 101`).
+- **`丁` between two numbers is read as `丁目`.** Sakai writes `3丁7-21` officially.
+- **At the end, `番`, `番地` and `号` are gone,** and leave a space: `7番1号芝ビル` gives `7-1 芝ビル`.
+  `丁目` and `丁` stay there, because `5丁目` is a district. `号` only counts after another number of the
+  block, and `番` at the end only if no kanji or kana follows.
+- **What counts something else stays:** `101号室`, `2号棟`, `国道246号`, `3番館`, `四番町`, `3番丁`,
+  `2番出口`, `63街区`, `3階`, `5F`.
+- **Rooms stay apart from the block,** after a space: `5丁目7番1号101号室` meets `5-7-1 101号室`.
+- **Kanji numerals from 1 to 99** are digits only directly before `丁目` or `番地`, and before `番` and
+  `号` once the block has started. They are not number words, and Japanese has no file for them
+  (#85): elsewhere they are nearly always in names, such as `麻布十番`, `三田` or `六本木`.
+- **`ー` and `ｰ` next to a digit are a hyphen, unless a kana is before them,** in every language
+  and before transliteration. It is the rule of the [kana
+  table](#2026-12-24--kana-table-every-kana-gets-a-form-six-differences-from-icu4x), now also for
+  text with kanji or Latin letters: `銀座5ー7ー1`.
+- **Only for Japanese:** the language is `ja`, or the country is Japan and the language is not
+  `zh`, `ko` or `yue`. The region of the language tag stands in for a country that is not given.
+
+Reason: in 2,338,765 distinct addresses of places in Japan (Overture 2026-11-18.0), `9丁目9-9`
+is written 547,613 times, `9丁目9番9号` 9,409 times and `ー` between digits 28,518 times. Pairs of
+addresses that share a variant, before and after:
+
+| Pairs | | Before | After |
+| --- | ---: | ---: | ---: |
+| Same name, postcode and digits | 4,417 | 254 | 1,173 |
+| The same, one with a kanji numeral in its block number | 33 | 0 | 17 |
+| Same postcode and digits, one with a kanji numeral, up to three for each | 2,225 | 0 | 766 |
+
+It is the same with `ja` alone and with `en` added, and no pair lost its match. In a sample of
+those left, the texts differ in something else, mostly the city or the prefecture, which only one
+of them has. Of 120,000 addresses, none is truncated with `ja` alone, before or after, and four
+with `en`, as before.
+
+**Wrong joins.** None in 150 changed addresses read by hand, nor in 60 of the 3,238 with `丁`
+between digits. All 8,200 places in the data with `番館`, `番町`, `番街`, `番線`, `番出`, `番池`,
+`番丁`, `号室`, `号館`, `号棟` or `号線` after a number keep them. Of the 8,904 addresses with a
+kanji numeral before `丁目`, 100 were read with the text before it: none has a name that ends in a
+numeral.
+
+An address with a block number takes about 22 µs to expand, where it took 15, since it has a form
+more. Others take as long as before, within 3 %.
+
+Known limits:
+
+- `5-7-1-101` and `5-7-1 101号室` do not match.
+- **`ー` after a kana is always a long vowel.** Of the 1,916 addresses with one before a digit,
+  nearly all are words: `センター` 500, `タワー` 189. So `芝さくらー101` does not match `芝さくら-101`.
+  Without kanji the two meet in Latin letters, as `sakura 101`.
+- `昭和町1丁目1` and `昭和町1番1号` share `1-1`, because people type it for both. That is 59 of 673,573
+  distinct forms with a hyphen.
+- `桔梗が丘4番町5-44` and `4-5-44`; `北1条西5丁目` and `北1西5`.
+- Kanji numerals without a `丁目` before them (`三番九号`) or before `丁` (`三丁7-21`) stay.
+- `番` stays if a name follows without a space (`1丁目8番イシカワビル`), because it looks like
+  `番館`.
+- Spaces next to Japanese text (`芝 5-7-1`, #194) and block numbers in Latin letters
+  (`2 Chome-1-5`, #195).
+
+Affects: [plan.md](plan.md#normalization-expansion-and-language-detection) (Expansion row);
+refines "Text forms in expansion: as typed once, then only loose marks" and "Kana table: every
+kana gets a form"; `addrs-expand` (`blocks`, `clean`, `marks`), `fuzz/`; #85, #194, #195.
+
 ## 2026-12-29 — Korean loanwords: their own spelling, with a space
 
 Context: `디지털로` gave `dijiteol-ro` and `월드컵로` `woldeukeop-ro`, but the official names are
@@ -2300,7 +2376,7 @@ Known limits:
 
 - `ー` typed as a hyphen in a text with kanji (`銀座5ー7ー1`), which has no
   transliterated form, or in a Latin run (`ギンザB5ー7` gives `ginzaB5ー7`). It has
-  to count as a hyphen before transliteration (#143).
+  to count as a hyphen before transliteration. (In expansion it does since #143.)
 - Long vowels are ICU4X's: `oosaka`, `yuurakuchō`, `marunōchi` (#145).
 - `ゟ`, `ヿ`, the small kana for Ainu (`ㇷ゚`), and an iteration mark with nothing to
   repeat have no rule, so the text has no form.
