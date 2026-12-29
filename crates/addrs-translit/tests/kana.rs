@@ -312,7 +312,8 @@ fn words() {
     assert_eq!(both.usual.without_marks.as_deref(), Some("konwei shinichi"));
 }
 
-/// These are for #143: `ー` in a text with kanji, or in a Latin run.
+/// `ー` in a text with kanji, or in a Latin run. `addrs-expand` makes it a hyphen
+/// before it transliterates.
 #[test]
 fn known_limits_of_the_hyphen() {
     let ja = |text: &str| transliterate(text, Some("ja"), None);

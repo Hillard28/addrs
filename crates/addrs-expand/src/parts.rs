@@ -6,11 +6,12 @@ use addrs_core::tokenize::is_unspaced;
 use addrs_core::{NormalizedTokens, Token, TokenKind, normalize_tokens};
 use addrs_dict::{Category, Lookup, find_phrases};
 
+use crate::blocks;
 use crate::clean::{Edge, Piece, clean, pieces, word};
 use crate::cuts::{self, Cut, Glue, Reading, Role};
 use crate::elisions;
 use crate::forms::Place;
-use crate::marks::{APOSTROPHE, MIDDLE_DOT, ORDINAL, SLASH, without_initial_periods};
+use crate::marks::{APOSTROPHE, BLOCK_WORD, MIDDLE_DOT, ORDINAL, SLASH, without_initial_periods};
 use crate::numbers::{Number, Numbers};
 use crate::split::{self, Search, split};
 
@@ -127,7 +128,10 @@ pub(crate) fn readings<D: AsRef<[u8]>, const N: usize>(
         normalized,
     } = source;
     let numbers = place.numbers();
-    let found = find(lookups, numbers, source, |_| true);
+    let mut found = find(lookups, numbers, source, |_| true);
+    if place.is_japanese() {
+        add_blocks(&mut found, source);
+    }
     let is_level = |index| {
         // They are in order.
         let at = found.partition_point(|phrase| phrase.tokens.end <= index);
@@ -155,6 +159,16 @@ pub(crate) fn readings<D: AsRef<[u8]>, const N: usize>(
     let mut found = find_in_split(lookups, place, address, &split);
     found.extend(found_in_cuts(&split, &cuts));
     found.sort_by_key(|phrase| phrase.tokens.start);
+    if place.is_japanese() {
+        let tokens: Vec<Token> = split.iter().map(|part| part.token.clone()).collect();
+        let normalized = normalize_tokens(address, &tokens);
+        let source = Source {
+            address,
+            tokens: &tokens,
+            normalized: &normalized,
+        };
+        add_blocks(&mut found, source);
+    }
     let pieces = split_pieces(address, &split, &pieces, &cuts, numbers);
     let apart = parts(&found, &pieces, place);
     if apart == typed {
@@ -289,6 +303,9 @@ struct Found {
     keeps_written: bool,
     /// Whether it can be a word for a floor.
     is_level: bool,
+    /// For a word of a Japanese block number, what the loose forms have for it. It
+    /// has no canonical form then.
+    loose: Option<String>,
 }
 
 /// The phrases of `source`, with the readings of the categories that
@@ -328,6 +345,7 @@ fn find<D: AsRef<[u8]>, const N: usize>(
             is_level: readings.iter().any(|reading| is_level(reading.category)),
             canonical: readings.iter().map(|r| clean(r.canonical)).collect(),
             glue: Vec::new(),
+            loose: None,
         });
     }
     if let Some(numbers) = numbers {
@@ -356,9 +374,35 @@ fn add_number(found: &mut Vec<Found>, number: Number) {
             glue: Vec::new(),
             keeps_written: true,
             is_level: false,
+            loose: None,
         };
         found.splice(start..end, [number]);
     }
+}
+
+/// Adds the words of Japanese block numbers to the phrases, which are in order. They
+/// win over the phrases that they share a token with: the dictionary has `丁目` and
+/// `番地の` too.
+fn add_blocks(found: &mut Vec<Found>, source: Source<'_>) {
+    let blocks = blocks::find(source);
+    if blocks.is_empty() {
+        return;
+    }
+    found.retain(|phrase| {
+        // They are in order.
+        let at = blocks.partition_point(|block| block.tokens.end <= phrase.tokens.start);
+        let next = blocks.get(at);
+        next.is_none_or(|block| block.tokens.start >= phrase.tokens.end)
+    });
+    found.extend(blocks.into_iter().map(|block| Found {
+        tokens: block.tokens,
+        canonical: Vec::new(),
+        glue: Vec::new(),
+        keeps_written: true,
+        is_level: false,
+        loose: Some(block.text),
+    }));
+    found.sort_by_key(|phrase| phrase.tokens.start);
 }
 
 impl Found {
@@ -371,6 +415,7 @@ impl Found {
             glue,
             keeps_written,
             is_level: false,
+            loose: None,
         }
     }
 }
@@ -452,6 +497,17 @@ fn parts(found: &[Found], pieces: &[Piece], place: &Place<'_>) -> Vec<Part> {
 
 /// What a phrase can become, the most likely first.
 fn choices(phrase: &Found, written: &Choice, place: &Place<'_>) -> Part {
+    if let Some(loose) = &phrase.loose {
+        return vec![Choice {
+            text: format!(
+                "{BLOCK_WORD}{}{BLOCK_WORD}{loose}{BLOCK_WORD}",
+                written.text
+            ),
+            is_replaced: true,
+            starts: Edge::Other,
+            ends: Edge::Other,
+        }];
+    }
     // Spaces at the ends stay in the text: they divide it from what follows.
     let as_typed = place.finish(&written.text);
     let as_initials = without_initial_periods(&as_typed);

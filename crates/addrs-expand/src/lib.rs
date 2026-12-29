@@ -27,6 +27,9 @@
 //!    Numbers written as words are found too, in the languages that have rules
 //!    for them (`docs/spec/number-words.md`): `Twenty-Third` gives `23rd`, or the
 //!    words as written. Digits never become words.
+//!
+//!    In Japanese, the words of a block number are found (`5丁目7番1号`), and the
+//!    kanji numerals in it. Step 5 has their forms.
 //! 2. **Punctuation** is dropped, and leaves a space: `(rear)` gives `rear`.
 //!    What stays: `&`, `+`, `@`, `#` and `%`, periods inside numbers, and the
 //!    marks of the next step. `°` after a letter or a digit is written `º`.
@@ -44,7 +47,8 @@
 //! 5. **Marks.** The first combination is given with its marks as they were
 //!    typed. After that, all marks are loose, in every combination: letters and
 //!    digits are apart, apostrophes are gone (`oconnell`), an ordinal has no
-//!    ending (`23` for `23rd`), and a slash between numbers is a space (`3 25`).
+//!    ending (`23` for `23rd`), a slash between numbers is a space (`3 25`), and
+//!    the words of a Japanese block number are hyphens (`5-7-1`).
 //!    Three kinds of marks have two loose forms
 //!    each, one for the whole address: hyphens (`champs elysees`,
 //!    `champselysees`), initials (`a b`, `ab`), and a hyphen with spaces around
@@ -64,6 +68,7 @@
 
 #![forbid(unsafe_code)]
 
+mod blocks;
 mod clean;
 mod combinations;
 mod cuts;

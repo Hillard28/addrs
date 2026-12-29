@@ -47,6 +47,10 @@ pub(crate) const AFFIX_JOIN: char = '\u{2E41}';
 /// Before and after the ending of an ordinal in digits: `23rd`. The ending stays
 /// or is removed, as an apostrophe is, so that `23rd St` and `23 St` meet.
 pub(crate) const ORDINAL: char = '\u{2E42}';
+/// Around the two ways to write a word of a Japanese block number, `[as typed][loose]`:
+/// `丁目` and `-`. The first is in the form as typed, the second in the loose ones,
+/// so that `5丁目7番1号` and `5-7-1` meet.
+pub(crate) const BLOCK_WORD: char = '\u{2E43}';
 /// A dot between two letters: Catalan `paral·lel`, and `Sovet·skaya`, which some
 /// transliterations write. It stays or is removed, as an apostrophe is.
 pub(crate) const MIDDLE_DOT: char = '\u{B7}';
@@ -97,7 +101,8 @@ pub(crate) struct Shape {
     /// Of the hyphens that were typed. If there are none, the forms that those
     /// which transliteration adds have in this shape.
     hyphens: &'static [Hyphens],
-    /// Whether apostrophes, middle dots, slashes and the endings of ordinals stay.
+    /// Whether apostrophes, middle dots, slashes, the endings of ordinals
+    /// and the words of block numbers stay.
     keeps_marks: bool,
     /// `a b` for `A.B.`, not `ab`.
     splits_initials: bool,
@@ -122,7 +127,7 @@ impl Shape {
         let has_marks = has_hyphens
             || has_initials
             || has_ranges
-            || text.contains([APOSTROPHE, MIDDLE_DOT, SLASH, ORDINAL]);
+            || text.contains([APOSTROPHE, MIDDLE_DOT, SLASH, ORDINAL, BLOCK_WORD]);
         let typed = Self {
             hyphens: if has_marks || shapes == Shapes::Typed {
                 &ANY[..1]
@@ -174,7 +179,8 @@ impl Shape {
     /// `text` in this shape. [`plain_hyphens`] or [`before_latin`] writes the
     /// hyphens that depend on the script.
     pub(crate) fn apply(self, text: &str) -> String {
-        let text = self.without_periods(text);
+        let text = self.without_block_words(text);
+        let text = self.without_periods(&text);
         let mut out = String::with_capacity(text.len());
         let mut chars = text.chars().peekable();
         while let Some(c) = chars.next() {
@@ -206,6 +212,17 @@ impl Shape {
             }
         }
         out
+    }
+
+    /// Picks one of the two texts between each three [`BLOCK_WORD`].
+    fn without_block_words(self, text: &str) -> Cow<'_, str> {
+        if !text.contains(BLOCK_WORD) {
+            return Cow::Borrowed(text);
+        }
+        let picked = if self.keeps_marks { 1 } else { 2 };
+        let texts = text.split(BLOCK_WORD).enumerate();
+        let kept = texts.filter(|(at, _)| [0, picked].contains(&(at % 3)));
+        Cow::Owned(kept.map(|(_, text)| text).collect())
     }
 
     /// Resolves the periods of initials. Those inside numbers stay.

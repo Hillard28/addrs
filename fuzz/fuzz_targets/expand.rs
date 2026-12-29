@@ -48,7 +48,7 @@ const LANGUAGES: [&[&str]; 18] = [
 ];
 /// Languages in which words become numbers.
 const WITH_NUMBER_WORDS: [&str; 3] = ["en", "de-AT", "en-RU"];
-const COUNTRIES: [Option<&str>; 4] = [None, Some("RU"), Some("CN"), Some("DE")];
+const COUNTRIES: [Option<&str>; 5] = [None, Some("RU"), Some("CN"), Some("DE"), Some("JP")];
 
 fn numbers(text: &str) -> HashSet<&str> {
     let parts = text.split(|c: char| !c.is_ascii_digit());

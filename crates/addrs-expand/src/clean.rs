@@ -95,12 +95,43 @@ pub(crate) fn is_period(c: char) -> bool {
 }
 
 /// Every hyphen and dash, and the minus sign, in all widths.
-fn is_dash(c: char) -> bool {
+pub(crate) fn is_dash(c: char) -> bool {
     matches!(
         c,
         '-' | '\u{5BE}' | '\u{2010}'
             ..='\u{2015}' | '\u{2212}' | '\u{FE58}' | '\u{FE63}' | '\u{FF0D}'
     )
+}
+
+/// `ー` and `ｰ`, which make a vowel long, and are also typed for a hyphen.
+pub(crate) fn is_prolonged_mark(c: char) -> bool {
+    matches!(c, 'ー' | 'ｰ')
+}
+
+/// Makes each `ー` next to a digit a hyphen, if no kana is before it: `5ー7`, but
+/// not `タワー5`. The kana table has the same rule, but only sees a text
+/// that is all in kana.
+fn read_prolonged_marks(tokens: &mut [Visible]) {
+    let is_mark = |token: &Visible| token.text.chars().all(is_prolonged_mark);
+    for at in 0..tokens.len() {
+        if !tokens.get(at).is_some_and(is_mark) {
+            continue;
+        }
+        let before = at.checked_sub(1).and_then(|at| tokens.get(at));
+        let has_digit = |token: Option<&Visible>| token.is_some_and(Visible::has_digit);
+        let is_hyphen = !before.is_some_and(|token| token.text.ends_with(is_kana))
+            && (has_digit(before) || has_digit(tokens.get(at + 1)));
+        if is_hyphen && let Some(token) = tokens.get_mut(at) {
+            token.kind = TokenKind::Punctuation;
+            "-".clone_into(&mut token.text);
+        }
+    }
+}
+
+/// Hiragana and katakana in both widths, with their marks.
+fn is_kana(c: char) -> bool {
+    matches!(c, '\u{3041}'..='\u{30FF}' | '\u{31F0}'..='\u{31FF}' | '\u{FF66}'..='\u{FF9F}')
+        && c != '・'
 }
 
 /// A colon, a middle dot or a connector such as `_`, which UAX #29 joins
@@ -144,6 +175,7 @@ pub(crate) fn pieces(
             });
         }
     }
+    read_prolonged_marks(&mut visible);
     let mut out: Vec<Piece> = Vec::with_capacity(tokens.len());
     let nothing = || Piece {
         text: String::new(),
