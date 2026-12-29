@@ -1,0 +1,41 @@
+[meta]
+language = "mr"
+category = "directionals"
+sources = ["addrs"]
+license = "MIT OR Apache-2.0"
+
+[[entry]]
+canonical = "dakshin"
+variants = ["daksin", "दक्षिण"]
+
+[[entry]]
+canonical = "uttar"
+variants = ["उत्तर"]
+
+[[entry]]
+canonical = "purv"
+variants = ["poorva", "purva", "पूर्व"]
+
+[[entry]]
+canonical = "paschim"
+variants = ["pashchim", "pascim", "पश्चिम"]
+
+[[entry]]
+canonical = "east"
+variants = ["e", "ist", "ईस्ट"]
+also_literal = ["e", "ist"]
+
+[[entry]]
+canonical = "west"
+variants = ["w", "vest", "वेस्ट"]
+also_literal = ["w"]
+
+[[entry]]
+canonical = "north"
+variants = ["n"]
+also_literal = ["n"]
+
+[[entry]]
+canonical = "south"
+variants = ["s"]
+also_literal = ["s"]

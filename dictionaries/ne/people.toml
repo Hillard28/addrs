@@ -1,0 +1,13 @@
+[meta]
+language = "ne"
+category = "people"
+sources = ["addrs"]
+license = "MIT OR Apache-2.0"
+
+[[entry]]
+canonical = "shiva"
+variants = ["shiv", "siva", "siv", "शिव"]
+
+[[entry]]
+canonical = "buddha"
+variants = ["buddh", "बुद्ध"]

@@ -1,0 +1,31 @@
+[meta]
+language = "mr"
+category = "house_numbers"
+sources = ["addrs"]
+license = "MIT OR Apache-2.0"
+
+[[entry]]
+canonical = "house number"
+variants = ["h.no", "h. no", "h no", "hno", "house no"]
+
+[[entry]]
+canonical = "survey number"
+variants = [
+  "survey no",
+  "s.no",
+  "s. no",
+  "s no",
+  "sno",
+  "sarve nam",
+  "sarve nan",
+  "sarvhe nam",
+  "sarvhe nan",
+  "sa.nam",
+  "sa.nan",
+  "sa. nam",
+  "sa. nan",
+  "सर्वे नं",
+  "सर्व्हे नं",
+  "स.नं",
+  "स. नं",
+]

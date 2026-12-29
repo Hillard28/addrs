@@ -1,0 +1,105 @@
+[meta]
+language = "mr"
+category = "street_types"
+sources = ["addrs"]
+license = "MIT OR Apache-2.0"
+
+[[entry]]
+canonical = "road"
+variants = ["rd", "rod", "रोड"]
+
+[[entry]]
+canonical = "street"
+variants = ["st", "strit", "स्ट्रीट"]
+also_literal = ["st"]
+
+[[entry]]
+canonical = "lane"
+variants = ["ln", "len", "लेन"]
+
+[[entry]]
+canonical = "highway"
+variants = ["hwy", "haive", "hayve", "हाईवे", "हाइवे", "हायवे"]
+
+[[entry]]
+canonical = "marg"
+variants = ["मार्ग"]
+
+[[entry]]
+canonical = "path"
+variants = ["पथ"]
+
+[[entry]]
+canonical = "galli"
+variants = ["gali", "gully", "गल्ली"]
+
+[[entry]]
+canonical = "rasta"
+variants = ["raasta", "रस्ता"]
+
+[[entry]]
+canonical = "chowk"
+variants = ["chauk", "chouk", "cauk", "चौक"]
+
+[[entry]]
+canonical = "flyover"
+variants = ["fly over"]
+
+[[entry]]
+canonical = "bypass"
+variants = ["by pass", "bye pass", "baypas", "baipas", "बायपास"]
+
+[[entry]]
+canonical = "cross"
+variants = ["kros", "क्रॉस"]
+
+[[entry]]
+canonical = "bridge"
+variants = ["brij", "ब्रिज"]
+
+[[entry]]
+canonical = "circle"
+variants = ["sarkal", "सर्कल"]
+
+[[entry]]
+canonical = "square"
+variants = ["sq"]
+
+[[entry]]
+canonical = "junction"
+variants = ["jn", "janksan", "jankshan", "जंक्शन"]
+also_literal = ["jn"]
+
+[[entry]]
+canonical = "corner"
+variants = ["kornar", "karnar", "कॉर्नर", "कार्नर"]
+
+[[entry]]
+canonical = "gate"
+variants = ["get", "गेट"]
+also_literal = ["get"]
+
+[[entry]]
+canonical = "national highway"
+variants = [
+  "nh",
+  "n.h",
+  "n. h",
+  "enaec",
+  "enaech",
+  "en.ec",
+  "en.ech",
+  "en. ec",
+  "en. ech",
+  "एनएच",
+  "एन.एच",
+  "एन. एच",
+]
+
+[[entry]]
+canonical = "naka"
+variants = ["नाका"]
+
+[[entry]]
+canonical = "wada"
+variants = ["vada", "वाडा"]

@@ -1,0 +1,9 @@
+[meta]
+language = "mr"
+category = "people"
+sources = ["addrs"]
+license = "MIT OR Apache-2.0"
+
+[[entry]]
+canonical = "mahatma gandhi"
+variants = ["mg", "m.g", "m. g", "m g", "महात्मा गांधी"]

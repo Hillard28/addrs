@@ -1,0 +1,45 @@
+[meta]
+language = "ne"
+category = "place_names"
+sources = ["addrs"]
+license = "MIT OR Apache-2.0"
+
+[[entry]]
+canonical = "market"
+variants = ["मार्केट"]
+
+[[entry]]
+canonical = "plaza"
+variants = ["plaja", "प्लाजा"]
+
+[[entry]]
+canonical = "center"
+variants = ["centre", "sentar", "सेंटर", "सेन्टर", "सेण्टर"]
+
+[[entry]]
+canonical = "school"
+variants = ["skul", "स्कूल", "स्कुल"]
+
+[[entry]]
+canonical = "vidyalaya"
+variants = ["vidhyalaya", "विद्यालय"]
+
+[[entry]]
+canonical = "college"
+variants = ["kalej", "कलेज"]
+
+[[entry]]
+canonical = "vishwavidyalaya"
+variants = ["visvavidyalaya", "विश्वविद्यालय"]
+
+[[entry]]
+canonical = "hospital"
+variants = ["haspital", "हॉस्पिटल", "हस्पिटल"]
+
+[[entry]]
+canonical = "hotel"
+variants = ["hotal", "होटल", "होटेल"]
+
+[[entry]]
+canonical = "bank"
+variants = ["baink", "बैंक"]

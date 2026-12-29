@@ -715,7 +715,9 @@ fn phrases_match_in_both_latin_spellings() {
         ("bg", CYRILLIC, "Търново", 50),
         ("uk", CYRILLIC, "Київ", 100),
         ("el", GREEK, "Κύπρου", 250),
-        ("hi", DEVANAGARI, "शिमला", 14),
+        ("hi", DEVANAGARI, "शिमला", 400),
+        ("mr", DEVANAGARI, "शिमला", 200),
+        ("ne", DEVANAGARI, "शिमला", 100),
     ] {
         let both = |text: &str| {
             let latin = addrs_translit::transliterate_both(text, Some(language), None);
@@ -726,7 +728,9 @@ fn phrases_match_in_both_latin_spellings() {
                 .map_or_else(|| usual.clone(), |other| other.text);
             // Hardly anyone types the marks of these two standards.
             let usual = match language {
-                "el" | "hi" => Normalized::visible(&usual).accent_free().text().to_owned(),
+                "el" | "hi" | "mr" | "ne" => {
+                    Normalized::visible(&usual).accent_free().text().to_owned()
+                }
                 _ => usual,
             };
             BTreeSet::from([usual, other])
@@ -878,6 +882,124 @@ fn devanagari_in_latin() {
     assert!(!share("hi", "Simla", "Shimla"));
     assert!(!share("hi", "शिव चौक, चंडीगढ़", "Siv Chowk, Chandigarh"));
     assert!(!share("hi", "पूजा", "Pooja"));
+}
+
+/// Words and names whose Latin form follows no rule of letters.
+#[test]
+fn devanagari_entries() {
+    for (languages, spellings) in [
+        // Streets and numbers.
+        (
+            &["hi", "mr", "ne"][..],
+            &["गांधी रोड", "Gandhi Road", "Gandhi Rd.", "Gandhi Rod"][..],
+        ),
+        (
+            &["hi", "mr"],
+            &["वार्ड नं. ५", "वार्ड क्र. ५", "Ward No. 5", "Ward Number 5"],
+        ),
+        (
+            &["hi"],
+            &[
+                "एमजी रोड",
+                "एम. जी. रोड",
+                "M.G. Road",
+                "MG Rd",
+                "Mahatma Gandhi Road",
+            ],
+        ),
+        (
+            &["hi"],
+            &[
+                "प्लॉट नं. ५, सेक्टर ७",
+                "Plot No 5, Sector 7",
+                "Plot No. 5, Sec. 7",
+            ],
+        ),
+        (&["mr"], &["शिवाजी चौक, बीड", "Shivaji Chowk, Beed"]),
+        (&["mr"], &["वाकड रोड", "Wakad Road", "Wakad Rd"]),
+        (&["mr"], &["पुणे", "Pune", "Poona"]),
+        // Areas. In Latin letters people write the English word.
+        (
+            &["hi"],
+            &["जि. सीतापुर", "ज़िला सीतापुर", "Dist. Sitapur", "Zila Sitapur"],
+        ),
+        (
+            &["mr"],
+            &[
+                "ता. कराड जि. सातारा",
+                "तालुका कराड जिल्हा सातारा",
+                "Tal. Karad Dist. Satara",
+            ],
+        ),
+        (&["ne"], &["कास्की जिल्ला", "Kaski District", "Kaski Jilla"]),
+        (
+            &["ne"],
+            &[
+                "वडा नं. ५, विराटनगर",
+                "वार्ड नं. ५, बिराटनगर",
+                "Ward No. 5, Biratnagar",
+                "Wada No. 5, Biratnagar",
+                "Woda No. 5, Biratnagar",
+            ],
+        ),
+        // Places.
+        (&["hi", "mr"], &["दिल्ली", "Dilli", "Delhi"]),
+        (&["hi"], &["नई दिल्ली", "Nai Dilli", "New Delhi"]),
+        (&["hi"], &["चार बाग, लखनऊ", "Char Bagh, Lucknow"]),
+        (&["hi"], &["नरसिंहपुर", "Narsinghpur", "Narsimhapur"]),
+        (
+            &["hi"],
+            &["सीकर (राज.)", "Sikar, Rajasthan", "Sikar (Raj.)"],
+        ),
+        (
+            &["hi"],
+            &["वाराणसी, उ.प्र.", "Varanasi, UP", "Varanasi, Uttar Pradesh"],
+        ),
+        (
+            &["ne"],
+            &["नयाँ बानेश्वर, काठमाडौं", "Naya Baneshwor, Kathmandu"],
+        ),
+        (
+            &["ne"],
+            &["सिंह दरबार", "सिंहदरबार", "Singha Durbar", "Singh Darbar"],
+        ),
+        // Many in Nepal write the last vowel.
+        (&["ne"], &["पृथ्वी मार्ग", "Prithvi Marg", "Prithvi Marga"]),
+        (
+            &["ne"],
+            &["शिव मार्ग", "Shiva Marga", "Shiv Marg", "Siv Marg"],
+        ),
+        (&["ne"], &["बुद्ध चोक", "Buddha Chowk", "Buddh Chok"]),
+    ] {
+        for language in languages {
+            assert_match(language, spellings);
+        }
+    }
+    // Known limits: words that are often written as they sound, but also in English,
+    // and renamed cities.
+    for (language, one, other) in [
+        ("mr", "वांद्रे पश्चिम", "Bandra West"),
+        ("ne", "धरान नगरपालिका", "Dharan Municipality"),
+        ("hi", "मकान नं 5", "House No 5"),
+        ("hi", "Allahabad", "Prayagraj"),
+    ] {
+        assert!(!share(language, one, other), "{one} and {other}");
+    }
+}
+
+/// Short forms that are also ordinary words or names stay as typed too.
+#[test]
+fn devanagari_short_forms_that_may_be_literal() {
+    for (language, address, as_typed) in [
+        ("hi", "Hanuman Ji Mandir", "hanuman ji mandir"),
+        ("hi", "Raj Nagar", "raj nagar"),
+        ("hi", "Lal Bag", "lal bag"),
+        ("hi", "Ist Floor", "ist floor"),
+        ("mr", "Tal Naka", "tal naka"),
+        ("ne", "St Xavier", "st xavier"),
+    ] {
+        assert_all_give(language, &[address], as_typed);
+    }
 }
 
 /// The abbreviation, the full form, and both in Latin letters, all in the

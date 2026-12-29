@@ -17,13 +17,14 @@ canonical = "bhagat"
 
 [[entry]]
 canonical = "guru"
+variants = ["गुरु", "गुरू"]
 
 [[entry]]
 canonical = "jagirdar"
 
 [[entry]]
 canonical = "maharaja"
-variants = ["maharaj"]
+variants = ["maharaj", "महाराजा", "महाराज"]
 
 [[entry]]
 canonical = "mahatma"
@@ -31,9 +32,12 @@ variants = ["महात्मा"]
 
 [[entry]]
 canonical = "pandit"
+variants = ["pt", "pam", "pan", "पंडित", "पण्डित", "पं"]
+also_literal = ["pan"]
 
 [[entry]]
 canonical = "raja"
+variants = ["राजा"]
 
 [[entry]]
 canonical = "rajarshi"
@@ -52,9 +56,11 @@ canonical = "rishi"
 
 [[entry]]
 canonical = "sahib"
+variants = ["saheb", "sahab", "साहिब", "साहब"]
 
 [[entry]]
 canonical = "sant"
+variants = ["संत", "सन्त"]
 
 [[entry]]
 canonical = "sardar"
@@ -78,6 +84,44 @@ canonical = "sushri"
 
 [[entry]]
 canonical = "swami"
+variants = ["svami", "स्वामी"]
 
 [[entry]]
 canonical = "ustad"
+
+[[entry]]
+canonical = "doctor"
+variants = [
+  "dr",
+  "do",
+  "da",
+  "doktar",
+  "daktar",
+  "डॉ",
+  "डा",
+  "डॉक्टर",
+  "डाक्टर",
+]
+also_literal = ["da", "do"]
+
+[[entry]]
+canonical = "shahid"
+variants = ["shaheed", "sahid", "शहीद"]
+
+[[entry]]
+canonical = "captain"
+variants = ["capt", "kaiptan", "कैप्टन"]
+
+[[entry]]
+canonical = "professor"
+variants = ["prof", "prophesar", "profesar", "pro", "प्रोफेसर", "प्रो"]
+also_literal = ["pro"]
+
+[[entry]]
+canonical = "swargiya"
+variants = ["svargiya", "sva", "swa", "स्वर्गीय", "स्व"]
+also_literal = ["sva", "swa"]
+
+[[entry]]
+canonical = "chhatrapati"
+variants = ["chatrapati", "छत्रपति"]

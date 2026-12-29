@@ -1,0 +1,13 @@
+[meta]
+language = "mr"
+category = "synonyms"
+sources = ["addrs"]
+license = "MIT OR Apache-2.0"
+
+[[entry]]
+canonical = "railway"
+variants = ["rly", "relve", "रेलवे", "रेल्वे"]
+
+[[entry]]
+canonical = "new"
+variants = ["nyu", "न्यू", "न्यु"]

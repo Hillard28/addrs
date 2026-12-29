@@ -1,0 +1,29 @@
+[meta]
+language = "ne"
+category = "building_types"
+sources = ["addrs"]
+license = "MIT OR Apache-2.0"
+
+[[entry]]
+canonical = "bazaar"
+variants = ["bazar", "bajar", "बजार", "बाजार"]
+
+[[entry]]
+canonical = "bus park"
+variants = ["buspark", "bas park", "baspark", "बस पार्क", "बसपार्क"]
+
+[[entry]]
+canonical = "mandir"
+variants = ["मंदिर", "मन्दिर"]
+
+[[entry]]
+canonical = "house"
+variants = ["haus", "हाउस"]
+
+[[entry]]
+canonical = "bhawan"
+variants = ["bhavan", "भवन"]
+
+[[entry]]
+canonical = "niwas"
+variants = ["nivas", "निवास"]

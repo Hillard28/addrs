@@ -1,0 +1,94 @@
+[meta]
+language = "mr"
+category = "qualifiers"
+sources = ["addrs"]
+license = "MIT OR Apache-2.0"
+
+[[entry]]
+canonical = "nagar"
+variants = ["नगर"]
+
+[[entry]]
+canonical = "colony"
+variants = ["kolni", "koloni", "कॉलनी", "कॉलोनी"]
+
+[[entry]]
+canonical = "society"
+variants = ["soc", "sosayti", "sosaiti", "सोसायटी", "सोसाइटी"]
+
+[[entry]]
+canonical = "extension"
+variants = ["extn", "ext", "eksatensan", "eksatenshan", "एक्सटेंशन"]
+
+[[entry]]
+canonical = "estate"
+variants = ["estet", "istet", "एस्टेट", "इस्टेट"]
+
+[[entry]]
+canonical = "area"
+variants = ["eriya", "eria", "एरिया"]
+
+[[entry]]
+canonical = "industrial"
+variants = ["indl", "indastriyal", "इंडस्ट्रियल"]
+
+[[entry]]
+canonical = "midc"
+variants = [
+  "m.i.d.c",
+  "emaaydisi",
+  "emaaidisi",
+  "em.ay.di.si",
+  "em. ay. di. si",
+  "एमआयडीसी",
+  "एम.आय.डी.सी",
+  "एम. आय. डी. सी",
+]
+
+[[entry]]
+canonical = "gaon"
+variants = ["gav", "गाव"]
+
+[[entry]]
+canonical = "city"
+variants = ["siti", "सिटी"]
+
+[[entry]]
+canonical = "camp"
+variants = ["kemp", "kamp", "कॅम्प"]
+
+[[entry]]
+canonical = "taluka"
+variants = ["tal", "tq", "ta", "तालुका", "ता"]
+also_literal = ["ta", "tal"]
+
+[[entry]]
+canonical = "district"
+variants = [
+  "dist",
+  "distt",
+  "jilha",
+  "zilla",
+  "jilla",
+  "zilha",
+  "ji",
+  "जिल्हा",
+  "जि",
+]
+also_literal = ["ji"]
+
+[[entry]]
+canonical = "mahanagarpalika"
+variants = [
+  "ma.na.pa",
+  "ma. na. pa",
+  "manpa",
+  "महानगरपालिका",
+  "म.न.पा",
+  "म. न. पा",
+  "मनपा",
+]
+
+[[entry]]
+canonical = "nagarpalika"
+variants = ["na.pa", "na. pa", "napa", "नगरपालिका", "न.पा", "न. पा", "नपा"]

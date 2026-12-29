@@ -1,0 +1,60 @@
+[meta]
+language = "ne"
+category = "qualifiers"
+sources = ["addrs"]
+license = "MIT OR Apache-2.0"
+
+[[entry]]
+canonical = "district"
+variants = ["jilla", "zilla", "jila", "जिल्ला"]
+
+[[entry]]
+canonical = "nagar"
+variants = ["नगर"]
+
+[[entry]]
+canonical = "gaun"
+variants = ["gau", "gaum", "गाउँ"]
+
+[[entry]]
+canonical = "mahanagarpalika"
+variants = [
+  "ma.na.pa",
+  "ma. na. pa",
+  "manpa",
+  "महानगरपालिका",
+  "म.न.पा",
+  "म. न. पा",
+  "मनपा",
+]
+
+[[entry]]
+canonical = "upamahanagarpalika"
+variants = [
+  "u.ma.na.pa",
+  "u. ma. na. pa",
+  "umanpa",
+  "उपमहानगरपालिका",
+  "उ.म.न.पा",
+  "उ. म. न. पा",
+  "उमनपा",
+]
+
+[[entry]]
+canonical = "nagarpalika"
+variants = ["na.pa", "na. pa", "napa", "नगरपालिका", "न.पा", "न. पा", "नपा"]
+
+[[entry]]
+canonical = "gaunpalika"
+variants = [
+  "gaupalika",
+  "gaumpalika",
+  "ga.pa",
+  "ga. pa",
+  "gapa",
+  "गाउँपालिका",
+  "गाउंपालिका",
+  "गा.पा",
+  "गा. पा",
+  "गापा",
+]

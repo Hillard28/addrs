@@ -156,6 +156,26 @@ fn words_that_follow_no_rule() {
     assert_everyday("mr", &[("गोरेगाव वाडी", "goregaon wadi")]);
 }
 
+/// At the end of a word, and before the letters of the lips.
+#[test]
+fn singh() {
+    assert_everyday(
+        "hi",
+        &[
+            ("सिंह रामसिंह", "singh ramsingh"),
+            ("सिंह५ सिंह, नरसिंह", "singh5 singh, narsingh"),
+            ("नरसिंहपुर सिंहभूम", "narsinghpur singhbhum"),
+            // Before other letters, and with a vowel.
+            ("सिंहगढ़ सिंहासन", "sinhgarh sinhasan"),
+        ],
+    );
+    assert_everyday("mr", &[("सिंहगड प्रतापसिंह", "sinhgad pratapsingh")]);
+    assert_everyday("ne", &[("सिंह", "singh")]);
+    // The standard spelling is as before, and so is Sanskrit.
+    assert_eq!(both("hi", "सिंह").usual.text, "sinh");
+    assert_eq!(everyday("sa", "सिंह"), "sinha");
+}
+
 #[test]
 fn marathi_and_nepali() {
     assert_everyday(

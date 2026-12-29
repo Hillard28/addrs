@@ -1,0 +1,364 @@
+[meta]
+language = "hi"
+category = "toponyms"
+sources = ["addrs"]
+license = "MIT OR Apache-2.0"
+
+[[entry]]
+canonical = "delhi"
+variants = ["dilli", "dehli", "दिल्ली", "देहली"]
+
+[[entry]]
+canonical = "new delhi"
+variants = ["nai dilli", "nyu dilli", "नई दिल्ली", "न्यू दिल्ली"]
+
+[[entry]]
+canonical = "lucknow"
+variants = ["lakhnau", "लखनऊ"]
+
+[[entry]]
+canonical = "meerut"
+variants = ["merath", "मेरठ"]
+
+[[entry]]
+canonical = "bareilly"
+variants = ["bareli", "बरेली"]
+
+[[entry]]
+canonical = "indore"
+variants = ["indaur", "indur", "इंदौर", "इन्दौर", "इंदूर"]
+
+[[entry]]
+canonical = "allahabad"
+variants = ["ilahabad", "इलाहाबाद"]
+
+[[entry]]
+canonical = "hyderabad"
+variants = ["haidrabad", "हैदराबाद"]
+
+[[entry]]
+canonical = "mussoorie"
+variants = ["mussorie", "masuri", "मसूरी"]
+
+[[entry]]
+canonical = "calcutta"
+variants = ["kalkatta", "कलकत्ता"]
+
+[[entry]]
+canonical = "roorkee"
+variants = ["rurki", "रुड़की", "रूड़की"]
+
+[[entry]]
+canonical = "bangalore"
+variants = ["bainglor", "banglaur", "banglor", "बैंगलोर", "बंगलौर", "बंगलोर"]
+
+[[entry]]
+canonical = "unnao"
+variants = ["unnav", "उन्नाव"]
+
+[[entry]]
+canonical = "buxar"
+variants = ["baksar", "बक्सर"]
+
+[[entry]]
+canonical = "bijnor"
+variants = ["bijnaur", "बिजनौर"]
+
+[[entry]]
+canonical = "haryana"
+variants = ["hariyana", "hariana", "harayana", "हरियाणा", "हरयाणा"]
+
+[[entry]]
+canonical = "moradabad"
+variants = ["muradabad", "मुरादाबाद"]
+
+[[entry]]
+canonical = "etawah"
+variants = ["itava", "itawa", "इटावा"]
+
+[[entry]]
+canonical = "gwalior"
+variants = ["gvaliyar", "gwaliyar", "ग्वालियर"]
+
+[[entry]]
+canonical = "noida"
+variants = ["noeda", "noyda", "नोएडा", "नोयडा"]
+
+[[entry]]
+canonical = "greater noida"
+variants = ["gr noida", "gr. noida", "gretar noeda", "ग्रेटर नोएडा"]
+
+[[entry]]
+canonical = "rewa"
+variants = ["riva", "riwa", "रीवा"]
+
+[[entry]]
+canonical = "mhow"
+variants = ["mahu", "महू"]
+also_literal = ["mahu"]
+
+[[entry]]
+canonical = "banaras"
+variants = ["benares", "बनारस"]
+
+[[entry]]
+canonical = "muzaffarpur"
+variants = ["mujaphpharpur", "mujaffarpur", "मुजफ्फरपुर", "मुज़फ़्फ़रपुर"]
+
+[[entry]]
+canonical = "muzaffarnagar"
+variants = ["mujaphpharnagar", "mujaffarnagar", "मुजफ्फरनगर"]
+
+[[entry]]
+canonical = "chhapra"
+variants = ["chapra", "छपरा"]
+
+[[entry]]
+canonical = "arrah"
+variants = ["ara", "आरा"]
+also_literal = ["ara"]
+
+[[entry]]
+canonical = "bettiah"
+variants = ["betiah", "betiya", "betia", "बेतिया"]
+
+[[entry]]
+canonical = "purnia"
+variants = ["purnea", "purniya", "पूर्णिया"]
+
+[[entry]]
+canonical = "hazaribagh"
+variants = ["hazaribag", "hajaribag", "हजारीबाग", "हज़ारीबाग"]
+
+[[entry]]
+canonical = "deoghar"
+variants = ["devghar", "देवघर"]
+
+[[entry]]
+canonical = "haridwar"
+variants = ["hardwar", "haridvar", "हरिद्वार"]
+
+[[entry]]
+canonical = "dharamshala"
+variants = ["dharamsala", "dharmshala", "dharmasala", "dharmashala", "धर्मशाला"]
+also_literal = ["dharmashala"]
+
+[[entry]]
+canonical = "sonipat"
+variants = ["sonepat", "सोनीपत"]
+
+[[entry]]
+canonical = "hisar"
+variants = ["hissar", "हिसार"]
+
+[[entry]]
+canonical = "firozpur"
+variants = ["ferozepur", "ferozpur", "phirojpur", "firojpur", "फिरोजपुर"]
+
+[[entry]]
+canonical = "firozabad"
+variants = ["ferozabad", "phirojabad", "firojabad", "फिरोजाबाद", "फ़िरोज़ाबाद"]
+
+[[entry]]
+canonical = "ghaziabad"
+variants = ["gaziabad", "gajiyabad", "gajiabad", "गाजियाबाद"]
+
+[[entry]]
+canonical = "ghazipur"
+variants = ["gazipur", "gajipur", "गाजीपुर", "ग़ाज़ीपुर"]
+
+[[entry]]
+canonical = "vrindavan"
+variants = [
+  "brindavan",
+  "vrindaban",
+  "vrndavan",
+  "vrindawan",
+  "वृंदावन",
+  "वृन्दावन",
+]
+
+[[entry]]
+canonical = "faizabad"
+variants = ["phaijabad", "faijabad", "फैजाबाद", "फ़ैज़ाबाद"]
+
+[[entry]]
+canonical = "azamgarh"
+variants = ["ajamgarh", "आजमगढ़", "आज़मगढ़"]
+
+[[entry]]
+canonical = "mirzapur"
+variants = ["mirjapur", "मिर्जापुर", "मिर्ज़ापुर"]
+
+[[entry]]
+canonical = "raebareli"
+variants = [
+  "rae bareli",
+  "rae bareilly",
+  "rayabreli",
+  "ray bareli",
+  "रायबरेली",
+  "राय बरेली",
+]
+
+[[entry]]
+canonical = "ballia"
+variants = ["baliya", "balia", "बलिया"]
+
+[[entry]]
+canonical = "bulandshahr"
+variants = ["bulandshahar", "bulandsahar", "बुलंदशहर", "बुलन्दशहर"]
+
+[[entry]]
+canonical = "budaun"
+variants = ["badaun", "badayum", "badayun", "बदायूं", "बदायूँ"]
+
+[[entry]]
+canonical = "etah"
+variants = ["eta", "एटा"]
+also_literal = ["eta"]
+
+[[entry]]
+canonical = "deoria"
+variants = ["devariya", "dewaria", "देवरिया"]
+
+[[entry]]
+canonical = "bhubaneswar"
+variants = ["bhubaneshwar", "bhuvanesvar", "bhuwaneshwar", "भुवनेश्वर"]
+
+[[entry]]
+canonical = "bombay"
+variants = ["bambai", "bombe", "बम्बई", "बॉम्बे"]
+
+[[entry]]
+canonical = "ahmedabad"
+variants = ["ahamdabad", "अहमदाबाद"]
+
+[[entry]]
+canonical = "baroda"
+variants = ["barauda", "बड़ौदा"]
+
+[[entry]]
+canonical = "punjab"
+variants = ["panjab", "पंजाब"]
+
+[[entry]]
+canonical = "goa"
+variants = ["gova", "gowa", "गोवा"]
+
+[[entry]]
+canonical = "assam"
+variants = ["asam", "असम", "आसाम"]
+
+[[entry]]
+canonical = "odisha"
+variants = ["orissa", "odisa", "ओडिशा"]
+
+[[entry]]
+canonical = "west bengal"
+variants = [
+  "w.b",
+  "w. b",
+  "wb",
+  "pascim bangal",
+  "paschim bangal",
+  "पश्चिम बंगाल",
+]
+
+[[entry]]
+canonical = "uttar pradesh"
+variants = [
+  "u.p",
+  "u. p",
+  "up",
+  "uttar prades",
+  "u.pra",
+  "u. pra",
+  "upra",
+  "yupi",
+  "yu.pi",
+  "yu. pi",
+  "उत्तर प्रदेश",
+  "उ.प्र",
+  "उ. प्र",
+  "उप्र",
+  "यूपी",
+  "यू.पी",
+  "यू. पी",
+]
+also_literal = ["up"]
+
+[[entry]]
+canonical = "madhya pradesh"
+variants = [
+  "m.p",
+  "m. p",
+  "mp",
+  "madhya prades",
+  "ma.pra",
+  "ma. pra",
+  "mapra",
+  "empi",
+  "मध्य प्रदेश",
+  "म.प्र",
+  "म. प्र",
+  "मप्र",
+  "एमपी",
+]
+
+[[entry]]
+canonical = "himachal pradesh"
+variants = [
+  "h.p",
+  "h. p",
+  "hp",
+  "himacal prades",
+  "hi.pra",
+  "hi. pra",
+  "hipra",
+  "हिमाचल प्रदेश",
+  "हि.प्र",
+  "हि. प्र",
+  "हिप्र",
+]
+also_literal = ["hp"]
+
+[[entry]]
+canonical = "rajasthan"
+variants = ["raj", "राजस्थान", "राज"]
+also_literal = ["राज", "raj"]
+
+[[entry]]
+canonical = "chhattisgarh"
+variants = [
+  "chattisgarh",
+  "c.g",
+  "c. g",
+  "cg",
+  "cha.ga",
+  "chha.ga",
+  "cha. ga",
+  "chha. ga",
+  "chag",
+  "chhag",
+  "छत्तीसगढ़",
+  "छ.ग",
+  "छ. ग",
+  "छग",
+]
+
+[[entry]]
+canonical = "uttarakhand"
+variants = ["uttrakhand", "उत्तराखंड", "उत्तराखण्ड"]
+
+[[entry]]
+canonical = "jharkhand"
+variants = ["झारखंड", "झारखण्ड"]
+
+[[entry]]
+canonical = "maharashtra"
+variants = ["maharastra", "महाराष्ट्र"]
+
+[[entry]]
+canonical = "narsinghpur"
+variants = ["narsimhapur", "narsinhpur", "नरसिंहपुर"]

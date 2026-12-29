@@ -1,0 +1,26 @@
+[meta]
+language = "hi"
+category = "number"
+sources = ["addrs"]
+license = "MIT OR Apache-2.0"
+
+[[entry]]
+canonical = "number"
+variants = [
+  "no",
+  "num",
+  "#",
+  "nam",
+  "nan",
+  "nambar",
+  "sankhya",
+  "kramank",
+  "kra",
+  "नं",
+  "नंबर",
+  "नम्बर",
+  "संख्या",
+  "क्रमांक",
+  "क्र",
+]
+also_literal = ["nan"]

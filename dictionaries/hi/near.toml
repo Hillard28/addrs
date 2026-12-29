@@ -1,0 +1,21 @@
+[meta]
+language = "hi"
+category = "near"
+sources = ["addrs"]
+license = "MIT OR Apache-2.0"
+
+[[entry]]
+canonical = "ke pas"
+variants = ["ke paas", "के पास"]
+
+[[entry]]
+canonical = "ke samne"
+variants = ["ke saamne", "के सामने"]
+
+[[entry]]
+canonical = "ke piche"
+variants = ["ke peeche", "ke pichhe", "के पीछे"]
+
+[[entry]]
+canonical = "nikat"
+variants = ["निकट"]

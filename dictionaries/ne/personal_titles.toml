@@ -1,0 +1,22 @@
+[meta]
+language = "ne"
+category = "personal_titles"
+sources = ["addrs"]
+license = "MIT OR Apache-2.0"
+
+[[entry]]
+canonical = "doctor"
+variants = ["dr", "da", "डा"]
+also_literal = ["da"]
+
+[[entry]]
+canonical = "shri"
+variants = ["shree", "sri", "श्री"]
+
+[[entry]]
+canonical = "guru"
+variants = ["गुरु"]
+
+[[entry]]
+canonical = "shahid"
+variants = ["shaheed", "sahid", "शहीद", "शहिद"]
