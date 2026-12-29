@@ -7,7 +7,8 @@
 //! [`Transform`] for each script of the text. What a transform runs is hidden: a
 //! table from `tables/`, or a Rust function.
 //!
-//! Hangul has no table: `hangul` works out each syllable.
+//! Hangul has no table: `hangul` works out each syllable, and `loanwords` has the
+//! words with an English spelling.
 //!
 //! Chinese text has no spaces: `pinyin` finds the words that the table writes.
 //!
@@ -25,6 +26,7 @@
 
 mod hangul;
 mod icu4x;
+mod loanwords;
 mod pinyin;
 mod route;
 mod runs;

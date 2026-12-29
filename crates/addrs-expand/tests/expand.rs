@@ -239,6 +239,15 @@ fn hangul_matches_latin_with_and_without_hyphens() {
         ("종로구 세종대로 209-1", "Jongno-gu Sejong-daero 209-1"),
         ("종로구 세종대로 209-1", "Jongno gu Sejong daero 209-1"),
         ("종로구 세종대로 209-1", "Jongnogu Sejongdaero 209-1"),
+        // Loanwords, in their own spelling.
+        ("디지털로 300", "Digital-ro 300"),
+        ("월드컵북로 396", "World Cup buk-ro 396"),
+        ("가산디지털1로 168", "Gasan digital 1-ro 168"),
+        (
+            "올림픽로 300, 롯데월드타워",
+            "Olympic-ro 300, Rotdewoldeu Tower",
+        ),
+        ("연세로 50", "Yonsei-ro 50"),
     ] {
         assert!(share(hangul, latin), "{hangul}");
     }

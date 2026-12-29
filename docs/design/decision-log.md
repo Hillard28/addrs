@@ -17,6 +17,135 @@ Affects: plan sections, specs, crates or issues it touches.
 
 <!-- Entries go below this line. -->
 
+## 2026-12-29 — Korean loanwords: their own spelling, with a space
+
+Context: `디지털로` gave `dijiteol-ro` and `월드컵로` `woldeukeop-ro`, but the official names are
+`Digital-ro` and `World Cup-ro` (#159). libpostal has no list of loanwords, and writes
+these letter by letter too.
+
+Decision: a list of 142 loanwords in `crates/addrs-translit/src/loanwords.rs`, used by the
+[rules for Hangul](#2026-12-25--hangul-revised-romanization-with-a-hyphen-before-units).
+
+- **A loanword has a space next to it, and units keep their hyphen:** `gasan digital 1-ro`,
+  `world cup buk-ro`, `88 olympic-ro`. The text before one has no unit (`종로타워` is
+  `jongno tower`), and the text after it is read as a word of its own.
+- **`World Cup`, not `World-Cup`.** A hyphen would match 9 more names of roads (`Worldcup-ro`)
+  and lose none, but #93 would then generate `World-cup-ro`, which nobody writes.
+- **No second form by sound.** In 129,489 distinct Latin addresses of places in Korea, no
+  word of the list is typed by sound, unless both spellings are the same (below).
+- **Overlaps.** Loanwords are found inside longer words too, so two can overlap: `에이스타워`
+  has `스타` and `타워`. The split with the most syllables in loanwords counts, then the one
+  with the fewest loanwords, then the one with the later loanword: `eiseu tower`,
+  `campus town`, `star tower`. The leftmost loanword would be wrong in about 320 addresses.
+- **Longer words protect the short ones in them:** `스타일` is `style`, and `갤러리아`
+  `galleria`. `힐` and `몰` are too short to be in the list.
+- **`그린`, `스파크` and `인스타` count only at the start of a word or after another loanword.**
+  Elsewhere they are mostly something else: `빛그린` is a Korean name, `테라스파크` a "terrace
+  park", and `샤인스타` a "shine star".
+- **No companies or universities**, except the road `연세로`, which is `yonsei-ro`: typed 82
+  times, and `yeonse-ro` never. No list can decide `삼성`: roads are officially both
+  `Samsung-ro` and `Samseong-ro`. Brands are in the list only if they
+  end like a unit (`유니클로`) or protect a shorter word (`스타벅스`).
+
+**Where the words come from.** General knowledge: 108 words were written before any new count,
+20 longer ones after the first counts, and 76 more before the matches were read. By then,
+one syllable on each side of the short words had been seen. 15 were left out because the
+others give them anyway (`테크노밸리`), and `힐` and `몰`. Counts then only removed words:
+40 that are in fewer than 5 texts, and four longer ones that were mostly
+wrong: `이스포츠` (`어린이스포츠` is "children's sports"), `카페인` ("Cafe in"), `카페트`
+(`카페트리`, "Cafe Tree") and `스타킹` (`스타킹크랩`, "Star King Crab"). `유니버시티`, `머스타드` and
+`피스타치오` were asked for by name, and stay with fewer than 5. Approved exceptions, noticed
+in counts:
+
+- `차이나타운` and `오션`, in the results of this change.
+- `이니스프리`, `모닝글로리`, `야키토리`, `스시로`, `돈부리`, `코인워시` and `투다리`, in the counts of #20.
+
+**Names of roads** (Overture 2026-11-18.0, 76,830 distinct pairs):
+
+| | Before | After | Gained | Lost |
+| --- | ---: | ---: | ---: | ---: |
+| Same letters | 74,322 | 74,842 | 554 | 34 |
+| Spaces and hyphens the same too | 73,672 | 74,136 | 496 | 32 |
+| Share a variant in `expand` | 74,188 | 74,668 | 514 | 34 |
+
+The 34 lost ones have an official name by sound: 17 with `밸리` (`Asanbaelli-ro`), 6 with
+`터미널` (`Teomineol-gil`), 3 with `벤처` (`Sihwabencheo-ro`), and one each with `아카데미`, `타워`,
+`센터`, `타운`, `힐링`, `하이테크`, `랜드` and `파크`. For `밸리`, `터미널` and `벤처`, other roads have the
+English word. People type it: `valley` 17 times, `terminal` 57 and `venture` 5, and none of
+them by sound.
+
+**Wrong matches.** 300 matches were picked at random and read by hand, half from the Hangul
+addresses (27,460 of 305,050 have a loanword) and half from the names of businesses (54,022
+of 378,382). This was done twice, because the first round changed the list.
+
+| | Addresses | Names of businesses |
+| --- | ---: | ---: |
+| First round, wrong of 150 | 1 | 1 |
+| Final list, wrong of 150 | 0 | 4 |
+| Overlaps that still read wrongly | 15 | 24 |
+
+`카이스트` was taken out after the second round, as the name of a university.
+
+The five in the names are `아파트먼트` ("apartment"), `구스타프` ("Gustav"), `도스타코스` ("Dos Tacos"),
+and two in doubt, `하버디안` and `빌라트`. The one in the addresses is `카페인그린` ("Cafe in Green").
+Of the overlaps, 20 are the brand `하우스토리`, which no split gives. The others include
+`쥬비스타워`, `뷰비스타운` and `아트윈`.
+
+**Typed in Latin addresses**, in English / by sound, as whole words:
+
+| Word | Typed | Word | Typed | Word | Typed |
+| --- | ---: | --- | ---: | --- | ---: |
+| `월드컵` world cup | 252 / 0 | `오피스` office | 17 / 0 | `테크놀러지` technology | 4 / 0 |
+| `올림픽` olympic | 193 / 0 | `킨텍스` kintex | 17 / 0 | `테크놀로지` technology | 4 / 0 |
+| `빌딩` building | 192 / 0 | `빌라쥬` village | 15 / 0 | `트윈` twin | 4 / 0 |
+| `타워` tower | 181 / 0 | `빌리지` village | 15 / 0 | `갤러리` gallery | 3 / 0 |
+| `디지털` digital | 145 / 0 | `스포츠` sports | 15 / 0 | `랜드` land | 3 / 0 |
+| `시티` city | 130 / 0 | `차이나타운` chinatown | 12 / 0 | `레이크` lake | 3 / 0 |
+| `센터` center | 88 / 0 | `아파트` apartment | 11 / 0 | `메트로` metro | 3 / 0 |
+| `엑스포` expo | 71 / 0 | `사이언스` science | 10 / 0 | `빌라` villa | 3 / 0 |
+| `파크` park | 63 / 0 | `글로벌` global | 9 / 0 | `오피스텔` officetel | 3 / 0 |
+| `갤러리아` galleria | 62 / 0 | `비즈니스` business | 9 / 0 | `패션` fashion | 3 / 0 |
+| `터미널` terminal | 57 / 0 | `하우스` house | 8 / 0 | `다운타운` downtown | 2 / 0 |
+| `유니버시티` university | 56 / 0 | `그린` green | 7 / 0 | `디자인` design | 2 / 0 |
+| `타운` town | 56 / 0 | `캐슬` castle | 7 / 0 | `로데오` rodeo | 2 / 2 |
+| `테크노` techno | 56 / 0 | `그랜드` grand | 6 / 0 | `로봇` robot | 2 / 2 |
+| `아울렛` outlet | 48 / 0 | `아일랜드` island | 6 / 0 | `벡스코` bexco | 2 / 0 |
+| `유엔` un | 45 / 0 | `아카데미` academy | 6 / 0 | `브랜드` brand | 2 / 0 |
+| `에어포트` airport | 42 / 0 | `카페` cafe | 6 / 0 | `스타디움` stadium | 2 / 0 |
+| `호텔` hotel | 40 / 40 | `캠퍼스` campus | 6 / 0 | `팩토리` factory | 2 / 0 |
+| `플라자` plaza | 39 / 0 | `벤처` venture | 5 / 0 | `히스토리` history | 2 / 0 |
+| `센트럴` central | 37 / 0 | `스카이` sky | 5 / 0 | `뉴타운` new town | 1 / 0 |
+| `컨벤시아` convensia | 32 / 0 | `에버랜드` everland | 5 / 0 | `랜드마크` landmark | 1 / 0 |
+| `코엑스` coex | 29 / 0 | `힐스` hills | 5 / 0 | `모텔` motel | 1 / 1 |
+| `스퀘어` square | 28 / 0 | `리조트` resort | 4 / 0 | `베이커리` bakery | 1 / 0 |
+| `아트` art | 22 / 0 | `마리나` marina | 4 / 4 | `스마트` smart | 1 / 0 |
+| `스타필드` starfield | 21 / 0 | `메디컬` medical | 4 / 0 | `스토리` story | 1 / 0 |
+| `마트` mart | 19 / 0 | `바이오` bio | 4 / 0 | `아카데미아` academia | 1 / 0 |
+| `마린` marine | 18 / 0 | `스타` star | 4 / 0 | `컨벤션` convention | 1 / 0 |
+| `밸리` valley | 17 / 0 | `에코` eco | 4 / 0 | `하버` harbor | 1 / 0 |
+| `오션` ocean | 17 / 0 | `테크` tech | 4 / 0 | `힐링` healing | 1 / 0 |
+
+`un` is also counted where it is not `유엔`. The other 55 words are not typed in either
+spelling. Most of them are in names of businesses, or protect a shorter word.
+
+Transliteration of Hangul takes 59 ns per character, where it took 26, against 327 for
+libpostal. `expand` takes as long as before on 60,000 addresses in Hangul, and about 3 %
+longer on 60,000 names of businesses. Truncated at 100 variants, before and after: 1 of the
+addresses, and 2 of the names.
+
+Still missed:
+
+- **Names with a spelling of their own:** `성균관로` `Sungkyunkwan-ro`, `명지대` `Myongjidae`,
+  `엘에스로` `LS-ro`, `기아로` `Kia-ro`, `삼성로` where it is `Samsung-ro`. `이마트` is `i mart`.
+- **Loanwords without an entry**, noticed only in this count, so not added: `아시아드`
+  "Asiad", `알파` "alpha", `하모니` "harmony", `잼버리` "jamboree", `비즈` "biz", `센텀` "centum",
+  `에듀` "edu", `비지니스` (another spelling of `비즈니스`), `아파트먼트`.
+- **Others that are no loanwords:** `Beonnyeong-ro` for `번영로`, translations
+  (`Bicycle Path`), and names whose spaces or letters don't follow the standard.
+
+Affects: [plan.md](plan.md#normalization-expansion-and-language-detection) (Transliteration
+row); `addrs-translit` (`loanwords`, `hangul`), `addrs-expand` (tests); #93.
+
 ## 2026-12-29 — Entries for Hindi, Marathi and Nepali: when a word gets its English form
 
 Context: `hi` had 6 small files from libpostal, and `mr` and `ne` none. `रोड` gave `rod` and
@@ -1637,7 +1766,8 @@ What is still missed, with the number of times in the names:
 Other known limits:
 
 - **Loanwords** have an official spelling of their own: `디지털로` is `Digital-ro`, not
-  `dijiteol-ro`. They are the most common mismatch in roads (#159).
+  `dijiteol-ro`. They are the most common mismatch in roads (#159, now
+  [in a list](#2026-12-29--korean-loanwords-their-own-spelling-with-a-space)).
 - **A sound added between two words** is not written: `학여울` is `hagyeoul`, officially
   `Hangnyeoul`.
 - **A road and more in one word** is read as one name: `경춘로양골2길` is
