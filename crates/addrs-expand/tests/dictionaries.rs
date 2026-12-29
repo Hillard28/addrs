@@ -1295,3 +1295,163 @@ fn greek_short_forms_that_may_be_literal() {
         );
     }
 }
+
+/// Short forms of places, in capitals as they are mostly typed, against the
+/// full form, in Cyrillic and in Latin letters.
+#[test]
+fn russian_place_names() {
+    for (short, latin_short, full, latin_full) in [
+        ("ТЦ", "TTs", "Торговый центр", "Torgovyy tsentr"),
+        (
+            "ТРЦ",
+            "TRTs",
+            "Торгово-развлекательный центр",
+            "Torgovo-razvlekatelnyy tsentr",
+        ),
+        ("БЦ", "BTs", "Бизнес-центр", "Biznes-tsentr"),
+        ("ЖК", "ZhK", "Жилой комплекс", "Zhiloy kompleks"),
+        ("Ж/К", "Zh/K", "Жилой комплекс", "Zhiloy kompleks"),
+        ("КП", "KP", "Коттеджный посёлок", "Kottedzhnyy poselok"),
+        (
+            "СНТ",
+            "SNT",
+            "Садоводческое некоммерческое товарищество",
+            "Sadovodcheskoye nekommercheskoye tovarishchestvo",
+        ),
+        (
+            "ГСК",
+            "GSK",
+            "Гаражно-строительный кооператив",
+            "Garazhno-stroitelnyy kooperativ",
+        ),
+        (
+            "Ж/д вокзал",
+            "Zh/d vokzal",
+            "Железнодорожный вокзал",
+            "Zheleznodorozhnyy vokzal",
+        ),
+        (
+            "Ж.д. вокзал",
+            "Zhd vokzal",
+            "Железнодорожный вокзал",
+            "Zheleznodorozhnyy vokzal",
+        ),
+        ("Ст. м.", "St. m.", "Станция метро", "Stantsiya metro"),
+        ("Ст.м.", "St m", "Станция метро", "Stantsiya metro"),
+        ("Ост.", "Ost.", "Остановка", "Ostanovka"),
+        (
+            "АЗС",
+            "AZS",
+            "Автозаправочная станция",
+            "Avtozapravochnaya stantsiya",
+        ),
+        ("Пав.", "Pav.", "Павильон", "Pavilon"),
+        ("Оз.", "Oz.", "Озеро", "Ozero"),
+        ("Д/с", "D/s", "Детский сад", "Detskiy sad"),
+        ("ДК", "DK", "Дом культуры", "Dom kultury"),
+        ("ДК", "DK", "Дворец культуры", "Dvorets kultury"),
+        ("П/о", "P/o", "Почтовое отделение", "Pochtovoye otdeleniye"),
+    ] {
+        let [short, full] = [short, full].map(|p| format!("{p} Мир, ул. Ленина 5"));
+        let latin = [latin_short, latin_full].map(|p| format!("{p} Mir, ul. Lenina 5"));
+        for (one, other) in [
+            (&short, &full),
+            (&short, &latin[1]),
+            (&latin[0], &full),
+            (&latin[0], &latin[1]),
+            (&short, &latin[0]),
+        ] {
+            assert_match("ru", &[one, other]);
+        }
+    }
+    assert_match("ru", &["TC Mega", "ТЦ Мега", "Торговый центр Мега"]);
+    assert_match("ru", &["Business Center Mir", "БЦ Мир"]);
+    // Without the dots of `ё`.
+    assert_match("ru", &["КП Мир", "Коттеджный поселок Мир"]);
+}
+
+#[test]
+fn ukrainian_place_names() {
+    for (short, full) in [
+        ("ТЦ", "Торговий центр"),
+        ("ТРЦ", "Торгово-розважальний центр"),
+        ("БЦ", "Бізнес-центр"),
+        ("ЖК", "Житловий комплекс"),
+        ("Ж/М", "Житловий масив"),
+        ("Ст. м.", "Станція метро"),
+        ("Ст.м.", "Станція метро"),
+        ("Зуп.", "Зупинка"),
+        ("АЗС", "Автозаправна станція"),
+        ("Маг.", "Магазин"),
+        ("М-н", "Магазин"),
+        ("М-н", "Мікрорайон"),
+        ("ЗОШ", "Загальноосвітня школа"),
+        ("ДНЗ", "Дошкільний навчальний заклад"),
+        ("С/р", "Сільська рада"),
+        ("Ур.", "Урочище"),
+    ] {
+        let [short, full] = [short, full].map(|p| format!("{p} Київ, вул. Шевченка 5"));
+        assert_match("uk", &[&short, &full]);
+        // In both Latin spellings, with the street word in the same one.
+        for (from, to) in [(&short, &full), (&full, &short)] {
+            let latin = addrs_translit::transliterate_both(to, Some("uk"), None);
+            let latin = latin.expect("has Cyrillic");
+            let usual = latin.usual.without_marks.unwrap_or(latin.usual.text);
+            let national = latin.other.expect("has a national spelling").text;
+            assert_match("uk", &[from, &usual]);
+            assert_match("uk", &[from, &national]);
+        }
+    }
+    assert_match("uk", &["TC Київ", "ТЦ Київ", "Торговий центр Київ"]);
+}
+
+/// `этаж` has a letter that Ukrainian lacks, so the generic table reads the
+/// whole text, and writes the Ukrainian full form otherwise than its Latin
+/// entry. The short forms match because they are kept as typed too.
+#[test]
+fn russian_text_read_as_ukrainian() {
+    for (cyrillic, latin) in [
+        ("ТРЦ Дафи, 2 этаж", "TRTs Dafi, 2 etazh"),
+        ("ЖК Мир, 2 этаж", "ZhK Mir, 2 etazh"),
+        ("ст. м. Мир, 2 этаж", "st. m. Mir, 2 etazh"),
+        ("Спорткомплекс Мир, 2 этаж", "Sportkompleks Mir, 2 etazh"),
+    ] {
+        assert_match("uk", &[cyrillic, latin]);
+    }
+    // Known limit: only the first combination has `248Е` joined, and that one
+    // has the full form.
+    assert!(!share(
+        "uk",
+        "ТЦ Экватор, 248Е, 2 этаж",
+        "TTs Ekvator, 248E, 2 etazh"
+    ));
+}
+
+#[test]
+fn cyrillic_short_forms_that_may_be_literal() {
+    for (language, address, as_typed) in [
+        ("ru", "ТК Вега", "тк вега"),
+        ("ru", "МЦ Вега", "мц вега"),
+        ("ru", "Сто Ручьёв", "сто ручьёв"),
+        ("ru", "Зелёный Дол", "зелёный дол"),
+        ("ru", "Оз Молл", "оз молл"),
+        ("uk", "ТРК Вега", "трк вега"),
+        ("uk", "М-н Пробка", "м н пробка"),
+    ] {
+        assert_all_give(language, &[address], as_typed);
+    }
+    // Letters with too many meanings: `ст.` is a stanitsa, a building, an
+    // allotment or a station, `м.` is mostly an initial.
+    for (language, address, expected) in [
+        ("ru", "ст. Калистово", "ст калистово"),
+        ("ru", "ул. М. Горького", "улица м горького"),
+        ("ru", "ГК Вега", "гк вега"),
+        ("ru", "Адм. Лобова", "адм лобова"),
+        ("uk", "ст. Лиманська", "ст лиманська"),
+    ] {
+        let given = variants(language, address);
+        let is_cyrillic = |v: &&String| v.contains(|c| ('а'..='я').contains(&c));
+        let cyrillic: Vec<_> = given.iter().filter(is_cyrillic).collect();
+        assert_eq!(cyrillic, [expected], "{address}");
+    }
+}

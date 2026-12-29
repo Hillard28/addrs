@@ -1,0 +1,1113 @@
+[meta]
+language = "uk"
+category = "place_names"
+sources = ["addrs"]
+license = "MIT OR Apache-2.0"
+
+[[entry]]
+canonical = "торговий центр"
+variants = ["тц", "торговельний центр"]
+also_literal = ["тц", "торговельний центр"]
+
+[[entry]]
+canonical = "torhovyy tsentr"
+variants = [
+  "tts",
+  "torhovelnyy tsentr",
+  "torhovelnyi tsentr",
+  "tc",
+  "torhovyi tsentr",
+]
+also_literal = ["tts", "torhovelnyy tsentr", "torhovelnyi tsentr", "tc"]
+ambiguous_with = [{ category = "place_names", canonical = "torhovyi tsentr" }]
+
+[[entry]]
+canonical = "torhovyi tsentr"
+variants = [
+  "tts",
+  "torhovelnyy tsentr",
+  "torhovelnyi tsentr",
+  "tc",
+  "torhovyy tsentr",
+]
+also_literal = ["tts", "torhovelnyy tsentr", "torhovelnyi tsentr", "tc"]
+ambiguous_with = [{ category = "place_names", canonical = "torhovyy tsentr" }]
+
+[[entry]]
+canonical = "торгово-розважальний центр"
+variants = ["трц"]
+also_literal = ["трц"]
+
+[[entry]]
+canonical = "torhovo-rozvazhalnyy tsentr"
+variants = ["trts", "trc", "torhovo-rozvazhalnyi tsentr"]
+also_literal = ["trts", "trc"]
+ambiguous_with = [
+  { category = "place_names", canonical = "torhovo-rozvazhalnyi tsentr" },
+]
+
+[[entry]]
+canonical = "torhovo-rozvazhalnyi tsentr"
+variants = ["trts", "trc", "torhovo-rozvazhalnyy tsentr"]
+also_literal = ["trts", "trc"]
+ambiguous_with = [
+  { category = "place_names", canonical = "torhovo-rozvazhalnyy tsentr" },
+]
+
+[[entry]]
+canonical = "торгово-розважальний комплекс"
+variants = ["трк"]
+also_literal = ["трк"]
+
+[[entry]]
+canonical = "torhovo-rozvazhalnyy kompleks"
+variants = ["trk", "torhovo-rozvazhalnyi kompleks"]
+also_literal = ["trk"]
+ambiguous_with = [
+  { category = "place_names", canonical = "torhovo-rozvazhalnyi kompleks" },
+]
+
+[[entry]]
+canonical = "torhovo-rozvazhalnyi kompleks"
+variants = ["trk", "torhovo-rozvazhalnyy kompleks"]
+also_literal = ["trk"]
+ambiguous_with = [
+  { category = "place_names", canonical = "torhovo-rozvazhalnyy kompleks" },
+]
+
+[[entry]]
+canonical = "торговий комплекс"
+variants = ["тк"]
+also_literal = ["тк"]
+
+[[entry]]
+canonical = "torhovyy kompleks"
+variants = ["tk", "torhovyi kompleks"]
+also_literal = ["tk"]
+ambiguous_with = [{ category = "place_names", canonical = "torhovyi kompleks" }]
+
+[[entry]]
+canonical = "torhovyi kompleks"
+variants = ["tk", "torhovyy kompleks"]
+also_literal = ["tk"]
+ambiguous_with = [{ category = "place_names", canonical = "torhovyy kompleks" }]
+
+[[entry]]
+canonical = "торговий дім"
+variants = ["тд"]
+also_literal = ["тд"]
+
+[[entry]]
+canonical = "torhovyy dim"
+variants = ["td", "torhovyi dim"]
+also_literal = ["td"]
+ambiguous_with = [{ category = "place_names", canonical = "torhovyi dim" }]
+
+[[entry]]
+canonical = "torhovyi dim"
+variants = ["td", "torhovyy dim"]
+also_literal = ["td"]
+ambiguous_with = [{ category = "place_names", canonical = "torhovyy dim" }]
+
+[[entry]]
+canonical = "торгово-офісний центр"
+variants = ["тоц"]
+also_literal = ["тоц"]
+
+[[entry]]
+canonical = "torhovo-ofisnyy tsentr"
+variants = ["tots", "torhovo-ofisnyi tsentr"]
+also_literal = ["tots"]
+ambiguous_with = [
+  { category = "place_names", canonical = "torhovo-ofisnyi tsentr" },
+]
+
+[[entry]]
+canonical = "torhovo-ofisnyi tsentr"
+variants = ["tots", "torhovo-ofisnyy tsentr"]
+also_literal = ["tots"]
+ambiguous_with = [
+  { category = "place_names", canonical = "torhovo-ofisnyy tsentr" },
+]
+
+[[entry]]
+canonical = "бізнес-центр"
+variants = ["бц", "бізнес центр"]
+also_literal = ["бц", "бізнес центр"]
+
+[[entry]]
+canonical = "biznes-tsentr"
+variants = ["bts", "biznes tsentr", "bc", "business center"]
+also_literal = ["bts", "biznes tsentr", "bc", "business center"]
+
+[[entry]]
+canonical = "діловий центр"
+
+[[entry]]
+canonical = "dilovyy tsentr"
+variants = ["dilovyi tsentr"]
+ambiguous_with = [{ category = "place_names", canonical = "dilovyi tsentr" }]
+
+[[entry]]
+canonical = "dilovyi tsentr"
+variants = ["dilovyy tsentr"]
+ambiguous_with = [{ category = "place_names", canonical = "dilovyy tsentr" }]
+
+[[entry]]
+canonical = "офісний центр"
+
+[[entry]]
+canonical = "ofisnyy tsentr"
+variants = ["ofisnyi tsentr"]
+ambiguous_with = [{ category = "place_names", canonical = "ofisnyi tsentr" }]
+
+[[entry]]
+canonical = "ofisnyi tsentr"
+variants = ["ofisnyy tsentr"]
+ambiguous_with = [{ category = "place_names", canonical = "ofisnyy tsentr" }]
+
+[[entry]]
+canonical = "житловий комплекс"
+variants = ["жк", "ж/к"]
+also_literal = ["жк", "ж/к"]
+
+[[entry]]
+canonical = "zhytlovyy kompleks"
+variants = ["zhk", "zh/k", "zhytlovyi kompleks"]
+also_literal = ["zhk", "zh/k"]
+ambiguous_with = [
+  { category = "place_names", canonical = "zhytlovyi kompleks" },
+]
+
+[[entry]]
+canonical = "zhytlovyi kompleks"
+variants = ["zhk", "zh/k", "zhytlovyy kompleks"]
+also_literal = ["zhk", "zh/k"]
+ambiguous_with = [
+  { category = "place_names", canonical = "zhytlovyy kompleks" },
+]
+
+[[entry]]
+canonical = "житловий масив"
+variants = ["жм", "ж/м"]
+also_literal = ["жм", "ж/м"]
+
+[[entry]]
+canonical = "zhytlovyy masyv"
+variants = ["zhm", "zh/m", "zhytlovyi masyv"]
+also_literal = ["zhm", "zh/m"]
+ambiguous_with = [{ category = "place_names", canonical = "zhytlovyi masyv" }]
+
+[[entry]]
+canonical = "zhytlovyi masyv"
+variants = ["zhm", "zh/m", "zhytlovyy masyv"]
+also_literal = ["zhm", "zh/m"]
+ambiguous_with = [{ category = "place_names", canonical = "zhytlovyy masyv" }]
+
+[[entry]]
+canonical = "житлово-будівельний кооператив"
+variants = ["жбк"]
+also_literal = ["жбк"]
+
+[[entry]]
+canonical = "zhytlovo-budivelnyy kooperatyv"
+variants = ["zhbk", "zhytlovo-budivelnyi kooperatyv"]
+also_literal = ["zhbk"]
+ambiguous_with = [
+  { category = "place_names", canonical = "zhytlovo-budivelnyi kooperatyv" },
+]
+
+[[entry]]
+canonical = "zhytlovo-budivelnyi kooperatyv"
+variants = ["zhbk", "zhytlovo-budivelnyy kooperatyv"]
+also_literal = ["zhbk"]
+ambiguous_with = [
+  { category = "place_names", canonical = "zhytlovo-budivelnyy kooperatyv" },
+]
+
+[[entry]]
+canonical = "гаражно-будівельний кооператив"
+variants = ["гбк"]
+also_literal = ["гбк"]
+
+[[entry]]
+canonical = "harazhno-budivelnyy kooperatyv"
+variants = ["hbk", "harazhno-budivelnyi kooperatyv"]
+also_literal = ["hbk"]
+ambiguous_with = [
+  { category = "place_names", canonical = "harazhno-budivelnyi kooperatyv" },
+]
+
+[[entry]]
+canonical = "harazhno-budivelnyi kooperatyv"
+variants = ["hbk", "harazhno-budivelnyy kooperatyv"]
+also_literal = ["hbk"]
+ambiguous_with = [
+  { category = "place_names", canonical = "harazhno-budivelnyy kooperatyv" },
+]
+
+[[entry]]
+canonical = "залізничний вокзал"
+variants = ["ж/д вокзал"]
+also_literal = ["ж/д вокзал"]
+
+[[entry]]
+canonical = "zaliznychnyy vokzal"
+variants = ["zh/d vokzal", "zaliznychnyi vokzal"]
+also_literal = ["zh/d vokzal"]
+ambiguous_with = [
+  { category = "place_names", canonical = "zaliznychnyi vokzal" },
+]
+
+[[entry]]
+canonical = "zaliznychnyi vokzal"
+variants = ["zh/d vokzal", "zaliznychnyy vokzal"]
+also_literal = ["zh/d vokzal"]
+ambiguous_with = [
+  { category = "place_names", canonical = "zaliznychnyy vokzal" },
+]
+
+[[entry]]
+canonical = "залізнична станція"
+
+[[entry]]
+canonical = "zaliznychna stantsiya"
+variants = ["zaliznychna stantsiia"]
+ambiguous_with = [
+  { category = "place_names", canonical = "zaliznychna stantsiia" },
+]
+
+[[entry]]
+canonical = "zaliznychna stantsiia"
+variants = ["zaliznychna stantsiya"]
+ambiguous_with = [
+  { category = "place_names", canonical = "zaliznychna stantsiya" },
+]
+
+[[entry]]
+canonical = "вокзал"
+
+[[entry]]
+canonical = "vokzal"
+
+[[entry]]
+canonical = "автовокзал"
+
+[[entry]]
+canonical = "avtovokzal"
+
+[[entry]]
+canonical = "автостанція"
+
+[[entry]]
+canonical = "avtostantsiya"
+variants = ["avtostantsiia"]
+ambiguous_with = [{ category = "place_names", canonical = "avtostantsiia" }]
+
+[[entry]]
+canonical = "avtostantsiia"
+variants = ["avtostantsiya"]
+ambiguous_with = [{ category = "place_names", canonical = "avtostantsiya" }]
+
+[[entry]]
+canonical = "станція"
+
+[[entry]]
+canonical = "stantsiya"
+variants = ["stantsiia"]
+ambiguous_with = [{ category = "place_names", canonical = "stantsiia" }]
+
+[[entry]]
+canonical = "stantsiia"
+variants = ["stantsiya"]
+ambiguous_with = [{ category = "place_names", canonical = "stantsiya" }]
+
+[[entry]]
+canonical = "станція метро"
+variants = ["ст. метро", "ст метро", "ст. м", "ст м"]
+also_literal = ["ст. метро", "ст метро", "ст. м", "ст м"]
+
+[[entry]]
+canonical = "stantsiya metro"
+variants = ["st. metro", "st metro", "st. m", "st m", "stantsiia metro"]
+also_literal = ["st. metro", "st metro", "st. m", "st m"]
+ambiguous_with = [{ category = "place_names", canonical = "stantsiia metro" }]
+
+[[entry]]
+canonical = "stantsiia metro"
+variants = ["st. metro", "st metro", "st. m", "st m", "stantsiya metro"]
+also_literal = ["st. metro", "st metro", "st. m", "st m"]
+ambiguous_with = [{ category = "place_names", canonical = "stantsiya metro" }]
+
+[[entry]]
+canonical = "метро"
+
+[[entry]]
+canonical = "metro"
+
+[[entry]]
+canonical = "зупинка"
+variants = ["зуп"]
+also_literal = ["зуп"]
+
+[[entry]]
+canonical = "zupynka"
+variants = ["zup"]
+also_literal = ["zup"]
+
+[[entry]]
+canonical = "аеропорт"
+
+[[entry]]
+canonical = "aeroport"
+
+[[entry]]
+canonical = "порт"
+
+[[entry]]
+canonical = "port"
+
+[[entry]]
+canonical = "автозаправна станція"
+variants = ["азс"]
+also_literal = ["азс"]
+
+[[entry]]
+canonical = "avtozapravna stantsiya"
+variants = ["azs", "avtozapravna stantsiia"]
+also_literal = ["azs"]
+ambiguous_with = [
+  { category = "place_names", canonical = "avtozapravna stantsiia" },
+]
+
+[[entry]]
+canonical = "avtozapravna stantsiia"
+variants = ["azs", "avtozapravna stantsiya"]
+also_literal = ["azs"]
+ambiguous_with = [
+  { category = "place_names", canonical = "avtozapravna stantsiya" },
+]
+
+[[entry]]
+canonical = "станція технічного обслуговування"
+variants = ["сто"]
+also_literal = ["сто"]
+
+[[entry]]
+canonical = "stantsiya tekhnichnoho obsluhovuvannya"
+variants = ["sto", "stantsiia tekhnichnoho obsluhovuvannia"]
+also_literal = ["sto"]
+ambiguous_with = [
+  { category = "place_names", canonical = "stantsiia tekhnichnoho obsluhovuvannia" },
+]
+
+[[entry]]
+canonical = "stantsiia tekhnichnoho obsluhovuvannia"
+variants = ["sto", "stantsiya tekhnichnoho obsluhovuvannya"]
+also_literal = ["sto"]
+ambiguous_with = [
+  { category = "place_names", canonical = "stantsiya tekhnichnoho obsluhovuvannya" },
+]
+
+[[entry]]
+canonical = "автостоянка"
+
+[[entry]]
+canonical = "avtostoyanka"
+variants = ["avtostoianka"]
+ambiguous_with = [{ category = "place_names", canonical = "avtostoianka" }]
+
+[[entry]]
+canonical = "avtostoianka"
+variants = ["avtostoyanka"]
+ambiguous_with = [{ category = "place_names", canonical = "avtostoyanka" }]
+
+[[entry]]
+canonical = "завод"
+
+[[entry]]
+canonical = "zavod"
+
+[[entry]]
+canonical = "фабрика"
+
+[[entry]]
+canonical = "fabryka"
+
+[[entry]]
+canonical = "промислова зона"
+variants = ["промзона"]
+also_literal = ["промзона"]
+
+[[entry]]
+canonical = "promyslova zona"
+variants = ["promzona"]
+also_literal = ["promzona"]
+
+[[entry]]
+canonical = "склад"
+
+[[entry]]
+canonical = "sklad"
+
+[[entry]]
+canonical = "база"
+
+[[entry]]
+canonical = "baza"
+
+[[entry]]
+canonical = "теплоелектроцентраль"
+variants = ["тец"]
+also_literal = ["тец"]
+
+[[entry]]
+canonical = "teploelektrotsentral"
+variants = ["tets"]
+also_literal = ["tets"]
+
+[[entry]]
+canonical = "магазин"
+variants = ["маг", "м-н"]
+also_literal = ["маг", "м-н"]
+ambiguous_with = [{ category = "qualifiers", canonical = "мікрорайон" }]
+
+[[entry]]
+canonical = "mahazyn"
+variants = ["mah", "m-n"]
+also_literal = ["mah", "m-n"]
+ambiguous_with = [
+  { category = "qualifiers", canonical = "mikroraion" },
+  { category = "qualifiers", canonical = "mikrorayon" },
+]
+
+[[entry]]
+canonical = "універмаг"
+
+[[entry]]
+canonical = "univermah"
+
+[[entry]]
+canonical = "супермаркет"
+
+[[entry]]
+canonical = "supermarket"
+
+[[entry]]
+canonical = "ринок"
+
+[[entry]]
+canonical = "rynok"
+
+[[entry]]
+canonical = "павільйон"
+variants = ["пав"]
+also_literal = ["пав"]
+
+[[entry]]
+canonical = "pavilyon"
+variants = ["pav", "pavilion"]
+also_literal = ["pav"]
+ambiguous_with = [{ category = "place_names", canonical = "pavilion" }]
+
+[[entry]]
+canonical = "pavilion"
+variants = ["pav", "pavilyon"]
+also_literal = ["pav"]
+ambiguous_with = [{ category = "place_names", canonical = "pavilyon" }]
+
+[[entry]]
+canonical = "аптека"
+
+[[entry]]
+canonical = "apteka"
+
+[[entry]]
+canonical = "кафе"
+
+[[entry]]
+canonical = "kafe"
+
+[[entry]]
+canonical = "ресторан"
+
+[[entry]]
+canonical = "restoran"
+
+[[entry]]
+canonical = "готель"
+
+[[entry]]
+canonical = "hotel"
+
+[[entry]]
+canonical = "гуртожиток"
+
+[[entry]]
+canonical = "hurtozhytok"
+
+[[entry]]
+canonical = "санаторій"
+
+[[entry]]
+canonical = "sanatoriy"
+variants = ["sanatorii"]
+ambiguous_with = [{ category = "place_names", canonical = "sanatorii" }]
+
+[[entry]]
+canonical = "sanatorii"
+variants = ["sanatoriy"]
+ambiguous_with = [{ category = "place_names", canonical = "sanatoriy" }]
+
+[[entry]]
+canonical = "база відпочинку"
+
+[[entry]]
+canonical = "baza vidpochynku"
+
+[[entry]]
+canonical = "школа"
+variants = ["шк"]
+also_literal = ["шк"]
+
+[[entry]]
+canonical = "shkola"
+variants = ["shk"]
+also_literal = ["shk"]
+
+[[entry]]
+canonical = "загальноосвітня школа"
+variants = ["зош", "зш"]
+also_literal = ["зош", "зш"]
+
+[[entry]]
+canonical = "zahalnoosvitnya shkola"
+variants = ["zosh", "zsh", "zahalnoosvitnia shkola"]
+also_literal = ["zosh", "zsh"]
+ambiguous_with = [
+  { category = "place_names", canonical = "zahalnoosvitnia shkola" },
+]
+
+[[entry]]
+canonical = "zahalnoosvitnia shkola"
+variants = ["zosh", "zsh", "zahalnoosvitnya shkola"]
+also_literal = ["zosh", "zsh"]
+ambiguous_with = [
+  { category = "place_names", canonical = "zahalnoosvitnya shkola" },
+]
+
+[[entry]]
+canonical = "дитячий садок"
+variants = ["дитсадок"]
+also_literal = ["дитсадок"]
+
+[[entry]]
+canonical = "dytyachyy sadok"
+variants = ["dytsadok", "dytiachyi sadok"]
+also_literal = ["dytsadok"]
+ambiguous_with = [{ category = "place_names", canonical = "dytiachyi sadok" }]
+
+[[entry]]
+canonical = "dytiachyi sadok"
+variants = ["dytsadok", "dytyachyy sadok"]
+also_literal = ["dytsadok"]
+ambiguous_with = [{ category = "place_names", canonical = "dytyachyy sadok" }]
+
+[[entry]]
+canonical = "дошкільний навчальний заклад"
+variants = ["днз"]
+also_literal = ["днз"]
+
+[[entry]]
+canonical = "doshkilnyy navchalnyy zaklad"
+variants = ["dnz", "doshkilnyi navchalnyi zaklad"]
+also_literal = ["dnz"]
+ambiguous_with = [
+  { category = "place_names", canonical = "doshkilnyi navchalnyi zaklad" },
+]
+
+[[entry]]
+canonical = "doshkilnyi navchalnyi zaklad"
+variants = ["dnz", "doshkilnyy navchalnyy zaklad"]
+also_literal = ["dnz"]
+ambiguous_with = [
+  { category = "place_names", canonical = "doshkilnyy navchalnyy zaklad" },
+]
+
+[[entry]]
+canonical = "заклад дошкільної освіти"
+variants = ["здо"]
+also_literal = ["здо"]
+
+[[entry]]
+canonical = "zaklad doshkilnoyi osvity"
+variants = ["zdo", "zaklad doshkilnoi osvity"]
+also_literal = ["zdo"]
+ambiguous_with = [
+  { category = "place_names", canonical = "zaklad doshkilnoi osvity" },
+]
+
+[[entry]]
+canonical = "zaklad doshkilnoi osvity"
+variants = ["zdo", "zaklad doshkilnoyi osvity"]
+also_literal = ["zdo"]
+ambiguous_with = [
+  { category = "place_names", canonical = "zaklad doshkilnoyi osvity" },
+]
+
+[[entry]]
+canonical = "навчально-виховний комплекс"
+variants = ["нвк"]
+also_literal = ["нвк"]
+
+[[entry]]
+canonical = "navchalno-vykhovnyy kompleks"
+variants = ["nvk", "navchalno-vykhovnyi kompleks"]
+also_literal = ["nvk"]
+ambiguous_with = [
+  { category = "place_names", canonical = "navchalno-vykhovnyi kompleks" },
+]
+
+[[entry]]
+canonical = "navchalno-vykhovnyi kompleks"
+variants = ["nvk", "navchalno-vykhovnyy kompleks"]
+also_literal = ["nvk"]
+ambiguous_with = [
+  { category = "place_names", canonical = "navchalno-vykhovnyy kompleks" },
+]
+
+[[entry]]
+canonical = "ліцей"
+
+[[entry]]
+canonical = "litsey"
+variants = ["litsei"]
+ambiguous_with = [{ category = "place_names", canonical = "litsei" }]
+
+[[entry]]
+canonical = "litsei"
+variants = ["litsey"]
+ambiguous_with = [{ category = "place_names", canonical = "litsey" }]
+
+[[entry]]
+canonical = "гімназія"
+
+[[entry]]
+canonical = "himnaziya"
+variants = ["himnaziia"]
+ambiguous_with = [{ category = "place_names", canonical = "himnaziia" }]
+
+[[entry]]
+canonical = "himnaziia"
+variants = ["himnaziya"]
+ambiguous_with = [{ category = "place_names", canonical = "himnaziya" }]
+
+[[entry]]
+canonical = "коледж"
+
+[[entry]]
+canonical = "koledzh"
+
+[[entry]]
+canonical = "училище"
+
+[[entry]]
+canonical = "uchylyshche"
+
+[[entry]]
+canonical = "інститут"
+
+[[entry]]
+canonical = "instytut"
+
+[[entry]]
+canonical = "науково-дослідний інститут"
+variants = ["нді"]
+also_literal = ["нді"]
+
+[[entry]]
+canonical = "naukovo-doslidnyy instytut"
+variants = ["ndi", "naukovo-doslidnyi instytut"]
+also_literal = ["ndi"]
+ambiguous_with = [
+  { category = "place_names", canonical = "naukovo-doslidnyi instytut" },
+]
+
+[[entry]]
+canonical = "naukovo-doslidnyi instytut"
+variants = ["ndi", "naukovo-doslidnyy instytut"]
+also_literal = ["ndi"]
+ambiguous_with = [
+  { category = "place_names", canonical = "naukovo-doslidnyy instytut" },
+]
+
+[[entry]]
+canonical = "університет"
+
+[[entry]]
+canonical = "universytet"
+
+[[entry]]
+canonical = "академія"
+
+[[entry]]
+canonical = "akademiya"
+variants = ["akademiia"]
+ambiguous_with = [{ category = "place_names", canonical = "akademiia" }]
+
+[[entry]]
+canonical = "akademiia"
+variants = ["akademiya"]
+ambiguous_with = [{ category = "place_names", canonical = "akademiya" }]
+
+[[entry]]
+canonical = "бібліотека"
+
+[[entry]]
+canonical = "biblioteka"
+
+[[entry]]
+canonical = "лікарня"
+
+[[entry]]
+canonical = "likarnya"
+variants = ["likarnia"]
+ambiguous_with = [{ category = "place_names", canonical = "likarnia" }]
+
+[[entry]]
+canonical = "likarnia"
+variants = ["likarnya"]
+ambiguous_with = [{ category = "place_names", canonical = "likarnya" }]
+
+[[entry]]
+canonical = "центральна районна лікарня"
+variants = ["црл"]
+also_literal = ["црл"]
+
+[[entry]]
+canonical = "tsentralna rayonna likarnya"
+variants = ["tsrl", "tsentralna raionna likarnia"]
+also_literal = ["tsrl"]
+ambiguous_with = [
+  { category = "place_names", canonical = "tsentralna raionna likarnia" },
+]
+
+[[entry]]
+canonical = "tsentralna raionna likarnia"
+variants = ["tsrl", "tsentralna rayonna likarnya"]
+also_literal = ["tsrl"]
+ambiguous_with = [
+  { category = "place_names", canonical = "tsentralna rayonna likarnya" },
+]
+
+[[entry]]
+canonical = "поліклініка"
+
+[[entry]]
+canonical = "poliklinika"
+
+[[entry]]
+canonical = "медичний центр"
+variants = ["мц", "медцентр", "мед. центр"]
+also_literal = ["мц", "медцентр", "мед. центр"]
+
+[[entry]]
+canonical = "medychnyy tsentr"
+variants = ["mts", "medtsentr", "med. tsentr", "medychnyi tsentr"]
+also_literal = ["mts", "medtsentr", "med. tsentr"]
+ambiguous_with = [{ category = "place_names", canonical = "medychnyi tsentr" }]
+
+[[entry]]
+canonical = "medychnyi tsentr"
+variants = ["mts", "medtsentr", "med. tsentr", "medychnyy tsentr"]
+also_literal = ["mts", "medtsentr", "med. tsentr"]
+ambiguous_with = [{ category = "place_names", canonical = "medychnyy tsentr" }]
+
+[[entry]]
+canonical = "будинок культури"
+
+[[entry]]
+canonical = "budynok kultury"
+
+[[entry]]
+canonical = "палац культури"
+
+[[entry]]
+canonical = "palats kultury"
+
+[[entry]]
+canonical = "палац спорту"
+
+[[entry]]
+canonical = "palats sportu"
+
+[[entry]]
+canonical = "театр"
+
+[[entry]]
+canonical = "teatr"
+
+[[entry]]
+canonical = "музей"
+
+[[entry]]
+canonical = "muzey"
+variants = ["muzei"]
+ambiguous_with = [{ category = "place_names", canonical = "muzei" }]
+
+[[entry]]
+canonical = "muzei"
+variants = ["muzey"]
+ambiguous_with = [{ category = "place_names", canonical = "muzey" }]
+
+[[entry]]
+canonical = "парк"
+
+[[entry]]
+canonical = "park"
+
+[[entry]]
+canonical = "сквер"
+
+[[entry]]
+canonical = "skver"
+
+[[entry]]
+canonical = "сад"
+
+[[entry]]
+canonical = "sad"
+
+[[entry]]
+canonical = "стадіон"
+
+[[entry]]
+canonical = "stadion"
+
+[[entry]]
+canonical = "спортивний комплекс"
+variants = ["спорткомплекс"]
+also_literal = ["спорткомплекс"]
+
+[[entry]]
+canonical = "sportyvnyy kompleks"
+variants = ["sportkompleks", "sportyvnyi kompleks"]
+also_literal = ["sportkompleks"]
+ambiguous_with = [
+  { category = "place_names", canonical = "sportyvnyi kompleks" },
+]
+
+[[entry]]
+canonical = "sportyvnyi kompleks"
+variants = ["sportkompleks", "sportyvnyy kompleks"]
+also_literal = ["sportkompleks"]
+ambiguous_with = [
+  { category = "place_names", canonical = "sportyvnyy kompleks" },
+]
+
+[[entry]]
+canonical = "фізкультурно-оздоровчий комплекс"
+variants = ["фок"]
+also_literal = ["фок"]
+
+[[entry]]
+canonical = "fizkulturno-ozdorovchyy kompleks"
+variants = ["fok", "fizkulturno-ozdorovchyi kompleks"]
+also_literal = ["fok"]
+ambiguous_with = [
+  { category = "place_names", canonical = "fizkulturno-ozdorovchyi kompleks" },
+]
+
+[[entry]]
+canonical = "fizkulturno-ozdorovchyi kompleks"
+variants = ["fok", "fizkulturno-ozdorovchyy kompleks"]
+also_literal = ["fok"]
+ambiguous_with = [
+  { category = "place_names", canonical = "fizkulturno-ozdorovchyy kompleks" },
+]
+
+[[entry]]
+canonical = "церква"
+
+[[entry]]
+canonical = "tserkva"
+
+[[entry]]
+canonical = "храм"
+
+[[entry]]
+canonical = "khram"
+
+[[entry]]
+canonical = "собор"
+
+[[entry]]
+canonical = "sobor"
+
+[[entry]]
+canonical = "монастир"
+
+[[entry]]
+canonical = "monastyr"
+
+[[entry]]
+canonical = "міська рада"
+
+[[entry]]
+canonical = "miska rada"
+
+[[entry]]
+canonical = "сільська рада"
+variants = ["сільрада", "с/р"]
+also_literal = ["сільрада", "с/р"]
+
+[[entry]]
+canonical = "silska rada"
+variants = ["silrada", "s/r"]
+also_literal = ["silrada", "s/r"]
+
+[[entry]]
+canonical = "адміністрація"
+
+[[entry]]
+canonical = "administratsiya"
+variants = ["administratsiia"]
+ambiguous_with = [{ category = "place_names", canonical = "administratsiia" }]
+
+[[entry]]
+canonical = "administratsiia"
+variants = ["administratsiya"]
+ambiguous_with = [{ category = "place_names", canonical = "administratsiya" }]
+
+[[entry]]
+canonical = "районна державна адміністрація"
+variants = ["рда"]
+also_literal = ["рда"]
+
+[[entry]]
+canonical = "rayonna derzhavna administratsiya"
+variants = ["rda", "raionna derzhavna administratsiia"]
+also_literal = ["rda"]
+ambiguous_with = [
+  { category = "place_names", canonical = "raionna derzhavna administratsiia" },
+]
+
+[[entry]]
+canonical = "raionna derzhavna administratsiia"
+variants = ["rda", "rayonna derzhavna administratsiya"]
+also_literal = ["rda"]
+ambiguous_with = [
+  { category = "place_names", canonical = "rayonna derzhavna administratsiya" },
+]
+
+[[entry]]
+canonical = "центр надання адміністративних послуг"
+variants = ["цнап"]
+also_literal = ["цнап"]
+
+[[entry]]
+canonical = "tsentr nadannya administratyvnykh posluh"
+variants = ["tsnap", "tsentr nadannia administratyvnykh posluh"]
+also_literal = ["tsnap"]
+ambiguous_with = [
+  { category = "place_names", canonical = "tsentr nadannia administratyvnykh posluh" },
+]
+
+[[entry]]
+canonical = "tsentr nadannia administratyvnykh posluh"
+variants = ["tsnap", "tsentr nadannya administratyvnykh posluh"]
+also_literal = ["tsnap"]
+ambiguous_with = [
+  { category = "place_names", canonical = "tsentr nadannya administratyvnykh posluh" },
+]
+
+[[entry]]
+canonical = "суд"
+
+[[entry]]
+canonical = "sud"
+
+[[entry]]
+canonical = "військова частина"
+variants = ["в/ч"]
+also_literal = ["в/ч"]
+
+[[entry]]
+canonical = "viyskova chastyna"
+variants = ["v/ch", "viiskova chastyna"]
+also_literal = ["v/ch"]
+ambiguous_with = [{ category = "place_names", canonical = "viiskova chastyna" }]
+
+[[entry]]
+canonical = "viiskova chastyna"
+variants = ["v/ch", "viyskova chastyna"]
+also_literal = ["v/ch"]
+ambiguous_with = [{ category = "place_names", canonical = "viyskova chastyna" }]
+
+[[entry]]
+canonical = "військове містечко"
+
+[[entry]]
+canonical = "viyskove mistechko"
+variants = ["viiskove mistechko"]
+ambiguous_with = [
+  { category = "place_names", canonical = "viiskove mistechko" },
+]
+
+[[entry]]
+canonical = "viiskove mistechko"
+variants = ["viyskove mistechko"]
+ambiguous_with = [
+  { category = "place_names", canonical = "viyskove mistechko" },
+]
+
+[[entry]]
+canonical = "пошта"
+
+[[entry]]
+canonical = "poshta"
+
+[[entry]]
+canonical = "міст"
+
+[[entry]]
+canonical = "mist"
+
+[[entry]]
+canonical = "озеро"
+variants = ["оз"]
+also_literal = ["оз"]
+
+[[entry]]
+canonical = "ozero"
+variants = ["oz"]
+also_literal = ["oz"]
+
+[[entry]]
+canonical = "річка"
+
+[[entry]]
+canonical = "richka"
+
+[[entry]]
+canonical = "пляж"
+
+[[entry]]
+canonical = "plyazh"
+variants = ["pliazh"]
+ambiguous_with = [{ category = "place_names", canonical = "pliazh" }]
+
+[[entry]]
+canonical = "pliazh"
+variants = ["plyazh"]
+ambiguous_with = [{ category = "place_names", canonical = "plyazh" }]
+
+[[entry]]
+canonical = "урочище"
+variants = ["ур"]
+also_literal = ["ур"]
+
+[[entry]]
+canonical = "urochyshche"
+variants = ["ur"]
+also_literal = ["ur"]
