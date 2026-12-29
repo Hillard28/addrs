@@ -1,10 +1,982 @@
 [meta]
 language = "ru"
 category = "place_names"
-sources = ["libpostal"]
+sources = ["libpostal", "addrs"]
 license = "MIT"
 upstream_commit = "25099c506612b34b23b1bfe286ca6321fcf06f35"
 upstream_files = ["resources/dictionaries/ru/place_names.txt"]
 
 [[entry]]
 canonical = "мост"
+
+[[entry]]
+canonical = "торговый центр"
+variants = ["тц"]
+
+[[entry]]
+canonical = "torgovyy tsentr"
+variants = ["tts", "tc"]
+
+[[entry]]
+canonical = "торгово-развлекательный центр"
+variants = ["трц"]
+
+[[entry]]
+canonical = "torgovo-razvlekatelnyy tsentr"
+variants = ["trts", "trc"]
+
+[[entry]]
+canonical = "торгово-развлекательный комплекс"
+variants = ["трк"]
+
+[[entry]]
+canonical = "torgovo-razvlekatelnyy kompleks"
+variants = ["trk"]
+
+[[entry]]
+canonical = "торговый комплекс"
+variants = ["тк"]
+also_literal = ["тк"]
+
+[[entry]]
+canonical = "torgovyy kompleks"
+variants = ["tk"]
+also_literal = ["tk"]
+
+[[entry]]
+canonical = "торговый дом"
+variants = ["тд"]
+
+[[entry]]
+canonical = "torgovyy dom"
+variants = ["td"]
+
+[[entry]]
+canonical = "торгово-офисный центр"
+variants = ["тоц"]
+
+[[entry]]
+canonical = "torgovo-ofisnyy tsentr"
+variants = ["tots"]
+
+[[entry]]
+canonical = "торгово-деловой центр"
+variants = ["тдц"]
+
+[[entry]]
+canonical = "torgovo-delovoy tsentr"
+variants = ["tdts"]
+
+[[entry]]
+canonical = "торгово-выставочный комплекс"
+variants = ["твк"]
+
+[[entry]]
+canonical = "torgovo-vystavochnyy kompleks"
+variants = ["tvk"]
+
+[[entry]]
+canonical = "бизнес-центр"
+variants = ["бц", "бизнес центр"]
+
+[[entry]]
+canonical = "biznes-tsentr"
+variants = ["bts", "biznes tsentr", "bc", "business center"]
+also_literal = ["bc"]
+
+[[entry]]
+canonical = "деловой центр"
+variants = ["дц"]
+also_literal = ["дц"]
+
+[[entry]]
+canonical = "delovoy tsentr"
+variants = ["dts"]
+also_literal = ["dts"]
+
+[[entry]]
+canonical = "офисный центр"
+
+[[entry]]
+canonical = "ofisnyy tsentr"
+
+[[entry]]
+canonical = "многофункциональный центр"
+variants = ["мфц"]
+
+[[entry]]
+canonical = "mnogofunktsionalnyy tsentr"
+variants = ["mfts"]
+
+[[entry]]
+canonical = "многофункциональный комплекс"
+variants = ["мфк"]
+also_literal = ["мфк"]
+
+[[entry]]
+canonical = "mnogofunktsionalnyy kompleks"
+variants = ["mfk"]
+also_literal = ["mfk"]
+
+[[entry]]
+canonical = "жилой комплекс"
+variants = ["жк", "ж/к"]
+
+[[entry]]
+canonical = "zhiloy kompleks"
+variants = ["zhk", "zh/k"]
+
+[[entry]]
+canonical = "жилой массив"
+variants = ["жм", "ж/м", "жилмассив"]
+
+[[entry]]
+canonical = "zhiloy massiv"
+variants = ["zhm", "zh/m", "zhilmassiv"]
+
+[[entry]]
+canonical = "жилищно-строительный кооператив"
+variants = ["жск"]
+
+[[entry]]
+canonical = "zhilishchno-stroitelnyy kooperativ"
+variants = ["zhsk"]
+
+[[entry]]
+canonical = "коттеджный посёлок"
+variants = ["кп"]
+
+[[entry]]
+canonical = "kottedzhnyy poselok"
+variants = ["kp"]
+
+[[entry]]
+canonical = "садоводческое некоммерческое товарищество"
+variants = ["снт"]
+
+[[entry]]
+canonical = "sadovodcheskoye nekommercheskoye tovarishchestvo"
+variants = ["snt"]
+
+[[entry]]
+canonical = "садоводческое товарищество"
+variants = ["с/т", "садовое товарищество"]
+
+[[entry]]
+canonical = "sadovodcheskoye tovarishchestvo"
+variants = ["s/t", "sadovoye tovarishchestvo"]
+
+[[entry]]
+canonical = "дачное некоммерческое товарищество"
+variants = ["днт"]
+
+[[entry]]
+canonical = "dachnoye nekommercheskoye tovarishchestvo"
+variants = ["dnt"]
+
+[[entry]]
+canonical = "дачное некоммерческое партнёрство"
+variants = ["днп"]
+
+[[entry]]
+canonical = "dachnoye nekommercheskoye partnerstvo"
+variants = ["dnp"]
+
+[[entry]]
+canonical = "дачный посёлок"
+variants = ["дп"]
+
+[[entry]]
+canonical = "dachnyy poselok"
+variants = ["dp"]
+
+[[entry]]
+canonical = "гаражно-строительный кооператив"
+variants = ["гск"]
+
+[[entry]]
+canonical = "garazhno-stroitelnyy kooperativ"
+variants = ["gsk"]
+
+[[entry]]
+canonical = "железнодорожный вокзал"
+variants = ["ж/д вокзал", "жд вокзал"]
+
+[[entry]]
+canonical = "zheleznodorozhnyy vokzal"
+variants = ["zh/d vokzal", "zhd vokzal"]
+
+[[entry]]
+canonical = "железнодорожная станция"
+variants = ["ж/д станция", "жд станция", "ж/д ст", "жд ст"]
+
+[[entry]]
+canonical = "zheleznodorozhnaya stantsiya"
+variants = ["zh/d stantsiya", "zhd stantsiya", "zh/d st", "zhd st"]
+
+[[entry]]
+canonical = "вокзал"
+
+[[entry]]
+canonical = "vokzal"
+
+[[entry]]
+canonical = "автовокзал"
+
+[[entry]]
+canonical = "avtovokzal"
+
+[[entry]]
+canonical = "автостанция"
+
+[[entry]]
+canonical = "avtostantsiya"
+
+[[entry]]
+canonical = "станция"
+
+[[entry]]
+canonical = "stantsiya"
+
+[[entry]]
+canonical = "станция метро"
+variants = ["ст. метро", "ст метро", "ст. м", "ст м"]
+
+[[entry]]
+canonical = "stantsiya metro"
+variants = ["st. metro", "st metro", "st. m", "st m"]
+
+[[entry]]
+canonical = "метро"
+
+[[entry]]
+canonical = "metro"
+
+[[entry]]
+canonical = "остановка"
+variants = ["ост"]
+
+[[entry]]
+canonical = "ostanovka"
+variants = ["ost"]
+
+[[entry]]
+canonical = "аэропорт"
+variants = ["а/п"]
+
+[[entry]]
+canonical = "aeroport"
+variants = ["a/p"]
+
+[[entry]]
+canonical = "порт"
+
+[[entry]]
+canonical = "port"
+
+[[entry]]
+canonical = "речной вокзал"
+
+[[entry]]
+canonical = "rechnoy vokzal"
+
+[[entry]]
+canonical = "разъезд"
+
+[[entry]]
+canonical = "razyezd"
+
+[[entry]]
+canonical = "автозаправочная станция"
+variants = ["азс"]
+
+[[entry]]
+canonical = "avtozapravochnaya stantsiya"
+variants = ["azs"]
+
+[[entry]]
+canonical = "автогазозаправочная станция"
+variants = ["агзс"]
+
+[[entry]]
+canonical = "avtogazozapravochnaya stantsiya"
+variants = ["agzs"]
+
+[[entry]]
+canonical = "станция технического обслуживания"
+variants = ["сто"]
+also_literal = ["сто"]
+
+[[entry]]
+canonical = "stantsiya tekhnicheskogo obsluzhivaniya"
+variants = ["sto"]
+also_literal = ["sto"]
+
+[[entry]]
+canonical = "автостоянка"
+
+[[entry]]
+canonical = "avtostoyanka"
+
+[[entry]]
+canonical = "завод"
+
+[[entry]]
+canonical = "zavod"
+
+[[entry]]
+canonical = "фабрика"
+
+[[entry]]
+canonical = "fabrika"
+
+[[entry]]
+canonical = "комбинат"
+
+[[entry]]
+canonical = "kombinat"
+
+[[entry]]
+canonical = "промышленная зона"
+variants = ["промзона", "пром. зона"]
+
+[[entry]]
+canonical = "promyshlennaya zona"
+variants = ["promzona", "prom. zona"]
+
+[[entry]]
+canonical = "промышленный узел"
+variants = ["промузел"]
+
+[[entry]]
+canonical = "promyshlennyy uzel"
+variants = ["promuzel"]
+
+[[entry]]
+canonical = "промышленная площадка"
+variants = ["промплощадка"]
+
+[[entry]]
+canonical = "promyshlennaya ploshchadka"
+variants = ["promploshchadka"]
+
+[[entry]]
+canonical = "индустриальный парк"
+
+[[entry]]
+canonical = "industrialnyy park"
+
+[[entry]]
+canonical = "технопарк"
+
+[[entry]]
+canonical = "tekhnopark"
+
+[[entry]]
+canonical = "особая экономическая зона"
+variants = ["оэз"]
+
+[[entry]]
+canonical = "osobaya ekonomicheskaya zona"
+variants = ["oez"]
+
+[[entry]]
+canonical = "склад"
+
+[[entry]]
+canonical = "sklad"
+
+[[entry]]
+canonical = "база"
+
+[[entry]]
+canonical = "baza"
+
+[[entry]]
+canonical = "теплоэлектроцентраль"
+variants = ["тэц"]
+
+[[entry]]
+canonical = "teploelektrotsentral"
+variants = ["tets"]
+
+[[entry]]
+canonical = "магазин"
+variants = ["маг"]
+also_literal = ["маг"]
+
+[[entry]]
+canonical = "magazin"
+variants = ["mag"]
+also_literal = ["mag"]
+
+[[entry]]
+canonical = "универмаг"
+
+[[entry]]
+canonical = "univermag"
+
+[[entry]]
+canonical = "универсам"
+
+[[entry]]
+canonical = "universam"
+
+[[entry]]
+canonical = "супермаркет"
+
+[[entry]]
+canonical = "supermarket"
+
+[[entry]]
+canonical = "гипермаркет"
+
+[[entry]]
+canonical = "gipermarket"
+
+[[entry]]
+canonical = "рынок"
+
+[[entry]]
+canonical = "rynok"
+
+[[entry]]
+canonical = "павильон"
+variants = ["пав"]
+
+[[entry]]
+canonical = "pavilon"
+variants = ["pav"]
+
+[[entry]]
+canonical = "аптека"
+
+[[entry]]
+canonical = "apteka"
+
+[[entry]]
+canonical = "кафе"
+
+[[entry]]
+canonical = "kafe"
+
+[[entry]]
+canonical = "ресторан"
+
+[[entry]]
+canonical = "restoran"
+
+[[entry]]
+canonical = "гостиница"
+
+[[entry]]
+canonical = "gostinitsa"
+
+[[entry]]
+canonical = "отель"
+
+[[entry]]
+canonical = "otel"
+
+[[entry]]
+canonical = "общежитие"
+
+[[entry]]
+canonical = "obshchezhitiye"
+
+[[entry]]
+canonical = "санаторий"
+
+[[entry]]
+canonical = "sanatoriy"
+
+[[entry]]
+canonical = "дом отдыха"
+variants = ["д/о"]
+
+[[entry]]
+canonical = "dom otdykha"
+variants = ["d/o"]
+
+[[entry]]
+canonical = "база отдыха"
+variants = ["б/о"]
+
+[[entry]]
+canonical = "baza otdykha"
+variants = ["b/o"]
+
+[[entry]]
+canonical = "пансионат"
+
+[[entry]]
+canonical = "pansionat"
+
+[[entry]]
+canonical = "детский оздоровительный лагерь"
+variants = ["дол"]
+also_literal = ["дол"]
+
+[[entry]]
+canonical = "detskiy ozdorovitelnyy lager"
+variants = ["dol"]
+also_literal = ["dol"]
+
+[[entry]]
+canonical = "школа"
+variants = ["шк"]
+
+[[entry]]
+canonical = "shkola"
+variants = ["shk"]
+
+[[entry]]
+canonical = "средняя общеобразовательная школа"
+variants = ["сош"]
+
+[[entry]]
+canonical = "srednyaya obshcheobrazovatelnaya shkola"
+variants = ["sosh"]
+
+[[entry]]
+canonical = "основная общеобразовательная школа"
+variants = ["оош"]
+
+[[entry]]
+canonical = "osnovnaya obshcheobrazovatelnaya shkola"
+variants = ["oosh"]
+
+[[entry]]
+canonical = "средняя школа"
+
+[[entry]]
+canonical = "srednyaya shkola"
+
+[[entry]]
+canonical = "школа-интернат"
+
+[[entry]]
+canonical = "shkola-internat"
+
+[[entry]]
+canonical = "детский сад"
+variants = ["д/с", "дс", "детсад", "дет. сад"]
+also_literal = ["дс"]
+ambiguous_with = [{ category = "place_names", canonical = "дворец спорта" }]
+
+[[entry]]
+canonical = "detskiy sad"
+variants = ["d/s", "ds", "detsad", "det. sad"]
+also_literal = ["ds"]
+ambiguous_with = [{ category = "place_names", canonical = "dvorets sporta" }]
+
+[[entry]]
+canonical = "лицей"
+
+[[entry]]
+canonical = "litsey"
+
+[[entry]]
+canonical = "гимназия"
+
+[[entry]]
+canonical = "gimnaziya"
+
+[[entry]]
+canonical = "колледж"
+
+[[entry]]
+canonical = "kolledzh"
+
+[[entry]]
+canonical = "техникум"
+
+[[entry]]
+canonical = "tekhnikum"
+
+[[entry]]
+canonical = "училище"
+
+[[entry]]
+canonical = "uchilishche"
+
+[[entry]]
+canonical = "профессионально-техническое училище"
+variants = ["пту"]
+
+[[entry]]
+canonical = "professionalno-tekhnicheskoye uchilishche"
+variants = ["ptu"]
+
+[[entry]]
+canonical = "институт"
+variants = ["ин-т"]
+
+[[entry]]
+canonical = "institut"
+variants = ["in-t"]
+
+[[entry]]
+canonical = "научно-исследовательский институт"
+variants = ["нии"]
+
+[[entry]]
+canonical = "nauchno-issledovatelskiy institut"
+variants = ["nii"]
+
+[[entry]]
+canonical = "университет"
+variants = ["ун-т"]
+
+[[entry]]
+canonical = "universitet"
+variants = ["un-t"]
+
+[[entry]]
+canonical = "академия"
+
+[[entry]]
+canonical = "akademiya"
+
+[[entry]]
+canonical = "библиотека"
+
+[[entry]]
+canonical = "biblioteka"
+
+[[entry]]
+canonical = "больница"
+
+[[entry]]
+canonical = "bolnitsa"
+
+[[entry]]
+canonical = "центральная районная больница"
+variants = ["црб"]
+
+[[entry]]
+canonical = "tsentralnaya rayonnaya bolnitsa"
+variants = ["tsrb"]
+
+[[entry]]
+canonical = "городская больница"
+variants = ["гб", "гор. больница"]
+
+[[entry]]
+canonical = "gorodskaya bolnitsa"
+variants = ["gb", "gor. bolnitsa"]
+
+[[entry]]
+canonical = "поликлиника"
+
+[[entry]]
+canonical = "poliklinika"
+
+[[entry]]
+canonical = "госпиталь"
+
+[[entry]]
+canonical = "gospital"
+
+[[entry]]
+canonical = "родильный дом"
+variants = ["роддом"]
+
+[[entry]]
+canonical = "rodilnyy dom"
+variants = ["roddom"]
+
+[[entry]]
+canonical = "медицинский центр"
+variants = ["мц", "медцентр", "мед. центр"]
+also_literal = ["мц"]
+
+[[entry]]
+canonical = "meditsinskiy tsentr"
+variants = ["mts", "medtsentr", "med. tsentr"]
+also_literal = ["mts"]
+
+[[entry]]
+canonical = "дом культуры"
+variants = ["дк"]
+ambiguous_with = [{ category = "place_names", canonical = "дворец культуры" }]
+
+[[entry]]
+canonical = "dom kultury"
+variants = ["dk"]
+ambiguous_with = [{ category = "place_names", canonical = "dvorets kultury" }]
+
+[[entry]]
+canonical = "дворец культуры"
+variants = ["дк"]
+ambiguous_with = [{ category = "place_names", canonical = "дом культуры" }]
+
+[[entry]]
+canonical = "dvorets kultury"
+variants = ["dk"]
+ambiguous_with = [{ category = "place_names", canonical = "dom kultury" }]
+
+[[entry]]
+canonical = "сельский дом культуры"
+variants = ["сдк"]
+
+[[entry]]
+canonical = "selskiy dom kultury"
+variants = ["sdk"]
+
+[[entry]]
+canonical = "районный дом культуры"
+variants = ["рдк"]
+
+[[entry]]
+canonical = "rayonnyy dom kultury"
+variants = ["rdk"]
+
+[[entry]]
+canonical = "дворец спорта"
+variants = ["дс"]
+also_literal = ["дс"]
+ambiguous_with = [{ category = "place_names", canonical = "детский сад" }]
+
+[[entry]]
+canonical = "dvorets sporta"
+variants = ["ds"]
+also_literal = ["ds"]
+ambiguous_with = [{ category = "place_names", canonical = "detskiy sad" }]
+
+[[entry]]
+canonical = "кинотеатр"
+variants = ["к/т"]
+
+[[entry]]
+canonical = "kinoteatr"
+variants = ["k/t"]
+
+[[entry]]
+canonical = "театр"
+
+[[entry]]
+canonical = "teatr"
+
+[[entry]]
+canonical = "музей"
+
+[[entry]]
+canonical = "muzey"
+
+[[entry]]
+canonical = "цирк"
+
+[[entry]]
+canonical = "tsirk"
+
+[[entry]]
+canonical = "парк"
+
+[[entry]]
+canonical = "park"
+
+[[entry]]
+canonical = "сквер"
+
+[[entry]]
+canonical = "skver"
+
+[[entry]]
+canonical = "сад"
+
+[[entry]]
+canonical = "sad"
+
+[[entry]]
+canonical = "парк культуры и отдыха"
+variants = ["пкио"]
+
+[[entry]]
+canonical = "park kultury i otdykha"
+variants = ["pkio"]
+
+[[entry]]
+canonical = "центральный парк культуры и отдыха"
+variants = ["цпкио"]
+
+[[entry]]
+canonical = "tsentralnyy park kultury i otdykha"
+variants = ["tspkio"]
+
+[[entry]]
+canonical = "стадион"
+
+[[entry]]
+canonical = "stadion"
+
+[[entry]]
+canonical = "спортивный комплекс"
+variants = ["спорткомплекс"]
+
+[[entry]]
+canonical = "sportivnyy kompleks"
+variants = ["sportkompleks"]
+
+[[entry]]
+canonical = "физкультурно-оздоровительный комплекс"
+variants = ["фок"]
+
+[[entry]]
+canonical = "fizkulturno-ozdorovitelnyy kompleks"
+variants = ["fok"]
+
+[[entry]]
+canonical = "бассейн"
+
+[[entry]]
+canonical = "basseyn"
+
+[[entry]]
+canonical = "церковь"
+
+[[entry]]
+canonical = "tserkov"
+
+[[entry]]
+canonical = "храм"
+
+[[entry]]
+canonical = "khram"
+
+[[entry]]
+canonical = "собор"
+
+[[entry]]
+canonical = "sobor"
+
+[[entry]]
+canonical = "монастырь"
+
+[[entry]]
+canonical = "monastyr"
+
+[[entry]]
+canonical = "мечеть"
+
+[[entry]]
+canonical = "mechet"
+
+[[entry]]
+canonical = "кладбище"
+
+[[entry]]
+canonical = "kladbishche"
+
+[[entry]]
+canonical = "администрация"
+
+[[entry]]
+canonical = "administratsiya"
+
+[[entry]]
+canonical = "административно-бытовой корпус"
+variants = ["абк"]
+
+[[entry]]
+canonical = "administrativno-bytovoy korpus"
+variants = ["abk"]
+
+[[entry]]
+canonical = "суд"
+
+[[entry]]
+canonical = "sud"
+
+[[entry]]
+canonical = "посольство"
+
+[[entry]]
+canonical = "posolstvo"
+
+[[entry]]
+canonical = "воинская часть"
+variants = ["в/ч"]
+
+[[entry]]
+canonical = "voinskaya chast"
+variants = ["v/ch"]
+
+[[entry]]
+canonical = "военный городок"
+
+[[entry]]
+canonical = "voyennyy gorodok"
+
+[[entry]]
+canonical = "почта"
+
+[[entry]]
+canonical = "pochta"
+
+[[entry]]
+canonical = "почтовое отделение"
+variants = ["п/о"]
+
+[[entry]]
+canonical = "pochtovoye otdeleniye"
+variants = ["p/o"]
+
+[[entry]]
+canonical = "водохранилище"
+
+[[entry]]
+canonical = "vodokhranilishche"
+
+[[entry]]
+canonical = "озеро"
+variants = ["оз"]
+also_literal = ["оз"]
+
+[[entry]]
+canonical = "ozero"
+variants = ["oz"]
+also_literal = ["oz"]
+
+[[entry]]
+canonical = "река"
+
+[[entry]]
+canonical = "reka"
+
+[[entry]]
+canonical = "пляж"
+
+[[entry]]
+canonical = "plyazh"
+
+[[entry]]
+canonical = "лесничество"
+
+[[entry]]
+canonical = "lesnichestvo"
+
+[[entry]]
+canonical = "урочище"
+
+[[entry]]
+canonical = "urochishche"
+
+[[entry]]
+canonical = "совхоз"
+variants = ["свх"]
+also_literal = ["свх"]
+
+[[entry]]
+canonical = "sovkhoz"
+variants = ["svkh"]
+also_literal = ["svkh"]
+
+[[entry]]
+canonical = "ферма"
+
+[[entry]]
+canonical = "ferma"
+
+[[entry]]
+canonical = "most"

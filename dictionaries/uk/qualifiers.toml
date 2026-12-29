@@ -58,15 +58,22 @@ variants = ["mis", "m"]
 canonical = "мікрорайон"
 variants = ["м-р", "м-н", "мкр", "мкрн", "мкр-н"]
 also_literal = ["м-н"]
+ambiguous_with = [{ category = "place_names", canonical = "магазин" }]
 
 [[entry]]
 canonical = "mikrorayon"
 variants = ["m-r", "m-n", "mkr", "mkrn", "mkr-n", "mikroraion"]
 also_literal = ["m-n"]
-ambiguous_with = [{ category = "qualifiers", canonical = "mikroraion" }]
+ambiguous_with = [
+  { category = "place_names", canonical = "mahazyn" },
+  { category = "qualifiers", canonical = "mikroraion" },
+]
 
 [[entry]]
 canonical = "mikroraion"
 variants = ["m-r", "m-n", "mkr", "mkrn", "mkr-n", "mikrorayon"]
 also_literal = ["m-n"]
-ambiguous_with = [{ category = "qualifiers", canonical = "mikrorayon" }]
+ambiguous_with = [
+  { category = "place_names", canonical = "mahazyn" },
+  { category = "qualifiers", canonical = "mikrorayon" },
+]

@@ -17,6 +17,102 @@ Affects: plan sections, specs, crates or issues it touches.
 
 <!-- Entries go below this line. -->
 
+## 2026-12-29 — Our own Russian and Ukrainian place names: short forms, and why the Ukrainian ones stay as typed too
+
+Context: libpostal's place names for the two languages came from the OpenStreetMap wiki, so
+they were [left out](#2026-12-22--libpostal-dictionary-lines-from-the-osm-wiki-and-its-chain-lists-are-not-converted).
+`ТЦ Мега` and `Торговый центр Мега` shared no variant, and neither did `ЖК` and `жилой
+комплекс`, or `ж/д вокзал` and `железнодорожный вокзал` (#183).
+
+Decision:
+
+- **The entries come from general knowledge, not from the counts.** The list was written
+  first. Names and addresses of places in Russia and Ukraine (Overture 2026-11-18.0) then
+  only removed from it. The wiki and libpostal's excluded lines were not consulted, and
+  libpostal was not run on these words, since its output would show those lines. `ст м` and
+  `ст метро` were added after the list, as `ст. м` and `ст. метро` without the period.
+- **A short form stays** if it is in about 5 texts or more and mostly has that meaning. A
+  word without a short form (`парк`, `рынок`) stays if it is in about 5 addresses or 100
+  names. Such words change nothing in expansion. They are there for the parser, as in Greek.
+- **All Ukrainian short forms are kept as typed too**, in Cyrillic and in both Latin
+  spellings. In Ukraine many addresses are in Russian. A letter that Ukrainian lacks
+  (`этаж`) makes the generic table read the whole text, and it writes the Ukrainian full
+  form as `torgoviy tsentr`. The Latin entries have `torhovyy tsentr` and `torhovyi tsentr`,
+  so `ТЦ …, 2 этаж` lost its match with `TTs …, 2 etazh`. As typed, both give `tts`.
+- **Russian short forms are kept as typed only if they have another common meaning:** `тк`
+  and `мфк` (companies), `дц` (children's centres), `мц` (furniture centres), `маг`, `сто`
+  ("hundred"), `дс`, `дол` and `оз` (names), `свх`, and Latin `bc`.
+- **Two readings:** `дк` is "дом культуры" and "дворец культуры", `дс` "детский сад" and
+  "дворец спорта", Ukrainian `м-н` "магазин" and "мікрорайон".
+
+Left out, of the candidates:
+
+| | Reason |
+| --- | --- |
+| `ст` alone | A stanitsa, a building ("строение"), an allotment or a station, about equally often; in Ukrainian names mostly "ступенів" |
+| `м`, `р`, `ц` | Mostly initials, or unclear |
+| `ск`, Russian `гк` | Mostly companies |
+| Ukrainian `гк`, `ок`, `оц`, `бк`, `пк`, `б/в` | Several meanings, or mostly another one (`бк` a boxing club, `пк` a computer) |
+| `сан`, `гост`, `адм` | Mostly `Сан Сити`, the standard, and "адмирал" |
+| `сш`, `гпк` | Unclear |
+| Russian `ур` | Mostly the Udmurt Republic |
+| Russian `м-н` | Mostly "микрорайон", which is not a place name (#199) |
+| `з-д`, `ф-ка`, `б-ка`, `т/ц` | Too rare |
+
+Pairs that share a variant in `expand`. In real texts with a short form, the full form was put
+in its place. **The pairs were made from our own entries**, so they show that the entries work
+together and fit under the limit, not how often people abbreviate:
+
+| | Pairs | Before | After | Lost |
+| --- | ---: | ---: | ---: | ---: |
+| Russian, short against full form | 8,573 | 119 | 8,538 | 0 |
+| Russian, short against Latin full form | 8,573 | 119 | 8,472 | 0 |
+| Russian, Latin short against full form | 8,573 | 119 | 8,472 | 0 |
+| Ukrainian, short against full form | 4,041 | 40 | 4,025 | 0 |
+| Ukrainian, short against Latin full form | 4,041 | 40 | 4,025 | 0 |
+| Ukrainian, the same, national spelling | 4,041 | 39 | 4,022 | 0 |
+| Ukrainian, Latin short against full form | 4,041 | 40 | 3,792 | 0 |
+| Ukrainian, the same, national spelling | 4,041 | 39 | 3,789 | 0 |
+
+Texts as typed against their own transliteration, which shows what the entries lose. The first
+sample has many short forms, up to 400 texts for each, and 20,000 random texts. The second is
+the random texts alone. "Not kept" is the first version, without the Ukrainian short forms as
+typed:
+
+| | Texts | Before | Not kept | Lost | Final | Lost |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| Russia, `ru` | 28,140 | 27,836 | 27,836 | 0 | 27,836 | 0 |
+| Ukraine, `uk` alone | 24,041 | 23,955 | 23,826 | 187 | 24,022 | 2 |
+| the same, national spelling | 24,041 | 23,947 | 23,819 | 186 | 24,015 | 1 |
+| Ukraine, `uk` and `ru` | 24,041 | 24,031 | 24,034 | 5 | 24,038 | 1 |
+| the same, national spelling | 24,041 | 24,023 | 24,027 | 4 | 24,031 | 0 |
+| Ukraine, random, `uk` alone | 20,000 | 19,979 | 19,953 | 33 | 19,987 | 0 |
+| the same, national spelling | 20,000 | 19,973 | 19,947 | 33 | 19,981 | 0 |
+| Ukraine, random, `uk` and `ru` | 20,000 | 19,998 | 19,997 | 1 | 19,998 | 0 |
+| the same, national spelling | 20,000 | 19,992 | 19,991 | 1 | 19,992 | 0 |
+
+Keeping only the forms of up to four letters was tried too: 14 lost with `uk` alone instead
+of 2, with the same truncation.
+
+Truncated at 100 variants, of 30,000 names with their address in each country:
+
+| | Before | After | Mean variants |
+| --- | ---: | ---: | --- |
+| Russia, `ru` | 43 | 43 | 6.81 → 6.89 |
+| Ukraine, `uk` alone | 1 | 2 | 6.04 → 6.24 |
+| Ukraine, `uk` and `ru` | 4 | 6 | 9.18 → 9.49 |
+
+Known limits:
+
+- **Russian text read as Ukrainian** still loses a match when it also has a number joined to a
+  letter: `ТЦ Экватор, 248Е, 2 этаж`. Only the first combination has `248Е` joined, and that
+  one has the full form. In the others `Е` stands alone and becomes `ye`. The other lost text is
+  a long one with two short forms, which has more than 100 variants now.
+- In such a text, a Ukrainian short form does not match its full form in Latin letters.
+- **Declined full forms** (`в торговом центре`) are not found.
+
+Affects: `dictionaries/ru`, `dictionaries/uk`, `addrs-expand` (tests); #90, #183, #199.
+
 ## 2026-12-29 — libpostal's expand tests: the pass rule and three verdicts
 
 Context: #87 ports the checks of libpostal's `test/test_expand.c`. The plan says that
