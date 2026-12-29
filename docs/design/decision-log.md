@@ -17,6 +17,91 @@ Affects: plan sections, specs, crates or issues it touches.
 
 <!-- Entries go below this line. -->
 
+## 2026-12-29 — Russian and Ukrainian buildings and settlements: `15с2`, `с` alone, and what was left out
+
+Context: `ул. Ленина 5 стр. 1` and `улица Ленина 5 строение 1` shared no variant. The
+converted entries had only `корпус` with `к` as a building, and lacked `село` and
+`республика`. Ukrainian `км` was "кімната", a room (#199).
+
+Decision:
+
+- **`15с2` is read as "15 строение 2", and `5к1` as "5 корпус 1"**, only in Russian and
+  Ukrainian, only for `с`, `к`, `s` and `k`, and only as a building. The house number may
+  have a letter of its own: `23Ак1`. The text as typed always stays. The rules are in the
+  [spec](../spec/dictionaries.md#letters-that-stand-for-a-building).
+- **`с` alone is "село", "север" and the text as typed, and "строение" only before a
+  number.** It was that in all 60 addresses looked at: 30 like `15с2` and 30 like `15 с 2`.
+- **`п` alone is "посёлок"**, kept as typed, since it is often an initial.
+- **`км` is "кілометр" in Ukrainian and "километр" in Russian**, and "кімната" is `кім`.
+- **The words come from general knowledge**, written down before they were counted. The
+  counts then only removed from them. **One exception:** `влд` "владение" was noticed in
+  the data. It is in 1,045 addresses.
+- **Kept as typed too**, because of another common meaning: Russian `с`, `п`, `м-н`
+  (shops), `с.п` and `а.о` (initials) and `м.о` ("муниципальное образование", "Московская
+  область"), and Latin `str` (street) and `vlad`. In Ukrainian, every short form, as for
+  the [place names](#2026-12-29--our-own-russian-and-ukrainian-place-names-short-forms-and-why-the-ukrainian-ones-stay-as-typed-too).
+- **`г.п` has two readings**, "городской посёлок" and "городское поселение".
+- **Latin `poselok` is the standard form**, not libpostal's `posolok`, which stays as a
+  variant. Transliteration gives `poselok`, so `pos.` did not match `посёлок`.
+
+Reason: `15с2` is in 1,278 addresses of places in Russia and `5к1` in 5,706 (Overture
+2026-11-18.0). Of 1,299 buildings written as `15с2`, 280 are also written with `стр.` or
+"строение", and of 5,570 written as `5к1`, 579 are also written with `корп.` or "корпус".
+
+Left out:
+
+| | Reason |
+| --- | --- |
+| `ао` | Mostly companies: about 2 of 36 texts are an "автономный округ". `а.о` is one in 12 of 19 addresses |
+| `сп` without periods | "Сельское поселение" in most of its 22 addresses, but in 56 names mostly a company, a clinic or initials |
+| `мо`, `го` | `мо` is mostly "Московская область"; `го` is rare |
+| `вн.тер.г.` | In 314 addresses, but the full form is in none of 30,000 |
+| `х` | Mostly initials |
+| `ст` alone | Several meanings, as for the place names |
+| `кр`, `гор`, `крп`, `секц`, `нп`, `рзд`, `м/р`, `м-он` | Rare, or another meaning |
+| Ukrainian `с-ще`, `стр`, `зд`, `арк`, `нп` | Rare |
+| Latin `th` for `тг` | Also the ending of an English ordinal |
+
+Pairs that share a variant in `expand`. The real pairs are two addresses in the data with
+the same street, number and building. **The others were made from our own entries**, by
+writing the full form in place of the short one, so they show that the entries work
+together, not how often people abbreviate:
+
+| | Pairs | Before | After | Lost |
+| --- | ---: | ---: | ---: | ---: |
+| Real: `15с2` against `стр.` | 594 | 0 | 166 | 0 |
+| Real: `15 с 2` against `стр.` | 107 | 0 | 22 | 0 |
+| Real: `5к1` against `корп.` | 982 | 0 | 262 | 0 |
+| Real: `5 к 1` against `корп.` | 1,112 | 6 | 188 | 0 |
+| Russian `с`, not before a number, against `село` | 400 | 0 | 381 | 0 |
+| Russian `с` before a number, against `строение` | 320 | 0 | 319 | 0 |
+| Russian `п` against `посёлок` | 422 | 0 | 380 | 0 |
+| Russian, other short forms | 9,182 | 1,081 | 9,175 | 0 |
+| Ukrainian `с` against `село` | 400 | 0 | 390 | 0 |
+| Ukrainian, other short forms | 1,127 | 13 | 1,127 | 0 |
+
+Most real pairs that still miss differ elsewhere (a district, a floor, `улица` left out).
+Texts as typed against their own transliteration lose nothing either: 31,632 in Russia and
+21,866 in Ukraine, with `uk` alone and with `uk` and `ru`.
+
+Truncated at 100 variants, of 30,000 names with their address in each country:
+
+| | Before | Without `с` | Without `п` | Final | Mean variants |
+| --- | ---: | ---: | ---: | ---: | --- |
+| Russia, `ru` | 35 | 36 | 41 | 47 | 6.83 → 7.08 |
+| Ukraine, `uk` alone | 0 | 1 | 4 | 4 | 6.18 → 6.30 |
+| Ukraine, `uk` and `ru` | 3 | 8 | 9 | 10 | 9.40 → 9.54 |
+
+Known limits:
+
+- `13с. 1` and `44к 5`, joined only to the number before, are not read.
+- `ул. С. Перовской` also gives "улица село перовской". It is one more variant, and the text
+  as typed stays.
+
+Affects: [plan.md](plan.md#normalization-expansion-and-language-detection) (Expansion row);
+[dictionaries.md](../spec/dictionaries.md#letters-that-stand-for-a-building);
+`dictionaries/ru`, `dictionaries/uk`, `addrs-expand`; #90, #92, #183, #199.
+
 ## 2026-12-29 — Our own Russian and Ukrainian place names: short forms, and why the Ukrainian ones stay as typed too
 
 Context: libpostal's place names for the two languages came from the OpenStreetMap wiki, so

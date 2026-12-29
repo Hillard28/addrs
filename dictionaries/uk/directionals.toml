@@ -13,11 +13,13 @@ upstream_files = [
 canonical = "схід"
 variants = ["с"]
 also_literal = ["с"]
+ambiguous_with = [{ category = "qualifiers", canonical = "село" }]
 
 [[entry]]
 canonical = "skhid"
 variants = ["s"]
 also_literal = ["s"]
+ambiguous_with = [{ category = "qualifiers", canonical = "selo" }]
 
 [[entry]]
 canonical = "північ"

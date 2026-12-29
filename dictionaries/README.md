@@ -28,6 +28,11 @@ In `uk` and `bg`, a Latin phrase needs both spellings that transliteration gives
 (`vulytsya` and `vulytsia`), as two entries with the same abbreviations. So does one
 in `el` (`plateía` and `platia`). The same file has a test for that too.
 
+In `uk`, add every short form to `also_literal`, in Cyrillic and in Latin letters. Many
+addresses in Ukraine are in Russian. If one has a letter that Ukrainian lacks (`этаж`), its
+Latin form is made with other rules, which write the full form unlike the Latin entry
+(`torgoviy tsentr`, not `torhovyy tsentr`). Only the short form as typed still matches.
+
 In `hi`, `mr` and `ne`, the standard form is in Latin letters, and one entry holds the
 Devanagari phrases, both of those spellings and the abbreviations (`road` with `rd`,
 `rod` and `रोड`). A word that labels a number or an area has the English form if people

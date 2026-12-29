@@ -1,7 +1,7 @@
 [meta]
 language = "ru"
 category = "building_types"
-sources = ["libpostal"]
+sources = ["libpostal", "addrs"]
 license = "MIT"
 upstream_commit = "25099c506612b34b23b1bfe286ca6321fcf06f35"
 upstream_files = [
@@ -11,12 +11,71 @@ upstream_files = [
 
 [[entry]]
 canonical = "корпус"
-variants = ["к"]
+variants = ["к", "корп", "кор"]
 also_literal = ["к"]
 ambiguous_with = [{ category = "unit_types_numbered", canonical = "кабинет" }]
 
 [[entry]]
 canonical = "korpus"
-variants = ["k"]
+variants = ["k", "korp", "kor"]
 also_literal = ["k"]
 ambiguous_with = [{ category = "unit_types_numbered", canonical = "kabinet" }]
+
+[[entry]]
+canonical = "строение"
+variants = ["стр", "строен", "с"]
+also_literal = ["с"]
+ambiguous_with = [
+  { category = "directionals", canonical = "север" },
+  { category = "qualifiers", canonical = "село" },
+]
+
+[[entry]]
+canonical = "stroyeniye"
+variants = ["str", "stroyen", "s", "stroenie"]
+also_literal = ["s", "str"]
+ambiguous_with = [
+  { category = "directionals", canonical = "sever" },
+  { category = "qualifiers", canonical = "selo" },
+]
+
+[[entry]]
+canonical = "здание"
+variants = ["зд"]
+
+[[entry]]
+canonical = "zdaniye"
+variants = ["zd", "zdanie"]
+
+[[entry]]
+canonical = "владение"
+variants = ["вл", "влад", "влд"]
+
+[[entry]]
+canonical = "vladeniye"
+variants = ["vl", "vlad", "vld", "vladenie"]
+also_literal = ["vlad"]
+
+[[entry]]
+canonical = "сооружение"
+variants = ["соор", "сооруж"]
+
+[[entry]]
+canonical = "sooruzheniye"
+variants = ["soor", "sooruzh", "sooruzhenie"]
+
+[[entry]]
+canonical = "домовладение"
+variants = ["двлд", "домовл"]
+
+[[entry]]
+canonical = "domovladeniye"
+variants = ["dvld", "domovl", "domovladenie"]
+
+[[entry]]
+canonical = "участок"
+variants = ["уч"]
+
+[[entry]]
+canonical = "uchastok"
+variants = ["uch"]
