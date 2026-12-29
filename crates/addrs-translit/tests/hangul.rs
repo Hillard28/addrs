@@ -176,7 +176,7 @@ fn names_before_a_number() {
         ("보문동4가", "bomun-dong 4-ga"),
         ("수성4가동", "suseong 4-ga-dong"),
         ("뚝섬로52다길", "ttukseom-ro 52da-gil"),
-        ("월드컵북로4안길", "woldeukeopbuk-ro 4an-gil"),
+        ("월드컵북로4안길", "world cup buk-ro 4an-gil"),
         // A building, not a side street.
         ("신촌리 123", "sinchon-ri 123"),
         ("신촌리123-4", "sinchon-ri 123-4"),
@@ -207,9 +207,12 @@ fn a_space_before_a_unit_makes_no_difference() {
     check(&[
         ("세종대로 14 길", "sejong-daero 14-gil"),
         ("와우산로 21 번길 3", "wausan-ro 21beon-gil 3"),
-        ("은하아파트 103 동 1204 호", "eunhaapateu 103-dong 1204-ho"),
+        (
+            "은하아파트 103 동 1204 호",
+            "eunha apartment 103-dong 1204-ho",
+        ),
         // Only if it stands alone, and only after a number.
-        ("한밭대로 88 동아빌딩", "hanbat-daero 88 dongabilding"),
+        ("한밭대로 88 동아빌딩", "hanbat-daero 88 donga building"),
         ("한밭대로 88 가동", "hanbat-daero 88 ga-dong"),
         ("세종대로 길", "sejong-daero gil"),
     ]);
@@ -223,14 +226,14 @@ fn ordinary_words() {
         ("출구", "chulgu"),
         ("3번출구", "3beonchulgu"),
         ("거리", "geori"),
-        ("카페거리", "kapegeori"),
+        ("카페거리", "cafe geori"),
         ("상가", "sangga"),
         ("지하상가", "jihasangga"),
         ("가구", "gagu"),
         ("관리", "gwalli"),
         ("시설관리", "siseolgwalli"),
-        ("갤러리", "gaelleori"),
-        ("베이커리", "beikeori"),
+        ("먹자골목거리", "meokjagolmokgeori"),
+        ("도시락델리", "dosirakdelli"),
         ("개인택시", "gaeintaeksi"),
         ("강화도", "ganghwado"),
         ("대구", "daegu"),
@@ -240,6 +243,58 @@ fn ordinary_words() {
         ("분당구", "bundang-gu"),
         ("의관리", "uigwan-ri"),
         ("송라면", "songna-myeon"),
+    ]);
+}
+
+/// Loanwords have the spelling of their own language, with a space next to them,
+/// and units keep their hyphen.
+#[test]
+fn loanwords() {
+    check(&[
+        ("디지털로 300", "digital-ro 300"),
+        ("디지털로26길 5", "digital-ro 26-gil 5"),
+        ("가산디지털1로 168", "gasan digital 1-ro 168"),
+        ("월드컵로", "world cup-ro"),
+        ("월드컵대로", "world cup-daero"),
+        ("월드컵북로 396", "world cup buk-ro 396"),
+        ("올림픽로35길", "olympic-ro 35-gil"),
+        ("88올림픽로", "88 olympic-ro"),
+        ("테크노밸리로", "techno valley-ro"),
+        ("센트럴파크로", "central park-ro"),
+        ("차이나타운로", "chinatown-ro"),
+        ("명지오션시티8로", "myeongji ocean city 8-ro"),
+        ("디지털단지로", "digital danji-ro"),
+        // No unit before a loanword.
+        ("종로타워", "jongno tower"),
+        ("서초동아파트", "seochodong apartment"),
+        ("에이스타워 3층", "eiseu tower 3cheung"),
+        ("퀸스타운", "kwinseu town"),
+        ("캠퍼스타운", "campus town"),
+        ("스타타워", "star tower"),
+        ("롯데마트A", "rotde mart A"),
+        ("SK빌딩", "SK building"),
+        ("시티동 101호", "city-dong 101-ho"),
+        // Brands that end like a unit.
+        ("유니클로", "uniqlo"),
+        ("애슐리", "ashley"),
+        ("삿뽀로", "sapporo"),
+        ("투다리", "tudari"),
+        // Korean, or a word of its own.
+        ("빛그린로", "bitgeurin-ro"),
+        ("테라스파크", "teraseu park"),
+    ]);
+}
+
+/// Only the road is `Yonsei`, with or without a number. The rest is by sound.
+#[test]
+fn yonsei_ro() {
+    check(&[
+        ("연세로", "yonsei-ro"),
+        ("연세로 50", "yonsei-ro 50"),
+        ("연세로2길 5", "yonsei-ro 2-gil 5"),
+        ("연세대길", "yeonsedae-gil"),
+        ("연세빌딩", "yeonse building"),
+        ("신연세로", "sinyeonse-ro"),
     ]);
 }
 
@@ -282,18 +337,22 @@ fn spaces_next_to_numbers_letters_and_punctuation() {
 #[test]
 fn known_limits() {
     insta::assert_snapshot!(lines(&[
-        // Loanwords have their own spelling: Digital-ro, World Cup-ro.
-        "디지털로",
-        "월드컵로",
+        // Loanwords that no entry has: Energy, Harmony-ro.
+        "에너지",
+        "하모니로",
+        // Official by sound, `Asanbaelli-ro`, and two that overlap: Dos Tacos.
+        "아산밸리로",
+        "도스타코스",
+        // Names of companies, some of them official on roads: Samsung-ro.
+        "삼성로",
         // An added n: Hangnyeoul.
         "학여울",
         // A road and another name in one word: Gyeongchun-ro yanggol 2-gil.
         "경춘로양골2길",
         // No spaces: only the last unit has a hyphen.
         "서울시강남구테헤란로 152",
-        // Brands and foreign words that end like a unit.
-        "투다리",
-        "유니클로",
+        // A Korean word that ends like a unit, and is in no list.
+        "막걸리",
         // A real village, read as the word.
         "관리 12",
         // Letters that are not a syllable give no form, and the sign stays.
@@ -332,6 +391,16 @@ proptest! {
         let form = |text: String| transliterate(&text, Some("ko"), None);
         let joined = form(format!("{name} {number}{unit}{rest}"));
         prop_assert_eq!(form(format!("{name} {number} {unit}{rest}")), joined);
+    }
+
+    /// Loanwords next to each other, to numbers and to units.
+    #[test]
+    fn has_a_form_in_ascii_with_loanwords(
+        text in "(디지털|월드컵|스타|타워|에코|그린|아트|센터|[가-힣]|[로길동]|[0-9A-Z ·]){1,12}[가-힣]",
+    ) {
+        let form = transliterate(&text, Some("ko"), None).expect("has a form");
+        prop_assert!(form.chars().all(|c| c.is_ascii() || c == '·'), "{form:?}");
+        prop_assert!(!form.contains("--"), "{form:?}");
     }
 
     #[test]

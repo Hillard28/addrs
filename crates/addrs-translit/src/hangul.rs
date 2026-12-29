@@ -20,8 +20,14 @@
 //!    space in the text (`101 동`). Any other word is joined to the number
 //!    (`147beon-gil`).
 //!
-//! The decision log has the counts behind this: "Hangul: Revised Romanization".
+//! Loanwords have the spelling of their own language, with a space next to them:
+//! `월드컵북로` is `world cup buk-ro` ([`loanwords`](crate::loanwords)). The text before
+//! one has no unit, and the text after it is read as a word of its own.
+//!
+//! The decision log has the counts behind this: "Hangul: Revised Romanization" and
+//! "Korean loanwords".
 
+use crate::loanwords::{Part, split};
 use crate::runs::RunText;
 use crate::table::{has_space_after, has_space_before};
 
@@ -177,7 +183,7 @@ struct Ordinary {
     /// names end in these: `평택시` in `택시`, `분당구` in `당구`, and the village
     /// `의관리` in `관리`.
     compounds: &'static [&'static str],
-    /// At the end of any word: `출입구`, `아트갤러리`.
+    /// At the end of any word: `출입구`, `신메뉴델리`.
     endings: &'static [&'static str],
 }
 
@@ -220,7 +226,7 @@ fn ordinary(unit: char) -> Option<&'static Ordinary> {
             ],
             compounds: &[],
             endings: &[
-                "고속도로", "교차로", "레트로", "마에스트로", "메트로",
+                "고속도로", "교차로", "레트로", "마에스트로",
                 "비스트로", "순환도로", "숯불화로", "연결통로", "으로",
                 "자동차도로", "자전거도로", "전용도로", "지하통로", "참숯화로",
                 "프로",
@@ -235,15 +241,15 @@ fn ordinary(unit: char) -> Option<&'static Ordinary> {
             ],
             compounds: &["거리", "관리", "다리", "소리", "승리", "요리", "조리", "체리"],
             endings: &[
-                "개나리", "갤러리", "그로서리", "꼬리", "나폴리", "너구리",
+                "개나리", "그로서리", "꼬리", "나폴리", "너구리",
                 "데일리", "델리", "도토리", "독수리", "동아리", "딜리버리",
                 "라이브러리", "랑제리", "러블리", "로터리", "마무리", "머리",
-                "메모리", "미나리", "밧데리", "배터리", "밸리", "베리",
+                "메모리", "미나리", "밧데리", "배터리", "베리",
                 "병아리", "보따리", "봉우리", "브로콜리", "빅토리",
-                "스토리", "시계수리", "악세사리", "액세서리", "옷수리",
+                "시계수리", "악세사리", "액세서리", "옷수리",
                 "울타리", "이태리", "일자리", "자동차수리", "자동차유리",
                 "젤리", "주얼리", "쥬얼리", "커리", "코다리", "트리", "티세리",
-                "패밀리", "팩토리", "항아리",
+                "항아리",
             ],
         },
         '면' => &Ordinary {
@@ -402,7 +408,39 @@ impl After {
     }
 }
 
+/// A road that is named after a university with a spelling of its own. The rest of
+/// `연세` is `yeonse`.
+const YONSEI_RO: &str = "연세로";
+
 fn write_word(word: &str, after: After, out: &mut String) {
+    if word == YONSEI_RO {
+        out.push_str("yonsei-ro");
+        return;
+    }
+    let Some(parts) = split(word) else {
+        write_korean(word, after, out);
+        return;
+    };
+    for (at, part) in parts.iter().enumerate() {
+        let is_last = at + 1 == parts.len();
+        let is_unit = |text: &str| is_last && AFTER_LETTER.contains(&text);
+        match part {
+            Part::Korean(text) if at > 0 && is_unit(text) => out.push('-'),
+            _ if at > 0 => out.push(' '),
+            // `88올림픽로` is `88 olympic-ro`.
+            Part::Loanword(_) if out.ends_with(char::is_numeric) => out.push(' '),
+            _ => {}
+        }
+        match part {
+            Part::Loanword(latin) => out.push_str(latin),
+            Part::Korean(text) if is_last => write_korean(text, after, out),
+            Part::Korean(text) => read(text, out),
+        }
+    }
+}
+
+/// Writes a word without loanwords, or what follows the last one.
+fn write_korean(word: &str, after: After, out: &mut String) {
     let len = stem_len(word, after);
     let (stem, unit) = word.split_at_checked(len).unwrap_or((word, ""));
     if after == After::Ga

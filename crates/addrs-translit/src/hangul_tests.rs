@@ -16,6 +16,7 @@ fn lists_are_consistent() {
         for word in lists.into_iter().flatten() {
             assert!(word.ends_with(unit) && word.chars().all(is_syllable));
             assert!(is_ordinary(word, unit), "{word}");
+            assert_eq!(split(word), None, "{word} never gets here");
             let is_covered = |ends: &[&str], least: usize| {
                 let mut before = ends.iter().filter_map(|end| word.strip_suffix(end));
                 before.any(|before| !before.is_empty() && before.len() >= least * LEN)
