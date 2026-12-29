@@ -1,0 +1,213 @@
+# 40 addresses of our own, for languages and scripts that libpostal's tests do not
+# cover, or hardly. Each is written in two ways, and both must give `expected`.
+#
+# They were written for this suite from general knowledge, and are from no
+# dataset. The streets are well known or common names; the numbers are made up.
+# `expected` was written before the first run. We chose the addresses ourselves,
+# so how many of them match says nothing about how well expansion does in general.
+#
+# `languages` are the ones passed to our expansion, and the same ones were passed
+# to libpostal for its output in disagreements.toml. Nothing is detected, and no
+# country is given.
+#
+# Arabic and Hebrew come with #21, more Thai, Lao, Khmer and Burmese with #22.
+
+[[case]]
+languages = ["es"]
+inputs = ["Av. de la Constitución, 5", "AVENIDA DE LA CONSTITUCION 5"]
+expected = "avenida de la constitucion 5"
+
+[[case]]
+languages = ["es"]
+inputs = ["C/ Mayor, s/n", "Calle Mayor sin número"]
+expected = "calle mayor sin numero"
+
+[[case]]
+languages = ["pt"]
+inputs = ["Av. Paulista, 1000", "Avenida Paulista 1000"]
+expected = "avenida paulista 1000"
+
+[[case]]
+languages = ["pt"]
+inputs = ["R. São João 12", "Rua Sao Joao, 12"]
+expected = "rua sao joao 12"
+
+[[case]]
+languages = ["it"]
+inputs = ["P.za S. Marco 1", "Piazza San Marco, 1"]
+expected = "piazza san marco 1"
+
+[[case]]
+languages = ["fr"]
+inputs = ["12 bd St-Germain", "12 Boulevard Saint Germain"]
+expected = "12 boulevard saint germain"
+
+[[case]]
+languages = ["en", "fr"]
+inputs = ["100 rue Ste-Catherine O", "100 Rue Sainte-Catherine Ouest"]
+expected = "100 rue sainte catherine ouest"
+
+[[case]]
+languages = ["ca"]
+inputs = ["C. de l'Hospital, 4", "Carrer de l’Hospital 4"]
+expected = "carrer de l hospital 4"
+
+[[case]]
+languages = ["de"]
+inputs = ["Königstr. 5", "Koenigstrasse 5"]
+expected = "koenigstrasse 5"
+
+[[case]]
+languages = ["nl"]
+inputs = ["Prins Hendrikstr. 4-B", "Prins Hendrikstraat 4B"]
+expected = "prins hendrikstraat 4 b"
+
+[[case]]
+languages = ["da"]
+inputs = ["Nørregade 5, 2. th", "Nørregade 5, 2 til højre"]
+expected = "nørregade 5 2 til højre"
+
+[[case]]
+languages = ["sv"]
+inputs = ["Storg. 5", "Storgatan 5"]
+expected = "storgatan 5"
+
+[[case]]
+languages = ["nb"]
+inputs = ["Karl Johans gt. 12", "Karl Johans gate 12"]
+expected = "karl johans gate 12"
+
+[[case]]
+languages = ["fi"]
+inputs = ["Mannerheimint. 5 A 3", "Mannerheimintie 5A3"]
+expected = "mannerheimintie 5 a 3"
+
+[[case]]
+languages = ["et"]
+inputs = ["Pärnu mnt 5", "Parnu maantee 5"]
+expected = "parnu maantee 5"
+
+[[case]]
+languages = ["lv"]
+inputs = ["Brīvības iela 5", "BRIVIBAS IELA 5"]
+expected = "brivibas iela 5"
+
+[[case]]
+languages = ["lt"]
+inputs = ["Gedimino pr. 9", "Gedimino prospektas 9"]
+expected = "gedimino prospektas 9"
+
+[[case]]
+languages = ["pl"]
+inputs = ["ul. Świętokrzyska 5/7", "Ulica Swietokrzyska 5 / 7"]
+expected = "ulica swietokrzyska 5 7"
+
+[[case]]
+languages = ["pl"]
+inputs = ["al. Jana Pawła II 10", "Aleja Jana Pawla II 10"]
+expected = "aleja jana pawla ii 10"
+
+[[case]]
+languages = ["cs"]
+inputs = ["nám. Míru 4", "Namesti Miru 4"]
+expected = "namesti miru 4"
+
+[[case]]
+languages = ["sk"]
+inputs = ["Ul. Obchodná 3", "ulica Obchodna 3"]
+expected = "ulica obchodna 3"
+
+[[case]]
+languages = ["hu"]
+inputs = ["Kossuth Lajos u. 5", "Kossuth Lajos utca 5"]
+expected = "kossuth lajos utca 5"
+
+[[case]]
+languages = ["ro"]
+inputs = ["Str. Ștefan cel Mare 5", "Strada Stefan cel Mare 5"]
+expected = "strada stefan cel mare 5"
+
+[[case]]
+languages = ["hr"]
+inputs = ["Ul. Ivana Gundulića 5", "Ulica Ivana Gundulica 5"]
+expected = "ulica ivana gundulica 5"
+
+[[case]]
+languages = ["sl"]
+inputs = ["Slovenska c. 5", "Slovenska cesta 5"]
+expected = "slovenska cesta 5"
+
+[[case]]
+languages = ["tr"]
+inputs = ["Atatürk Cad. 5", "ATATÜRK CADDESİ 5"]
+expected = "ataturk caddesi 5"
+
+[[case]]
+languages = ["id"]
+inputs = ["Jl. Sudirman No. 5", "Jalan Sudirman Nomor 5"]
+expected = "jalan sudirman nomor 5"
+
+[[case]]
+languages = ["vi"]
+inputs = ["P. Bến Nghé, Q. 1", "Phuong Ben Nghe, Quan 1"]
+expected = "phuong ben nghe quan 1"
+
+[[case]]
+languages = ["ru"]
+inputs = ["ул. Ленина, д. 5", "Ulitsa Lenina, dom 5"]
+expected = "ulitsa lenina dom 5"
+
+[[case]]
+languages = ["uk"]
+inputs = ["вул. Хрещатик 1", "Vulytsia Khreshchatyk 1"]
+expected = "vulytsia khreshchatyk 1"
+
+[[case]]
+languages = ["be"]
+inputs = ["вул. Янкі Купалы 5", "Vulitsa Yanki Kupaly 5"]
+expected = "vulitsa yanki kupaly 5"
+
+[[case]]
+languages = ["bg"]
+inputs = ["бул. Витоша 15", "bul. Vitosha 15"]
+expected = "bulevard vitosha 15"
+
+[[case]]
+languages = ["sr"]
+inputs = ["ул. Кнеза Михаила 5", "Ulica Kneza Mihaila 5"]
+expected = "ulica kneza mihaila 5"
+
+[[case]]
+languages = ["el"]
+inputs = ["Λεωφ. Κηφισίας 5", "Leof. Kifisias 5"]
+expected = "leoforos kifisias 5"
+
+[[case]]
+languages = ["hi"]
+inputs = ["महात्मा गांधी रोड 5", "Mahatma Gandhi Rd 5"]
+expected = "mahatma gandhi road 5"
+
+[[case]]
+languages = ["mr"]
+inputs = ["शिवाजी रोड 5", "Shivaji Road 5"]
+expected = "shivaji road 5"
+
+[[case]]
+languages = ["ko"]
+inputs = ["종로구 세종대로 175", "Jongno-gu Sejong-daero 175"]
+expected = "jongno gu sejong daero 175"
+
+[[case]]
+languages = ["ja"]
+inputs = ["銀座4丁目5番6号", "銀座４－５－６"]
+expected = "銀座4-5-6"
+
+[[case]]
+languages = ["zh"]
+inputs = ["南京东路100号", "Nanjing Dong Lu 100 Hao"]
+expected = "nanjing dong lu 100 hao"
+
+[[case]]
+languages = ["th"]
+inputs = ["ถ.สุขุมวิท 5", "ถนนสุขุมวิท 5"]
+expected = "ถนนสุขุมวิท 5"

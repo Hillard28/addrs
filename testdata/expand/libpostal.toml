@@ -1,0 +1,110 @@
+# The 15 checks of libpostal's test/test_expand.c that are about ordinary
+# expansion, in their order. The other 74 are about root expansion: see
+# root-inputs.toml.
+#
+# From libpostal (https://github.com/openvenues/libpostal, MIT, see NOTICE) at
+# commit 25099c506612b34b23b1bfe286ca6321fcf06f35.
+#
+# `test` is the name of the test there. `languages` are the ones it passes. Where
+# it passes none, libpostal detects them. Ours are given then, and a comment says
+# so.
+
+[[check]]
+test = "test_expansions"
+input = "123 Main St. #2f"
+languages = ["en"]
+expected = "123 main street number 2f"
+
+[[check]]
+test = "test_expansions"
+input = "120 E 96th St"
+languages = ["en"]
+expected = "120 east 96 street"
+
+[[check]]
+test = "test_expansions"
+input = "120 E Ninety-sixth St"
+languages = ["en"]
+expected = "120 east 96 street"
+
+[[check]]
+test = "test_expansions"
+input = "4998 Vanderbilt Dr, Columbus, OH 43213"
+languages = ["en"]
+expected = "4998 vanderbilt drive columbus ohio 43213"
+
+[[check]]
+test = "test_expansions"
+input = "Nineteen oh one W El Segundo Blvd"
+languages = ["en"]
+expected = "1901 west el segundo boulevard"
+
+[[check]]
+test = "test_expansions"
+input = "S St. NW"
+languages = ["en"]
+expected = "s street northwest"
+
+[[check]]
+test = "test_expansions"
+input = "Quatre vingt douze Ave des Champs-Élysées"
+languages = ["fr"]
+expected = "92 avenue des champs-elysees"
+
+[[check]]
+test = "test_expansions"
+input = "Quatre vingt douze Ave des Champs-Élysées"
+languages = ["fr"]
+expected = "92 avenue des champs elysees"
+
+[[check]]
+test = "test_expansions"
+input = "Quatre vingt douze Ave des Champs-Élysées"
+languages = ["fr"]
+expected = "92 avenue des champselysees"
+
+[[check]]
+test = "test_expansions"
+input = "Marktstrasse"
+languages = ["de"]
+expected = "markt strasse"
+
+[[check]]
+test = "test_expansions"
+input = "Hoofdstraat"
+languages = ["nl"]
+expected = "hoofdstraat"
+
+[[check]]
+test = "test_expansions"
+input = "มงแตร"
+languages = ["th"]
+expected = "มงแตร"
+
+[[check]]
+# libpostal detects the language.
+test = "test_expansions_language_classifier"
+input = "V XX Sett"
+languages = ["it"]
+expected = "via 20 settembre"
+
+[[check]]
+# libpostal detects the language.
+test = "test_expansions_language_classifier"
+input = "C/ Ocho"
+languages = ["es"]
+expected = "calle 8"
+
+[[check]]
+# With every option of libpostal off, which we have no equivalent of. libpostal
+# detects the language.
+test = "test_expansions_no_options"
+input = "120 E 96th St New York"
+languages = ["en"]
+expected = "120 E 96th St New York"
+
+# An input that once crashed libpostal (test_expansion_for_non_address_input). No
+# text is expected: it must not panic. libpostal detects the language.
+[[must_not_panic]]
+input = "ida-b@wells.co"
+languages = ["en"]

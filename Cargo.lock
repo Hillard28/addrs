@@ -117,6 +117,7 @@ dependencies = [
  "icu_normalizer",
  "insta",
  "proptest",
+ "serde",
  "thiserror 2.0.21",
  "toml",
 ]
