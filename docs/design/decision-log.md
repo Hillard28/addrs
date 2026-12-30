@@ -17,6 +17,146 @@ Affects: plan sections, specs, crates or issues it touches.
 
 <!-- Entries go below this line. -->
 
+## 2026-12-29 — Number words in five more languages: when `12e` is an ordinal
+
+Context: #85 brings the rules for the other languages of v1.0. Which languages those are
+was open, and so were the endings of ordinals with one letter, which house numbers have
+too: `12e Rue`, but `Dorpsstraat 12e`.
+
+Decision:
+
+- **Languages:** French, Spanish, Portuguese, Italian and Dutch. The others wait for #209.
+  Roman numerals are #207, and endings after a hyphen (`1-я`) #208.
+- **An ending of one letter counts only next to certain words**, by the fields
+  `before_words`, `before_any_word`, `after` and `then` of the
+  [spec](../spec/number-words.md). They only decide whether digits are read as an ordinal,
+  not what words become. They never read a number of more than three digits: `1012DE` is a
+  Dutch postcode.
+
+  | Ending | Counts |
+  | --- | --- |
+  | French `er`, `re`, `ère`, `ème`, `ième`, `nd` …; Spanish `er`, `era`, `ro`, `ra`, `do`, `da`, `ta`, `va`, `na` … | always, after the numbers it fits |
+  | `º`, `ª`, `°` in Spanish, Portuguese and Italian | always |
+  | French `e` before a floor, a regiment and the like | if no number follows (`12E étage 3`) |
+  | French `e` before `rue`, `avenue` … | after a house number, or if only a direction follows |
+  | Dutch `e`, `de`, `ste` | before any word, at the start of a part or after a house number; before `straat` and `laan` anywhere; before `verdieping` and `etage` if no number follows |
+  | Spanish `a` before `avenida`, `privada`, `cerrada` | at the start of a part, or after a house number |
+  | Spanish `a` before `calle` | the same, but after a house number only if no number follows |
+  | Spanish `a` before a direction (`9a Sur Oriente`) | only at the start of a part |
+  | Spanish `a` before `planta`, `sección`, `etapa`; Portuguese `a` before `etapa` | if no number follows |
+  | Portuguese `a` before `travessa` | at the start of a part, or after a house number |
+  | Portuguese `a` before `avenida` | after a house number, or at the start if only a direction follows |
+  | Spanish `o` before `piso`, `nivel`, `sector`, `de` …; Portuguese `o` before `andar`, `piso`, `de` … | anywhere |
+  | Italian `a` and `o`; `bis`, `ter`; single `d`, `n`, `r` | never |
+
+- **Short forms with a second meaning** in the dictionaries of the language are not listed
+  if that meaning can follow a house number: Spanish `pl` ("planta", also "plaza": `12A Pl.
+  España`) and `pi` ("piso", also "polígono industrial"), and Portuguese `pi` (also the state
+  of Piauí). Places have 8 `pl` after an `a` in Spain and Mexico, of which the 5 in Mexico are
+  streets and not floors, and no `pi` after an `o`. These stay: Spanish `cl` (also "Colima") and `pte` (also "presidente"),
+  French `et` (also "and") and `ri` (also "raison individuelle"), Portuguese `pav` (also
+  "pavilhão").
+- **What follows a `º`, `ª` or `°` after digits is apart from it** in every language:
+  `3ºB` is `3º B`, and `3º2ª` is `3º 2ª`.
+- **No ending is written** in Spanish, Portuguese and Italian, nor for 1 in French: it
+  depends on the gender of the next word. `Primera Avenida` gives `1 avenida`.
+- **Articles** (`un`, `une`, `una`, `uma`, `een`) only count with more of a number, as
+  German `ein` does. Portuguese `um` and Spanish `uno` count: `Rua Um` is `Rua 1`.
+- **libpostal's rules are corrected** where they are wrong (`novantotto` is 91 there,
+  `drieënzestig` 60, `billón` 10^9) or lack a word (`zevende`, `quinta`, `veintiuno`,
+  `quatorze`, Portuguese `zero`, and Spanish ordinals with their accents).
+
+Reason:
+
+- **The languages.** Addresses of Overture places with a number word, by libpostal's words:
+
+  | Portuguese | Spanish | Italian | French | Dutch | Catalan | Turkish | all others |
+  | ---: | ---: | ---: | ---: | ---: | ---: | ---: | --- |
+  | 195,984 | 97,943 | 31,046 | 22,006 | 4,776 | 20,288 | 10,071 | under 1,000 each |
+
+  Most of the Catalan words are Spanish too, and 7,117 of the Turkish ones are `altı`, also
+  "below". Polish, Russian, Danish and Norwegian have many addresses in Senzing's set
+  (627, 521, 303 and 287), but 39 to 260 places with a number word.
+- **The endings.** In Italy, 50,034 of 51,487 numbers with an `a` are at the end, as house
+  numbers are. In the Netherlands, 16 of 2,268 `e` at the start of a part are on numbers
+  from 10 up, but 2,992 of 4,788 of those at the end after a word. In Colombia, 234 of the
+  235 `a` before `calle` follow a word (`Avenida 6A Calle 22`). Of the 37 Mexican places
+  with a house number before `Na calle`, 27 are `Calle 46 607A Calle 103`, and a number
+  follows `calle` in all of these. The French rule reads 9,288 of the 9,413 `e` before a
+  street word in Canada, and 29 of 736 in France, where most are houses.
+- **Directions after a Spanish `a`:** 260 of the 288 streets in Mexico that are written
+  like `9a Sur` are also written `9 Sur` or `Novena Sur` (4,797 of 4,838 places).
+- **libpostal** gives `via roma 12` for `Via Roma 12a`, and never the bare number for
+  `3ème`.
+
+Measured, main before and after. **Matches:** places joined with the official address that
+has the same postcode (in Italy, the same town), house number and street, with the street
+written in another way. At most 20,000 for each country.
+
+| | Pairs | Local language | With English | Lost |
+| --- | ---: | --- | --- | --- |
+| Brazil | 20,000 | 9,064 → 16,922 | 9,065 → 16,935 | 0 |
+| Mexico | 20,000 | 4,921 → 5,779 | 4,921 → 5,779 | 0 |
+| Canada, French | 19,646 | 5,163 → 6,414 | 13,443 → 14,174 | 20, with English 6 |
+| France | 9,752 | 1,757 → 7,635 | 1,859 → 7,638 | 3, with English 0 |
+| Italy | 7,295 | 78 → 5,315 | 78 → 5,315 | 0 |
+| Spain | 4,240 | 815 → 1,196 | 815 → 1,196 | 0 |
+| Portugal | 1,606 | 738 → 888 | 738 → 888 | 0 |
+| Belgium | 283 | 64 → 198 | 65 → 198 | 0 |
+| Netherlands | 257 | 4 → 85 | 4 → 85 | 0 |
+
+In those looked at that still do not match, something else differs: the type of the
+street, an article, or the letter of the house.
+
+**Wrong matches:** the house with a letter against the one without, on the same street,
+with the town behind. Before, none matched.
+
+| | Pairs | Match now |
+| --- | ---: | ---: |
+| Netherlands, `Dorpsstraat 12e Utrecht` | 10,000 | 21 |
+| Belgium, the same | 6,897 | 7 |
+| Netherlands, with a comma before the number | 10,000 | 9,584 |
+| Belgium, the same | 6,897 | 6,882 |
+| Canada, `12e` before the street | 1,720 | 3 |
+| France `e`; Spain, Italy, Brazil, Portugal and Mexico `a` and `o` | 10,000 at most for each | 0 |
+
+**Dutch postcodes:** 10,000 official addresses with a postcode that ends in `DE` and 10,000
+with any, with the town behind, after a comma, after the house number and at the start of
+the text. `1012DE` and `1012 DE` match in all of them, as before, with Dutch alone and with
+English. With Dutch alone, `1012DE` never matches `1012` or another postcode.
+
+Of the official streets in one postcode that match now, 468 pairs were read by hand. All
+are one name with its number written in two ways.
+
+**Truncated** at 100 variants, of 30,000 places: Canada 0.85 % → 0.86 % with English and
+French, 0.48 % → 0.48 % with English and 0.02 % → 0.02 % with French alone. None of the five by
+itself is above 0.15 %. With English added, Spain (1.71 % → 1.72 %), Brazil (1.27 % → 1.30 %)
+and Portugal (1.23 % → 1.25 %) are above the line of 1 %, as they were before.
+
+Known limits:
+
+- `Dorpsstraat, 12e Utrecht`, with a comma before the number and none after it, matches
+  house 12. Of 1.3 million Dutch places, 6,982 have a comma there, and all 12 with `e` and
+  a word behind are ordinals.
+- A Dutch ordinal is not read after a name or a town without a comma: `Café Jan 1e
+  Middellandstraat 5`. That is 24 of 216 that follow a word in Dutch places, and 30 of 60
+  in Belgium, many of them French.
+- A Spanish house number at the start (`23A Avenida de la Industria`) is read as an
+  ordinal: about 49 places in Spain and 60 in Puerto Rico. Without it, about 3,000 streets
+  in Guatemala, El Salvador and Mexico would be lost.
+- `12A planta baja`, `12A Sección Norte` and `12A Etapa II` also match house 12.
+- Spanish `9No` is always "ninth": `Calle 9No 9-38` does not match `Calle 9 No 9-38`. That
+  is 2 places in Colombia and no official street there. In Mexico, all 3 places with a
+  number after `9no` are ordinals (`Callejón 9no. #824`).
+- French `5e Rue Rouleau` is read only after a house number (125 of 9,413 in Canada).
+- An `e` with a space or a hyphen next to it is not read: `202 3 E Ave`, `9e-Rang`. Those
+  are the matches lost in Canada.
+- `Calle 1` matches `Calle Primera`, as `Third St` matches `Three St`.
+
+Affects: [plan.md](plan.md#normalization-expansion-and-language-detection)
+(Numbers written as words row); `docs/spec/number-words.md`; `addrs-expand`, `xtask`,
+`fuzz/`; #85, #90, #207, #208, #209.
+
 ## 2026-12-29 — Our own German toponyms: `a.` is "am", canton codes, and `dl` and `oe` left out
 
 Context: seven of libpostal's 28 lines of German toponyms came from the OpenStreetMap wiki,

@@ -1,4 +1,4 @@
-//! Checks the number files (`docs/spec/number-words.md`, W1 to W4) and writes
+//! Checks the number files (`docs/spec/number-words.md`, W1 to W4 and W6) and writes
 //! them as Rust. `build.rs` includes this file by path, so it uses nothing else
 //! of the crate.
 
@@ -103,6 +103,7 @@ fn write_rule(out: &mut String, number: usize, rule: &Table, problems: &mut Vec<
         "left_words",
         "right",
         "right_words",
+        "right_below",
         "never_last",
     ]);
     let kind = fields.text("kind");
@@ -117,7 +118,7 @@ fn write_rule(out: &mut String, number: usize, rule: &Table, problems: &mut Vec<
         fields.report("W1", "`value` is not a number from 0 to 10^15");
     }
     let value = value.unwrap_or(0);
-    let words = fields.words("words");
+    let words = fields.phrases("words");
     if words.is_empty() {
         fields.report("W1", "there are no `words`");
     }
@@ -156,26 +157,53 @@ fn write_rule(out: &mut String, number: usize, rule: &Table, problems: &mut Vec<
     if !left_words.is_empty() && fields.text("left") != Some("add") {
         fields.report("W4", "`left_words` without `left = \"add\"`");
     }
-    if has_right && !(is_cardinal && value >= 20) {
-        fields.report("W4", "`right` is only for cardinals from 20 up");
+    if has_right && value < if is_cardinal { 20 } else { 10 } {
+        fields.report(
+            "W4",
+            "`right` is only for cardinals from 20 up and ordinals from 10 up",
+        );
     }
-    if !right_words.is_empty() && !has_right {
-        fields.report("W4", "`right_words` without `right`");
+    if !right_words.is_empty() && !(has_right && is_cardinal) {
+        fields.report("W4", "`right_words` without `right`, or for an ordinal");
     }
+    let right_below = fields.get("right_below", |value| {
+        value
+            .as_integer()
+            .and_then(|value| u64::try_from(value).ok())
+    });
+    if right_below.is_some_and(|below| !has_right || !(2..=value).contains(&below)) {
+        fields.report("W4", "`right_below` does not fit the rest of the rule");
+    }
+    // Every number added is below the largest power of ten in the value.
+    let place = value.checked_ilog10().map_or(0, |log| 10u64.pow(log));
+    let room = if has_right {
+        right_below.unwrap_or(place)
+    } else {
+        0
+    };
     if never_last && !is_cardinal {
         fields.report("W4", "`never_last` is only for cardinals");
     }
     let _ = write!(
         out,
         "(&{words:?}, Word {{ value: {value}, is_ordinal: {}, left: {left}, \
-         has_right: {has_right}, right_words: &{right_words:?}, never_last: {never_last} }}),",
+         room: {room}, right_words: &{right_words:?}, never_last: {never_last} }}),",
         !is_cardinal
     );
 }
 
 fn write_ending(out: &mut String, number: usize, ending: &Table, problems: &mut Vec<String>) {
     let mut fields = Fields::new(&format!("[[ordinal_ending]] {number}"), ending, problems);
-    fields.only(&["write", "read", "number_ends_with", "except"]);
+    fields.only(&[
+        "write",
+        "read",
+        "number_ends_with",
+        "except",
+        "before_words",
+        "before_any_word",
+        "after",
+        "then",
+    ]);
     let write = fields.text("write");
     if let Some(write) = write {
         fields.check_word(write);
@@ -190,10 +218,47 @@ fn write_ending(out: &mut String, number: usize, ending: &Table, problems: &mut 
     if !number_ends_with.iter().chain(&except).all(is_digits) {
         fields.report("W1", "a condition is not digits");
     }
+    let before_words = fields.words("before_words");
+    let before_any_word = fields.flag("before_any_word");
+    if !before_words.is_empty() && before_any_word {
+        fields.report("W6", "both `before_words` and `before_any_word`");
+    }
+    let after = fields.texts("after");
+    let mut places = String::new();
+    for place in &after {
+        places.push_str(match *place {
+            "start" => "After::Start, ",
+            "number" => "After::Number, ",
+            _ => {
+                fields.report(
+                    "W1",
+                    "`after` has something else than \"start\" and \"number\"",
+                );
+                continue;
+            }
+        });
+    }
+    if !after.is_empty() && before_words.is_empty() && !before_any_word {
+        fields.report("W6", "`after` without `before_words` or `before_any_word`");
+    }
+    let then = match fields.text("then") {
+        None => "None",
+        Some("nothing") => "Some(Then::Nothing)",
+        Some("no_number") => "Some(Then::NoNumber)",
+        Some(_) => {
+            fields.report("W1", "`then` is not \"nothing\" or \"no_number\"");
+            "None"
+        }
+    };
+    if then != "None" && before_words.is_empty() {
+        fields.report("W6", "`then` without `before_words`");
+    }
     let _ = write!(
         out,
         "Ending {{ write: {write:?}, read: &{read:?}, \
-         number_ends_with: &{number_ends_with:?}, except: &{except:?} }},"
+         number_ends_with: &{number_ends_with:?}, except: &{except:?}, \
+         before_words: &{before_words:?}, before_any_word: {before_any_word}, \
+         after: &[{places}], then: {then} }},"
     );
 }
 
@@ -270,6 +335,15 @@ impl<'a, 'p> Fields<'a, 'p> {
             self.check_word(word);
         }
         words
+    }
+
+    /// Words, or several with single spaces between them.
+    fn phrases(&mut self, name: &str) -> Vec<&'a str> {
+        let phrases = self.texts(name);
+        for word in phrases.iter().flat_map(|phrase| phrase.split(' ')) {
+            self.check_word(word);
+        }
+        phrases
     }
 
     fn check_word(&mut self, word: &str) {
@@ -366,8 +440,34 @@ mod tests {
                 "W4: [[rule]] 2: `left`",
             ),
             (
-                with_rule("kind = \"ordinal\"\nvalue = 20\nwords = [\"x\"]\nright = \"add\""),
+                with_rule("kind = \"ordinal\"\nvalue = 9\nwords = [\"x\"]\nright = \"add\""),
                 "W4: [[rule]] 2: `right`",
+            ),
+            (
+                with_rule("kind = \"cardinal\"\nvalue = 10\nwords = [\"x\"]\nright = \"add\""),
+                "W4: [[rule]] 2: `right`",
+            ),
+            (
+                with_rule(
+                    "kind = \"ordinal\"\nvalue = 20\nwords = [\"x\"]\nright = \"add\"\n\
+                     right_words = [\"y\"]",
+                ),
+                "W4: [[rule]] 2: `right_words`",
+            ),
+            (
+                with_rule("kind = \"cardinal\"\nvalue = 60\nwords = [\"x\"]\nright_below = 20"),
+                "W4: [[rule]] 2: `right_below`",
+            ),
+            (
+                with_rule(
+                    "kind = \"cardinal\"\nvalue = 60\nwords = [\"x\"]\nright = \"add\"\n\
+                     right_below = 70",
+                ),
+                "W4: [[rule]] 2: `right_below`",
+            ),
+            (
+                with_rule("kind = \"cardinal\"\nvalue = 17\nwords = [\"dix  sept\"]"),
+                "W3",
             ),
             (
                 with_rule("kind = \"ordinal\"\nvalue = 2\nwords = [\"x\"]\nnever_last = true"),
@@ -390,6 +490,27 @@ mod tests {
                 with_ending("write = \"th\"\nexcept = [\"x\"]"),
                 "not digits",
             ),
+            (
+                with_ending("write = \"e\"\nbefore_words = [\"x\"]\nbefore_any_word = true"),
+                "W6: [[ordinal_ending]] 1: both",
+            ),
+            (
+                with_ending("write = \"e\"\nafter = [\"start\"]"),
+                "W6: [[ordinal_ending]] 1: `after`",
+            ),
+            (
+                with_ending("write = \"e\"\nbefore_any_word = true\nthen = \"nothing\""),
+                "W6: [[ordinal_ending]] 1: `then`",
+            ),
+            (
+                with_ending("write = \"e\"\nbefore_any_word = true\nafter = [\"word\"]"),
+                "W1: [[ordinal_ending]] 1: `after`",
+            ),
+            (
+                with_ending("write = \"e\"\nbefore_words = [\"x\"]\nthen = \"word\""),
+                "W1: [[ordinal_ending]] 1: `then`",
+            ),
+            (with_ending("write = \"e\"\nbefore_words = [\"av.\"]"), "W3"),
         ] {
             assert_problem(&text, expected);
         }

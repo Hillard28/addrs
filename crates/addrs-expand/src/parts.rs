@@ -13,7 +13,7 @@ use crate::cuts::{self, Cut, Glue, Reading, Role};
 use crate::elisions;
 use crate::forms::Place;
 use crate::marks::{APOSTROPHE, BLOCK_WORD, MIDDLE_DOT, ORDINAL, SLASH, without_initial_periods};
-use crate::numbers::{Number, Numbers};
+use crate::numbers::{Number, Numbers, Ordinals};
 use crate::split::{self, Search, split};
 
 /// A piece of the address, with everything that can stand in its place:
@@ -133,28 +133,27 @@ pub(crate) fn readings<D: AsRef<[u8]>, const N: usize>(
     if place.is_japanese() {
         add_blocks(&mut found, source);
     }
-    let is_level = |index| {
+    let phrase_at = |index| {
         // They are in order.
         let at = found.partition_point(|phrase| phrase.tokens.end <= index);
-        let phrase = found.get(at);
-        phrase.is_some_and(|phrase| phrase.is_level && phrase.tokens.contains(&index))
+        let phrase: Option<&Found> = found.get(at);
+        phrase.filter(|phrase| phrase.tokens.contains(&index))
     };
-    let pieces = pieces(address, tokens, numbers, is_level);
-    let is_covered = |index| {
-        // They are in order.
-        let at = found.partition_point(|phrase| phrase.tokens.end <= index);
-        found
-            .get(at)
-            .is_some_and(|phrase| phrase.tokens.contains(&index))
-    };
+    let is_direction = |index| phrase_at(index).is_some_and(|phrase| phrase.is_direction);
+    let here = numbers.map(|n| n.ordinals_here(address, tokens, normalized, is_direction));
+    let here = here.unwrap_or_default();
+    let ordinals = Ordinals::new(numbers, &here);
+    let is_level = |index| phrase_at(index).is_some_and(|phrase| phrase.is_level);
+    let pieces = pieces(address, tokens, ordinals, is_level);
+    let is_covered = |index| phrase_at(index).is_some();
     let cuts = cuts::cuts(lookups, address, tokens, normalized, is_covered);
     let typed = if cuts.is_empty() {
         parts(&found, &pieces, place)
     } else {
-        let (found, pieces) = typed_with_cuts(address, &found, &pieces, &cuts, numbers);
+        let (found, pieces) = typed_with_cuts(address, &found, &pieces, &cuts, ordinals);
         parts(&found, &pieces, place)
     };
-    let Some(split) = split(address, tokens, &cuts, place) else {
+    let Some(split) = split(address, tokens, &cuts, ordinals, place) else {
         return vec![typed];
     };
     let mut found = find_in_split(lookups, place, address, &split);
@@ -170,7 +169,7 @@ pub(crate) fn readings<D: AsRef<[u8]>, const N: usize>(
         };
         add_blocks(&mut found, source);
     }
-    let pieces = split_pieces(address, &split, &pieces, &cuts, numbers);
+    let pieces = split_pieces(address, &split, &pieces, &cuts, ordinals);
     let apart = parts(&found, &pieces, place);
     if apart == typed {
         return vec![typed];
@@ -185,7 +184,7 @@ fn split_pieces(
     split: &[split::Part],
     pieces: &[Piece],
     cuts: &[Cut],
-    numbers: Option<&Numbers>,
+    ordinals: Ordinals<'_>,
 ) -> Vec<Piece> {
     let mut out = Vec::with_capacity(split.len());
     let mut last = None;
@@ -198,13 +197,11 @@ fn split_pieces(
         }
         let cut_piece = part.cut.and_then(|(cut, at)| cuts.get(cut)?.pieces.get(at));
         let mut piece = match cut_piece {
-            Some(cut_piece) => cut_piece.piece(address, numbers),
+            Some(cut_piece) => cut_piece.piece(address, ordinals),
             None => {
-                let mut piece = word(
-                    part.token.kind,
-                    part.token.text(address).unwrap_or(""),
-                    numbers,
-                );
+                let text = part.token.text(address).unwrap_or("");
+                let ending = ordinals.ending(part.token.bytes.start, text);
+                let mut piece = word(part.token.kind, text, ending);
                 if part.token.kind == TokenKind::Punctuation {
                     piece.text.clear();
                 }
@@ -227,7 +224,7 @@ fn typed_with_cuts(
     found: &[Found],
     pieces: &[Piece],
     cuts: &[Cut],
-    numbers: Option<&Numbers>,
+    ordinals: Ordinals<'_>,
 ) -> (Vec<Found>, Vec<Piece>) {
     let mut out = Vec::with_capacity(pieces.len() + 2 * cuts.len());
     let mut out_found = Vec::with_capacity(found.len() + cuts.len());
@@ -252,7 +249,7 @@ fn typed_with_cuts(
                     inner.keeps_written,
                 ));
             }
-            out.push(cut_piece.piece(address, numbers));
+            out.push(cut_piece.piece(address, ordinals));
         }
     }
     moved.push(out.len());
@@ -304,6 +301,8 @@ struct Found {
     keeps_written: bool,
     /// Whether it can be a word for a floor.
     is_level: bool,
+    /// Whether it can be a direction.
+    is_direction: bool,
     /// For a word of a Japanese block number, what the loose forms have for it. It
     /// has no canonical form then.
     loose: Option<String>,
@@ -324,6 +323,10 @@ fn find<D: AsRef<[u8]>, const N: usize>(
     } = source;
     let mut out = Vec::new();
     for phrase in find_phrases(lookups, tokens, normalized) {
+        let start = phrase.tokens().start;
+        if numbers.is_some_and(|n| n.is_sign_after_period(address, tokens, start)) {
+            continue;
+        }
         // This is the place that knows the category of each reading, which
         // root expansion (#128) needs to leave phrases out.
         let mut readings: Vec<_> = phrase.readings().collect();
@@ -350,6 +353,9 @@ fn find<D: AsRef<[u8]>, const N: usize>(
             tokens: phrase.tokens(),
             keeps_written: phrase.joins_initials() || readings.iter().any(|r| r.also_literal),
             is_level: readings.iter().any(|reading| is_level(reading.category)),
+            is_direction: readings
+                .iter()
+                .any(|reading| reading.category == Category::Directionals),
             canonical: readings.iter().map(|r| clean(r.canonical)).collect(),
             glue: Vec::new(),
             loose: None,
@@ -381,6 +387,7 @@ fn add_number(found: &mut Vec<Found>, number: Number) {
             glue: Vec::new(),
             keeps_written: true,
             is_level: false,
+            is_direction: false,
             loose: None,
         };
         found.splice(start..end, [number]);
@@ -407,6 +414,7 @@ fn add_blocks(found: &mut Vec<Found>, source: Source<'_>) {
         glue: Vec::new(),
         keeps_written: true,
         is_level: false,
+        is_direction: false,
         loose: Some(block.text),
     }));
     found.sort_by_key(|phrase| phrase.tokens.start);
@@ -422,6 +430,7 @@ impl Found {
             glue,
             keeps_written,
             is_level: false,
+            is_direction: false,
             loose: None,
         }
     }

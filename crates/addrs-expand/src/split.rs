@@ -10,6 +10,7 @@ use addrs_dict::AffixKind;
 
 use crate::cuts::{Cut, Role};
 use crate::forms::Place;
+use crate::numbers::{Ordinals, is_ordinal_sign};
 
 /// A token of the split text.
 #[derive(Debug, Clone, PartialEq, Eq)]
@@ -51,7 +52,7 @@ impl Search {
     }
 }
 
-/// The tokens of `address`, with letters and digits apart except in ordinals,
+/// The tokens of `address`, with letters and digits apart except in `ordinals`,
 /// words apart that a
 /// colon joins, and the pieces of `cuts` apart. `None` if no token is split.
 ///
@@ -62,6 +63,7 @@ pub(crate) fn split(
     address: &str,
     tokens: &[Token],
     cuts: &[Cut],
+    ordinals: Ordinals<'_>,
     place: &Place<'_>,
 ) -> Option<Vec<Part>> {
     let is_plus = |at: Option<usize>| {
@@ -85,7 +87,7 @@ pub(crate) fn split(
                 let touches = piece_at > 0;
                 let cut = Some((index, piece_at));
                 let parts = match piece.role {
-                    Role::Rest => split_token(address, &piece.token, place),
+                    Role::Rest => split_token(address, &piece.token, ordinals, place),
                     _ => Vec::new(),
                 };
                 if parts.len() > 1 {
@@ -126,7 +128,7 @@ pub(crate) fn split(
         let is_code = is_plus(at.checked_sub(1)) || is_plus(Some(at + 1));
         let parts = match token.kind {
             TokenKind::Word | TokenKind::Alphanumeric if !is_code => {
-                split_token(address, token, place)
+                split_token(address, token, ordinals, place)
             }
             _ => Vec::new(),
         };
@@ -162,12 +164,19 @@ struct Run {
     class: Class,
     /// How many letters it has.
     letters: usize,
+    /// Whether it is digits with `º` or `ª` after them, which nothing else joins.
+    has_sign: bool,
     /// In bytes of the token.
     start: usize,
     end: usize,
 }
 
-fn split_token(address: &str, token: &Token, place: &Place<'_>) -> Vec<Part> {
+fn split_token(
+    address: &str,
+    token: &Token,
+    ordinals: Ordinals<'_>,
+    place: &Place<'_>,
+) -> Vec<Part> {
     let Some(text) = token.text(address) else {
         return Vec::new();
     };
@@ -184,16 +193,12 @@ fn split_token(address: &str, token: &Token, place: &Place<'_>) -> Vec<Part> {
         let changes = words.len() - 1;
         let mut start = 0;
         for (at, run) in words.iter().enumerate() {
-            // Ordinals stay whole: those of the language (`25th`), and in every
-            // language those with `º`.
+            // The ordinals of the language stay whole (`25th`). In every language, a
+            // run of digits has its `º`.
             let is_end = words.get(at + 1).is_none_or(|next| {
-                let is_sign = text[next.start..].starts_with(['º', 'ª']);
-                let is_ordinal = || {
-                    place
-                        .numbers()
-                        .is_some_and(|n| n.ordinal_ending(&text[run.start..next.end]).is_some())
-                };
-                run.class != Class::Digits || !(is_sign || is_ordinal())
+                let whole = &text[run.start..next.end];
+                let ending = ordinals.ending(token.bytes.start + run.start, whole);
+                run.class != Class::Digits || ending.is_none_or(|ending| ending.end < whole.len())
             });
             if !is_end {
                 continue;
@@ -213,7 +218,10 @@ fn split_token(address: &str, token: &Token, place: &Place<'_>) -> Vec<Part> {
                 start = at + 1;
                 continue;
             }
-            let search = if at > start || run.letters != 1 || changes == 0 {
+            let is_after_sign = at
+                .checked_sub(1)
+                .is_some_and(|before| words[before].has_sign);
+            let search = if at > start || run.letters != 1 || changes == 0 || is_after_sign {
                 Search::Any
             } else if changes > 1 {
                 // Postcodes and other codes: `W0V5`, `L5B`.
@@ -262,7 +270,15 @@ fn runs(text: &str) -> Vec<Run> {
         let end = start + c.len_utf8();
         let letters = usize::from(class == Some(Class::Letters));
         match (out.last_mut(), class) {
-            (Some(last), class) if class.is_none_or(|class| class == last.class) => {
+            (Some(last), _)
+                if is_ordinal_sign(c) && last.class == Class::Digits && !last.has_sign =>
+            {
+                last.end = end;
+                last.has_sign = true;
+            }
+            (Some(last), class)
+                if class.is_none_or(|class| class == last.class && !last.has_sign) =>
+            {
                 last.end = end;
                 last.letters += letters;
             }
@@ -271,6 +287,7 @@ fn runs(text: &str) -> Vec<Run> {
                 out.push(Run {
                     class,
                     letters,
+                    has_sign: false,
                     start,
                     end,
                 });

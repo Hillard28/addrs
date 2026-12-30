@@ -51,3 +51,165 @@ count = 1
 [[file.left_out]]
 field = "right_separator"
 count = 9
+
+[[file]]
+upstream = "resources/numex/es.yaml"
+output = "es.toml"
+output_sha256 = "9adeeaaa0422a46e65409bdc356cd7677e8b9581b5105258adde06b9f5b3b84a"
+names_read = 143
+words_written = 143
+rules_written = 89
+endings_read = 81
+endings_written = 49
+
+[[file.dropped]]
+reason = "no_letters"
+count = 10
+
+[[file.dropped]]
+reason = "repeated_ending"
+count = 22
+
+[[file.left_out]]
+field = "exact_multiple_only"
+count = 1
+
+[[file.left_out]]
+field = "gender"
+count = 51
+
+[[file.left_out]]
+field = "multiply_gte"
+count = 1
+
+[[file.left_out]]
+field = "right_separator"
+count = 7
+
+[[file]]
+upstream = "resources/numex/fr.yaml"
+output = "fr.toml"
+output_sha256 = "518b41a6c6794d7439171e852d244ca4df4654e45d770b04d09dd89f5276d1bf"
+names_read = 201
+words_written = 195
+rules_written = 70
+endings_read = 80
+endings_written = 44
+
+[[file.dropped]]
+reason = "repeated_word"
+count = 6
+
+[[file.dropped]]
+reason = "repeated_ending"
+count = 36
+
+[[file.left_out]]
+field = "category"
+count = 71
+
+[[file.left_out]]
+field = "exact_multiple_only"
+count = 1
+
+[[file.left_out]]
+field = "gender"
+count = 9
+
+[[file.left_out]]
+field = "multiply_gte"
+count = 1
+
+[[file.left_out]]
+field = "radix"
+count = 2
+
+[[file.left_out]]
+field = "right_separator"
+count = 12
+
+[[file]]
+upstream = "resources/numex/it.yaml"
+output = "it.toml"
+output_sha256 = "a7764d7698a08534cc1d7f5088326fc7e72d80f3c9e41153e65b3d35fb827738"
+names_read = 161
+words_written = 161
+rules_written = 92
+endings_read = 50
+endings_written = 40
+
+[[file.dropped]]
+reason = "no_letters"
+count = 10
+
+[[file.left_out]]
+field = "default_separator"
+count = 1
+
+[[file.left_out]]
+field = "exact_multiple_only"
+count = 4
+
+[[file.left_out]]
+field = "gender"
+count = 54
+
+[[file.left_out]]
+field = "multiply_gte"
+count = 1
+
+[[file.left_out]]
+field = "right_separator"
+count = 7
+
+[[file]]
+upstream = "resources/numex/nl.yaml"
+output = "nl.toml"
+output_sha256 = "e5589bd710074526021ffa5e68eb8062fa3ce53c614fcad0d4fbea18cb1b52b8"
+names_read = 85
+words_written = 83
+rules_written = 83
+endings_read = 184
+endings_written = 184
+
+[[file.dropped]]
+reason = "repeated_word"
+count = 2
+
+[[file.left_out]]
+field = "default_separator"
+count = 1
+
+[[file.left_out]]
+field = "right_separator"
+count = 4
+
+[[file]]
+upstream = "resources/numex/pt.yaml"
+output = "pt.toml"
+output_sha256 = "d25bae07f31c7ee3ac9f3d90ca6f3c25384e19a7ac81c42b5a744cb8b593b3c7"
+names_read = 169
+words_written = 169
+rules_written = 96
+endings_read = 50
+endings_written = 40
+
+[[file.dropped]]
+reason = "no_letters"
+count = 10
+
+[[file.left_out]]
+field = "exact_multiple_only"
+count = 1
+
+[[file.left_out]]
+field = "gender"
+count = 59
+
+[[file.left_out]]
+field = "multiply_gte"
+count = 1
+
+[[file.left_out]]
+field = "right_separator"
+count = 34

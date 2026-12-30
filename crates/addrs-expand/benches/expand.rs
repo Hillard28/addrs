@@ -32,6 +32,26 @@ const ADDRESSES: &[(&str, &[&str])] = &[
         ],
     ),
     (
+        "fr",
+        &[
+            "12 bis Rue du Quatre Septembre, 75002 Paris",
+            "123 12e Avenue, Québec",
+            "5 Bd de la 1ère Armée, 3e étage",
+        ],
+    ),
+    (
+        "es",
+        &[
+            "C/ Ocho 12, 3º B, 28013 Madrid",
+            "5a. Avenida Sur Poniente 260",
+            "Cra. 7A # 12-34, Bogotá",
+        ],
+    ),
+    (
+        "nl",
+        &["1e Middellandstraat 43, Rotterdam", "Dorpsstraat 12e"],
+    ),
+    (
         "ru",
         &[
             "ул. Большая Советская, д. 5, Смоленск",

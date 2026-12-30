@@ -3,7 +3,8 @@
 The rules for reading numbers in address text: `Twenty-Third St` as `23rd st`,
 `Dritte Straße` as `3 strasse`. This is the format of the files, the checks they
 must pass, how numbers are read with them, and how libpostal's rules are
-converted. English and German have rules; the other languages are #85.
+converted. English, German, French, Spanish, Portuguese, Italian and Dutch have rules;
+the other languages are #209. Roman numerals are #207.
 
 The rules are data of `addrs-expand`, which uses them in
 [expansion](../design/plan.md#normalization-expansion-and-language-detection).
@@ -83,20 +84,21 @@ One or more words with the same meaning. At least one per file.
 
 | Field | Type | Required | Meaning |
 | --- | --- | --- | --- |
-| `kind` | string | yes | `cardinal` (`three`) or `ordinal` (`third`). An ordinal is always the last word of its number |
+| `kind` | string | yes | `cardinal` (`three`) or `ordinal` (`third`). An ordinal is the last word of its number, unless it has `right`: then a smaller ordinal can follow (`décimo primeiro`) |
 | `value` | integer | yes | 0 to 10^15 |
-| `words` | array of strings | yes | Every way to write it: spellings, inflected forms (`dritte`, `dritter`) and forms without accents (`fünf`, `funf`, `fuenf`) |
+| `words` | array of strings | yes | Every way to write it: spellings, inflected forms (`dritte`, `dritter`) and forms without accents (`fünf`, `funf`, `fuenf`). One can have several words itself, with single spaces: `dix sept`, `quatre vingt` |
 | `left` | string | no | What a number before it does: `add`, `multiply` or `digit`. See [Reading](#reading) |
 | `left_words` | array of strings | with `left = "add"` | The words of which one stands between the two: `und` in `dreiundzwanzig` |
 | `right` | string | no | Only `add`: a smaller number can follow and is added |
-| `right_words` | array of strings | no | Words that can stand before that smaller number: `and` in `one hundred and one`. Only with `right` |
+| `right_words` | array of strings | no | Words that can stand before that smaller number: `and` in `one hundred and one`, `e` in `vinte e cinco`. Only with `right`, and only for cardinals |
+| `right_below` | integer | no | What the smaller number has to be less than, if that is not the largest power of ten in the value: 20 for `soixante`, since `soixante-quinze` is 75. Only with `right` |
 | `never_last` | boolean | no | `true` for a word that only counts if more of the number follows: German `ein`, which is also an article. Only for cardinals |
 
 ### `[[ordinal_ending]]`
 
 The endings of ordinals in digits: `23rd`, `3te`. Optional. An ordinal here is a
 token of digits and then letters, where the letters are an ending of an item whose
-condition the number meets.
+conditions all hold.
 
 | Field | Type | Required | Meaning |
 | --- | --- | --- | --- |
@@ -104,8 +106,39 @@ condition the number meets.
 | `read` | array of strings | no | Endings that are only read |
 | `number_ends_with` | array of strings | no | The condition: the digits end with one of these. Without it, every number meets it |
 | `except` | array of strings | no | The digits must not end with any of these: `11` for `st` |
+| `before_words` | array of strings | no | The ending counts only if the next word is one of these: `étage` in `2e étage` |
+| `before_any_word` | boolean | no | `true`: it counts only if a word follows, whichever it is |
+| `after` | array of strings | no | It counts only after one of these: `start`, the start of the text or of a part of it, or `number`, a house number (`123 12e Avenue`) |
+| `then` | string | no | What may follow the next word: `nothing`, or `no_number` |
 
 Each item has `write`, `read` or both. A wrong ending (`3th`) is no ordinal.
+
+The last four are for endings that can also be the letter of a house: `12e` is the 12th
+in `123 12e Avenue`, and a house in `Dorpsstraat 12e`. They only decide whether an ending
+in digits is **read**. `write` ignores them: `Cinquième Rue Rouleau` gives `5e rue
+rouleau`, although the `5e` in `5e Rue Rouleau` is not read.
+
+- **At most three digits.** An ending with one of these conditions counts only for a number
+  with up to three digits, in every language: `1012DE` is a Dutch postcode.
+- **A part** starts at the start of the text and after a comma, a semicolon, a bracket or
+  a line break, and ends before the next one.
+- **The next word** is divided from the ending by spaces, with or without a period
+  (`5a. Avenida`). It is compared by match form, so its abbreviations have to be listed
+  too. A test looks them up in the dictionaries.
+- **`number`** is a token that starts with a digit (`123`, `13a`), right before the
+  ordinal and with only spaces between them. `49b-49e` is a range.
+- **`then = "nothing"`:** after the next word the part ends, or has only directions of the
+  dictionary: `12e Rue Nord`, but not `12E rue de Paris`.
+- **`then = "no_number"`:** no number comes right after the next word. In `12A planta 3`,
+  the 3 is the floor and `12A` the house.
+
+**`º` and `ª`** in `write` or `read` are only themselves: `3º` always counts, and `3o` only
+if there is an item for `o`. For a language with an item for `º`, a `°` right after the
+digits is read as it, and so is a `º` or `ª` with a period between (`3.º`).
+
+In every language, letters and digits after a `º`, `ª` or `°` that follows digits are
+apart from it, as if a space had been typed: `3ºB`, `3º2ª`. Nowhere else: `Mª` and `Nº5`
+stay as they are.
 
 ## Checks
 
@@ -117,13 +150,18 @@ match form:
 - **W2.** `meta` follows the rules L6 and L7 of the
   [dictionary checks](dictionaries.md#layout-and-fields), with the
   `upstream_files` given here.
-- **W3.** Every word and ending is in NFC, in lowercase, and has only letters.
+- **W3.** Every word and ending is in NFC, in lowercase, and has only letters. `º` and `ª`
+  are letters. Only `words` can have spaces.
 - **W4.** A rule fits its kind: `left = "multiply"` only with a `value` that is a
   power of ten from 100 up; `left = "add"` only with 20, 30 … 90; `left = "digit"`
   only for a cardinal 0, without `right` and `never_last`; `right` only for
-  cardinals from 20 up; `never_last` only for cardinals.
+  cardinals from 20 up and ordinals from 10 up; `right_words` only for cardinals with
+  `right`; `right_below` only with `right`, and from 2 to the `value`; `never_last` only
+  for cardinals.
 - **W5.** Two words with the same match form are in the same rule. A word is not
   also one that stands between numbers.
+- **W6.** The conditions of an ending fit together: not both `before_words` and
+  `before_any_word`; `after` only with one of the two; `then` only with `before_words`.
 
 ## Reading
 
@@ -133,6 +171,8 @@ matter.
 - **What is searched.** Whole tokens. A token can hold several words
   (`dreiundzwanzigste`, `twentythird`) if it consists of nothing else:
   `Siebenbürgen` has no number. In a token, the longest word is taken first.
+- **A word of several words** (`quatre vingt`) is searched before its parts, the longest
+  first. Its words are divided as tokens are, so `quatre-vingt` is the same.
 - **Between tokens** there is one hyphen or whitespace without a line break, and
   nothing else. `Twenty, Third St` is two numbers.
 - **The longest number** is taken, from left to right.
@@ -141,8 +181,9 @@ matter.
 A number starts with any word, and grows by these rules:
 
 - **A smaller number after a word with `right = "add"`** is added, if it is below
-  the largest power of ten in that word's value: 1 to 9 after `twenty`, 1 to 99
-  after `hundred`. One of `right_words` may come before it. `one hundred and
+  the largest power of ten in that word's value, or below `right_below`: 1 to 9 after
+  `twenty`, 1 to 99 after `hundred`, 1 to 19 after `soixante`. After an ordinal, it has to
+  be an ordinal. One of `right_words` may come before it. `one hundred and
   first` is 101st, but in `ten and four` there are two numbers.
 - **`left = "multiply"`:** the number before it is multiplied, or 1 if there is
   none. Only the part that is below the word's value: `one thousand two hundred`
@@ -192,16 +233,20 @@ these files use.
   their names as `words`, in the order of the file.
 - **`left`** is taken over; `concat_only_if_number` is `digit`. The
   `left_separator` of an `add` becomes `left_words`.
-- **`stopwords`** become the `right_words` of every rule with `right` from 100 up.
+- **`stopwords`** become the `right_words` of every cardinal with `right` from 100 up. In
+  Spanish, French and Portuguese it is from 20 up: `vinte e cinco`.
+- **`radix`** becomes `right_below`.
+- **Words** lose their soft hyphens, and other hyphens become spaces.
 - **`ordinal_indicators`** become `[[ordinal_ending]]` items: one for each suffix,
-  with the numbers it follows, and as `except` the longer ones that have another
-  suffix. An ending without a letter (`.`) is left out: periods are dropped as
-  punctuation.
+  with the numbers it follows, and as `except` the longer ones that do not have it.
+  Those of all genders and categories are put together, and the first suffix of a number
+  is its `write`, the others are `read`. The period before a suffix (`.º`) goes. An ending
+  without a letter (`.`) is left out: periods are dropped as punctuation.
 - **Left out**, because they only matter for writing numbers in words: `gender`,
   `category`, `multiply_gte`, `exact_multiple_only`, `right_separator`,
   `default_separator` and the `left_separator` of other rules. `whole_words_only` must
-  be `true`: numbers are always read that way here. `radix` is refused until #85
-  adds it.
+  be `true`: numbers are always read that way here. A `radix` without `right` is left out
+  too.
 
 ### Summary: `libpostal-conversion.toml`
 
@@ -215,13 +260,13 @@ Committed with the files, and never edited after a conversion.
 | `names_read`, `words_written` | Names of rules read, and words written |
 | `rules_written` | Rules written |
 | `endings_read`, `endings_written` | Suffixes read, one for each number they are listed under, and how many of these an ending written stands for |
-| `[[file.dropped]]` | `reason` and `count`: `repeated_word` (a name that its rule already has) or `no_letters` (an ending without a letter) |
+| `[[file.dropped]]` | `reason` and `count`: `repeated_word` (a name that its rule already has), `no_letters` (an ending without a letter) or `repeated_ending` (one that its number already has) |
 | `[[file.left_out]]` | `field` and `count`: each field left out, and how often |
 
 The coverage test checks for every `[[file]]`:
 
 - **D1.** `names_read` = `words_written` + the `repeated_word` count, and
-  `endings_read` = `endings_written` + the `no_letters` count.
+  `endings_read` = `endings_written` + the `no_letters` and `repeated_ending` counts.
 - **D2.** The `output` exists. If it still has the SHA-256 `output_sha256`, it has
   `rules_written` rules and `words_written` words. If not, it was edited, and its
   `meta.sources` must include `addrs`.

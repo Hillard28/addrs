@@ -3,6 +3,8 @@
 //! What is dropped leaves a space. What stays is written with the characters
 //! of [`marks`](crate::marks), which picks the forms later.
 
+use std::ops::Range;
+
 use addrs_core::normalize::is_typed_apostrophe;
 use addrs_core::tokenize::is_unspaced;
 use addrs_core::{Normalized, Token, TokenKind, normalize, tokenize};
@@ -11,7 +13,7 @@ use crate::marks::{
     APOSTROPHE, FIXED_HYPHEN, FRACTION_SLASH, HYPHEN, MIDDLE_DOT, ORDINAL, PERIOD, SLASH,
     SPACED_RANGE, UNSPACED_HYPHEN,
 };
-use crate::numbers::Numbers;
+use crate::numbers::{Ordinals, is_ordinal_sign};
 use crate::parts::is_combining;
 
 /// The Greek numeral sign (`Γ΄`). It is typed for an apostrophe, and the other
@@ -73,6 +75,12 @@ impl Visible {
     fn mark(&self) -> Option<char> {
         let is_mark = matches!(self.kind, TokenKind::Punctuation | TokenKind::Symbol);
         self.text.chars().next().filter(|_| is_mark)
+    }
+
+    /// The `º` or `ª` that a word starts with.
+    fn ordinal_sign(&self) -> Option<char> {
+        let first = self.text.chars().next().filter(|&c| is_ordinal_sign(c));
+        first.filter(|_| self.kind == TokenKind::Word)
     }
 
     fn is_period(&self) -> bool {
@@ -154,14 +162,13 @@ pub(crate) fn is_colon(c: char) -> bool {
     matches!(c, ':' | '\u{FE13}' | '\u{FE55}' | '\u{FF1A}')
 }
 
-/// Each token as it is written in a variant, one piece per token. `numbers` are
-/// those of the language, for the endings of ordinals. `is_level`
-/// tells which tokens are a word for a floor, next to which a hyphen can be a
+/// Each token as it is written in a variant, one piece per token. The endings of
+/// `ordinals` get a mark on both sides. `is_level` tells which tokens are a word for a floor, next to which a hyphen can be a
 /// minus.
 pub(crate) fn pieces(
     address: &str,
     tokens: &[Token],
-    numbers: Option<&Numbers>,
+    ordinals: Ordinals<'_>,
     is_level: impl Fn(usize) -> bool,
 ) -> Vec<Piece> {
     let mut visible = Vec::with_capacity(tokens.len());
@@ -183,16 +190,22 @@ pub(crate) fn pieces(
     };
     for (at, token) in visible.iter().enumerate() {
         out.resize_with(token.index, nothing);
+        let around = Around {
+            tokens: &visible,
+            at,
+        };
         out.push(match token.mark() {
             Some(mark) => Piece {
-                text: Around {
-                    tokens: &visible,
-                    at,
-                }
-                .write(mark, &is_level),
+                text: around
+                    .ordinal_mark(mark, ordinals)
+                    .unwrap_or_else(|| around.write(mark, &is_level)),
                 edge: Edge::Other,
             },
-            None => word(token.kind, &token.text, numbers),
+            None => around.sign(ordinals).unwrap_or_else(|| {
+                let start = tokens.get(token.index).map_or(0, |token| token.bytes.start);
+                let ending = ordinals.ending(start, &token.text);
+                word(token.kind, &token.text, ending)
+            }),
         });
     }
     out.resize_with(tokens.len(), nothing);
@@ -205,20 +218,23 @@ pub(crate) fn clean(text: &str) -> String {
     if text.chars().all(|c| c.is_alphanumeric() || c == ' ') {
         return text.to_owned();
     }
-    let pieces = pieces(text, &tokenize(text), None, |_| false);
+    let pieces = pieces(text, &tokenize(text), Ordinals::NONE, |_| false);
     pieces.into_iter().map(|piece| piece.text).collect()
 }
 
-/// A token that is not punctuation. The ending of an ordinal (`23rd`) gets a
+/// A token that is not punctuation. If it is an ordinal (`23rd`), its `ending` gets a
 /// mark on both sides.
-pub(crate) fn word(kind: TokenKind, text: &str, numbers: Option<&Numbers>) -> Piece {
+pub(crate) fn word(kind: TokenKind, text: &str, ending: Option<Range<usize>>) -> Piece {
     let edge = Edge::of_token(kind, text);
-    let ending = numbers
-        .filter(|_| kind == TokenKind::Alphanumeric)
-        .and_then(|numbers| text.split_at_checked(numbers.ordinal_ending(text)?));
+    let ordinal = ending.and_then(|ending| {
+        let (before, after) = text.split_at_checked(ending.end)?;
+        let (digits, ending) = before.split_at_checked(ending.start)?;
+        Some((digits, ending, after))
+    });
     let text = match kind {
-        _ if let Some((digits, ending)) = ending => {
-            format!("{digits}{ORDINAL}{}{ORDINAL}", inside(ending))
+        _ if let Some((digits, ending, after)) = ordinal => {
+            let ending = inside(ending);
+            format!("{digits}{ORDINAL}{ending}{ORDINAL}{}", inside(after))
         }
         TokenKind::Word | TokenKind::Number | TokenKind::Alphanumeric => inside(text),
         _ => text.to_owned(),
@@ -274,6 +290,34 @@ impl<'a> Around<'a> {
 
     fn after(&self, steps: usize) -> Option<&'a Visible> {
         self.tokens.get(self.at + steps)
+    }
+
+    /// The `°` of an ordinal (`3°`), written as `º`, or nothing for the period in
+    /// `3.º`.
+    fn ordinal_mark(&self, mark: char, ordinals: Ordinals<'_>) -> Option<String> {
+        let number = self.before(1).filter(|t| t.kind == TokenKind::Number)?;
+        if mark == '°' {
+            let is_ordinal = ordinals.has_sign(&number.text, 'º');
+            return is_ordinal.then(|| format!("{ORDINAL}º{ORDINAL} "));
+        }
+        let sign = self.after(1)?.ordinal_sign().filter(|_| is_period(mark))?;
+        ordinals.has_sign(&number.text, sign).then(String::new)
+    }
+
+    /// The `º` or `ª` of an ordinal with a period before it, and the letters after it:
+    /// `3.º`, `3.ºB`.
+    fn sign(&self, ordinals: Ordinals<'_>) -> Option<Piece> {
+        let sign = self.tokens[self.at].ordinal_sign()?;
+        let number = self.before(2).filter(|t| t.kind == TokenKind::Number)?;
+        if !self.before(1)?.is_period() || !ordinals.has_sign(&number.text, sign) {
+            return None;
+        }
+        let after = inside(self.tokens[self.at].text.get(sign.len_utf8()..)?);
+        let space = if after.is_empty() { "" } else { " " };
+        Some(Piece {
+            text: format!("{ORDINAL}{sign}{ORDINAL}{space}{after}"),
+            edge: Edge::Word,
+        })
     }
 
     fn write(&self, mark: char, is_level: &impl Fn(usize) -> bool) -> String {

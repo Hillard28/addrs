@@ -46,6 +46,7 @@ pub struct FileRecord {
 pub enum DropReason {
     RepeatedWord,
     NoLetters,
+    RepeatedEnding,
 }
 
 #[derive(Debug, Clone, PartialEq, Eq, Deserialize, Serialize)]
@@ -111,21 +112,21 @@ pub fn check(numbers: &Path) -> anyhow::Result<Vec<String>> {
             let of_reason = record.dropped.iter().filter(|d| d.reason == reason);
             of_reason.map(|dropped| dropped.count).sum::<usize>()
         };
-        for (what, read, written, reason) in [
+        for (what, read, written, reasons) in [
             (
                 "names",
                 record.names_read,
                 record.words_written,
-                DropReason::RepeatedWord,
+                &[DropReason::RepeatedWord][..],
             ),
             (
                 "endings",
                 record.endings_read,
                 record.endings_written,
-                DropReason::NoLetters,
+                &[DropReason::NoLetters, DropReason::RepeatedEnding][..],
             ),
         ] {
-            let dropped = dropped(reason);
+            let dropped: usize = reasons.iter().map(|&reason| dropped(reason)).sum();
             if read != written + dropped {
                 let message = format!("{read} {what} read, {written} written, {dropped} dropped");
                 report("D1", message);

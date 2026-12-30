@@ -1,0 +1,507 @@
+[meta]
+language = "it"
+sources = ["libpostal", "addrs"]
+license = "MIT"
+upstream_commit = "25099c506612b34b23b1bfe286ca6321fcf06f35"
+upstream_files = ["resources/numex/it.yaml"]
+
+[[rule]]
+kind = "cardinal"
+value = 0
+words = ["zero"]
+
+[[rule]]
+kind = "cardinal"
+value = 1
+words = ["un", "una"]
+never_last = true
+
+[[rule]]
+kind = "cardinal"
+value = 1
+words = ["uno"]
+
+[[rule]]
+kind = "cardinal"
+value = 2
+words = ["due"]
+
+[[rule]]
+kind = "cardinal"
+value = 3
+words = ["tre", "tré"]
+
+[[rule]]
+kind = "cardinal"
+value = 4
+words = ["quattro"]
+
+[[rule]]
+kind = "cardinal"
+value = 5
+words = ["cinque"]
+
+[[rule]]
+kind = "cardinal"
+value = 6
+words = ["sei"]
+
+[[rule]]
+kind = "cardinal"
+value = 7
+words = ["sette"]
+
+[[rule]]
+kind = "cardinal"
+value = 8
+words = ["otto"]
+
+[[rule]]
+kind = "cardinal"
+value = 9
+words = ["nove"]
+
+[[rule]]
+kind = "cardinal"
+value = 10
+words = ["dieci"]
+
+[[rule]]
+kind = "cardinal"
+value = 11
+words = ["undici"]
+
+[[rule]]
+kind = "cardinal"
+value = 12
+words = ["dodici"]
+
+[[rule]]
+kind = "cardinal"
+value = 13
+words = ["tredici"]
+
+[[rule]]
+kind = "cardinal"
+value = 14
+words = ["quattordici"]
+
+[[rule]]
+kind = "cardinal"
+value = 15
+words = ["quindici"]
+
+[[rule]]
+kind = "cardinal"
+value = 16
+words = ["sedici"]
+
+[[rule]]
+kind = "cardinal"
+value = 17
+words = ["diciassette"]
+
+[[rule]]
+kind = "cardinal"
+value = 18
+words = ["diciotto"]
+
+[[rule]]
+kind = "cardinal"
+value = 19
+words = ["diciannove"]
+
+[[rule]]
+kind = "cardinal"
+value = 20
+words = ["venti"]
+right = "add"
+
+[[rule]]
+kind = "cardinal"
+value = 21
+words = ["ventuno"]
+
+[[rule]]
+kind = "cardinal"
+value = 28
+words = ["ventotto"]
+
+[[rule]]
+kind = "cardinal"
+value = 30
+words = ["trenta"]
+right = "add"
+
+[[rule]]
+kind = "cardinal"
+value = 31
+words = ["trentuno"]
+
+[[rule]]
+kind = "cardinal"
+value = 38
+words = ["trentotto"]
+
+[[rule]]
+kind = "cardinal"
+value = 40
+words = ["quaranta"]
+right = "add"
+
+[[rule]]
+kind = "cardinal"
+value = 41
+words = ["quarantuno"]
+
+[[rule]]
+kind = "cardinal"
+value = 48
+words = ["quarantotto"]
+
+[[rule]]
+kind = "cardinal"
+value = 50
+words = ["cinquanta"]
+right = "add"
+
+[[rule]]
+kind = "cardinal"
+value = 51
+words = ["cinquantuno"]
+
+[[rule]]
+kind = "cardinal"
+value = 58
+words = ["cinquantotto"]
+
+[[rule]]
+kind = "cardinal"
+value = 60
+words = ["sessanta"]
+right = "add"
+
+[[rule]]
+kind = "cardinal"
+value = 61
+words = ["sessantuno"]
+
+[[rule]]
+kind = "cardinal"
+value = 68
+words = ["sessantotto"]
+
+[[rule]]
+kind = "cardinal"
+value = 70
+words = ["settanta"]
+right = "add"
+
+[[rule]]
+kind = "cardinal"
+value = 71
+words = ["settantuno"]
+
+[[rule]]
+kind = "cardinal"
+value = 78
+words = ["settantotto"]
+
+[[rule]]
+kind = "cardinal"
+value = 80
+words = ["ottanta"]
+right = "add"
+
+[[rule]]
+kind = "cardinal"
+value = 81
+words = ["ottantuno"]
+
+[[rule]]
+kind = "cardinal"
+value = 88
+words = ["ottantotto"]
+
+[[rule]]
+kind = "cardinal"
+value = 90
+words = ["novanta"]
+right = "add"
+
+[[rule]]
+kind = "cardinal"
+value = 91
+words = ["novantuno"]
+
+[[rule]]
+kind = "cardinal"
+value = 98
+words = ["novantotto"]
+
+[[rule]]
+kind = "cardinal"
+value = 100
+words = ["cento", "cent"]
+left = "multiply"
+right = "add"
+right_words = ["e", "ed"]
+
+[[rule]]
+kind = "cardinal"
+value = 1000
+words = ["mille", "mila"]
+left = "multiply"
+right = "add"
+right_words = ["e", "ed"]
+
+[[rule]]
+kind = "cardinal"
+value = 1000000
+words = ["milione", "milioni"]
+left = "multiply"
+right = "add"
+right_words = ["e", "ed"]
+
+[[rule]]
+kind = "cardinal"
+value = 1000000000
+words = ["miliardo", "miliardi"]
+left = "multiply"
+right = "add"
+right_words = ["e", "ed"]
+
+[[rule]]
+kind = "cardinal"
+value = 1000000000000
+words = ["bilione", "bilioni"]
+left = "multiply"
+right = "add"
+right_words = ["e", "ed"]
+
+[[rule]]
+kind = "cardinal"
+value = 1000000000000000
+words = ["biliarde", "biliardi"]
+left = "multiply"
+right = "add"
+right_words = ["e", "ed"]
+
+[[rule]]
+kind = "ordinal"
+value = 1
+words = ["primo", "prima"]
+
+[[rule]]
+kind = "ordinal"
+value = 2
+words = ["secondo", "duesimo", "seconda", "duesima"]
+
+[[rule]]
+kind = "ordinal"
+value = 3
+words = ["terzo", "treesimo", "terza", "treesima"]
+
+[[rule]]
+kind = "ordinal"
+value = 4
+words = ["quarto", "quattresimo", "quarta", "quattresima"]
+
+[[rule]]
+kind = "ordinal"
+value = 5
+words = ["quinto", "cinquesimo", "quinta", "cinquesima"]
+
+[[rule]]
+kind = "ordinal"
+value = 6
+words = ["sesto", "seiesimo", "sesta", "seiesima"]
+
+[[rule]]
+kind = "ordinal"
+value = 7
+words = ["settimo", "settesimo", "settima", "settesima"]
+
+[[rule]]
+kind = "ordinal"
+value = 8
+words = ["ottavo", "ottesimo", "ottava", "ottesima"]
+
+[[rule]]
+kind = "ordinal"
+value = 9
+words = ["nono", "novesimo", "nona", "novesima"]
+
+[[rule]]
+kind = "ordinal"
+value = 10
+words = ["decimo", "decima"]
+right = "add"
+
+[[rule]]
+kind = "ordinal"
+value = 11
+words = ["undicesimo", "undicesima"]
+
+[[rule]]
+kind = "ordinal"
+value = 12
+words = ["dodicesimo", "dodicesima"]
+
+[[rule]]
+kind = "ordinal"
+value = 13
+words = ["tredicesimo", "tredicesima"]
+
+[[rule]]
+kind = "ordinal"
+value = 14
+words = ["quattordicesimo", "quattordicesima"]
+
+[[rule]]
+kind = "ordinal"
+value = 15
+words = ["quindicesimo", "quindicesima"]
+
+[[rule]]
+kind = "ordinal"
+value = 16
+words = ["sedicesimo", "sedicesima"]
+
+[[rule]]
+kind = "ordinal"
+value = 17
+words = ["diciassettesimo", "diciassettesima"]
+
+[[rule]]
+kind = "ordinal"
+value = 18
+words = ["diciottesimo", "diciottesima"]
+
+[[rule]]
+kind = "ordinal"
+value = 19
+words = ["diciannovesimo", "diciannovesima"]
+
+[[rule]]
+kind = "ordinal"
+value = 20
+words = ["ventesimo", "ventesima"]
+
+[[rule]]
+kind = "ordinal"
+value = 21
+words = ["ventunesimo", "ventunesima"]
+
+[[rule]]
+kind = "ordinal"
+value = 28
+words = ["ventottesimo", "ventottesima"]
+
+[[rule]]
+kind = "ordinal"
+value = 30
+words = ["trentesimo", "trentesima"]
+
+[[rule]]
+kind = "ordinal"
+value = 31
+words = ["trentunesimo", "trentunesima"]
+
+[[rule]]
+kind = "ordinal"
+value = 38
+words = ["trentottesimo", "trentottesima"]
+
+[[rule]]
+kind = "ordinal"
+value = 40
+words = ["quarantesimo", "quarantesima"]
+
+[[rule]]
+kind = "ordinal"
+value = 41
+words = ["quarantunesimo", "quarantunesima"]
+
+[[rule]]
+kind = "ordinal"
+value = 48
+words = ["quarantottesimo", "quarantottesima"]
+
+[[rule]]
+kind = "ordinal"
+value = 50
+words = ["cinquantesimo", "cinquantesima"]
+
+[[rule]]
+kind = "ordinal"
+value = 51
+words = ["cinquantunesimo", "cinquantunesima"]
+
+[[rule]]
+kind = "ordinal"
+value = 58
+words = ["cinquantottesimo", "cinquantottesima"]
+
+[[rule]]
+kind = "ordinal"
+value = 60
+words = ["sessantesimo", "sessantesima"]
+
+[[rule]]
+kind = "ordinal"
+value = 61
+words = ["sessantunesimo", "sessantunesima"]
+
+[[rule]]
+kind = "ordinal"
+value = 68
+words = ["sessantottesimo", "sessantottesima"]
+
+[[rule]]
+kind = "ordinal"
+value = 70
+words = ["settantesimo", "settantesima"]
+
+[[rule]]
+kind = "ordinal"
+value = 71
+words = ["settantunesimo", "settantunesima"]
+
+[[rule]]
+kind = "ordinal"
+value = 78
+words = ["settantottesimo", "settantottesima"]
+
+[[rule]]
+kind = "ordinal"
+value = 80
+words = ["ottantesimo", "ottantesima"]
+
+[[rule]]
+kind = "ordinal"
+value = 81
+words = ["ottantunesimo", "ottantunesima"]
+
+[[rule]]
+kind = "ordinal"
+value = 88
+words = ["ottantottesimo", "ottantottesima"]
+
+[[rule]]
+kind = "ordinal"
+value = 90
+words = ["novantesimo", "novantesima"]
+
+[[rule]]
+kind = "ordinal"
+value = 91
+words = ["novantunesimo", "novantunesima"]
+
+[[rule]]
+kind = "ordinal"
+value = 98
+words = ["novantottesimo", "novantottesima"]
+
+[[ordinal_ending]]
+read = ["º", "ª"]

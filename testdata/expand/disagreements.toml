@@ -16,31 +16,6 @@
 # options and the languages given here. A comment says where that is different.
 
 [[disagreement]]
-input = "Quatre vingt douze Ave des Champs-Élysées"
-languages = ["fr"]
-expected = [
-  "92 avenue des champs-elysees",
-  "92 avenue des champs elysees",
-  "92 avenue des champselysees",
-]
-libpostal = [
-  "92 avenue des champs-elysees",
-  "92 avenue des champs elysees",
-  "92 avenue des champselysees",
-]
-ours = [
-  "quatre vingt douze avenue des champs-élysées",
-  "quatre vingt douze avenue des champs-elysees",
-  "quatre vingt douze avenue des champs élysées",
-  "quatre vingt douze avenue des champs elysees",
-  "quatre vingt douze avenue des champsélysées",
-  "quatre vingt douze avenue des champselysees",
-]
-verdict = "pending"
-issue = 85
-reason = "French has no rules for numbers written as words yet."
-
-[[disagreement]]
 input = "V XX Sett"
 languages = ["it"]
 expected = ["via 20 settembre"]
@@ -52,18 +27,8 @@ libpostal = [
 ]
 ours = ["via xx settembre", "v xx settembre"]
 verdict = "pending"
-issue = 85
+issue = 207
 reason = "Roman numerals are not read yet."
-
-[[disagreement]]
-input = "C/ Ocho"
-languages = ["es"]
-expected = ["calle 8"]
-libpostal = ["calle 8"]
-ours = ["calle ocho"]
-verdict = "pending"
-issue = 85
-reason = "Spanish has no rules for numbers written as words yet."
 
 [[disagreement]]
 # With every option of libpostal off.
