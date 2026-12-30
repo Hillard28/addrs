@@ -48,6 +48,20 @@ fn converts_the_fixture() {
     assert!(summary::check(&out).expect("is complete").is_empty());
 }
 
+/// Words of several words, `radix`, a word after the tens, ordinals that go on, and
+/// endings by gender.
+#[test]
+fn converts_the_forms_of_other_languages() {
+    let tmp = tempfile::tempdir().expect("tempdir");
+    let out = tmp.path().join("numbers");
+    write(&fixture(), &languages(&["es"]), &out, &unformatted).expect("converts");
+    let text = fs::read_to_string(out.join("es.toml")).expect("reads");
+    insta::assert_snapshot!("es.toml", text);
+    let summary = fs::read_to_string(out.join(summary::FILE_NAME)).expect("reads");
+    insta::assert_snapshot!("libpostal-conversion-es.toml", summary);
+    assert!(summary::check(&out).expect("is complete").is_empty());
+}
+
 #[test]
 fn adds_a_language_but_never_replaces_one() {
     let (_tmp, out) = converted();
@@ -109,7 +123,8 @@ fn refuses_other_yaml() {
 #[test]
 fn repository_files_are_complete() {
     let edited = summary::check(&workspace_root().join(NUMBERS)).expect("is complete");
-    assert_eq!(edited, ["de.toml", "en.toml"]);
+    let all = ["de", "en", "es", "fr", "it", "nl", "pt"];
+    assert_eq!(edited, all.map(|language| format!("{language}.toml")));
 }
 
 /// Converts libpostal's rules again, in memory, and compares the counts with

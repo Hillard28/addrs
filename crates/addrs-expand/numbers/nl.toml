@@ -1,0 +1,424 @@
+[meta]
+language = "nl"
+sources = ["libpostal", "addrs"]
+license = "MIT"
+upstream_commit = "25099c506612b34b23b1bfe286ca6321fcf06f35"
+upstream_files = ["resources/numex/nl.yaml"]
+
+[[rule]]
+kind = "cardinal"
+value = 0
+words = ["nul"]
+
+[[rule]]
+kind = "cardinal"
+value = 1
+words = ["een"]
+never_last = true
+
+[[rule]]
+kind = "cardinal"
+value = 1
+words = ["één"]
+
+[[rule]]
+kind = "cardinal"
+value = 2
+words = ["twee"]
+
+[[rule]]
+kind = "cardinal"
+value = 3
+words = ["drie"]
+
+[[rule]]
+kind = "cardinal"
+value = 4
+words = ["vier"]
+
+[[rule]]
+kind = "cardinal"
+value = 5
+words = ["vijf"]
+
+[[rule]]
+kind = "cardinal"
+value = 6
+words = ["zes"]
+
+[[rule]]
+kind = "cardinal"
+value = 7
+words = ["zeven"]
+
+[[rule]]
+kind = "cardinal"
+value = 8
+words = ["acht"]
+
+[[rule]]
+kind = "cardinal"
+value = 9
+words = ["negen"]
+
+[[rule]]
+kind = "cardinal"
+value = 10
+words = ["tien"]
+
+[[rule]]
+kind = "cardinal"
+value = 11
+words = ["elf"]
+
+[[rule]]
+kind = "cardinal"
+value = 12
+words = ["twaalf"]
+
+[[rule]]
+kind = "cardinal"
+value = 13
+words = ["dertien"]
+
+[[rule]]
+kind = "cardinal"
+value = 14
+words = ["veertien"]
+
+[[rule]]
+kind = "cardinal"
+value = 15
+words = ["vijftien"]
+
+[[rule]]
+kind = "cardinal"
+value = 16
+words = ["zestien"]
+
+[[rule]]
+kind = "cardinal"
+value = 17
+words = ["zeventien"]
+
+[[rule]]
+kind = "cardinal"
+value = 18
+words = ["achttien"]
+
+[[rule]]
+kind = "cardinal"
+value = 19
+words = ["negentien"]
+
+[[rule]]
+kind = "cardinal"
+value = 20
+words = ["twintig"]
+left = "add"
+left_words = ["en", "ën"]
+
+[[rule]]
+kind = "cardinal"
+value = 30
+words = ["dertig"]
+left = "add"
+left_words = ["en", "ën"]
+
+[[rule]]
+kind = "cardinal"
+value = 40
+words = ["veertig"]
+left = "add"
+left_words = ["en", "ën"]
+
+[[rule]]
+kind = "cardinal"
+value = 50
+words = ["vijftig"]
+left = "add"
+left_words = ["en", "ën"]
+
+[[rule]]
+kind = "cardinal"
+value = 60
+words = ["zestig"]
+left = "add"
+left_words = ["en", "ën"]
+
+[[rule]]
+kind = "cardinal"
+value = 70
+words = ["zeventig"]
+left = "add"
+left_words = ["en", "ën"]
+
+[[rule]]
+kind = "cardinal"
+value = 80
+words = ["tachtig"]
+left = "add"
+left_words = ["en", "ën"]
+
+[[rule]]
+kind = "cardinal"
+value = 90
+words = ["negentig"]
+left = "add"
+left_words = ["en", "ën"]
+
+[[rule]]
+kind = "cardinal"
+value = 100
+words = ["honderd"]
+left = "multiply"
+right = "add"
+right_words = ["en"]
+
+[[rule]]
+kind = "cardinal"
+value = 1000
+words = ["duizend"]
+left = "multiply"
+right = "add"
+right_words = ["en"]
+
+[[rule]]
+kind = "cardinal"
+value = 1000000
+words = ["miljoen"]
+left = "multiply"
+right = "add"
+right_words = ["en"]
+
+[[rule]]
+kind = "cardinal"
+value = 1000000000
+words = ["miljard"]
+left = "multiply"
+right = "add"
+right_words = ["en"]
+
+[[rule]]
+kind = "cardinal"
+value = 1000000000000
+words = ["biljoen"]
+left = "multiply"
+right = "add"
+right_words = ["en"]
+
+[[rule]]
+kind = "cardinal"
+value = 1000000000000000
+words = ["biljard"]
+left = "multiply"
+right = "add"
+right_words = ["en"]
+
+[[rule]]
+kind = "ordinal"
+value = 0
+words = ["nulste"]
+
+[[rule]]
+kind = "ordinal"
+value = 1
+words = ["eerste"]
+
+[[rule]]
+kind = "ordinal"
+value = 2
+words = ["tweede"]
+
+[[rule]]
+kind = "ordinal"
+value = 3
+words = ["derde"]
+
+[[rule]]
+kind = "ordinal"
+value = 4
+words = ["vierde"]
+
+[[rule]]
+kind = "ordinal"
+value = 5
+words = ["vijfde"]
+
+[[rule]]
+kind = "ordinal"
+value = 6
+words = ["zesde"]
+
+[[rule]]
+kind = "ordinal"
+value = 7
+words = ["zevende"]
+
+[[rule]]
+kind = "ordinal"
+value = 8
+words = ["achtste"]
+
+[[rule]]
+kind = "ordinal"
+value = 9
+words = ["negende"]
+
+[[rule]]
+kind = "ordinal"
+value = 10
+words = ["tiende"]
+
+[[rule]]
+kind = "ordinal"
+value = 11
+words = ["elfde"]
+
+[[rule]]
+kind = "ordinal"
+value = 12
+words = ["twaalfde"]
+
+[[rule]]
+kind = "ordinal"
+value = 13
+words = ["dertiende"]
+
+[[rule]]
+kind = "ordinal"
+value = 14
+words = ["veertiende"]
+
+[[rule]]
+kind = "ordinal"
+value = 15
+words = ["vijftiende"]
+
+[[rule]]
+kind = "ordinal"
+value = 16
+words = ["zestiende"]
+
+[[rule]]
+kind = "ordinal"
+value = 17
+words = ["zeventiende"]
+
+[[rule]]
+kind = "ordinal"
+value = 18
+words = ["achttiende"]
+
+[[rule]]
+kind = "ordinal"
+value = 19
+words = ["negentiende"]
+
+[[rule]]
+kind = "ordinal"
+value = 20
+words = ["twintigste"]
+left = "add"
+left_words = ["en", "ën"]
+
+[[rule]]
+kind = "ordinal"
+value = 30
+words = ["dertigste"]
+left = "add"
+left_words = ["en", "ën"]
+
+[[rule]]
+kind = "ordinal"
+value = 40
+words = ["veertigste"]
+left = "add"
+left_words = ["en", "ën"]
+
+[[rule]]
+kind = "ordinal"
+value = 50
+words = ["vijftigste"]
+left = "add"
+left_words = ["en", "ën"]
+
+[[rule]]
+kind = "ordinal"
+value = 60
+words = ["zestigste"]
+left = "add"
+left_words = ["en", "ën"]
+
+[[rule]]
+kind = "ordinal"
+value = 70
+words = ["zeventigste"]
+left = "add"
+left_words = ["en", "ën"]
+
+[[rule]]
+kind = "ordinal"
+value = 80
+words = ["tachtigste"]
+left = "add"
+left_words = ["en", "ën"]
+
+[[rule]]
+kind = "ordinal"
+value = 90
+words = ["negentigste"]
+left = "add"
+left_words = ["en", "ën"]
+
+[[rule]]
+kind = "ordinal"
+value = 100
+words = ["honderdste"]
+left = "multiply"
+
+[[rule]]
+kind = "ordinal"
+value = 1000
+words = ["duizenddste"]
+left = "multiply"
+
+[[rule]]
+kind = "ordinal"
+value = 1000000
+words = ["miljoenste"]
+left = "multiply"
+
+[[rule]]
+kind = "ordinal"
+value = 1000000000
+words = ["miljardste"]
+left = "multiply"
+
+[[rule]]
+kind = "ordinal"
+value = 1000000000000
+words = ["biljoenste"]
+left = "multiply"
+
+[[rule]]
+kind = "ordinal"
+value = 1000000000000000
+words = ["biljardste"]
+left = "multiply"
+
+[[ordinal_ending]]
+write = "e"
+read = ["de", "ste"]
+before_words = ["verdieping", "verdiep", "verd", "etage", "et"]
+then = "no_number"
+
+[[ordinal_ending]]
+read = ["e", "de", "ste"]
+before_words = ["straat", "str", "laan", "ln"]
+
+# `Dorpsstraat 12e` is the number of a house, and `1e Middellandstraat` a street.
+[[ordinal_ending]]
+read = ["e", "de", "ste"]
+before_any_word = true
+after = ["start", "number"]

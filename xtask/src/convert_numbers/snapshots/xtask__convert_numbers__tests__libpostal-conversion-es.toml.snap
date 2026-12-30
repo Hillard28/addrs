@@ -1,0 +1,35 @@
+---
+source: xtask/src/convert_numbers/tests.rs
+expression: summary
+---
+libpostal_commit = "25099c506612b34b23b1bfe286ca6321fcf06f35"
+
+[[file]]
+upstream = "resources/numex/es.yaml"
+output = "es.toml"
+output_sha256 = "e86b786ede8e9f247baf07fc6330db37cff1227c66a058d55004fbdf080fae26"
+names_read = 9
+words_written = 7
+rules_written = 7
+endings_read = 9
+endings_written = 5
+
+[[file.dropped]]
+reason = "repeated_word"
+count = 2
+
+[[file.dropped]]
+reason = "no_letters"
+count = 1
+
+[[file.dropped]]
+reason = "repeated_ending"
+count = 3
+
+[[file.left_out]]
+field = "gender"
+count = 1
+
+[[file.left_out]]
+field = "radix"
+count = 1

@@ -103,7 +103,7 @@ fn convert_file(libpostal: &Path, language: &str) -> anyhow::Result<(Rules, File
     let upstream = format!("{UPSTREAM_DIR}/{language}.yaml");
     let text = fs::read_to_string(libpostal.join(&upstream))
         .with_context(|| format!("failed to read {upstream}"))?;
-    let convert = || convert::convert(&SourceFile::parse(&text)?);
+    let convert = || convert::convert(language, &SourceFile::parse(&text)?);
     let (rules, record) = convert().with_context(|| format!("failed to convert {upstream}"))?;
     let record = FileRecord {
         upstream,
@@ -145,12 +145,16 @@ fn render_rules(language: &str, rules: &Rules) -> String {
             let _ = writeln!(text, "right = {}", quote(right));
         }
         list(&mut text, "right_words", &rule.right_words);
+        if let Some(below) = rule.right_below {
+            let _ = writeln!(text, "right_below = {below}");
+        }
     }
     for ending in &rules.endings {
         text.push_str("\n[[ordinal_ending]]\n");
         if let Some(write) = &ending.write {
             let _ = writeln!(text, "write = {}", quote(write));
         }
+        list(&mut text, "read", &ending.read);
         list(&mut text, "number_ends_with", &ending.number_ends_with);
         list(&mut text, "except", &ending.except);
     }

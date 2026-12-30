@@ -137,8 +137,117 @@ fn german() {
 }
 
 #[test]
+fn french() {
+    assert_read(
+        "fr",
+        &[
+            ("Rue du Quatre Septembre", "Rue du 4 Septembre"),
+            ("Quatre vingt douze", "92"),
+            ("quatre-vingt-dix-sept", "97"),
+            ("quatre-vingts", "80"),
+            ("quatre-vingt-un", "81"),
+            ("trois cent quatre-vingt-dix", "390"),
+            ("soixante et onze", "71"),
+            ("soixante-quinze", "75"),
+            ("soixante vingt", "60 20"),
+            ("trente et un", "31"),
+            ("vingt-et-un", "21"),
+            ("dix sept", "17"),
+            ("dix huitième", "18^e"),
+            ("Vingt et unième Avenue", "21^e Avenue"),
+            ("quatre-vingt-dixième", "90^e"),
+            ("Cinquième Rue", "5^e Rue"),
+            // Its ending depends on what follows: `1er mai`, `1re avenue`.
+            ("Première Avenue", "1 Avenue"),
+            ("Rue de la Paix et une autre", "Rue de la Paix et une autre"),
+            ("Dix, sept", "10, 7"),
+        ],
+    );
+}
+
+#[test]
+fn spanish() {
+    assert_read(
+        "es",
+        &[
+            ("Calle Ocho", "Calle 8"),
+            ("Avenida Quinta", "Avenida 5"),
+            ("Treinta y Tres", "33"),
+            ("Treinta y un", "31"),
+            ("veintiuno", "21"),
+            ("Diez y Seis de Septiembre", "16 de Septiembre"),
+            ("Cinco y Diez", "5 y 10"),
+            ("Séptima SEPTIMA", "7 7"),
+            ("Décima Primera", "11"),
+            ("Decimotercera Avenida", "13 Avenida"),
+            ("Vigésimo Quinto", "25"),
+            // Not the other way round, and not with a cardinal.
+            ("Primera Décima", "1 10"),
+            ("Décima Uno", "10 1"),
+            ("Un Lugar", "Un Lugar"),
+            ("Calle Uno", "Calle 1"),
+            ("Mil Novecientos Diez", "1910"),
+        ],
+    );
+}
+
+#[test]
+fn portuguese() {
+    assert_read(
+        "pt",
+        &[
+            ("Rua Vinte e Cinco de Março", "Rua 25 de Março"),
+            ("Trinta e Um de Março", "31 de Março"),
+            ("Rua Um", "Rua 1"),
+            ("Quatorze Catorze", "14 14"),
+            ("Cento e Vinte e Três", "123"),
+            ("Décima Segunda Travessa", "12 Travessa"),
+            ("Sete e Meia", "7 e Meia"),
+            ("Primeiro de Maio", "1 de Maio"),
+        ],
+    );
+}
+
+#[test]
+fn italian() {
+    assert_read(
+        "it",
+        &[
+            ("Corso Novantotto", "Corso 98"),
+            ("Via Quattro Novembre", "Via 4 Novembre"),
+            ("Primo Maggio", "1 Maggio"),
+            ("ventitré ventitreesimo", "23 23"),
+            ("Decimo Terzo", "13"),
+            ("Via dei Mille", "Via dei 1000"),
+            ("Via di Un Santo", "Via di Un Santo"),
+            ("Settembrini", "Settembrini"),
+        ],
+    );
+}
+
+#[test]
+fn dutch() {
+    assert_read(
+        "nl",
+        &[
+            ("Zevende Straat", "7^e Straat"),
+            ("Eerste Weteringsewal", "1^e Weteringsewal"),
+            ("drieënzestig drie\u{EB}ntwintigste", "63 23^e"),
+            ("eenentwintig", "21"),
+            ("Veertigste", "40^e"),
+            ("Elf Julistraat", "11 Julistraat"),
+            ("Een Weg", "Een Weg"),
+            ("Achterom", "Achterom"),
+        ],
+    );
+}
+
+#[test]
 fn endings_of_ordinals_in_digits() {
-    let has = |language: &str, text: &str| numbers(language).ordinal_ending(text).is_some();
+    let has = |language: &str, text: &str| {
+        let ending = numbers(language).ending(text);
+        ending.is_some_and(|ending| ending.end == text.len())
+    };
     for text in [
         "1st", "2ND", "3rd", "4th", "11th", "12th", "13th", "21st", "113th", "100th",
     ] {
@@ -153,6 +262,113 @@ fn endings_of_ordinals_in_digits() {
         assert!(has("de", text), "{text}");
     }
     assert!(!has("de", "1st"));
+    for text in ["1er", "1RE", "1ère", "21ème", "3ième", "2nd", "2eme"] {
+        assert!(has("fr", text), "{text}");
+    }
+    for text in [
+        "1era", "3ero", "2da", "2DO", "4ta", "7ma", "8va", "11va", "11ava", "9no", "3º", "3ª",
+    ] {
+        assert!(has("es", text), "{text}");
+    }
+    for language in ["es", "pt", "it"] {
+        assert!(has(language, "3º") && has(language, "12ª"), "{language}");
+        // These depend on what is around them, or are none.
+        for text in ["3o", "3a", "3e", "3r", "3bis"] {
+            assert!(!has(language, text), "{language}: {text}");
+        }
+        assert_eq!(numbers(language).ending("3ºB"), Some(1..3));
+    }
+    for (language, text) in [
+        ("es", "2ra"),
+        ("es", "3da"),
+        ("fr", "11er"),
+        ("fr", "12bis"),
+        ("fr", "12ter"),
+        ("fr", "12e"),
+        ("nl", "12e"),
+    ] {
+        assert!(!has(language, text), "{language}: {text}");
+    }
+}
+
+/// What the ordinals in digits of `text` are that depend on what is around them, with
+/// `Nord` and `Sur` as directions.
+fn ordinals_here(language: &str, text: &str) -> Vec<String> {
+    let tokens = tokenize(text);
+    let normalized = normalize_tokens(text, &tokens);
+    let is_direction = |at: usize| matches!(normalized.get(at), Some("nord" | "sur"));
+    let found = numbers(language).ordinals_here(text, &tokens, &normalized, is_direction);
+    let digits = found
+        .into_iter()
+        .map(|(start, ending)| text[start..start + ending.end].to_owned());
+    digits.collect()
+}
+
+#[test]
+fn endings_that_depend_on_what_is_around_them() {
+    for (language, text, expected) in [
+        // `before_any_word`, `start` and `number`.
+        ("nl", "1e Middellandstraat 5", &["1e"][..]),
+        ("nl", "Café Jan, 1e Middellandstraat 5", &["1e"]),
+        ("nl", "Café Jan (1e Middellandstraat 5)", &["1e"]),
+        ("nl", "Café Jan\n1e Middellandstraat 5", &["1e"]),
+        ("nl", "87 1e Middellandstraat", &["1e"]),
+        ("nl", "13a 1e Deltaweg", &["1e"]),
+        ("nl", "  2de Kade", &["2de"]),
+        ("nl", "Dorpsstraat 12e Utrecht", &[]),
+        ("nl", "Dorpsstraat 12e", &[]),
+        ("nl", "12e, Utrecht", &[]),
+        ("nl", "12e 3511 AB", &[]),
+        ("nl", "5-12e Kade", &[]),
+        // `before_words`, and a word that only starts like one.
+        ("nl", "Rivium 2e straat 46", &["2e"]),
+        ("nl", "Dorpsstraat 12 3e verd.", &["3e"]),
+        ("nl", "Dorpsstraat 12e straatje", &[]),
+        // `no_number`.
+        ("nl", "Dorpsstraat 12e etage 3", &[]),
+        ("nl", "Dorpsstraat 12e et. 3", &[]),
+        ("nl", "Dorpsstraat 12, 3e etage", &["3e"]),
+        ("fr", "12E étage 3", &[]),
+        ("fr", "2 Rue X 3e étage", &["3e"]),
+        ("fr", "29 Rue du 3e Zouaves", &["3e"]),
+        // `nothing`.
+        ("fr", "12e Rue Nord", &["12e"]),
+        ("fr", "12e Rue", &["12e"]),
+        ("fr", "12e Rue, Québec", &["12e"]),
+        ("fr", "12e Av. Nord (Québec)", &["12e"]),
+        ("fr", "12E rue de Paris", &[]),
+        ("fr", "12e Rue Québec", &[]),
+        ("fr", "123 12e Avenue de Paris", &["12e"]),
+        ("fr", "123, 12E rue de Paris", &[]),
+        ("fr", "49b-49e route de Bergues", &[]),
+        ("fr", "123\n12E rue de Paris", &[]),
+        // By gender.
+        ("es", "5a. Avenida 12", &["5a"]),
+        ("es", "Av 1 1o de Mayo", &["1o"]),
+        ("es", "Calle Mayor 12 3o piso", &["3o"]),
+        ("es", "Calle Mayor 12A piso 3", &[]),
+        ("es", "Calle Mayor 12A planta 3", &[]),
+        ("es", "2a. Cda. de Juárez 80", &["2a"]),
+        ("es", "Av. Sol 2o nivel", &["2o"]),
+        ("es", "Avenida 6A Calle 22", &[]),
+        ("es", "Calle 46 607A Calle 103", &[]),
+        ("es", "Calle 46 607A calle", &["607A"]),
+        ("es", "6-44 4a calle", &["4a"]),
+        ("es", "9a Sur Oriente", &["9a"]),
+        ("es", "Carrera 21 20A Sur-64", &[]),
+        ("es", "Calle 7A Sur", &[]),
+        ("pt", "2a Travessa do Sol", &["2a"]),
+        ("pt", "Rua X 12A andar 3", &[]),
+        ("pt", "Rua X 12 3o andar", &["3o"]),
+        ("pt", "23A Rua Casal da Serra", &[]),
+        ("it", "12a Via Roma", &[]),
+    ] {
+        assert_eq!(
+            ordinals_here(language, text),
+            expected,
+            "{language}: {text}"
+        );
+    }
 }
 
 /// W5.
@@ -307,7 +523,7 @@ fn every_number_below_ten_thousand_is_read_back() {
                 "{ordinal}"
             );
             let digits = format!("{number}{ending}");
-            assert!(numbers("en").ordinal_ending(&digits).is_some(), "{digits}");
+            assert!(numbers("en").ending(&digits).is_some(), "{digits}");
         }
 
         let words = in_german(number);
@@ -321,14 +537,120 @@ fn every_number_below_ten_thousand_is_read_back() {
     }
 }
 
+/// A number below 1,000 in words.
+fn in_words(language: &str, number: usize) -> String {
+    let words = |text: &'static str| text.split(' ').collect::<Vec<_>>();
+    let (small, tens, hundreds) = match language {
+        "fr" => (
+            "zéro un deux trois quatre cinq six sept huit neuf dix onze douze treize quatorze \
+             quinze seize dix-sept dix-huit dix-neuf",
+            "- - vingt trente quarante cinquante soixante soixante quatre-vingt quatre-vingt",
+            "",
+        ),
+        "es" => (
+            "cero uno dos tres cuatro cinco seis siete ocho nueve diez once doce trece catorce \
+             quince dieciséis diecisiete dieciocho diecinueve veinte veintiuno veintidós \
+             veintitrés veinticuatro veinticinco veintiséis veintisiete veintiocho veintinueve",
+            "- - veinte treinta cuarenta cincuenta sesenta setenta ochenta noventa",
+            "- ciento doscientos trescientos cuatrocientos quinientos seiscientos setecientos \
+             ochocientos novecientos",
+        ),
+        "pt" => (
+            "zero um dois três quatro cinco seis sete oito nove dez onze doze treze quatorze \
+             quinze dezesseis dezessete dezoito dezenove",
+            "- - vinte trinta quarenta cinquenta sessenta setenta oitenta noventa",
+            "- cento duzentos trezentos quatrocentos quinhentos seiscentos setecentos \
+             oitocentos novecentos",
+        ),
+        "it" => (
+            "zero uno due tre quattro cinque sei sette otto nove dieci undici dodici tredici \
+             quattordici quindici sedici diciassette diciotto diciannove",
+            "- - venti trenta quaranta cinquanta sessanta settanta ottanta novanta",
+            "",
+        ),
+        _ => (
+            "nul een twee drie vier vijf zes zeven acht negen tien elf twaalf dertien veertien \
+             vijftien zestien zeventien achttien negentien",
+            "- - twintig dertig veertig vijftig zestig zeventig tachtig negentig",
+            "",
+        ),
+    };
+    let (small, tens, hundreds) = (words(small), words(tens), words(hundreds));
+    let (ten, one) = (number / 10 % 10, number % 10);
+    let below_100 = match number % 100 {
+        n if n < small.len() => small[n].to_owned(),
+        _ => match language {
+            "fr" => {
+                let one = if matches!(ten, 7 | 9) { one + 10 } else { one };
+                match (ten, one) {
+                    (8, 0) => "quatre-vingts".to_owned(),
+                    (_, 0) => tens[ten].to_owned(),
+                    (2..=7, 1 | 11) => format!("{} et {}", tens[ten], small[one]),
+                    _ => format!("{}-{}", tens[ten], small[one]),
+                }
+            }
+            _ if one == 0 => tens[ten].to_owned(),
+            "es" => format!("{} y {}", tens[ten], small[one]),
+            "pt" => format!("{} e {}", tens[ten], small[one]),
+            // `ventuno`, `ventotto`.
+            "it" if matches!(one, 1 | 8) => {
+                format!("{}{}", &tens[ten][..tens[ten].len() - 1], small[one])
+            }
+            "it" => format!("{}{}", tens[ten], small[one]),
+            _ => {
+                let and = if matches!(one, 2 | 3) { "ën" } else { "en" };
+                format!("{}{and}{}", small[one], tens[ten])
+            }
+        },
+    };
+    let hundred = number / 100;
+    let of_hundred = |word: &str, space: &str| match hundred {
+        1 => word.to_owned(),
+        _ => format!("{}{space}{word}", small[hundred]),
+    };
+    let above = match language {
+        _ if hundred == 0 => return below_100,
+        "fr" => of_hundred("cent", " "),
+        "it" => of_hundred("cento", ""),
+        "nl" => of_hundred("honderd", ""),
+        _ => hundreds[hundred].to_owned(),
+    };
+    match language {
+        _ if number.is_multiple_of(100) => above,
+        "pt" => format!("{above} e {below_100}"),
+        "it" | "nl" => format!("{above}{below_100}"),
+        _ => format!("{above} {below_100}"),
+    }
+}
+
+#[test]
+fn every_number_below_a_thousand_is_read_back() {
+    for language in ["fr", "es", "pt", "it", "nl"] {
+        for number in 0..1000 {
+            let words = in_words(language, number);
+            // An article by itself, and at the end of a number (`cent un`).
+            let is_article = matches!(language, "fr" | "nl") && number % 100 == 1;
+            if !is_article {
+                assert_eq!(read(language, &words), number.to_string(), "{words}");
+            }
+        }
+    }
+}
+
+const LANGUAGES: [&str; 7] = ["de", "en", "es", "fr", "it", "nl", "pt"];
+
 proptest! {
     /// Any sequence of number words, which reach every state of the reader.
     #[test]
     fn any_words_are_read(
-        language in prop::sample::select(vec!["en", "de"]),
+        language in prop::sample::select(LANGUAGES.to_vec()),
         words in prop::collection::vec((any::<prop::sample::Index>(), "[ -]|"), 1..12),
     ) {
-        let mut all: Vec<&String> = numbers(language).words.keys().collect();
+        let mut all: Vec<String> = numbers(language).words.keys().cloned().collect();
+        let phrases = numbers(language).phrases.iter();
+        all.extend(phrases.flat_map(|(first, phrases)| {
+            phrases.iter().map(move |(others, _)| format!("{first} {}", others.join(" ")))
+        }));
         all.sort();
         let text: String = words
             .iter()
@@ -339,9 +661,25 @@ proptest! {
 
     #[test]
     fn any_text_is_read(text in ".{0,40}") {
-        for language in ["en", "de"] {
+        for language in LANGUAGES {
             read(language, &text);
-            numbers(language).ordinal_ending(&text);
+            numbers(language).ending(&text);
+        }
+    }
+
+    /// Texts of what the conditions of endings look at. Those found are in order, and
+    /// their endings inside their tokens.
+    #[test]
+    fn any_ordinals_are_found(
+        language in prop::sample::select(LANGUAGES.to_vec()),
+        text in "(12e|3a|1o|2de|5|3º|°|rue|av|nord|etage|sur|[ .,;()\n-]|É){0,14}",
+    ) {
+        let tokens = tokenize(&text);
+        let normalized = normalize_tokens(&text, &tokens);
+        let found = numbers(language).ordinals_here(&text, &tokens, &normalized, |_| true);
+        prop_assert!(found.is_sorted_by_key(|(start, _)| *start));
+        for (start, ending) in found {
+            prop_assert!(text[start..].get(ending).is_some());
         }
     }
 }

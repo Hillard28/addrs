@@ -47,7 +47,7 @@ const LANGUAGES: [&[&str]; 18] = [
     &["ne"],
 ];
 /// Languages in which words become numbers.
-const WITH_NUMBER_WORDS: [&str; 3] = ["en", "de-AT", "en-RU"];
+const WITH_NUMBER_WORDS: [&str; 8] = ["en", "de-AT", "en-RU", "es", "pt-BR", "fr", "nl", "it"];
 const COUNTRIES: [Option<&str>; 5] = [None, Some("RU"), Some("CN"), Some("DE"), Some("JP")];
 
 fn numbers(text: &str) -> HashSet<&str> {

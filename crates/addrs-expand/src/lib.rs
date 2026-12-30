@@ -36,7 +36,10 @@
 //!    marks of the next step. `°` after a letter or a digit is written `º`.
 //! 3. **Letters with digits** give a second reading of the address, where they
 //!    are apart: `PH1` is read as `PH 1` too, and gives `penthouse 1`. An
-//!    ordinal of the language (`25th`) stays whole. Prefixes and separable
+//!    ordinal of the language (`25th`) stays whole. An ending that can also be the
+//!    letter of a house depends on what is around it: `123 12e Avenue` has an
+//!    ordinal, and `Dorpsstraat 12e` has not. What follows a `º` is apart from it
+//!    (`3ºB` gives `3º b`). Prefixes and separable
 //!    suffixes are apart from the rest of their token there too, or joined to
 //!    it as a hyphen is (`haupt strasse`, `hauptstrasse`); an inseparable suffix
 //!    stays joined (`hamburg`). The rest is never looked up, except what follows

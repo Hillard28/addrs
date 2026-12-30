@@ -1,0 +1,70 @@
+---
+  whole_words_only: true
+  rules:
+    - 
+      name: "diez-siete"
+      value: 17
+      type: "cardinal"
+    - 
+      name: "diez siete"
+      value: 17
+      type: "cardinal"
+    - 
+      name: "treinta"
+      value: 30
+      type: "cardinal"
+      right: "add"
+    - 
+      name: "sesenta"
+      value: 60
+      type: "cardinal"
+      radix: 20
+      right: "add"
+    - 
+      name: "sesentas"
+      value: 60
+      type: "cardinal"
+      radix: 20
+    - 
+      name: "trein­tena"
+      value: 30
+      type: "cardinal"
+      left: "add"
+      left_separator: "­en­"
+    - 
+      name: "treintena"
+      value: 30
+      type: "cardinal"
+      left: "add"
+    - 
+      name: "decimo"
+      value: 10
+      type: "ordinal"
+      right: "add"
+    - 
+      name: "centesimo"
+      value: 100
+      type: "ordinal"
+      right: "add"
+  ordinal_indicators:
+    - 
+      suffixes:
+        "1":
+          - "ᵉʳ"
+          - "er"
+          - ".º"
+          - "º"
+        "2":
+          - "o"
+        "11":
+          - "o"
+    - 
+      gender: "f"
+      suffixes:
+        "1":
+          - "ª"
+          - "°"
+        "2":
+          - "o"
+  stopwords:
+    - "y"

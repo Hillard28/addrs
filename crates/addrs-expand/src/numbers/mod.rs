@@ -12,8 +12,10 @@ use std::collections::HashMap;
 use std::ops::Range;
 use std::sync::LazyLock;
 
+use addrs_core::tokenize::is_line_break;
 use addrs_core::{NormalizedTokens, Token, TokenKind, normalize};
 
+use crate::clean::is_period;
 use crate::marks::ORDINAL;
 
 include!(concat!(env!("OUT_DIR"), "/numbers.rs"));
@@ -32,7 +34,8 @@ struct Word {
     value: u64,
     is_ordinal: bool,
     left: Left,
-    has_right: bool,
+    /// A number that is added after it has to be less than this. 0 if none can be.
+    room: u64,
     right_words: &'static [&'static str],
     never_last: bool,
 }
@@ -51,6 +54,26 @@ struct Ending {
     read: &'static [&'static str],
     number_ends_with: &'static [&'static str],
     except: &'static [&'static str],
+    before_words: &'static [&'static str],
+    before_any_word: bool,
+    after: &'static [After],
+    then: Option<Then>,
+}
+
+/// What an ordinal in digits comes after.
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+enum After {
+    /// The start of the text or of a part of it, such as a comma begins.
+    Start,
+    Number,
+}
+
+/// What can follow the word after an ordinal in digits.
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+enum Then {
+    /// Only directions, up to the end of the part.
+    Nothing,
+    NoNumber,
 }
 
 /// The numbers of one language.
@@ -60,6 +83,9 @@ pub(crate) struct Numbers {
     words: HashMap<String, Lexeme>,
     /// The length of the longest of them, in bytes.
     longest: usize,
+    /// Those of several words (`dix sept`), by the match form of the first, with the
+    /// others. The longest are first.
+    phrases: HashMap<String, Vec<(Vec<String>, &'static Word)>>,
 }
 
 /// A word that numbers are made of.
@@ -90,9 +116,20 @@ impl Numbers {
 
     fn new(rules: &'static Rules) -> Self {
         let mut words = HashMap::new();
+        let mut phrases: HashMap<String, Vec<(Vec<String>, &Word)>> = HashMap::new();
         let form = |word: &str| normalize(word).text().to_owned();
         for (spellings, word) in rules.words {
-            words.extend(spellings.iter().map(|s| (form(s), Lexeme::Word(word))));
+            for spelling in *spellings {
+                match spelling.split_once(' ') {
+                    None => {
+                        words.insert(form(spelling), Lexeme::Word(word));
+                    }
+                    Some((first, others)) => {
+                        let others = others.split(' ').map(form).collect();
+                        phrases.entry(form(first)).or_default().push((others, word));
+                    }
+                }
+            }
             let left = match word.left {
                 Left::Add(left) => left,
                 _ => &[],
@@ -100,11 +137,15 @@ impl Numbers {
             let between = left.iter().chain(word.right_words);
             words.extend(between.map(|word| (form(word), Lexeme::Between(word))));
         }
+        for phrases in phrases.values_mut() {
+            phrases.sort_by_key(|(others, _)| std::cmp::Reverse(others.len()));
+        }
         let longest = words.keys().map(String::len).max().unwrap_or(0);
         Self {
             rules,
             words,
             longest,
+            phrases,
         }
     }
 
@@ -176,24 +217,45 @@ impl Numbers {
         let mut longest = None;
         let mut at = start;
         loop {
-            if !text
-                .word(at)
-                .is_some_and(|word| self.read_token(word, &mut state))
-            {
+            let end = self.read_phrase(text, at, &mut state).or_else(|| {
+                let word = text.word(at)?;
+                self.read_token(word, &mut state).then_some(at + 1)
+            });
+            let Some(end) = end else {
                 return longest;
-            }
+            };
             if let Some(value) = state.finished() {
                 longest = Some(Read {
-                    tokens: start..at + 1,
+                    tokens: start..end,
                     value,
                     is_ordinal: state.is_ordinal(),
                 });
             }
-            match text.next_word(at + 1) {
+            match text.next_word(end) {
                 Some(next) => at = next,
                 None => return longest,
             }
         }
+    }
+
+    /// Reads a word of the rules that has several words itself, if it goes on with
+    /// the number. Gives the end of its tokens.
+    fn read_phrase(&self, text: Text<'_>, at: usize, state: &mut State) -> Option<usize> {
+        let phrases = self.phrases.get(text.word(at)?)?;
+        phrases.iter().find_map(|(others, word)| {
+            let mut end = at + 1;
+            for other in others {
+                let next = text.next_word(end)?;
+                if text.word(next)? != other {
+                    return None;
+                }
+                end = next + 1;
+            }
+            let mut after = state.clone();
+            after.add(word)?;
+            *state = after;
+            Some(end)
+        })
     }
 
     /// Reads the words that a token consists of. Gives `false` if it has
@@ -219,21 +281,33 @@ impl Numbers {
         true
     }
 
-    /// Where the ending of an ordinal in digits starts, in bytes: 2 for `23rd`.
-    /// `text` is a whole token.
-    pub(crate) fn ordinal_ending(&self, text: &str) -> Option<usize> {
+    /// The ending of an ordinal in digits, in bytes: 2 to 4 for `23rd`. `text` is a
+    /// whole token, or a part of one. An ending that depends on what is around it is not
+    /// found here, but by [`Ordinals`]. After `º` and `ª`, letters can follow: `3ºB`.
+    fn ending(&self, text: &str) -> Option<Range<usize>> {
+        self.endings(text, |ending| !ending.has_conditions())
+    }
+
+    /// The ending of `text`, if `counts` for one of the items that have it.
+    fn endings(&self, text: &str, counts: impl Fn(&Ending) -> bool) -> Option<Range<usize>> {
         let start = text.find(|c: char| !c.is_ascii_digit())?;
-        let (digits, ending) = text.split_at_checked(start)?;
         // Nearly all tokens that get here are words.
-        if digits.is_empty() {
-            return None;
-        }
-        let ending = normalize(ending);
+        let (digits, ending) = text.split_at_checked(start).filter(|_| start > 0)?;
+        let sign = ending.chars().next().filter(|&c| is_ordinal_sign(c));
+        let normalized;
+        let (typed, len) = if let Some(sign) = sign {
+            let len = sign.len_utf8();
+            (ending.get(..len)?, len)
+        } else {
+            normalized = normalize(ending);
+            (normalized.text(), ending.len())
+        };
         let is_ending = |e: &Ending| {
             let mut all = e.write.iter().chain(e.read);
-            all.any(|e| *e == ending.text()) && e.fits(digits)
+            all.any(|e| *e == typed) && e.fits(digits) && counts(e)
         };
-        self.rules.endings.iter().any(is_ending).then_some(start)
+        let is_ending = self.rules.endings.iter().any(is_ending);
+        is_ending.then_some(start..start + len)
     }
 
     /// The words of the rules, for tests: a match form that has two meanings.
@@ -243,7 +317,9 @@ impl Numbers {
         let mut out = Vec::new();
         for (index, (spellings, _)) in self.rules.words.iter().enumerate() {
             for spelling in *spellings {
-                let form = normalize(spelling).text().to_owned();
+                let words: Vec<_> = spelling.split(' ').collect();
+                let forms = words.iter().map(|word| normalize(word).text().to_owned());
+                let form = forms.collect::<Vec<_>>().join(" ");
                 if seen.insert(form.clone(), index).is_some_and(|i| i != index)
                     || matches!(self.words.get(&form), Some(Lexeme::Between(_)))
                 {
@@ -261,6 +337,103 @@ impl Ending {
         let ends_with = |all: &[&str]| all.iter().any(|end| digits.ends_with(end));
         (self.number_ends_with.is_empty() || ends_with(self.number_ends_with))
             && !ends_with(self.except)
+    }
+
+    fn has_conditions(&self) -> bool {
+        // `after` and `then` need one of these.
+        self.before_any_word || !self.before_words.is_empty()
+    }
+}
+
+/// `º` and `ª`, which only end an ordinal.
+pub(crate) fn is_ordinal_sign(c: char) -> bool {
+    matches!(c, 'º' | 'ª')
+}
+
+/// The ordinals in digits of a text (`23rd`, `3º`), with what is around them taken into
+/// account: `12e` is one in `123 12e Avenue`, and the number of a house in `Dorpsstraat
+/// 12e`.
+#[derive(Clone, Copy)]
+pub(crate) struct Ordinals<'a> {
+    numbers: Option<&'a Numbers>,
+    /// Where the tokens start that are ordinals only there, in bytes of the text, with
+    /// their endings.
+    here: &'a [(usize, Range<usize>)],
+}
+
+impl<'a> Ordinals<'a> {
+    pub(crate) const NONE: Self = Self {
+        numbers: None,
+        here: &[],
+    };
+
+    pub(crate) fn new(numbers: Option<&'a Numbers>, here: &'a [(usize, Range<usize>)]) -> Self {
+        Self { numbers, here }
+    }
+
+    /// The ending of the ordinal `text`, in bytes of it. It starts at the byte `start` of
+    /// the whole text.
+    pub(crate) fn ending(self, start: usize, text: &str) -> Option<Range<usize>> {
+        let numbers = self.numbers?;
+        if let Ok(at) = self.here.binary_search_by_key(&start, |(start, _)| *start) {
+            let (_, ending) = self.here.get(at)?;
+            // Not if only a part of the token is asked for.
+            return Some(ending.clone()).filter(|ending| ending.end == text.len());
+        }
+        numbers.ending(text)
+    }
+
+    /// Whether `sign`, after a number in digits with nothing or a period between
+    /// them, is the ending of an ordinal: `3°`, `3.º`.
+    pub(crate) fn has_sign(self, digits: &str, sign: char) -> bool {
+        let ending = |numbers: &Numbers| numbers.ending(&format!("{digits}{sign}"));
+        self.numbers.and_then(ending).is_some()
+    }
+}
+
+impl Numbers {
+    /// Whether the token `at` starts with the `º` or `ª` of an ordinal that has a period
+    /// before it: `3.ª`. It is not the word "a" then.
+    pub(crate) fn is_sign_after_period(&self, address: &str, tokens: &[Token], at: usize) -> bool {
+        let text = |back: usize| tokens.get(at.checked_sub(back)?)?.text(address);
+        let first = text(0).and_then(|text| text.chars().next());
+        let Some(sign) = first.filter(|&c| is_ordinal_sign(c)) else {
+            return false;
+        };
+        let is_ordinal = |digits: &str| self.ending(&format!("{digits}{sign}")).is_some();
+        text(1).is_some_and(|text| text.chars().all(is_period)) && text(2).is_some_and(is_ordinal)
+    }
+
+    /// The ordinals that depend on what is around them, for [`Ordinals`].
+    /// `is_direction` tells which tokens are in a direction, such as `Nord`.
+    pub(crate) fn ordinals_here(
+        &self,
+        address: &str,
+        tokens: &[Token],
+        normalized: &NormalizedTokens,
+        is_direction: impl Fn(usize) -> bool,
+    ) -> Vec<(usize, Range<usize>)> {
+        let text = Text {
+            address,
+            tokens,
+            normalized,
+        };
+        let mut out = Vec::new();
+        for (at, token) in tokens.iter().enumerate() {
+            if token.kind != TokenKind::Alphanumeric {
+                continue;
+            }
+            let word = token.text(address).unwrap_or("");
+            let counts = |ending: &Ending| {
+                ending.has_conditions() && text.is_around(at, ending, &is_direction)
+            };
+            if self.ending(word).is_none()
+                && let Some(ending) = self.endings(word, counts)
+            {
+                out.push((token.bytes.start, ending));
+            }
+        }
+        out
     }
 }
 
@@ -285,16 +458,113 @@ impl<'a> Text<'a> {
     fn next_word(self, at: usize) -> Option<usize> {
         let token = self.tokens.get(at)?;
         let divides = match token.kind {
-            TokenKind::Whitespace => {
-                let is_break = [
-                    '\n', '\r', '\u{B}', '\u{C}', '\u{85}', '\u{2028}', '\u{2029}',
-                ];
-                !token.text(self.address)?.contains(is_break)
-            }
+            TokenKind::Whitespace => !token.text(self.address)?.contains(is_line_break),
             TokenKind::Punctuation => self.normalized.get(at)? == "-",
             _ => false,
         };
         divides.then_some(at + 1)
+    }
+
+    /// Whether what is around the token `at` meets the conditions of `ending`.
+    fn is_around(self, at: usize, ending: &Ending, is_direction: impl Fn(usize) -> bool) -> bool {
+        let is_word = |next: &usize| {
+            self.word(*next).is_some_and(|word| {
+                let mut words = ending.before_words.iter();
+                ending.before_any_word || words.any(|w| normalize(w).text() == word)
+            })
+        };
+        let Some(next) = self.after_spaces(at + 1).filter(is_word) else {
+            return false;
+        };
+        let is_after = |after: &After| match after {
+            After::Start => self.is_start(at),
+            After::Number => self.is_after_number(at),
+        };
+        if !ending.after.is_empty() && !ending.after.iter().any(is_after) {
+            return false;
+        }
+        match ending.then {
+            None => true,
+            Some(Then::Nothing) => self.ends_after(next + 1, is_direction),
+            Some(Then::NoNumber) => !self
+                .after_spaces(next + 1)
+                .is_some_and(|after| self.starts_with_digit(after)),
+        }
+    }
+
+    /// The next token after spaces and at most one period before them, without a line
+    /// break.
+    fn after_spaces(self, start: usize) -> Option<usize> {
+        let mut at = start;
+        if self.is_period(at) {
+            at += 1;
+        }
+        let first_space = at;
+        while self.is_space(at) {
+            at += 1;
+        }
+        (at > first_space && at < self.tokens.len()).then_some(at)
+    }
+
+    /// Whether only spaces are before the token `at`, up to the start of the text or
+    /// what divides its parts.
+    fn is_start(self, at: usize) -> bool {
+        let before = (0..at).rev().find(|&before| !self.is_space(before));
+        before.is_none_or(|before| self.divides_parts(before))
+    }
+
+    /// Whether a number is before the token `at`, with only spaces between them.
+    fn is_after_number(self, at: usize) -> bool {
+        let before = (0..at).rev().find(|&before| !self.is_space(before));
+        before.is_some_and(|before| before + 1 < at && self.starts_with_digit(before))
+    }
+
+    /// Whether the text or its part ends at `start`, or has only directions up to there.
+    fn ends_after(self, start: usize, is_direction: impl Fn(usize) -> bool) -> bool {
+        (start..self.tokens.len())
+            .take_while(|&at| !self.divides_parts(at))
+            .all(|at| self.is_space(at) || self.is_period(at) || is_direction(at))
+    }
+
+    fn starts_with_digit(self, at: usize) -> bool {
+        let token = self.tokens.get(at);
+        let text = token.and_then(|token| token.text(self.address));
+        text.is_some_and(|text| text.starts_with(char::is_numeric))
+    }
+
+    fn is_period(self, at: usize) -> bool {
+        self.mark(at).is_some_and(is_period)
+    }
+
+    /// Whether the token is spaces without a line break.
+    fn is_space(self, at: usize) -> bool {
+        let token = self.tokens.get(at);
+        token.is_some_and(|token| token.kind == TokenKind::Whitespace) && !self.divides_parts(at)
+    }
+
+    /// Whether the token is a comma, a semicolon, a bracket or a line break.
+    fn divides_parts(self, at: usize) -> bool {
+        let Some(token) = self.tokens.get(at) else {
+            return false;
+        };
+        match token.kind {
+            TokenKind::Whitespace => {
+                let text = token.text(self.address);
+                text.is_some_and(|text| text.contains(is_line_break))
+            }
+            // The match form has one character for all widths.
+            TokenKind::Punctuation => self
+                .normalized
+                .get(at)
+                .is_some_and(|mark| matches!(mark, "," | ";" | "(" | ")" | "[" | "]")),
+            _ => false,
+        }
+    }
+
+    fn mark(self, at: usize) -> Option<char> {
+        let token = self.tokens.get(at)?;
+        let is_mark = token.kind == TokenKind::Punctuation;
+        token.text(self.address)?.chars().next().filter(|_| is_mark)
     }
 }
 
@@ -306,7 +576,7 @@ struct Read {
 }
 
 /// A number while it is read.
-#[derive(Debug, Default)]
+#[derive(Debug, Clone, Default)]
 struct State {
     value: u64,
     last: Option<&'static Word>,
@@ -343,7 +613,12 @@ impl State {
             // `oh`, and the `ein` of `einhundert`, only count with others.
             (None, Left::Digit) => return None,
             (None, _) => self.value = word.value,
-            (Some(last), _) if last.is_ordinal => return None,
+            // Only a smaller ordinal goes on with one: `vigésima segunda`.
+            (Some(last), left)
+                if last.is_ordinal && !(word.is_ordinal && matches!(left, Left::None)) =>
+            {
+                return None;
+            }
             (Some(last), Left::Digit) => {
                 let is_number = between.is_none() && !last.never_last && last.left != Left::Digit;
                 if !is_number || !(1..=99).contains(&self.value) {
@@ -392,8 +667,7 @@ impl State {
         self.room_before = if self.last.is_none() { u64::MAX } else { room };
         self.room = match word.left {
             Left::Digit => 10,
-            _ if word.has_right => highest_place(word.value),
-            _ => 0,
+            _ => word.room,
         };
         self.last = Some(word);
         Some(())
@@ -409,9 +683,4 @@ fn lowest_place(value: u64) -> u64 {
         place = next;
     }
     place
-}
-
-/// 1,000 for 2,300.
-fn highest_place(value: u64) -> u64 {
-    10u64.pow(value.checked_ilog10().unwrap_or(0))
 }

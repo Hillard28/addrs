@@ -28,6 +28,7 @@ pub struct Rule {
     pub left_words: Vec<String>,
     pub right: Option<String>,
     pub right_words: Vec<String>,
+    pub right_below: Option<u64>,
     pub never_last: bool,
 }
 
@@ -38,10 +39,18 @@ pub struct Ending {
     pub read: Vec<String>,
     pub number_ends_with: Vec<String>,
     pub except: Vec<String>,
+    pub before_words: Vec<String>,
+    pub before_any_word: bool,
+    pub after: Vec<String>,
+    pub then: Option<String>,
 }
 
+/// The languages in which a word like "and" also stands between the tens and what is
+/// added to them: `vinte e cinco`.
+const WORD_AFTER_TENS: [&str; 3] = ["es", "fr", "pt"];
+
 /// The rules of a file, and the counts of its record in the summary.
-pub fn convert(source: &SourceFile) -> anyhow::Result<(Rules, FileRecord)> {
+pub fn convert(language: &str, source: &SourceFile) -> anyhow::Result<(Rules, FileRecord)> {
     let mut left_out = BTreeMap::<String, usize>::new();
     let mut leave_out = |name: &str| *left_out.entry(name.to_owned()).or_default() += 1;
 
@@ -61,45 +70,84 @@ pub fn convert(source: &SourceFile) -> anyhow::Result<(Rules, FileRecord)> {
     for fields in &source.rules {
         let mut rule = rule(fields, &mut leave_out)
             .with_context(|| format!("the rule with the fields {fields:?}"))?;
-        if rule.right.is_some() && rule.value >= 100 {
+        let first = if WORD_AFTER_TENS.contains(&language) {
+            20
+        } else {
+            100
+        };
+        if rule.right.is_some() && rule.value >= first && rule.kind == "cardinal" {
             rule.right_words.clone_from(&source.stopwords);
         }
         let words = std::mem::take(&mut rule.words);
-        let is_same = |other: &&mut Rule| {
+        let left_words = std::mem::take(&mut rule.left_words);
+        let is_same = |other: &Rule| {
             let other = Rule {
                 words: Vec::new(),
-                ..(**other).clone()
+                left_words: Vec::new(),
+                ..other.clone()
             };
             other == rule
         };
-        match rules.iter_mut().find(is_same) {
-            Some(other) if other.words.contains(&words[0]) => repeated += 1,
-            Some(other) => other.words.extend(words),
-            None => rules.push(Rule { words, ..rule }),
+        let index = rules.iter().position(is_same);
+        match index.map(|index| &mut rules[index]) {
+            Some(other) => {
+                for word in left_words {
+                    if !other.left_words.contains(&word) {
+                        other.left_words.push(word);
+                    }
+                }
+                if other.words.contains(&words[0]) {
+                    repeated += 1;
+                } else {
+                    other.words.extend(words);
+                }
+            }
+            None => rules.push(Rule {
+                words,
+                left_words,
+                ..rule
+            }),
         }
+    }
+    for rule in &rules {
+        ensure!(
+            rule.left.as_deref() != Some("add") || !rule.left_words.is_empty(),
+            "nothing joins {:?} to what is added",
+            rule.words
+        );
     }
     record.rules_written = rules.len();
     record.words_written = rules.iter().map(|rule| rule.words.len()).sum();
     record.drop(DropReason::RepeatedWord, repeated);
 
-    let mut endings = Vec::new();
+    let mut suffixes: Vec<(String, String)> = Vec::new();
     let mut without_letters = 0;
+    let mut repeated = 0;
     for indicators in &source.indicators {
-        ensure!(
-            indicators.fields.is_empty(),
-            "endings by {:?} are not converted yet",
-            indicators.fields
-        );
+        for (name, value) in &indicators.fields {
+            match (name.as_str(), value) {
+                ("gender" | "category", Scalar::Text(_)) => leave_out(name),
+                _ => bail!("endings by `{name}`, which is {value:?}"),
+            }
+        }
         record.endings_read += indicators.suffixes.len();
-        let (letters, others): (Vec<_>, Vec<_>) = indicators
-            .suffixes
-            .iter()
-            .partition(|(_, suffix)| suffix.contains(char::is_alphabetic));
-        without_letters += others.len();
-        record.endings_written += letters.len();
-        endings.extend(self::endings(&letters));
+        for (digits, suffix) in &indicators.suffixes {
+            // `.º` is `º` after a period, which is read as `º` is.
+            let suffix = letters(suffix.trim_start_matches('.'));
+            let pair = (digits.clone(), suffix);
+            if !pair.1.contains(char::is_alphabetic) {
+                without_letters += 1;
+            } else if suffixes.contains(&pair) {
+                repeated += 1;
+            } else {
+                suffixes.push(pair);
+            }
+        }
     }
+    record.endings_written = suffixes.len();
+    let endings = endings(&suffixes);
     record.drop(DropReason::NoLetters, without_letters);
+    record.drop(DropReason::RepeatedEnding, repeated);
     record.left_out = left_out
         .into_iter()
         .map(|(field, count)| LeftOut { field, count })
@@ -112,7 +160,11 @@ fn rule(fields: &Fields, leave_out: &mut impl FnMut(&str)) -> anyhow::Result<Rul
     let mut separator = None;
     for (name, value) in fields {
         match (name.as_str(), value) {
-            ("name", Scalar::Text(name)) => rule.words.push(name.clone()),
+            // `dix-sept` and `dix sept` are read alike.
+            ("name", Scalar::Text(name)) => {
+                rule.words
+                    .push(without_soft_hyphens(name).replace('-', " "));
+            }
             ("value", Scalar::Integer(value)) => rule.value = *value,
             ("type", Scalar::Text(kind)) => rule.kind.clone_from(kind),
             ("left", Scalar::Text(left)) => {
@@ -123,6 +175,7 @@ fn rule(fields: &Fields, leave_out: &mut impl FnMut(&str)) -> anyhow::Result<Rul
                 });
             }
             ("left_separator", Scalar::Text(text)) => separator = Some(text),
+            ("radix", Scalar::Integer(radix)) => rule.right_below = Some(*radix),
             ("right", Scalar::Text(right)) if right == "add" => rule.right = Some(right.clone()),
             ("gender" | "category" | "right_separator", Scalar::Text(_))
             | ("multiply_gte", Scalar::Integer(_))
@@ -138,35 +191,63 @@ fn rule(fields: &Fields, leave_out: &mut impl FnMut(&str)) -> anyhow::Result<Rul
     );
     match separator {
         Some(word) if rule.left.as_deref() == Some("add") => {
-            let word = word.trim();
+            let word = without_soft_hyphens(word).trim().to_owned();
             ensure!(!word.is_empty(), "nothing joins it to what is added");
-            rule.left_words.push(word.to_owned());
+            rule.left_words.push(word);
         }
         Some(_) => leave_out("left_separator"),
         None => {}
     }
+    if rule.right.is_none() && rule.right_below.take().is_some() {
+        leave_out("radix");
+    }
     Ok(rule)
 }
 
-/// One item for each suffix, in the order of the file.
-fn endings(suffixes: &[&(String, String)]) -> Vec<Ending> {
+/// libpostal has them inside some words: `twee\u{AD}ën\u{AD}twintig`.
+fn without_soft_hyphens(text: &str) -> String {
+    text.replace('\u{AD}', "")
+}
+
+/// The letters of a suffix as ordinary ones: `er` for `ᵉʳ`, but `º` stays.
+fn letters(suffix: &str) -> String {
+    if suffix.contains(['º', 'ª']) {
+        return suffix.to_owned();
+    }
+    addrs_core::normalize(suffix).text().to_owned()
+}
+
+/// One item for each suffix, in the order of the file. The first that a number has is
+/// written, and the others are only read.
+fn endings(suffixes: &[(String, String)]) -> Vec<Ending> {
     let mut out: Vec<Ending> = Vec::new();
     for (digits, suffix) in suffixes {
-        let index = out.iter().position(|e| e.write.as_ref() == Some(suffix));
-        let index = index.unwrap_or_else(|| {
+        let first = suffixes.iter().find(|(other, _)| other == digits);
+        let is_first = first.is_some_and(|(_, first)| first == suffix);
+        let (write, read) = if is_first {
+            (Some(suffix.clone()), Vec::new())
+        } else {
+            (None, vec![suffix.clone()])
+        };
+        let is_same = |e: &Ending| (&e.write, &e.read) == (&write, &read);
+        let index = out.iter().position(is_same).unwrap_or_else(|| {
             out.push(Ending {
-                write: Some(suffix.clone()),
+                write: write.clone(),
+                read: read.clone(),
                 ..Ending::default()
             });
             out.len() - 1
         });
         let ending = &mut out[index];
         ending.number_ends_with.push(digits.clone());
-        // libpostal takes the suffix of the longest digits that fit.
-        let longer = suffixes.iter().filter(|(other, other_suffix)| {
-            other.len() > digits.len() && other.ends_with(digits.as_str()) && other_suffix != suffix
-        });
-        ending.except.extend(longer.map(|(other, _)| other.clone()));
+        // libpostal takes the suffixes of the longest digits that fit.
+        for (longer, _) in suffixes {
+            let is_longer = longer.len() > digits.len() && longer.ends_with(digits.as_str());
+            let has_suffix = || suffixes.contains(&(longer.clone(), suffix.clone()));
+            if is_longer && !ending.except.contains(longer) && !has_suffix() {
+                ending.except.push(longer.clone());
+            }
+        }
     }
     out
 }

@@ -1,0 +1,537 @@
+[meta]
+language = "pt"
+sources = ["libpostal", "addrs"]
+license = "MIT"
+upstream_commit = "25099c506612b34b23b1bfe286ca6321fcf06f35"
+upstream_files = ["resources/numex/pt.yaml"]
+
+[[rule]]
+kind = "cardinal"
+value = 0
+words = ["zero"]
+
+[[rule]]
+kind = "cardinal"
+value = 1
+words = ["uma"]
+never_last = true
+
+[[rule]]
+kind = "cardinal"
+value = 1
+words = ["um"]
+
+[[rule]]
+kind = "cardinal"
+value = 2
+words = ["dois", "duas"]
+
+[[rule]]
+kind = "cardinal"
+value = 3
+words = ["três", "tres"]
+
+[[rule]]
+kind = "cardinal"
+value = 4
+words = ["quatro"]
+
+[[rule]]
+kind = "cardinal"
+value = 5
+words = ["cinco"]
+
+[[rule]]
+kind = "cardinal"
+value = 6
+words = ["seis"]
+
+[[rule]]
+kind = "cardinal"
+value = 7
+words = ["sete"]
+
+[[rule]]
+kind = "cardinal"
+value = 8
+words = ["oito"]
+
+[[rule]]
+kind = "cardinal"
+value = 9
+words = ["nove"]
+
+[[rule]]
+kind = "cardinal"
+value = 10
+words = ["dez"]
+
+[[rule]]
+kind = "cardinal"
+value = 11
+words = ["onze"]
+
+[[rule]]
+kind = "cardinal"
+value = 12
+words = ["doze"]
+
+[[rule]]
+kind = "cardinal"
+value = 13
+words = ["treze"]
+
+[[rule]]
+kind = "cardinal"
+value = 14
+words = ["catorze", "quatorze"]
+
+[[rule]]
+kind = "cardinal"
+value = 15
+words = ["quinze"]
+
+[[rule]]
+kind = "cardinal"
+value = 16
+words = ["dezesseis", "dezasseis"]
+
+[[rule]]
+kind = "cardinal"
+value = 17
+words = ["dezessete", "dezassete"]
+
+[[rule]]
+kind = "cardinal"
+value = 18
+words = ["dezoito"]
+
+[[rule]]
+kind = "cardinal"
+value = 19
+words = ["dezenove", "dezanove"]
+
+[[rule]]
+kind = "cardinal"
+value = 20
+words = ["vinte"]
+right = "add"
+right_words = ["e"]
+
+[[rule]]
+kind = "cardinal"
+value = 30
+words = ["trinta"]
+right = "add"
+right_words = ["e"]
+
+[[rule]]
+kind = "cardinal"
+value = 40
+words = ["quarenta"]
+right = "add"
+right_words = ["e"]
+
+[[rule]]
+kind = "cardinal"
+value = 50
+words = ["cinquenta"]
+right = "add"
+right_words = ["e"]
+
+[[rule]]
+kind = "cardinal"
+value = 60
+words = ["sessenta"]
+right = "add"
+right_words = ["e"]
+
+[[rule]]
+kind = "cardinal"
+value = 70
+words = ["setenta"]
+right = "add"
+right_words = ["e"]
+
+[[rule]]
+kind = "cardinal"
+value = 80
+words = ["oitenta"]
+right = "add"
+right_words = ["e"]
+
+[[rule]]
+kind = "cardinal"
+value = 90
+words = ["noventa"]
+right = "add"
+right_words = ["e"]
+
+[[rule]]
+kind = "cardinal"
+value = 100
+words = ["cem", "cento"]
+right = "add"
+right_words = ["e"]
+
+[[rule]]
+kind = "cardinal"
+value = 200
+words = ["duzentos"]
+right = "add"
+right_words = ["e"]
+
+[[rule]]
+kind = "cardinal"
+value = 300
+words = ["trezentos"]
+right = "add"
+right_words = ["e"]
+
+[[rule]]
+kind = "cardinal"
+value = 400
+words = ["quatrocentos"]
+right = "add"
+right_words = ["e"]
+
+[[rule]]
+kind = "cardinal"
+value = 500
+words = ["quinhentos"]
+right = "add"
+right_words = ["e"]
+
+[[rule]]
+kind = "cardinal"
+value = 600
+words = ["seiscentos"]
+right = "add"
+right_words = ["e"]
+
+[[rule]]
+kind = "cardinal"
+value = 700
+words = ["setecentos"]
+right = "add"
+right_words = ["e"]
+
+[[rule]]
+kind = "cardinal"
+value = 800
+words = ["oitocentos"]
+right = "add"
+right_words = ["e"]
+
+[[rule]]
+kind = "cardinal"
+value = 900
+words = ["novecentos"]
+right = "add"
+right_words = ["e"]
+
+[[rule]]
+kind = "cardinal"
+value = 1000
+words = ["mil"]
+left = "multiply"
+right = "add"
+right_words = ["e"]
+
+[[rule]]
+kind = "cardinal"
+value = 1000000
+words = ["milhão", "milhao", "milhões", "milhoes"]
+left = "multiply"
+right = "add"
+right_words = ["e"]
+
+[[rule]]
+kind = "cardinal"
+value = 1000000000
+words = ["bilhão", "bilhao", "bilhões", "bilhoes"]
+left = "multiply"
+right = "add"
+right_words = ["e"]
+
+[[rule]]
+kind = "cardinal"
+value = 1000000000000
+words = ["trilhão", "trilhao", "trilhões", "trilhoes"]
+left = "multiply"
+right = "add"
+right_words = ["e"]
+
+[[rule]]
+kind = "cardinal"
+value = 1000000000000000
+words = ["quatrilhão", "quatrilhao", "quatrilhões", "quatrilhoes"]
+left = "multiply"
+right = "add"
+right_words = ["e"]
+
+[[rule]]
+kind = "ordinal"
+value = 1
+words = ["primeiro", "primeira"]
+
+[[rule]]
+kind = "ordinal"
+value = 2
+words = ["segundo", "segunda"]
+
+[[rule]]
+kind = "ordinal"
+value = 3
+words = ["terceiro", "terceira"]
+
+[[rule]]
+kind = "ordinal"
+value = 4
+words = ["quarto", "quarta"]
+
+[[rule]]
+kind = "ordinal"
+value = 5
+words = ["quinto", "quinta"]
+
+[[rule]]
+kind = "ordinal"
+value = 6
+words = ["sexto", "sexta"]
+
+[[rule]]
+kind = "ordinal"
+value = 7
+words = ["sétimo", "setimo", "sétima", "setima"]
+
+[[rule]]
+kind = "ordinal"
+value = 8
+words = ["oitavo", "oitava"]
+
+[[rule]]
+kind = "ordinal"
+value = 9
+words = ["nono", "nona"]
+
+[[rule]]
+kind = "ordinal"
+value = 10
+words = ["décimo", "décima", "decima", "decimo"]
+right = "add"
+
+[[rule]]
+kind = "ordinal"
+value = 20
+words = ["vigésimo", "vigesimo", "vigésima", "vigesima"]
+right = "add"
+
+[[rule]]
+kind = "ordinal"
+value = 30
+words = ["trigésimo", "trigesimo", "trigésima", "trigesima"]
+right = "add"
+
+[[rule]]
+kind = "ordinal"
+value = 40
+words = ["quadragésimo", "quadragesimo", "quadragésima", "quadragesima"]
+right = "add"
+
+[[rule]]
+kind = "ordinal"
+value = 50
+words = ["quinquagésimo", "quinquagesimo", "quinquagésima", "quinquagesima"]
+right = "add"
+
+[[rule]]
+kind = "ordinal"
+value = 60
+words = ["sexagésimo", "sexagesimo", "sexagésima", "sexagesima"]
+right = "add"
+
+[[rule]]
+kind = "ordinal"
+value = 70
+words = ["septuagésimo", "septuagesimo", "septuagésima", "septuagesima"]
+right = "add"
+
+[[rule]]
+kind = "ordinal"
+value = 80
+words = ["octogésimo", "octogesimo", "octogésima", "octogesima"]
+right = "add"
+
+[[rule]]
+kind = "ordinal"
+value = 90
+words = ["nonagésimo", "nonagesimo", "nonagésima", "nonagesima"]
+right = "add"
+
+[[rule]]
+kind = "ordinal"
+value = 100
+words = ["centésimo", "centesimo", "centésima", "centesima"]
+right = "add"
+
+[[rule]]
+kind = "ordinal"
+value = 200
+words = ["ducentésimo", "ducentesimo", "ducentésima", "ducentesima"]
+right = "add"
+
+[[rule]]
+kind = "ordinal"
+value = 300
+words = ["tricentésimo", "tricentesimo", "tricentésima", "tricentesima"]
+right = "add"
+
+[[rule]]
+kind = "ordinal"
+value = 400
+words = [
+  "quadrigentésimo",
+  "quadrigentesimo",
+  "quadrigentésima",
+  "quadrigentesima",
+]
+right = "add"
+
+[[rule]]
+kind = "ordinal"
+value = 500
+words = ["quingentésimo", "quingentesimo", "quingentésima", "quingentesima"]
+right = "add"
+
+[[rule]]
+kind = "ordinal"
+value = 600
+words = ["sexcentésimo", "sexcentesimo", "sexcentésima", "sexcentesima"]
+right = "add"
+
+[[rule]]
+kind = "ordinal"
+value = 700
+words = [
+  "septingentésimo",
+  "septingentesimo",
+  "septingentésima",
+  "septingentesima",
+]
+right = "add"
+
+[[rule]]
+kind = "ordinal"
+value = 800
+words = ["octingentésimo", "octingentesimo", "octingentésima", "octingentesima"]
+right = "add"
+
+[[rule]]
+kind = "ordinal"
+value = 900
+words = ["noningentésimo", "noningentesimo", "noningentésima", "noningentesima"]
+right = "add"
+
+[[rule]]
+kind = "ordinal"
+value = 1000
+words = ["milésimo", "milesimo"]
+left = "multiply"
+right = "add"
+
+[[rule]]
+kind = "ordinal"
+value = 1000000
+words = ["milionésimo", "milionesimo"]
+left = "multiply"
+right = "add"
+
+[[rule]]
+kind = "ordinal"
+value = 1000000000
+words = ["bilionésimo", "bilionesimo"]
+left = "multiply"
+right = "add"
+
+[[rule]]
+kind = "ordinal"
+value = 1000000000000
+words = ["trilionésimo", "trilionesimo"]
+left = "multiply"
+right = "add"
+
+[[rule]]
+kind = "ordinal"
+value = 1000000000000000
+words = ["quadrilionésimo", "quadrilionesimo"]
+left = "multiply"
+right = "add"
+
+[[rule]]
+kind = "ordinal"
+value = 1000
+words = ["milésima", "milesima"]
+
+[[rule]]
+kind = "ordinal"
+value = 1000000
+words = ["milionésima", "milionesima"]
+
+[[rule]]
+kind = "ordinal"
+value = 1000000000
+words = ["bilionésima", "bilionesima"]
+
+[[rule]]
+kind = "ordinal"
+value = 1000000000000
+words = ["trilionésima", "trilionesima"]
+
+[[rule]]
+kind = "ordinal"
+value = 1000000000000000
+words = ["quadrilionésima", "quadrilionesima"]
+
+[[ordinal_ending]]
+read = ["º", "ª"]
+
+# `12a` is mostly the number of a house, so `a` depends on what is around it.
+[[ordinal_ending]]
+read = ["a"]
+before_words = ["travessa", "tv", "trav", "trv"]
+after = ["start", "number"]
+
+[[ordinal_ending]]
+read = ["a"]
+before_words = ["avenida", "av", "ava", "ave"]
+after = ["number"]
+
+# In Portugal, `23a Avenida Almirante Reis` starts with the number of a house.
+[[ordinal_ending]]
+read = ["a"]
+before_words = ["avenida", "av", "ava", "ave"]
+after = ["start"]
+then = "nothing"
+
+[[ordinal_ending]]
+read = ["a"]
+before_words = ["etapa"]
+then = "no_number"
+
+# Not `a`: `12a andar 3` is house 12A.
+[[ordinal_ending]]
+read = ["o"]
+before_words = [
+  "andar",
+  "and",
+  "piso",
+  "pi",
+  "pavimento",
+  "pav",
+  "subsolo",
+  "distrito",
+  "dtto",
+  "dist",
+  "de",
+]

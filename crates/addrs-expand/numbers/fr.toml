@@ -1,0 +1,662 @@
+[meta]
+language = "fr"
+sources = ["libpostal", "addrs"]
+license = "MIT"
+upstream_commit = "25099c506612b34b23b1bfe286ca6321fcf06f35"
+upstream_files = ["resources/numex/fr.yaml"]
+
+[[rule]]
+kind = "cardinal"
+value = 0
+words = ["zéro", "zero"]
+
+[[rule]]
+kind = "cardinal"
+value = 1
+words = ["un", "une"]
+never_last = true
+
+[[rule]]
+kind = "cardinal"
+value = 2
+words = ["deux"]
+
+[[rule]]
+kind = "cardinal"
+value = 3
+words = ["trois"]
+
+[[rule]]
+kind = "cardinal"
+value = 4
+words = ["quatre"]
+
+[[rule]]
+kind = "cardinal"
+value = 5
+words = ["cinq"]
+
+[[rule]]
+kind = "cardinal"
+value = 6
+words = ["six"]
+
+[[rule]]
+kind = "cardinal"
+value = 7
+words = ["sept"]
+
+[[rule]]
+kind = "cardinal"
+value = 8
+words = ["huit"]
+
+[[rule]]
+kind = "cardinal"
+value = 9
+words = ["neuf"]
+
+[[rule]]
+kind = "cardinal"
+value = 10
+words = ["dix"]
+
+[[rule]]
+kind = "cardinal"
+value = 11
+words = ["onze"]
+
+[[rule]]
+kind = "cardinal"
+value = 12
+words = ["douze"]
+
+[[rule]]
+kind = "cardinal"
+value = 13
+words = ["treize"]
+
+[[rule]]
+kind = "cardinal"
+value = 14
+words = ["quatorze"]
+
+[[rule]]
+kind = "cardinal"
+value = 15
+words = ["quinze"]
+
+[[rule]]
+kind = "cardinal"
+value = 16
+words = ["seize"]
+
+[[rule]]
+kind = "cardinal"
+value = 17
+words = ["dix sept"]
+
+[[rule]]
+kind = "cardinal"
+value = 18
+words = ["dix huit", "dixhuit"]
+
+[[rule]]
+kind = "cardinal"
+value = 19
+words = ["dix neuf", "dixneuf"]
+
+[[rule]]
+kind = "cardinal"
+value = 20
+words = ["vingt"]
+right = "add"
+right_words = ["et"]
+
+[[rule]]
+kind = "cardinal"
+value = 21
+words = ["vingt et un"]
+
+[[rule]]
+kind = "cardinal"
+value = 30
+words = ["trente"]
+right = "add"
+right_words = ["et"]
+
+[[rule]]
+kind = "cardinal"
+value = 31
+words = ["trente et un"]
+
+[[rule]]
+kind = "cardinal"
+value = 40
+words = ["quarante"]
+right = "add"
+right_words = ["et"]
+
+[[rule]]
+kind = "cardinal"
+value = 41
+words = ["quarante et un"]
+
+[[rule]]
+kind = "cardinal"
+value = 50
+words = ["cinquante"]
+right = "add"
+right_words = ["et"]
+
+[[rule]]
+kind = "cardinal"
+value = 51
+words = ["cinquante et un"]
+
+[[rule]]
+kind = "cardinal"
+value = 60
+words = ["soixante"]
+right = "add"
+right_words = ["et"]
+right_below = 20
+
+[[rule]]
+kind = "cardinal"
+value = 61
+words = ["soixante et un"]
+
+[[rule]]
+kind = "cardinal"
+value = 70
+words = ["septante"]
+right = "add"
+right_words = ["et"]
+
+[[rule]]
+kind = "cardinal"
+value = 80
+words = ["huitante", "octante"]
+right = "add"
+right_words = ["et"]
+
+[[rule]]
+kind = "cardinal"
+value = 80
+words = ["quatre vingt", "quatrevingt", "quatrevingts"]
+right = "add"
+right_words = ["et"]
+right_below = 20
+
+[[rule]]
+kind = "cardinal"
+value = 81
+words = ["quatre vingt un"]
+
+[[rule]]
+kind = "cardinal"
+value = 80
+words = ["quatre vingts"]
+
+[[rule]]
+kind = "cardinal"
+value = 90
+words = ["nonante"]
+right = "add"
+right_words = ["et"]
+
+[[rule]]
+kind = "cardinal"
+value = 100
+words = ["cent", "cents"]
+left = "multiply"
+right = "add"
+right_words = ["et"]
+
+[[rule]]
+kind = "cardinal"
+value = 1000
+words = ["mille"]
+left = "multiply"
+right = "add"
+right_words = ["et"]
+
+[[rule]]
+kind = "cardinal"
+value = 1000000
+words = ["million", "millions"]
+left = "multiply"
+right = "add"
+right_words = ["et"]
+
+[[rule]]
+kind = "cardinal"
+value = 1000000000
+words = ["milliard", "milliards"]
+left = "multiply"
+right = "add"
+right_words = ["et"]
+
+[[rule]]
+kind = "cardinal"
+value = 1000000000000
+words = ["billion", "billions"]
+left = "multiply"
+right = "add"
+right_words = ["et"]
+
+[[rule]]
+kind = "cardinal"
+value = 1000000000000000
+words = ["billiard", "billiards"]
+left = "multiply"
+right = "add"
+right_words = ["et"]
+
+[[rule]]
+kind = "ordinal"
+value = 0
+words = ["zeroième", "zeroieme"]
+
+[[rule]]
+kind = "ordinal"
+value = 1
+words = [
+  "unième",
+  "unieme",
+  "premier",
+  "premiers",
+  "première",
+  "premiere",
+  "premieres",
+  "premières",
+]
+
+[[rule]]
+kind = "ordinal"
+value = 2
+words = [
+  "deuxième",
+  "deuxieme",
+  "deuxièmes",
+  "deuxiemes",
+  "second",
+  "seconde",
+  "secondes",
+]
+
+[[rule]]
+kind = "ordinal"
+value = 3
+words = ["troisième", "troisieme", "troisièmes", "troisiemes"]
+
+[[rule]]
+kind = "ordinal"
+value = 4
+words = ["quatrième", "quatrieme", "quatrièmes"]
+
+[[rule]]
+kind = "ordinal"
+value = 5
+words = ["cinquieme", "cinquième", "cinquiemes", "cinquièmes"]
+
+[[rule]]
+kind = "ordinal"
+value = 6
+words = ["sixieme", "sixième", "sixiemes", "sixièmes"]
+
+[[rule]]
+kind = "ordinal"
+value = 7
+words = ["septieme", "septième", "septiemes", "septièmes"]
+
+[[rule]]
+kind = "ordinal"
+value = 8
+words = ["huitieme", "huitième", "huitiemes", "huitièmes"]
+
+[[rule]]
+kind = "ordinal"
+value = 9
+words = ["neuvieme", "neuvième", "neuviemes", "neuvièmes"]
+
+[[rule]]
+kind = "ordinal"
+value = 10
+words = ["dixieme", "dixième", "dixiemes", "dixièmes"]
+
+[[rule]]
+kind = "ordinal"
+value = 11
+words = ["onzieme", "onzième", "onziemes", "onzièmes"]
+
+[[rule]]
+kind = "ordinal"
+value = 12
+words = ["douzieme", "douzième", "douziemes", "douzièmes"]
+
+[[rule]]
+kind = "ordinal"
+value = 13
+words = ["treizieme", "treizième", "treiziemes", "treizièmes"]
+
+[[rule]]
+kind = "ordinal"
+value = 14
+words = ["quatorzieme", "quatorzième", "quatorziemes", "quatorzièmes"]
+
+[[rule]]
+kind = "ordinal"
+value = 15
+words = ["quinzieme", "quinzième", "quinziemes", "quinzièmes"]
+
+[[rule]]
+kind = "ordinal"
+value = 16
+words = ["seizieme", "seizième", "seiziemes", "seizièmes"]
+
+[[rule]]
+kind = "ordinal"
+value = 17
+words = [
+  "dix septieme",
+  "dix septième",
+  "dix septiemes",
+  "dix septièmes",
+  "dixseptieme",
+  "dixseptième",
+  "dixseptiemes",
+  "dixseptièmes",
+]
+
+[[rule]]
+kind = "ordinal"
+value = 18
+words = [
+  "dix huitieme",
+  "dix huitième",
+  "dix huitiemes",
+  "dix huitièmes",
+  "dixhuitieme",
+  "dixhuitième",
+  "dixhuitiemes",
+  "dixhuitièmes",
+]
+
+[[rule]]
+kind = "ordinal"
+value = 19
+words = [
+  "dix neuvieme",
+  "dix neuvième",
+  "dix neuviemes",
+  "dix neuvièmes",
+  "dixneuvieme",
+  "dixneuvième",
+  "dixneuviemes",
+  "dixneuvièmes",
+]
+
+[[rule]]
+kind = "ordinal"
+value = 20
+words = ["vingtieme", "vingtième", "vingtiemes", "vingtièmes"]
+
+[[rule]]
+kind = "ordinal"
+value = 30
+words = ["trentieme", "trentième", "trentiemes", "trentièmes"]
+
+[[rule]]
+kind = "ordinal"
+value = 40
+words = ["quarantieme", "quarantième", "quarantiemes", "quarantièmes"]
+
+[[rule]]
+kind = "ordinal"
+value = 50
+words = ["cinquantieme", "cinquantième", "cinquantiemes", "cinquantièmes"]
+
+[[rule]]
+kind = "ordinal"
+value = 60
+words = ["soixantieme", "soixantième", "soixantiemes", "soixantièmes"]
+
+[[rule]]
+kind = "ordinal"
+value = 70
+words = ["septantieme", "septantième", "septantiemes", "septantièmes"]
+
+[[rule]]
+kind = "ordinal"
+value = 80
+words = [
+  "quatre vingtieme",
+  "quatre vingtième",
+  "quatre vingtiemes",
+  "quatre vingtièmes",
+  "quatrevingtieme",
+  "quatrevingtième",
+  "quatrevingtiemes",
+  "quatrevingtièmes",
+  "huitantieme",
+  "huitantième",
+  "huitantiemes",
+  "huitantièmes",
+]
+
+[[rule]]
+kind = "ordinal"
+value = 90
+words = ["nonantieme", "nonantième", "nonantiemes", "nonantièmes"]
+
+[[rule]]
+kind = "ordinal"
+value = 100
+words = ["centieme", "centième", "centiemes", "centièmes"]
+left = "multiply"
+
+[[rule]]
+kind = "ordinal"
+value = 1000
+words = ["millieme", "millième", "milliemes", "millièmes"]
+left = "multiply"
+
+[[ordinal_ending]]
+read = ["er", "ère", "ere", "ére", "re", "ière", "iere"]
+number_ends_with = ["1"]
+except = ["11", "21", "31", "41", "51", "61", "71", "81", "91"]
+
+[[ordinal_ending]]
+read = ["nd", "nde"]
+number_ends_with = ["2"]
+
+[[ordinal_ending]]
+read = ["ème", "eme", "éme", "ième", "ieme", "iéme"]
+
+# `12e` can be the number of a house, so `e` depends on what is around it.
+[[ordinal_ending]]
+write = "e"
+number_ends_with = [
+  "0",
+  "2",
+  "3",
+  "4",
+  "5",
+  "6",
+  "7",
+  "8",
+  "9",
+  "11",
+  "21",
+  "31",
+  "41",
+  "51",
+  "61",
+  "71",
+  "81",
+  "91",
+]
+before_words = [
+  "étage",
+  "etage",
+  "ét",
+  "et",
+  "arrondissement",
+  "arrdt",
+  "arrt",
+  "arr",
+  "régiment",
+  "regiment",
+  "rgt",
+  "corps",
+  "division",
+  "bataillon",
+  "armée",
+  "armee",
+  "bcp",
+  "ri",
+  "ria",
+  "rtt",
+  "db",
+  "dfl",
+  "zouaves",
+  "dragons",
+  "chasseurs",
+  "hussards",
+  "cuirassiers",
+  "tirailleurs",
+  "génie",
+  "genie",
+]
+then = "no_number"
+
+[[ordinal_ending]]
+read = ["e"]
+before_words = [
+  "étage",
+  "etage",
+  "ét",
+  "et",
+  "arrondissement",
+  "arrdt",
+  "arrt",
+  "arr",
+  "régiment",
+  "regiment",
+  "rgt",
+  "corps",
+  "division",
+  "bataillon",
+  "armée",
+  "armee",
+  "bcp",
+  "ri",
+  "ria",
+  "rtt",
+  "db",
+  "dfl",
+  "zouaves",
+  "dragons",
+  "chasseurs",
+  "hussards",
+  "cuirassiers",
+  "tirailleurs",
+  "génie",
+  "genie",
+]
+then = "no_number"
+
+# `123 12e Avenue` and `12e Rue Nord`, but not `12e rue de Paris`.
+[[ordinal_ending]]
+read = ["e"]
+before_words = [
+  "rue",
+  "r",
+  "avenue",
+  "av",
+  "ave",
+  "aven",
+  "avenu",
+  "avn",
+  "avnu",
+  "avnue",
+  "boulevard",
+  "bd",
+  "bde",
+  "blv",
+  "blvd",
+  "blvde",
+  "blvrd",
+  "boulavard",
+  "boul",
+  "boulv",
+  "bvd",
+  "boulevarde",
+  "bld",
+  "chemin",
+  "ch",
+  "che",
+  "route",
+  "rt",
+  "rte",
+  "rang",
+  "concession",
+  "place",
+  "pl",
+  "allée",
+  "allee",
+  "all",
+  "impasse",
+  "imp",
+  "cours",
+  "crs",
+]
+after = ["number"]
+
+[[ordinal_ending]]
+read = ["e"]
+before_words = [
+  "rue",
+  "r",
+  "avenue",
+  "av",
+  "ave",
+  "aven",
+  "avenu",
+  "avn",
+  "avnu",
+  "avnue",
+  "boulevard",
+  "bd",
+  "bde",
+  "blv",
+  "blvd",
+  "blvde",
+  "blvrd",
+  "boulavard",
+  "boul",
+  "boulv",
+  "bvd",
+  "boulevarde",
+  "bld",
+  "chemin",
+  "ch",
+  "che",
+  "route",
+  "rt",
+  "rte",
+  "rang",
+  "concession",
+  "place",
+  "pl",
+  "allée",
+  "allee",
+  "all",
+  "impasse",
+  "imp",
+  "cours",
+  "crs",
+]
+then = "nothing"

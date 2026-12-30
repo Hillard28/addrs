@@ -1,0 +1,73 @@
+---
+source: xtask/src/convert_numbers/tests.rs
+expression: text
+---
+[meta]
+language = "es"
+sources = ["libpostal"]
+license = "MIT"
+upstream_commit = "25099c506612b34b23b1bfe286ca6321fcf06f35"
+upstream_files = ["resources/numex/es.yaml"]
+
+[[rule]]
+kind = "cardinal"
+value = 17
+words = ["diez siete"]
+
+[[rule]]
+kind = "cardinal"
+value = 30
+words = ["treinta"]
+right = "add"
+right_words = ["y"]
+
+[[rule]]
+kind = "cardinal"
+value = 60
+words = ["sesenta"]
+right = "add"
+right_words = ["y"]
+right_below = 20
+
+[[rule]]
+kind = "cardinal"
+value = 60
+words = ["sesentas"]
+
+[[rule]]
+kind = "cardinal"
+value = 30
+words = ["treintena"]
+left = "add"
+left_words = ["en"]
+
+[[rule]]
+kind = "ordinal"
+value = 10
+words = ["decimo"]
+right = "add"
+
+[[rule]]
+kind = "ordinal"
+value = 100
+words = ["centesimo"]
+right = "add"
+
+[[ordinal_ending]]
+write = "er"
+number_ends_with = ["1"]
+except = ["11"]
+
+[[ordinal_ending]]
+read = ["º"]
+number_ends_with = ["1"]
+except = ["11"]
+
+[[ordinal_ending]]
+write = "o"
+number_ends_with = ["2", "11"]
+
+[[ordinal_ending]]
+read = ["ª"]
+number_ends_with = ["1"]
+except = ["11"]
