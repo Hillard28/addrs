@@ -52,7 +52,7 @@ libpostal = [
 ]
 ours = ["via xx settembre", "v xx settembre"]
 verdict = "pending"
-issue = 85
+issue = 207
 reason = "Roman numerals are not read yet."
 
 [[disagreement]]
