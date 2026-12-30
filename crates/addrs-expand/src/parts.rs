@@ -13,6 +13,7 @@ use crate::cuts::{self, Cut, Glue, Reading, Role};
 use crate::elisions;
 use crate::forms::Place;
 use crate::marks::{APOSTROPHE, BLOCK_WORD, MIDDLE_DOT, ORDINAL, SLASH, without_initial_periods};
+use crate::numbers::roman::{self, Known, Numeral};
 use crate::numbers::{Number, Numbers, Ordinals};
 use crate::split::{self, Search, split};
 
@@ -130,15 +131,16 @@ pub(crate) fn readings<D: AsRef<[u8]>, const N: usize>(
     } = source;
     let numbers = place.numbers();
     let mut found = find(lookups, numbers, source, |_| true);
+    let numerals = roman::find(source, place, |index| {
+        phrase_at(&found, index).map_or(Known::Nothing, |phrase| phrase.known)
+    });
+    for numeral in &numerals {
+        add_numeral(&mut found, numeral.clone());
+    }
     if place.is_japanese() {
         add_blocks(&mut found, source);
     }
-    let phrase_at = |index| {
-        // They are in order.
-        let at = found.partition_point(|phrase| phrase.tokens.end <= index);
-        let phrase: Option<&Found> = found.get(at);
-        phrase.filter(|phrase| phrase.tokens.contains(&index))
-    };
+    let phrase_at = |index| phrase_at(&found, index);
     let is_direction = |index| phrase_at(index).is_some_and(|phrase| phrase.is_direction);
     let here = numbers.map(|n| n.ordinals_here(address, tokens, normalized, is_direction));
     let here = here.unwrap_or_default();
@@ -159,6 +161,11 @@ pub(crate) fn readings<D: AsRef<[u8]>, const N: usize>(
     let mut found = find_in_split(lookups, place, address, &split);
     found.extend(found_in_cuts(&split, &cuts));
     found.sort_by_key(|phrase| phrase.tokens.start);
+    for numeral in numerals {
+        if let Some(tokens) = tokens_in_split(&split, &numeral.tokens) {
+            add_numeral(&mut found, Numeral { tokens, ..numeral });
+        }
+    }
     if place.is_japanese() {
         let tokens: Vec<Token> = split.iter().map(|part| part.token.clone()).collect();
         let normalized = normalize_tokens(address, &tokens);
@@ -175,6 +182,23 @@ pub(crate) fn readings<D: AsRef<[u8]>, const N: usize>(
         return vec![typed];
     }
     vec![typed, apart]
+}
+
+/// The phrase that has the token `index`, among phrases that are in order.
+fn phrase_at(found: &[Found], index: usize) -> Option<&Found> {
+    let at = found.partition_point(|phrase| phrase.tokens.end <= index);
+    let phrase = found.get(at);
+    phrase.filter(|phrase| phrase.tokens.contains(&index))
+}
+
+/// Where tokens of the address are in the split text, if none of them is split.
+fn tokens_in_split(split: &[split::Part], tokens: &Range<usize>) -> Option<Range<usize>> {
+    // They are in order.
+    let start = split.partition_point(|part| part.source < tokens.start);
+    let end = split.partition_point(|part| part.source < tokens.end);
+    let parts = split.get(start..end)?;
+    let is_whole = !parts.iter().any(|part| part.is_split);
+    is_whole.then_some(start..end)
 }
 
 /// The pieces of the split tokens: those of the others stay as they are, since
@@ -299,6 +323,10 @@ struct Found {
     glue: Vec<Glue>,
     /// Whether the text as written is a choice too.
     keeps_written: bool,
+    /// The digits of a Roman numeral, which are the last choice.
+    numeral: Option<String>,
+    /// What it is for a Roman numeral next to it.
+    known: Known,
     /// Whether it can be a word for a floor.
     is_level: bool,
     /// Whether it can be a direction.
@@ -352,6 +380,8 @@ fn find<D: AsRef<[u8]>, const N: usize>(
         out.push(Found {
             tokens: phrase.tokens(),
             keeps_written: phrase.joins_initials() || readings.iter().any(|r| r.also_literal),
+            numeral: None,
+            known: known(readings.iter().map(|reading| reading.category)),
             is_level: readings.iter().any(|reading| is_level(reading.category)),
             is_direction: readings
                 .iter()
@@ -386,11 +416,41 @@ fn add_number(found: &mut Vec<Found>, number: Number) {
             canonical: number.digits,
             glue: Vec::new(),
             keeps_written: true,
+            numeral: None,
+            known: Known::Other,
             is_level: false,
             is_direction: false,
             loose: None,
         };
         found.splice(start..end, [number]);
+    }
+}
+
+/// Adds a Roman numeral to the phrases as [`add_number`] does. Its digits come after all
+/// other choices, so that a low limit keeps the variants that are there without it.
+fn add_numeral(found: &mut Vec<Found>, numeral: Numeral) {
+    let digits = numeral.value.to_string();
+    let start = found.partition_point(|phrase| phrase.tokens.end <= numeral.tokens.start);
+    let end = found.partition_point(|phrase| phrase.tokens.start < numeral.tokens.end);
+    let shared = found.get_mut(start..end).unwrap_or_default();
+    if let [phrase] = shared
+        && phrase.tokens == numeral.tokens
+    {
+        phrase.numeral = Some(digits);
+        phrase.keeps_written = true;
+    } else if shared.iter().all(|p| p.tokens.len() < numeral.tokens.len()) {
+        let numeral = Found {
+            tokens: numeral.tokens,
+            canonical: Vec::new(),
+            glue: Vec::new(),
+            keeps_written: true,
+            numeral: Some(digits),
+            known: Known::Other,
+            is_level: false,
+            is_direction: false,
+            loose: None,
+        };
+        found.splice(start..end, [numeral]);
     }
 }
 
@@ -413,6 +473,8 @@ fn add_blocks(found: &mut Vec<Found>, source: Source<'_>) {
         canonical: Vec::new(),
         glue: Vec::new(),
         keeps_written: true,
+        numeral: None,
+        known: Known::Other,
         is_level: false,
         is_direction: false,
         loose: Some(block.text),
@@ -429,10 +491,24 @@ impl Found {
             canonical,
             glue,
             keeps_written,
+            numeral: None,
+            known: Known::Other,
             is_level: false,
             is_direction: false,
             loose: None,
         }
+    }
+}
+
+/// What a phrase with readings of these categories is for a Roman numeral next to it.
+fn known(categories: impl Iterator<Item = Category> + Clone) -> Known {
+    let has = |all: &[Category]| categories.clone().any(|category| all.contains(&category));
+    if has(&[Category::Number, Category::HouseNumbers, Category::NoNumber]) {
+        Known::NumberSign
+    } else if has(&[Category::GivenNames, Category::Surnames, Category::People]) {
+        Known::Name
+    } else {
+        Known::Other
     }
 }
 
@@ -549,7 +625,11 @@ fn choices(phrase: &Found, written: &Choice, place: &Place<'_>) -> Part {
     let written = phrase
         .keeps_written
         .then(|| (as_typed.clone(), written.clone()));
-    for (form, choice) in canonical.chain(written) {
+    let numeral = phrase
+        .numeral
+        .iter()
+        .map(|digits| (digits.clone(), Choice::canonical(digits.clone())));
+    for (form, choice) in canonical.chain(written).chain(numeral) {
         // Apostrophes, dots and slashes are loose in all but the first combination,
         // and the period of an initial is in no variant. So a choice that differs
         // in nothing else would only repeat it.

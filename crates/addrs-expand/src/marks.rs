@@ -184,7 +184,17 @@ impl Shape {
         let mut out = String::with_capacity(text.len());
         let mut chars = text.chars().peekable();
         while let Some(c) = chars.next() {
+            let is_number = |c: Option<char>| c.is_some_and(char::is_numeric);
             match c {
+                // One of the numbers was typed as a word or a Roman numeral, or the hyphen
+                // would be a fixed one. `2-VI` is `2-6` and `2 6`, but not `26`.
+                HYPHEN
+                    if self.hyphens[0] == Hyphens::Removed
+                        && is_number(out.chars().next_back())
+                        && is_number(chars.peek().copied()) =>
+                {
+                    out.push(FIXED_HYPHEN);
+                }
                 HYPHEN => match form(self.hyphens[0], &out, chars.clone()) {
                     Some(' ') if self.hyphens[0] == Hyphens::Removed => out.push(SPLIT_HYPHEN),
                     form => out.extend(form),

@@ -5,6 +5,7 @@
 
 #[cfg(test)]
 mod compile;
+pub(crate) mod roman;
 #[cfg(test)]
 mod tests;
 

@@ -59,18 +59,27 @@ impl<'a> Place<'a> {
     /// Whether Han text is Japanese: if the language is, or if the country is Japan
     /// and the language is not another one that is written in Han.
     pub(crate) fn is_japanese(&self) -> bool {
+        match self.language.as_str() {
+            "ja" => true,
+            "zh" | "ko" | "yue" => false,
+            _ => self.is_in("JP"),
+        }
+    }
+
+    /// Whether the address can have Dutch postcodes: the language is Dutch, or the
+    /// country the Netherlands.
+    pub(crate) fn is_dutch(&self) -> bool {
+        self.language == "nl" || self.is_in("NL")
+    }
+
+    /// Whether this is the country, or the region of the tag if there is no country.
+    fn is_in(&self, code: &str) -> bool {
         let region = || {
             let subtags = self.tag.unwrap_or("").split(['-', '_']).skip(1);
             subtags.into_iter().find(|subtag| subtag.len() == 2)
         };
-        match self.language.as_str() {
-            "ja" => true,
-            "zh" | "ko" | "yue" => false,
-            _ => self
-                .country
-                .or_else(region)
-                .is_some_and(|country| country.eq_ignore_ascii_case("JP")),
-        }
+        let country = self.country.or_else(region);
+        country.is_some_and(|country| country.eq_ignore_ascii_case(code))
     }
 
     /// Whether `letter`, right after a number, can be a direction: `214E`.

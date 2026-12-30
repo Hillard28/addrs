@@ -17,6 +17,127 @@ Affects: plan sections, specs, crates or issues it touches.
 
 <!-- Entries go below this line. -->
 
+## 2026-12-30 — Roman numerals: two letters everywhere, one letter only after a name
+
+Context: `Via XX Settembre` and `Via 20 Settembre` shared no variant (#207). Open was when a
+single letter is a number: `V` is also "via", `I` is "and" in Catalan and Polish, and both
+are letters of streets.
+
+Decision: the rules are in the [spec](../spec/number-words.md#roman-numerals). In short:
+
+- **Two letters or more** of I, V and X, up to 39, in every language except Chinese.
+- **A single letter** only in French, Spanish, Portuguese, Italian and Catalan, after a name,
+  and before the end of its part, a number or a word such as `nº` and `s/n`. `Rua I` stays
+  as it is.
+- **Italian months** make a single letter a number after a street type too: `Via I Maggio`.
+- **French `Ier`** after a name is 1. **`°` and `º`** after a numeral belong to it.
+- **Not read:** two letters after four digits in Dutch, `VI` alone in its part, letters with
+  periods between them, and letters that touch digits.
+- **The numeral becomes the bare number**, and stays as written before it.
+- **Two numbers with a hyphen between them never become one** if one of them was a numeral or
+  a word: `2-VI` is `2-6` and `2 6`. Before, `5-Three Mile` also gave `53 mile`. The form
+  with a space is needed for `Avenida Vinte e Um-599`, where 599 is the house.
+- **Serbian** waits for #209, though `Kralja Petra I` has 5,837 addresses and `Kralja Petra
+  Prvog` 9,658: it has no number words yet, and "i" is "and" there.
+- **No exception for lettered highways** in the United States (`County Road II`).
+
+Reason, with counts of Overture's official addresses and places, 2026-11-18.0:
+
+- **Longer numerals** are in about 870,000 addresses, nearly all of them popes, kings and
+  dates. 869,000 of these are in capitals.
+- **I, V and X only:** by libpostal's rule for three letters and more, `dix` (9,248
+  addresses) would be 509 and `div` (1,225) 504. Numerals from 40 up are rare: `XL` has 158.
+- **Single letters:** libpostal reads `100 V St NW` as `100 5 St NW`, which is another
+  street. After a name, though, `Umberto I` is also `Umberto Primo`: 31,929 of the 36,217
+  Italian addresses that end like it have a street of the same name with a word. In Brazil
+  it is 57,663 of 109,965, in Spain 14,918 of 40,538.
+- **After a street type** a letter can be one of a series (`Rua H`, `Rua I`).
+- **Months** are only read in full: of `I`, `V` or `X` before a short one, all that places
+  have is `Z.I. Sett.` and `Z.I. Ag.`, industrial areas. `I Maggio` has 7,087 addresses.
+- **`Ier`** has 5,050 addresses in Belgium, 209 in France and 161 in Canada, where it is
+  `François-Ier`. Other numerals with an ending (`XXème`, `XVe`) have 426 in France,
+  too few for an issue. Numerals in Cyrillic letters (`ХХ`, `ІІ`) are too few as well: 60
+  places in Ukraine, Bulgaria and Russia.
+- **`1077 XX`:** of the 81 longer numerals in 30,000 Dutch places, 73 are postcodes. 890
+  postcodes of the Netherlands with such letters have the same variants as before.
+
+Measured, main before and after. **Matches:** places joined with the official address that has
+the same postcode (in Italy, the same town), house number and street, with a numeral on
+one side only. The numbers are the same with English added.
+
+| | Pairs | Local language |
+| --- | ---: | --- |
+| Italy | 17,644 | 0 → 14,566 |
+| Brazil | 3,257 | 7 → 2,908 |
+| Belgium, French | 461 | 0 → 393 |
+| France | 444 | 9 → 412 |
+| Spain, Spanish | 154 | 1 → 80 |
+| Spain, Catalan | 154 | 0 → 14 |
+| Mexico | 47 | 0 → 3 |
+| Portugal | 2 | 0 → 0 |
+| Canada, French | 1 | 0 → 1 |
+
+In those looked at that still do not match, the type of the street differs, or it is a
+single letter after a street type (`Rua Dez`, `Rua X`). In Catalan, the word is one that has
+no rules yet (`Primero`).
+
+**Lost:** none, of 22,824 pairs with the same numeral on both sides, and none of the 83,079
+pairs of [number words](#2026-12-29--number-words-in-five-more-languages-when-12e-is-an-ordinal).
+
+**Wrong matches:** official streets of one town that differ only in how the number is
+written, and match now. Those more than 1 km apart without a common postcode can be
+different streets.
+
+| | Match now | More than 1 km apart |
+| --- | ---: | ---: |
+| Brazil | 2,435 | 681 |
+| France | 84 | 0 |
+| Mexico | 62 | 41 |
+| Spain | 33 | 9 |
+| Portugal | 24 | 0 |
+| Italy | 12 | 4 |
+| United States | 6 | 5 |
+| Chile | 3 | 1 |
+
+Of the Brazilian ones, 1,011 are streets without a name (`Rua sem denominação III`, `Rua
+projetada I`). Of the pairs that differ in digits and words (`Rua 3`, `Rua Três`), 3,177 of
+10,394 are as far apart, by the same measure.
+
+**Lettered highways in the United States:** 1,842 addresses are on roads such as `County Road
+II` (1,162) and `County Road XX` (679), in Wisconsin, Kansas, Texas and four other states. On
+a grid of 0.1°, two places have the road with the matching number (`Rd XX` and `Rd 20` in
+Kansas, `County Road XX` and `County Road 20` in California) within 10 km, and six within
+30 km.
+
+**Truncated** at 100 variants, of 30,000 places: with English added, Brazil 389 → 402 (1.30 % →
+1.34 %), Spain 517 → 527 (1.72 % → 1.76 %), Portugal 374 → 384 (1.25 % → 1.28 %), Italy 84 →
+86. Brazil, Spain and Portugal were above the line of 1 % before. The United States 198 → 203, India 91 →
+94. No other language by itself has more than 2 new ones.
+
+**Speed** of the `expand` bench, which has no numerals: between −3.2 % and +0.4 %, and
++2.9 % for Japanese (0.7 µs for its address).
+
+Known limits:
+
+- `Via Umberto I` without a house number matches `Via Umberto 1`, which is house 1 of `Via
+  Umberto`. Of 22,532 Italian places with such an `I`, 1,524 have no number.
+- A single letter with a word right after it is not read: `Edifício I Piso 2`, `Albert I
+  laan` (529 places in Belgium, and 5,218 official addresses), `Alfonso X el Sabio`. Places
+  with a word there: Spain 10,800, Mexico 4,121, Italy 3,740 (1,721 of them months, which are
+  read), Brazil 1,842, Belgium 596, Portugal 254, France 142. In Spain and Mexico, many are
+  surnames or "and" (`Pi i Margall`).
+- Single letters are not read in English: `Phase II` matches `Phase 2`, but `Phase I` not
+  `Phase 1`. After such a word, places have a single letter 2,803 times in India (4,047 longer
+  numerals), 709 in the United States (132), 377 in the Philippines (744) and 200 in Great
+  Britain (14).
+- `Vicenza VI`, without a comma, also gives 6.
+- An English reading of a Chinese address reads `Xi Lu` as `11 lu`, beside the text as
+  written. 1,131 places in China, Hong Kong and Taiwan have `xi` as a word.
+
+Affects: [plan.md](plan.md#normalization-expansion-and-language-detection)
+(Numbers written as words row); `docs/spec/number-words.md`; `addrs-expand`, `fuzz/`;
+#90, #207, #209.
+
 ## 2026-12-29 — Number words in five more languages: when `12e` is an ordinal
 
 Context: #85 brings the rules for the other languages of v1.0. Which languages those are
