@@ -44,6 +44,13 @@ Devanagari spelling of the word, add that spelling too: `gali` in the entry `gal
 local language alone as well as with English, which keeps the text as typed and so hides
 such losses.
 
+In `ja`, every kana and kanji is a token of its own, so a phrase is also found inside a
+longer word. Count what follows a new short form before adding it: `インター` is mostly
+`インターナショナル` or `インターパーク`. Write the Latin form of a katakana word as one word,
+as transliteration does (`shoppingusenta`), with the one with spaces as a variant. Add
+katakana short forms and their Latin forms to `also_literal`, or `サンビル` no longer
+matches `sambiru`. One that only lacks the long vowel at the end (`センタ`) does not need it.
+
 Write an abbreviation with periods inside in three forms, without its last period:
 `ε.ο`, `ε. ο` and `εο`. Otherwise `Ε.Ο` or `ΕΟ` is not found.
 

@@ -34,6 +34,7 @@ const EXCEPTIONS: &[(&str, &[Exception])] = &[
             ("gl", "ó", "o"),
             ("gsw", "gàss", "gass"),
             ("gsw", "wäj", "waj"),
+            ("ja", "jō", "jo"),
             ("nb", "nær", "naer"),
             ("nb", "nærmest", "naermest"),
             ("nb", "på", "paa"),

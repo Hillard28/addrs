@@ -1,7 +1,7 @@
 [meta]
 language = "ja"
 category = "building_types"
-sources = ["libpostal"]
+sources = ["libpostal", "addrs"]
 license = "MIT"
 upstream_commit = "25099c506612b34b23b1bfe286ca6321fcf06f35"
 upstream_files = ["resources/dictionaries/ja/building_types.txt"]
@@ -25,3 +25,13 @@ canonical = "番地の"
 canonical = "banchi no"
 variants = ["banchino"]
 ambiguous_with = [{ category = "qualifiers", canonical = "banchi-no" }]
+
+[[entry]]
+canonical = "ビルディング"
+variants = ["ビル", "ビルヂング"]
+also_literal = ["ビル", "ビルヂング"]
+
+[[entry]]
+canonical = "building"
+variants = ["bldg", "birudingu", "biru", "birujingu"]
+also_literal = ["birudingu", "biru", "birujingu"]

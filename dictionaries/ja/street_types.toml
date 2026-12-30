@@ -104,15 +104,18 @@ variants = ["kokudo"]
 canonical = "高速道路"
 
 [[entry]]
-canonical = "kōzokudōro"
+canonical = "kōsokudōro"
 variants = [
+  "kosokudoro",
+  "kōsoku dōro",
+  "kosoku doro",
+  "kōzokudōro",
   "kozokudoro",
   "kozoku doro",
   "kōzoku dōro",
   "kosukudoro",
-  "kosoku doro",
 ]
-also_literal = ["kōzoku dōro"]
+also_literal = ["kōsoku dōro", "kosoku doro", "kōzoku dōro", "kozoku doro"]
 
 [[entry]]
 canonical = "クルドサック"
@@ -190,6 +193,8 @@ variants = ["sutorito"]
 
 [[entry]]
 canonical = "通り"
+variants = ["通"]
+also_literal = ["通"]
 
 [[entry]]
 canonical = "tōri"
@@ -206,8 +211,16 @@ variants = ["torimichi"]
 canonical = "都市高速道路"
 
 [[entry]]
-canonical = "toshi kōzokudōro"
-variants = ["toshi kozokudoro", "toshikōzokudōro", "toshikozokudoro"]
+canonical = "toshi kōsokudōro"
+variants = [
+  "toshi kosokudoro",
+  "toshikōsokudōro",
+  "toshikosokudoro",
+  "toshi kōzokudōro",
+  "toshi kozokudoro",
+  "toshikōzokudōro",
+  "toshikozokudoro",
+]
 
 [[entry]]
 canonical = "通路"
@@ -222,3 +235,160 @@ canonical = "有料道路"
 [[entry]]
 canonical = "yūryō dōro"
 variants = ["yuryo doro", "yūryōdōro", "yuryodoro"]
+
+[[entry]]
+canonical = "dori"
+variants = ["dōri", "doori"]
+also_literal = ["doori"]
+
+[[entry]]
+canonical = "筋"
+
+[[entry]]
+canonical = "suji"
+
+[[entry]]
+canonical = "小路"
+
+[[entry]]
+canonical = "koji"
+variants = ["kōji"]
+
+[[entry]]
+canonical = "横丁"
+
+[[entry]]
+canonical = "yokocho"
+variants = ["yokochō"]
+
+[[entry]]
+canonical = "遊歩道"
+
+[[entry]]
+canonical = "yuhodo"
+variants = ["yūhodō"]
+
+[[entry]]
+canonical = "歩道"
+
+[[entry]]
+canonical = "hodo"
+variants = ["hodō"]
+
+[[entry]]
+canonical = "緑道"
+
+[[entry]]
+canonical = "ryokudo"
+variants = ["ryokudō"]
+
+[[entry]]
+canonical = "参道"
+
+[[entry]]
+canonical = "sando"
+variants = ["sandō"]
+
+[[entry]]
+canonical = "表参道"
+
+[[entry]]
+canonical = "omotesando"
+variants = ["omotesandō"]
+
+[[entry]]
+canonical = "県道"
+
+[[entry]]
+canonical = "kendo"
+variants = ["kendō"]
+
+[[entry]]
+canonical = "府道"
+
+[[entry]]
+canonical = "fudo"
+variants = ["fudō"]
+
+[[entry]]
+canonical = "林道"
+
+[[entry]]
+canonical = "rindo"
+variants = ["rindō"]
+
+[[entry]]
+canonical = "号線"
+
+[[entry]]
+canonical = "環状線"
+
+[[entry]]
+canonical = "kanjosen"
+variants = ["kanjōsen"]
+
+[[entry]]
+canonical = "首都高速道路"
+variants = ["首都高速", "首都高"]
+
+[[entry]]
+canonical = "shuto kosoku doro"
+variants = ["shuto kōsoku dōro", "shutoko", "shutokō"]
+also_literal = ["shutoko", "shutokō"]
+
+[[entry]]
+canonical = "交差点"
+
+[[entry]]
+canonical = "kosaten"
+variants = ["kōsaten"]
+
+[[entry]]
+canonical = "歩道橋"
+
+[[entry]]
+canonical = "hodokyo"
+variants = ["hodōkyō"]
+
+[[entry]]
+canonical = "陸橋"
+
+[[entry]]
+canonical = "rikkyo"
+variants = ["rikkyō"]
+
+[[entry]]
+canonical = "地下街"
+
+[[entry]]
+canonical = "chikagai"
+
+[[entry]]
+canonical = "アーケード"
+
+[[entry]]
+canonical = "akedo"
+variants = ["ākēdo"]
+
+[[entry]]
+canonical = "アベニュー"
+variants = ["アヴェニュー"]
+also_literal = ["アヴェニュー"]
+
+[[entry]]
+canonical = "abenyu"
+variants = ["abenyū", "avenyū"]
+
+[[entry]]
+canonical = "ロード"
+
+[[entry]]
+canonical = "rodo"
+variants = ["rōdo"]
+
+[[entry]]
+canonical = "プロムナード"
+
+[[entry]]
+canonical = "puromunado"
+variants = ["puromunādo"]
