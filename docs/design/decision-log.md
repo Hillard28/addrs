@@ -17,6 +17,94 @@ Affects: plan sections, specs, crates or issues it touches.
 
 <!-- Entries go below this line. -->
 
+## 2026-12-29 — Our own Japanese entries: `通`, `ビル`, and "building" as the Latin form
+
+Context: libpostal's Japanese place names, and seven of its street types, came from the
+OpenStreetMap wiki, so they were [left out](#2026-12-22--libpostal-dictionary-lines-from-the-osm-wiki-and-its-chain-lists-are-not-converted).
+`四条通` and `四条通り` shared no variant, and neither did `芝ビル` and `芝ビルディング` (#184).
+
+Decision:
+
+- **The entries come from general knowledge, not from the counts.** The list was written
+  first. Addresses and names of places in Japan (Overture 2026-11-18.0) then only removed
+  from it. A word without a short form stays if it is in about 5 addresses or 100 names.
+  The wiki and libpostal's excluded lines were not consulted, and libpostal was not run on
+  these words.
+- **Two exceptions, approved:** `building`, and `条` with `jō` and `jo`, were not on the list
+  written before the counts. The Latin forms that transliteration gives for katakana words
+  on the list (`birujingu`, `komisen`) were added later too.
+- **"Building" is the Latin standard form** of `ビルディング`, for `bldg`, `biru`, `birudingu`
+  and `birujingu`. In Latin letters people write the English word: `building` is in 2,128
+  addresses, `bldg` in 2,047, `biru` in 59 and `birudingu` in none. It is the rule for
+  [Hindi, Marathi and Nepali](#2026-12-29--entries-for-hindi-marathi-and-nepali-when-a-word-gets-its-english-form).
+  Both words are in `building_types`, as in the other languages.
+- **`ビル` is kept as typed too.** Every kana is a token of its own, so `ビル` in `サンビル` is
+  replaced, but `biru` in `sambiru` is not. Without the text as typed, 4,382 of 19,999 kana
+  texts lost the match with their own Latin form. The same goes for `ビルヂング`,
+  `アヴェニュー`, `ショッピングセンタ` and `コミセン`.
+- **`通` is kept as typed too**, since it is also in `流通` and `交通`. So are `ic`, `sc`, `sa`, `pa`
+  and `ss`, which are also in names of buildings and companies.
+- **`dori` is an entry of its own**, not a variant of `tōri`: otherwise `Meiji-dori` no longer
+  matches `Meijidori`.
+- **`条`, `jō` and `jo` are only recognized**, as `丁目` in `qualifiers`. `jō` and `jo` are two
+  entries, so that neither is written as the other. 60,834 texts with one of the three
+  expand as before.
+- **`高速道路` is `kōsokudōro`,** and `都市高速道路` `toshi kōsokudōro`. The converted entries had
+  `kōzoku`, which is no reading of `高速`. The old spellings stay as variants.
+- **Latin standard forms have no accents**, as in [Greek](#2026-12-28--our-own-greek-entries-six-forms-for-αγ-one-single-letter).
+  A katakana word is one word in Latin letters (`shoppingusenta`), as transliteration
+  writes it.
+
+Left out:
+
+| | Reason |
+| --- | --- |
+| `インター` "インターチェンジ" | Also found inside longer words: 303 of 442 times in addresses, mostly `インターパーク` and `インターナショナル` |
+| `コンビニ` | The same (`コンビニエンス`), and in 3 addresses |
+| `GS` "ガソリンスタンド" | Mostly buildings (`GSハイム`) and a company |
+| `GC` "ゴルフクラブ", `YH` "ユースホステル" | In addresses nearly always buildings (`GCビル`, `YHビル`) |
+| `CC`, `HC`, `JC`, `JA`, `CVS` | Mostly companies, brands or buildings, or too rare |
+| `スーパー` as a short form | Mostly part of a name (`スーパー三和`, `スーパー銭湯`). It is an entry by itself |
+| `高速` | Also `高速鉄道` and `高速バス` |
+| `寺`, `城`, `橋`, `川`, `山`, `島`, `坂`, `路`, `辻` | Mostly in names of towns |
+| `市道`, `町道`, `村道`, `都道`, `道道`, `新道`, `横町` | Mostly parts of other words (`鎌ケ谷市道野辺`), or names of towns |
+
+Pairs that share a variant in `expand`:
+
+| | Pairs | Before | After | Lost |
+| --- | ---: | ---: | ---: | ---: |
+| Addresses written both ways in the data | 196 | 0 | 196 | 0 |
+| Short against full form | 5,032 | 32 | 4,996 | 0 |
+| Kana text against its Latin form | 19,999 | 19,979 | 19,977 | 2 |
+| The same, another sample | 19,995 | 19,977 | 19,977 | 0 |
+| Latin text, hyphens against joined or spaced | 11,830 | 11,811 | 11,788 | 23 |
+
+Of the 196, 182 are `通` / `通り`, 10 `ビル` / `ビルディング` or `ビルヂング`, 2 `センタ` / `センター`,
+one `SC` and one `bldg`. They were found with the same rules as the entries, so 0 to 196 is
+expected: it shows that people write one address both ways, not how many are left. The
+second row was made from our own entries, by writing the full form in the place of the
+short one. The 23 are all `bldg` joined to a name (`hase-bldg` / `hasebldg`), made up for the
+comparison.
+
+Truncated at 100 variants, of 120,000 addresses: none with `ja`, and 4 with `ja` and `en`, as
+before. The mean number of variants goes from 2.05 to 2.16, and from 2.09 to 2.26.
+
+Time, medians on a desktop that was busy with other work, main and branch in turns: these
+120,000 texts take 11 % longer with `ja` (2.44 to 2.71 s on one core) and 6 % with `ja` and
+`en` (4.18 to 4.44 s). The `ja` line of the bench is the same within noise (24.9 and 25.4 µs).
+
+Known limits:
+
+- `ビル` is replaced in longer words too (`ビルド`, `ビルマ`): 433 of 103,116 times in addresses. The
+  text as typed stays.
+- `サン ビル` and `San Bldg` do not match: the Latin form of a kana text has `birudingu` and `biru`,
+  not "building". `サン ビルディング` and `San Biru` do not either.
+- A kanji numeral before `条` is not read: `北一条西5丁目` and `北1条西5丁目`.
+- Kyoto's directions: `上ル` and `上る`, `東入ル` and `東入` (#202).
+
+Affects: `dictionaries/ja`, `dictionaries/README.md`, `addrs-expand` and `addrs-dict` (tests);
+#90, #143, #184, #202.
+
 ## 2026-12-29 — Russian and Ukrainian buildings and settlements: `15с2`, `с` alone, and what was left out
 
 Context: `ул. Ленина 5 стр. 1` and `улица Ленина 5 строение 1` shared no variant. The

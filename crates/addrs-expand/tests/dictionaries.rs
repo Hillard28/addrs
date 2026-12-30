@@ -1516,6 +1516,125 @@ fn greek_short_forms_that_may_be_literal() {
     }
 }
 
+/// Short forms against the full form, in an address and by themselves.
+#[test]
+fn japanese_short_forms() {
+    for (short, full) in [
+        ("東通", "東通り"),
+        ("大通", "大通り"),
+        ("芝ビル", "芝ビルディング"),
+        ("芝ビルヂング", "芝ビルディング"),
+        ("サンビル", "サンビルディング"),
+        ("芝センタ", "芝センター"),
+        ("芝コミセン", "芝コミュニティセンター"),
+        ("芝SC", "芝ショッピングセンター"),
+        ("芝ショッピングセンタ", "芝ショッピングセンター"),
+        ("芝IC", "芝インターチェンジ"),
+        ("芝ＩＣ", "芝インターチェンジ"),
+        ("芝JCT", "芝ジャンクション"),
+        ("芝SA", "芝サービスエリア"),
+        ("芝PA", "芝パーキングエリア"),
+        ("芝SS", "芝サービスステーション"),
+        ("芝高校", "芝高等学校"),
+        ("芝短大", "芝短期大学"),
+        ("芝子ども園", "芝こども園"),
+        ("芝バス停留所", "芝バス停"),
+        ("芝農協", "芝農業協同組合"),
+        ("芝信金", "芝信用金庫"),
+        ("芝信組", "芝信用組合"),
+        ("芝城址", "芝城跡"),
+        ("首都高", "首都高速道路"),
+        ("首都高速", "首都高速道路"),
+        ("芝アヴェニュー", "芝アベニュー"),
+    ] {
+        assert_match("ja", &[short, full]);
+        let [short, full] = [short, full].map(|p| format!("港区芝5丁目7番1号 {p} 3階"));
+        assert_match("ja", &[&short, &full]);
+    }
+    for (address, as_typed) in [
+        ("流通団地", "流通団地"),
+        ("芝ビル", "芝ビル"),
+        ("ビルマ通り", "ビルマ通り"),
+        ("SCビル", "scビル"),
+    ] {
+        assert_all_give("ja", &[address], as_typed);
+    }
+}
+
+/// Every kana is a token of its own, so a short form is also found at the start
+/// of a longer word. These would mostly be wrong there, or mostly are the name of
+/// a company or a building.
+#[test]
+fn japanese_words_that_are_no_short_forms() {
+    for address in [
+        "インターナショナルスクール",
+        "つくばインターパーク",
+        "コンビニエンス",
+        "スーパー三和",
+        "阪神高速鉄道",
+        "GSビル",
+        "GCハイム",
+        "YHプラザ",
+        "JAバンク",
+    ] {
+        let given = variants("ja", address);
+        let words = [
+            "チェンジ",
+            "ストア",
+            "マーケット",
+            "高速道路",
+            "スタンド",
+            "クラブ",
+            "ホステル",
+            "組合",
+        ];
+        let is_wrong = |v: &String| words.iter().any(|word| v.contains(word));
+        assert!(!given.iter().any(is_wrong), "{address}: {given:?}");
+    }
+}
+
+#[test]
+fn japanese_in_latin() {
+    for spellings in [
+        // The English word is the standard form.
+        &["Shiba Bldg. 5F", "Shiba Building 5F", "Shiba Biru 5F"][..],
+        &["サン ビル", "San Biru"],
+        &["サン ビルディング", "San Birudingu"],
+        &["サンビル", "sambiru"],
+        &["アサヒビルヂング", "asahibirujingu"],
+        &["けやきコミセン", "keyakikomisen"],
+        &["ショッピングセンター", "shoppingusentā", "Shoppingu Senta"],
+        &["Meiji-dōri", "Meiji-dori", "Meiji Dori"],
+        &["Meiji-dōri", "Meijidōri", "Meijidori"],
+        &["Meiji-doori", "Meiji-dori"],
+        &["Meiji-doori", "Meijidoori"],
+        &["Shiba Kōen", "Shiba Koen", "Shiba Kouen"],
+        &["Shiba-kouen", "Shibakouen"],
+        &["Shiba Kōtō Gakkō", "Shiba Koto Gakko", "Shiba Kotogakko"],
+        // The entry had `kōzoku` for 高速.
+        &["Kōsoku Dōro 5", "Kosoku Doro 5", "Kōsokudōro 5"],
+        &["Kosokudoro 5", "Kozokudoro 5"],
+        &["Toshi Kōsokudōro 5", "Toshi Kosokudoro 5"],
+    ] {
+        assert_match("ja", spellings);
+    }
+    // Known limit: the Latin form of a kana text has no English word.
+    assert!(!share("ja", "サン ビル", "San Bldg"));
+    assert!(!share("ja", "サン ビルディング", "San Biru"));
+    assert_all_give("ja", &["Tōmei Kōsokudōro"], "tōmei kōsokudōro");
+}
+
+/// `条` and `jō` are only recognized: nothing is written otherwise.
+#[test]
+fn japanese_numbered_lines() {
+    let given = |address| variants("ja", address);
+    assert_eq!(given("北1条西5丁目"), ["北1条西5丁目"]);
+    assert_eq!(given("Kita 10-jo"), ["kita 10-jo", "kita 10 jo"]);
+    assert_eq!(given("Kita 10 jō"), ["kita 10 jō", "kita 10 jo"]);
+    // Known limit: a kanji numeral before `条`.
+    assert!(!share("ja", "北一条西5丁目", "北1条西5丁目"));
+}
+
 /// Short forms of places, in capitals as they are mostly typed, against the
 /// full form, in Cyrillic and in Latin letters.
 #[test]

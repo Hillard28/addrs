@@ -1,7 +1,7 @@
 [meta]
 language = "ja"
 category = "qualifiers"
-sources = ["libpostal"]
+sources = ["libpostal", "addrs"]
 license = "MIT"
 upstream_commit = "25099c506612b34b23b1bfe286ca6321fcf06f35"
 upstream_files = ["resources/dictionaries/ja/qualifiers.txt"]
@@ -79,6 +79,15 @@ canonical = "丁目"
 [[entry]]
 canonical = "chōme"
 variants = ["chome", "choume"]
+
+[[entry]]
+canonical = "条"
+
+[[entry]]
+canonical = "jō"
+
+[[entry]]
+canonical = "jo"
 
 [[entry]]
 canonical = "駅"

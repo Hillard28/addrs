@@ -1,0 +1,1118 @@
+[meta]
+language = "ja"
+category = "place_names"
+sources = ["addrs"]
+license = "MIT OR Apache-2.0"
+
+[[entry]]
+canonical = "空港"
+
+[[entry]]
+canonical = "kuko"
+variants = ["kūkō"]
+
+[[entry]]
+canonical = "国際空港"
+
+[[entry]]
+canonical = "kokusai kuko"
+variants = ["kokusai kūkō"]
+
+[[entry]]
+canonical = "漁港"
+
+[[entry]]
+canonical = "gyoko"
+variants = ["gyokō"]
+
+[[entry]]
+canonical = "バス停"
+variants = ["バス停留所"]
+
+[[entry]]
+canonical = "basutei"
+
+[[entry]]
+canonical = "停留所"
+
+[[entry]]
+canonical = "teiryujo"
+variants = ["teiryūjo"]
+
+[[entry]]
+canonical = "バスターミナル"
+
+[[entry]]
+canonical = "basutaminaru"
+variants = ["basu taminaru", "basutāminaru"]
+
+[[entry]]
+canonical = "フェリーターミナル"
+
+[[entry]]
+canonical = "feritaminaru"
+variants = ["feri taminaru", "ferītāminaru"]
+
+[[entry]]
+canonical = "道の駅"
+
+[[entry]]
+canonical = "michinoeki"
+variants = ["michi no eki"]
+
+[[entry]]
+canonical = "インターチェンジ"
+variants = ["ic"]
+also_literal = ["ic"]
+
+[[entry]]
+canonical = "intachenji"
+variants = ["intāchenji"]
+
+[[entry]]
+canonical = "ジャンクション"
+variants = ["jct"]
+
+[[entry]]
+canonical = "jankushon"
+
+[[entry]]
+canonical = "パーキングエリア"
+variants = ["pa"]
+also_literal = ["pa"]
+
+[[entry]]
+canonical = "pakingueria"
+variants = ["pakingu eria", "pākingueria"]
+
+[[entry]]
+canonical = "サービスエリア"
+variants = ["sa"]
+also_literal = ["sa"]
+
+[[entry]]
+canonical = "sabisueria"
+variants = ["sabisu eria", "sābisueria"]
+
+[[entry]]
+canonical = "駐車場"
+
+[[entry]]
+canonical = "chushajo"
+variants = ["chūshajō"]
+
+[[entry]]
+canonical = "パーキング"
+
+[[entry]]
+canonical = "駐輪場"
+
+[[entry]]
+canonical = "churinjo"
+variants = ["chūrinjō"]
+
+[[entry]]
+canonical = "サービスステーション"
+variants = ["ss"]
+also_literal = ["ss"]
+
+[[entry]]
+canonical = "sabisusuteshon"
+variants = ["sabisu suteshon", "sābisusutēshon"]
+
+[[entry]]
+canonical = "病院"
+
+[[entry]]
+canonical = "byoin"
+variants = ["byōin", "byouin"]
+also_literal = ["byouin"]
+
+[[entry]]
+canonical = "総合病院"
+
+[[entry]]
+canonical = "sogo byoin"
+variants = ["sōgō byōin"]
+
+[[entry]]
+canonical = "医院"
+
+[[entry]]
+canonical = "診療所"
+
+[[entry]]
+canonical = "shinryojo"
+variants = ["shinryōjo"]
+
+[[entry]]
+canonical = "クリニック"
+
+[[entry]]
+canonical = "kurinikku"
+
+[[entry]]
+canonical = "歯科医院"
+
+[[entry]]
+canonical = "shika iin"
+
+[[entry]]
+canonical = "歯科"
+
+[[entry]]
+canonical = "薬局"
+
+[[entry]]
+canonical = "yakkyoku"
+
+[[entry]]
+canonical = "ドラッグストア"
+
+[[entry]]
+canonical = "doraggusutoa"
+variants = ["doraggu sutoa"]
+
+[[entry]]
+canonical = "保健所"
+
+[[entry]]
+canonical = "hokenjo"
+
+[[entry]]
+canonical = "保健センター"
+
+[[entry]]
+canonical = "hoken senta"
+variants = ["hoken sentā"]
+
+[[entry]]
+canonical = "福祉センター"
+
+[[entry]]
+canonical = "fukushi senta"
+variants = ["fukushi sentā"]
+
+[[entry]]
+canonical = "老人ホーム"
+
+[[entry]]
+canonical = "rojin homu"
+variants = ["rōjin hōmu"]
+
+[[entry]]
+canonical = "学校"
+
+[[entry]]
+canonical = "gakko"
+variants = ["gakkō"]
+
+[[entry]]
+canonical = "小学校"
+
+[[entry]]
+canonical = "shogakko"
+variants = ["shōgakkō", "shougakkou"]
+also_literal = ["shougakkou"]
+
+[[entry]]
+canonical = "中学校"
+
+[[entry]]
+canonical = "chugakko"
+variants = ["chūgakkō", "chuugakkou"]
+also_literal = ["chuugakkou"]
+
+[[entry]]
+canonical = "高等学校"
+variants = ["高校"]
+
+[[entry]]
+canonical = "koto gakko"
+variants = ["kōtō gakkō", "kotogakko", "kōtōgakkō"]
+
+[[entry]]
+canonical = "専門学校"
+
+[[entry]]
+canonical = "senmon gakko"
+variants = ["senmon gakkō"]
+
+[[entry]]
+canonical = "特別支援学校"
+
+[[entry]]
+canonical = "tokubetsu shien gakko"
+
+[[entry]]
+canonical = "短期大学"
+variants = ["短大"]
+
+[[entry]]
+canonical = "tanki daigaku"
+variants = ["tandai"]
+also_literal = ["tandai"]
+
+[[entry]]
+canonical = "大学"
+
+[[entry]]
+canonical = "daigaku"
+
+[[entry]]
+canonical = "大学院"
+
+[[entry]]
+canonical = "daigakuin"
+
+[[entry]]
+canonical = "学園"
+
+[[entry]]
+canonical = "gakuen"
+
+[[entry]]
+canonical = "学院"
+
+[[entry]]
+canonical = "gakuin"
+
+[[entry]]
+canonical = "幼稚園"
+
+[[entry]]
+canonical = "yochien"
+variants = ["yōchien"]
+
+[[entry]]
+canonical = "保育園"
+
+[[entry]]
+canonical = "hoikuen"
+
+[[entry]]
+canonical = "保育所"
+
+[[entry]]
+canonical = "hoikusho"
+
+[[entry]]
+canonical = "こども園"
+variants = ["子ども園", "子供園"]
+
+[[entry]]
+canonical = "kodomoen"
+
+[[entry]]
+canonical = "研究所"
+
+[[entry]]
+canonical = "kenkyujo"
+variants = ["kenkyūjo", "kenkyusho"]
+
+[[entry]]
+canonical = "市役所"
+
+[[entry]]
+canonical = "shiyakusho"
+
+[[entry]]
+canonical = "区役所"
+
+[[entry]]
+canonical = "kuyakusho"
+
+[[entry]]
+canonical = "町役場"
+
+[[entry]]
+canonical = "machi yakuba"
+
+[[entry]]
+canonical = "村役場"
+
+[[entry]]
+canonical = "mura yakuba"
+
+[[entry]]
+canonical = "役場"
+
+[[entry]]
+canonical = "yakuba"
+
+[[entry]]
+canonical = "県庁"
+
+[[entry]]
+canonical = "kencho"
+variants = ["kenchō"]
+
+[[entry]]
+canonical = "都庁"
+
+[[entry]]
+canonical = "tocho"
+variants = ["tochō"]
+
+[[entry]]
+canonical = "府庁"
+
+[[entry]]
+canonical = "fucho"
+variants = ["fuchō"]
+
+[[entry]]
+canonical = "道庁"
+
+[[entry]]
+canonical = "docho"
+variants = ["dōchō"]
+
+[[entry]]
+canonical = "庁舎"
+
+[[entry]]
+canonical = "chosha"
+variants = ["chōsha"]
+
+[[entry]]
+canonical = "合同庁舎"
+
+[[entry]]
+canonical = "godo chosha"
+variants = ["gōdō chōsha"]
+
+[[entry]]
+canonical = "支所"
+
+[[entry]]
+canonical = "shisho"
+
+[[entry]]
+canonical = "出張所"
+
+[[entry]]
+canonical = "shutchojo"
+variants = ["shutchōjo"]
+
+[[entry]]
+canonical = "公民館"
+
+[[entry]]
+canonical = "kominkan"
+variants = ["kōminkan"]
+
+[[entry]]
+canonical = "市民会館"
+
+[[entry]]
+canonical = "shimin kaikan"
+
+[[entry]]
+canonical = "文化会館"
+
+[[entry]]
+canonical = "bunka kaikan"
+
+[[entry]]
+canonical = "文化センター"
+
+[[entry]]
+canonical = "bunka senta"
+variants = ["bunka sentā"]
+
+[[entry]]
+canonical = "市民センター"
+
+[[entry]]
+canonical = "shimin senta"
+variants = ["shimin sentā"]
+
+[[entry]]
+canonical = "コミュニティセンター"
+variants = ["コミセン"]
+also_literal = ["コミセン"]
+
+[[entry]]
+canonical = "komyunitisenta"
+variants = ["komyuniti senta", "komyunitisentā", "komisen"]
+also_literal = ["komisen"]
+
+[[entry]]
+canonical = "児童館"
+
+[[entry]]
+canonical = "jidokan"
+variants = ["jidōkan"]
+
+[[entry]]
+canonical = "体育館"
+
+[[entry]]
+canonical = "taiikukan"
+
+[[entry]]
+canonical = "武道館"
+
+[[entry]]
+canonical = "budokan"
+variants = ["budōkan"]
+
+[[entry]]
+canonical = "裁判所"
+
+[[entry]]
+canonical = "saibansho"
+
+[[entry]]
+canonical = "税務署"
+
+[[entry]]
+canonical = "zeimusho"
+
+[[entry]]
+canonical = "法務局"
+
+[[entry]]
+canonical = "homukyoku"
+variants = ["hōmukyoku"]
+
+[[entry]]
+canonical = "警察署"
+
+[[entry]]
+canonical = "keisatsusho"
+
+[[entry]]
+canonical = "交番"
+
+[[entry]]
+canonical = "koban"
+variants = ["kōban"]
+
+[[entry]]
+canonical = "駐在所"
+
+[[entry]]
+canonical = "chuzaisho"
+variants = ["chūzaisho"]
+
+[[entry]]
+canonical = "消防署"
+
+[[entry]]
+canonical = "shobosho"
+variants = ["shōbōsho"]
+
+[[entry]]
+canonical = "郵便局"
+
+[[entry]]
+canonical = "yubinkyoku"
+variants = ["yūbinkyoku"]
+
+[[entry]]
+canonical = "大使館"
+
+[[entry]]
+canonical = "taishikan"
+
+[[entry]]
+canonical = "領事館"
+
+[[entry]]
+canonical = "ryojikan"
+variants = ["ryōjikan"]
+
+[[entry]]
+canonical = "図書館"
+
+[[entry]]
+canonical = "toshokan"
+
+[[entry]]
+canonical = "美術館"
+
+[[entry]]
+canonical = "bijutsukan"
+
+[[entry]]
+canonical = "博物館"
+
+[[entry]]
+canonical = "hakubutsukan"
+
+[[entry]]
+canonical = "資料館"
+
+[[entry]]
+canonical = "shiryokan"
+variants = ["shiryōkan"]
+
+[[entry]]
+canonical = "記念館"
+
+[[entry]]
+canonical = "kinenkan"
+
+[[entry]]
+canonical = "水族館"
+
+[[entry]]
+canonical = "suizokukan"
+
+[[entry]]
+canonical = "動物園"
+
+[[entry]]
+canonical = "dobutsuen"
+variants = ["dōbutsuen"]
+
+[[entry]]
+canonical = "植物園"
+
+[[entry]]
+canonical = "shokubutsuen"
+
+[[entry]]
+canonical = "遊園地"
+
+[[entry]]
+canonical = "yuenchi"
+variants = ["yūenchi"]
+
+[[entry]]
+canonical = "公園"
+
+[[entry]]
+canonical = "koen"
+variants = ["kōen", "kouen"]
+also_literal = ["kouen"]
+
+[[entry]]
+canonical = "運動公園"
+
+[[entry]]
+canonical = "undo koen"
+variants = ["undō kōen"]
+
+[[entry]]
+canonical = "庭園"
+
+[[entry]]
+canonical = "teien"
+
+[[entry]]
+canonical = "広場"
+
+[[entry]]
+canonical = "hiroba"
+
+[[entry]]
+canonical = "運動場"
+
+[[entry]]
+canonical = "undojo"
+variants = ["undōjō"]
+
+[[entry]]
+canonical = "競技場"
+
+[[entry]]
+canonical = "kyogijo"
+variants = ["kyōgijō"]
+
+[[entry]]
+canonical = "野球場"
+
+[[entry]]
+canonical = "yakyujo"
+variants = ["yakyūjō"]
+
+[[entry]]
+canonical = "球場"
+
+[[entry]]
+canonical = "kyujo"
+variants = ["kyūjō"]
+
+[[entry]]
+canonical = "スタジアム"
+
+[[entry]]
+canonical = "sutajiamu"
+
+[[entry]]
+canonical = "アリーナ"
+
+[[entry]]
+canonical = "ゴルフ場"
+
+[[entry]]
+canonical = "gorufujo"
+variants = ["gorufujō"]
+
+[[entry]]
+canonical = "ゴルフクラブ"
+
+[[entry]]
+canonical = "gorufukurabu"
+variants = ["gorufu kurabu"]
+
+[[entry]]
+canonical = "カントリークラブ"
+
+[[entry]]
+canonical = "kantorikurabu"
+variants = ["kantori kurabu", "kantorīkurabu"]
+
+[[entry]]
+canonical = "スキー場"
+
+[[entry]]
+canonical = "sukijo"
+variants = ["sukījō"]
+
+[[entry]]
+canonical = "キャンプ場"
+
+[[entry]]
+canonical = "kyanpujo"
+variants = ["kyanpujō"]
+
+[[entry]]
+canonical = "海水浴場"
+
+[[entry]]
+canonical = "kaisuiyokujo"
+variants = ["kaisuiyokujō"]
+
+[[entry]]
+canonical = "劇場"
+
+[[entry]]
+canonical = "gekijo"
+variants = ["gekijō"]
+
+[[entry]]
+canonical = "ホール"
+
+[[entry]]
+canonical = "horu"
+variants = ["hōru"]
+
+[[entry]]
+canonical = "神社"
+
+[[entry]]
+canonical = "jinja"
+
+[[entry]]
+canonical = "大社"
+
+[[entry]]
+canonical = "taisha"
+
+[[entry]]
+canonical = "神宮"
+
+[[entry]]
+canonical = "jingu"
+variants = ["jingū"]
+
+[[entry]]
+canonical = "教会"
+
+[[entry]]
+canonical = "kyokai"
+variants = ["kyōkai"]
+
+[[entry]]
+canonical = "城跡"
+variants = ["城址"]
+
+[[entry]]
+canonical = "joshi"
+variants = ["jōshi"]
+
+[[entry]]
+canonical = "墓地"
+
+[[entry]]
+canonical = "bochi"
+
+[[entry]]
+canonical = "霊園"
+
+[[entry]]
+canonical = "reien"
+
+[[entry]]
+canonical = "ホテル"
+
+[[entry]]
+canonical = "hoteru"
+
+[[entry]]
+canonical = "ビジネスホテル"
+
+[[entry]]
+canonical = "bijinesuhoteru"
+variants = ["bijinesu hoteru"]
+
+[[entry]]
+canonical = "旅館"
+
+[[entry]]
+canonical = "ryokan"
+
+[[entry]]
+canonical = "民宿"
+
+[[entry]]
+canonical = "minshuku"
+
+[[entry]]
+canonical = "ペンション"
+
+[[entry]]
+canonical = "penshon"
+
+[[entry]]
+canonical = "ユースホステル"
+
+[[entry]]
+canonical = "yusuhosuteru"
+variants = ["yusu hosuteru", "yūsuhosuteru"]
+
+[[entry]]
+canonical = "ゲストハウス"
+
+[[entry]]
+canonical = "gesutohausu"
+variants = ["gesuto hausu"]
+
+[[entry]]
+canonical = "温泉"
+
+[[entry]]
+canonical = "onsen"
+
+[[entry]]
+canonical = "銀行"
+
+[[entry]]
+canonical = "ginko"
+variants = ["ginkō"]
+
+[[entry]]
+canonical = "信用金庫"
+variants = ["信金"]
+
+[[entry]]
+canonical = "shinyo kinko"
+variants = ["shin'yō kinko", "shinkin"]
+also_literal = ["shinkin"]
+
+[[entry]]
+canonical = "信用組合"
+variants = ["信組"]
+
+[[entry]]
+canonical = "shinyo kumiai"
+variants = ["shin'yō kumiai"]
+
+[[entry]]
+canonical = "農業協同組合"
+variants = ["農協"]
+
+[[entry]]
+canonical = "nogyo kyodo kumiai"
+variants = ["nokyo", "nōkyō"]
+also_literal = ["nokyo", "nōkyō"]
+
+[[entry]]
+canonical = "百貨店"
+
+[[entry]]
+canonical = "hyakkaten"
+
+[[entry]]
+canonical = "デパート"
+
+[[entry]]
+canonical = "depato"
+variants = ["depāto"]
+
+[[entry]]
+canonical = "スーパー"
+
+[[entry]]
+canonical = "ショッピングセンター"
+variants = ["ショッピングセンタ", "sc"]
+also_literal = ["ショッピングセンタ", "sc"]
+
+[[entry]]
+canonical = "shoppingusenta"
+variants = ["shoppingu senta", "shoppingusentā"]
+
+[[entry]]
+canonical = "ショッピングモール"
+
+[[entry]]
+canonical = "shoppingumoru"
+variants = ["shoppingu moru", "shoppingumōru"]
+
+[[entry]]
+canonical = "ホームセンター"
+
+[[entry]]
+canonical = "homusenta"
+variants = ["homu senta", "hōmusentā"]
+
+[[entry]]
+canonical = "商店街"
+
+[[entry]]
+canonical = "shotengai"
+variants = ["shōtengai"]
+
+[[entry]]
+canonical = "市場"
+
+[[entry]]
+canonical = "ichiba"
+
+[[entry]]
+canonical = "卸売市場"
+
+[[entry]]
+canonical = "oroshiuri shijo"
+variants = ["oroshiuri shijō"]
+
+[[entry]]
+canonical = "食堂"
+
+[[entry]]
+canonical = "shokudo"
+variants = ["shokudō"]
+
+[[entry]]
+canonical = "喫茶店"
+
+[[entry]]
+canonical = "kissaten"
+
+[[entry]]
+canonical = "レストラン"
+
+[[entry]]
+canonical = "resutoran"
+
+[[entry]]
+canonical = "居酒屋"
+
+[[entry]]
+canonical = "izakaya"
+
+[[entry]]
+canonical = "工場"
+
+[[entry]]
+canonical = "kojo"
+variants = ["kōjō"]
+
+[[entry]]
+canonical = "倉庫"
+
+[[entry]]
+canonical = "soko"
+variants = ["sōko"]
+
+[[entry]]
+canonical = "工業団地"
+
+[[entry]]
+canonical = "kogyo danchi"
+variants = ["kōgyō danchi"]
+
+[[entry]]
+canonical = "流通センター"
+
+[[entry]]
+canonical = "ryutsu senta"
+variants = ["ryūtsū sentā"]
+
+[[entry]]
+canonical = "物流センター"
+
+[[entry]]
+canonical = "butsuryu senta"
+variants = ["butsuryū sentā"]
+
+[[entry]]
+canonical = "卸団地"
+
+[[entry]]
+canonical = "oroshi danchi"
+
+[[entry]]
+canonical = "本社"
+
+[[entry]]
+canonical = "honsha"
+
+[[entry]]
+canonical = "支社"
+
+[[entry]]
+canonical = "本店"
+
+[[entry]]
+canonical = "honten"
+
+[[entry]]
+canonical = "支店"
+
+[[entry]]
+canonical = "shiten"
+
+[[entry]]
+canonical = "営業所"
+
+[[entry]]
+canonical = "eigyosho"
+variants = ["eigyōsho"]
+
+[[entry]]
+canonical = "事務所"
+
+[[entry]]
+canonical = "jimusho"
+
+[[entry]]
+canonical = "マンション"
+
+[[entry]]
+canonical = "manshon"
+
+[[entry]]
+canonical = "アパート"
+
+[[entry]]
+canonical = "apato"
+variants = ["apāto"]
+
+[[entry]]
+canonical = "アパートメント"
+
+[[entry]]
+canonical = "ハイツ"
+
+[[entry]]
+canonical = "haitsu"
+
+[[entry]]
+canonical = "コーポ"
+
+[[entry]]
+canonical = "kopo"
+variants = ["kōpo"]
+
+[[entry]]
+canonical = "コーポラス"
+
+[[entry]]
+canonical = "団地"
+
+[[entry]]
+canonical = "danchi"
+
+[[entry]]
+canonical = "住宅"
+
+[[entry]]
+canonical = "jutaku"
+variants = ["jūtaku"]
+
+[[entry]]
+canonical = "市営住宅"
+
+[[entry]]
+canonical = "shiei jutaku"
+variants = ["shiei jūtaku"]
+
+[[entry]]
+canonical = "社宅"
+
+[[entry]]
+canonical = "shataku"
+
+[[entry]]
+canonical = "寮"
+
+[[entry]]
+canonical = "会館"
+
+[[entry]]
+canonical = "kaikan"
+
+[[entry]]
+canonical = "センター"
+variants = ["センタ"]
+
+[[entry]]
+canonical = "senta"
+variants = ["sentā"]
+
+[[entry]]
+canonical = "タワー"
+
+[[entry]]
+canonical = "tawa"
+variants = ["tawā"]
+
+[[entry]]
+canonical = "プラザ"
+
+[[entry]]
+canonical = "puraza"
+
+[[entry]]
+canonical = "大橋"
+
+[[entry]]
+canonical = "ohashi"
+variants = ["ōhashi"]
+
+[[entry]]
+canonical = "トンネル"
+
+[[entry]]
+canonical = "tonneru"
+
+[[entry]]
+canonical = "ダム"
+
+[[entry]]
+canonical = "damu"
+
+[[entry]]
+canonical = "灯台"
+
+[[entry]]
+canonical = "todai"
+variants = ["tōdai"]
+
+[[entry]]
+canonical = "発電所"
+
+[[entry]]
+canonical = "hatsudensho"
+
+[[entry]]
+canonical = "浄水場"
+
+[[entry]]
+canonical = "josuijo"
+variants = ["jōsuijō"]
