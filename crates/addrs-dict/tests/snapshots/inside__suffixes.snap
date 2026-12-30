@@ -1,7 +1,6 @@
 ---
 source: crates/addrs-dict/tests/inside.rs
-assertion_line: 104
-expression: "render(\"de\",\n&[\"Marktstrasse\", \"Hauptstraße 5\", \"Hauptstr. 5\", \"HAUPTSTR.5\",\n\"Hauptstraße.\", \"Austr.\", \"Austraße\", \"Hambg.\", \"Hamburg\", \"Oberdorf\",\n\"Oberdorfstr.\", \"Hinterdorfstraße\", \"Kbg.\", \"Wstr.\", \"Oberst\", \"Distr.\",\n\"J.Str.\",])"
+expression: "render(\"de\",\n&[\"Marktstrasse\", \"Hauptstraße 5\", \"Hauptstr. 5\", \"HAUPTSTR.5\",\n\"Hauptstraße.\", \"Austr.\", \"Austraße\", \"Hambg.\", \"Homburg\", \"Oberdorf\",\n\"Oberdorfstr.\", \"Hinterdorfstraße\", \"Kbg.\", \"Wstr.\", \"Oberst\", \"Distr.\",\n\"J.Str.\",])"
 ---
 Marktstrasse
   token 0, tokens 0..1
@@ -44,9 +43,9 @@ Hambg.
     suffix [bg.] Suffix, characters 3..6
         concatenated_suffixes_inseparable: berg
         concatenated_suffixes_inseparable: burg
-Hamburg
+Homburg
   token 0, tokens 0..1
-    rest [Ham] characters 0..3
+    rest [Hom] characters 0..3
     suffix [burg] Suffix, characters 3..7
         concatenated_suffixes_inseparable: burg
 Oberdorf

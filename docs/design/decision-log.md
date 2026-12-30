@@ -17,6 +17,109 @@ Affects: plan sections, specs, crates or issues it touches.
 
 <!-- Entries go below this line. -->
 
+## 2026-12-29 — Our own German toponyms: `a.` is "am", canton codes, and `dl` and `oe` left out
+
+Context: seven of libpostal's 28 lines of German toponyms came from the OpenStreetMap wiki,
+so they were [left out](#2026-12-22--libpostal-dictionary-lines-from-the-osm-wiki-and-its-chain-lists-are-not-converted).
+What remained is about Austria. `Frankfurt a.M.` gave "frankfurt am", and `Romont FR` only
+"romont frau". #185 also asked for `c/o` in English, `dl` in Vietnamese and `oe` in Danish and
+Norwegian.
+
+Decision:
+
+- **The entries come from general knowledge, not from the counts.** The list was written
+  first. Addresses and names of places in Germany, Austria and Switzerland (Overture
+  2026-11-18.0) then only removed from it. The wiki and libpostal's excluded lines were not
+  consulted, and libpostal was not run on these words.
+- **Exceptions, approved:** `sächs. schw.` ("Sächsische Schweiz"), and `schw.` for "schwäbisch"
+  and "schwarzwald", were noticed in the counts. The general `a.` came from the review of the
+  plan. Forms without periods (`a main`, `v d h`) were added after the list too.
+- **A short form stays** if it is in about 5 texts or more and mostly has that meaning. The
+  codes of cantons are judged by addresses only. A name without a short form changes little
+  in expansion. It is there for the parser.
+- **`a.` is "am"**, only with its period, and kept as typed. German already reads `i.` as "im".
+  The common rivers and lakes (`a. main`, `a. chiemsee`) are entries as well, so that they have
+  one reading, and match without the period.
+- **Only with the period**, and kept as typed: `hess.`, `thür.`, `hann.`, `bayer.`, `bayr.`, `obb.`,
+  `holst.`, `sächs.`, `schw.`, `schwäb.`, `pr.`, `nieders.`. Without it, most are surnames or
+  companies.
+- **Several readings:** `hess.` is "hessen" and "hessisch", `thür.` "thüringen" and "thüringer",
+  `schw.` "schwäbisch" (`Schw. Gmünd`) and "schwarzwald" (`Lahr/Schw.`), `bayer.` and `sächs.` have
+  one for each ending. `schw.` is not "schweiz": it has that meaning only after `Sächs.`.
+- **The codes of the cantons are in, `AG` too**, all kept as typed. About 22,000 of 415,000 Swiss
+  addresses end with one. Where they may be written is in the
+  [spec](../spec/dictionaries.md#codes-of-swiss-cantons), for #92.
+- **`burgenland` replaces `burgenländ`**, which is no word.
+- **English `c/o` is "care of"**, in `post_office` as Italian "presso", and kept as typed, because
+  `C O Smith` matched before.
+- **`dl` and `oe` are not added.** 1 of 25 Vietnamese addresses with `DL` has it for "đại lộ". Most
+  are roads (`DL 14`) or tourism ("du lịch"). `Oe` is in no Danish or Norwegian address, and in 8
+  names, never as "øst". `København Ø` gives `koebenhavn oe` without it.
+
+Left out, of the candidates:
+
+| | Reason |
+| --- | --- |
+| Codes of German states (`by`, `he`, `sh`), `bw` | Rare in addresses, and mostly something else |
+| `hh` | In addresses mostly "Hinterhaus" (#205) |
+| `mv`, `lsa`, `sbg`, `vbg`, `ktn`, `ibk`, `muc` | Mostly clubs and companies, or unclear |
+| `a. r.` | On the Rhine, the Rigi or the Rübenberge |
+| `a. s.`, `a. h.`, `a. l.`, `i. b.`, `i. m.`, `i. s.`, `i. t.`, `i. v.`, `i. w.` | Several meanings, or rare |
+| `a. d. b.` | Mostly a road: `a. d. B 95` |
+| `ai` | Italian: `Via ai Monti` |
+| `bs`, `hbg`, `hmb`, `kln`, `sbr` | Too rare, or mostly companies |
+| `allg.`, `sachs`, `schwab`, `märk` | "Allgemein", and surnames |
+
+Real pairs: places with the same street address and postcode, whose town is written in two
+ways.
+
+| Country | Pairs | Before | After |
+| --- | ---: | ---: | ---: |
+| Germany | 13,392 | 1,352 | 1,485 |
+| Austria | 6,313 | 2,334 | 2,342 |
+| Switzerland and Liechtenstein | 4,528 | 517 | 570 |
+| Together | 24,233 | 4,203 | 4,397 |
+
+196 pairs are gained (1,614 places), 44 of them through the codes of cantons. 2 are lost:
+`Neustadt-an-der-Weinstrasse`, with hyphens, against `Neustadt an der Weinstrasse` and
+`Neustadt an der Weinstraße`.
+
+Other pairs that share a variant. The first three rows are addresses with one of our short
+forms, up to 300 for each. **They were typed another way by a program:**
+
+| | Pairs | Before | After | Lost |
+| --- | ---: | ---: | ---: | ---: |
+| Against plain ASCII | 11,050 | 11,050 | 11,050 | 0 |
+| Against capitals | 11,050 | 11,050 | 11,050 | 0 |
+| Against no periods | 11,050 | 10,969 | 10,991 | 0 |
+| English `c/o` against "care of" | 2,504 | 0 | 2,504 | 0 |
+| English `c/o` against `c o` | 2,504 | 2,500 | 2,500 | 0 |
+
+Truncated at 100 variants, of 30,000 names with their address in each country:
+
+| | Before | After | Mean variants |
+| --- | ---: | ---: | --- |
+| Germany | 19 | 20 | 6.15 → 6.19 |
+| Austria | 9 | 9 | 4.85 → 4.93 |
+| Switzerland | 3 | 7 | 5.09 → 6.03 |
+
+**The cost of `AG`:** in names it is nearly always a company. Without it, the Swiss sample has
+162,086 variants instead of 180,777, and 6 truncated texts instead of 7. `Siemens AG` gives
+"siemens aargau" before "siemens ag". It was accepted, since no match is lost and 6 pairs are
+gained.
+
+Time, on one core of the desktop, medians of three runs, main and branch in turns: the Swiss
+sample takes 12 % longer (1.77 to 1.99 s), the German one 1 % (2.16 to 2.18 s).
+
+Known limits:
+
+- `a.` is read as "am" everywhere, also after a house number: `Hauptstr. 5 a. Berlin`. The
+  text as typed stays.
+- A canton code is read in every address, not only after a Swiss town.
+
+Affects: `dictionaries/de`, `dictionaries/en`, `docs/spec/dictionaries.md`, `addrs-expand` and
+`addrs-dict` (tests); #90, #92, #185, #205.
+
 ## 2026-12-29 — Our own Japanese entries: `通`, `ビル`, and "building" as the Latin form
 
 Context: libpostal's Japanese place names, and seven of its street types, came from the

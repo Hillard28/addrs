@@ -1,7 +1,7 @@
 [meta]
 language = "de"
 category = "directionals"
-sources = ["libpostal"]
+sources = ["libpostal", "addrs"]
 license = "MIT"
 upstream_commit = "25099c506612b34b23b1bfe286ca6321fcf06f35"
 upstream_files = [
@@ -48,6 +48,7 @@ variants = ["nordostlich", "nordoestlich"]
 [[entry]]
 canonical = "nordwest"
 variants = ["nw"]
+ambiguous_with = [{ category = "toponyms", canonical = "nidwalden" }]
 
 [[entry]]
 canonical = "nordwestliche"
@@ -106,6 +107,7 @@ variants = ["sudliches", "suedliches"]
 [[entry]]
 canonical = "südost"
 variants = ["so", "sudost", "suedost"]
+ambiguous_with = [{ category = "toponyms", canonical = "solothurn" }]
 
 [[entry]]
 canonical = "südosten"

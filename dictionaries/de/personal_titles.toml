@@ -1,7 +1,7 @@
 [meta]
 language = "de"
 category = "personal_titles"
-sources = ["libpostal"]
+sources = ["libpostal", "addrs"]
 license = "MIT"
 upstream_commit = "25099c506612b34b23b1bfe286ca6321fcf06f35"
 upstream_files = ["resources/dictionaries/de/personal_titles.txt"]
@@ -24,6 +24,7 @@ variants = ["dir"]
 [[entry]]
 canonical = "frau"
 variants = ["fr"]
+ambiguous_with = [{ category = "toponyms", canonical = "freiburg" }]
 
 [[entry]]
 canonical = "fraulein"

@@ -118,7 +118,7 @@ fn suffixes() {
             "Austr.",
             "Austraße",
             "Hambg.",
-            "Hamburg",
+            "Homburg",
             // A prefix in front of an inseparable suffix.
             "Oberdorf",
             "Oberdorfstr.",

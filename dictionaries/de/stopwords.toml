@@ -1,7 +1,7 @@
 [meta]
 language = "de"
 category = "stopwords"
-sources = ["libpostal"]
+sources = ["libpostal", "addrs"]
 license = "MIT"
 upstream_commit = "25099c506612b34b23b1bfe286ca6321fcf06f35"
 upstream_files = [
@@ -11,6 +11,8 @@ upstream_files = [
 
 [[entry]]
 canonical = "am"
+variants = ["a."]
+also_literal = ["a."]
 
 [[entry]]
 canonical = "an"

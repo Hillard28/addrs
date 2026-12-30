@@ -1794,3 +1794,125 @@ fn cyrillic_short_forms_that_may_be_literal() {
         assert_eq!(cyrillic, [expected], "{address}");
     }
 }
+
+#[test]
+fn german_places() {
+    for (short, full) in [
+        ("Frankfurt a.M.", "Frankfurt am Main"),
+        ("Frankfurt a. M", "Frankfurt am Main"),
+        ("Frankfurt/M.", "Frankfurt am Main"),
+        ("Frankfurt/Main", "Frankfurt am Main"),
+        ("Frankfurt (Main)", "Frankfurt am Main"),
+        ("FFM", "Frankfurt am Main"),
+        ("Frankfurt/Oder", "Frankfurt an der Oder"),
+        ("Frankfurt (Oder)", "Frankfurt an der Oder"),
+        ("Frankfurt (Oder)", "Frankfurt/O."),
+        ("Halle (Saale)", "Halle/S."),
+        ("Prien a. Chiemsee", "Prien am Chiemsee"),
+        ("Prien a.Chiemsee", "Prien a Chiemsee"),
+        ("Horb a.N.", "Horb am Neckar"),
+        // Not in the dictionary: `a.` is "am".
+        ("Murnau a. Staffelsee", "Murnau am Staffelsee"),
+        ("Bad Homburg v.d.H.", "Bad Homburg vor der Höhe"),
+        ("Bad Homburg v. d. Höhe", "Bad Homburg vor der Höhe"),
+        ("Bad Homburg v d H", "Bad Homburg vor der Höhe"),
+        ("Bad Homburg v d H", "Bad Homburg v.d.H."),
+        ("Rothenburg o.d.T.", "Rothenburg ob der Tauber"),
+        ("Rothenburg o d T", "Rothenburg ob der Tauber"),
+        ("Affoltern a.A.", "Affoltern am Albis"),
+        ("Affoltern a A", "Affoltern a.A."),
+        ("Freiburg i.Br.", "Freiburg im Breisgau"),
+        ("Neumarkt i.d.OPf.", "Neumarkt in der Oberpfalz"),
+        ("Neumarkt i d OPf", "Neumarkt in der Oberpfalz"),
+        ("Weilheim i. OB", "Weilheim in Oberbayern"),
+        ("Michelau i. Ofr.", "Michelau in Oberfranken"),
+        ("Neustadt i. Sa.", "Neustadt in Sachsen"),
+        ("Schwarzenberg/Erzgeb.", "Schwarzenberg/Erzgebirge"),
+        ("Weißwasser/O.L.", "Weißwasser/Oberlausitz"),
+        ("Gronau (Westf.)", "Gronau (Westfalen)"),
+        ("Königstein/Sächs. Schw.", "Königstein/Sächsische Schweiz"),
+        ("Hann. Münden", "Hannoversch Münden"),
+        ("Hann. Münden", "Hann Münden"),
+        ("Hess. Oldendorf", "Hessisch Oldendorf"),
+        ("Herborn/Hess.", "Herborn/Hessen"),
+        ("Schw. Gmünd", "Schwäbisch Gmünd"),
+        ("Schwäb. Gmünd", "Schwäbisch Gmünd"),
+        ("Lahr/Schw.", "Lahr/Schwarzwald"),
+        ("Lutherstadt Wittenberg", "Wittenberg"),
+        ("Klagenfurt", "Klagenfurt am Wörthersee"),
+        ("NRW", "Nordrhein-Westfalen"),
+        ("BaWü", "Baden-Württemberg"),
+    ] {
+        assert_match("de", &[short, full]);
+        let [short, full] = [short, full].map(|p| format!("Hauptstr. 5, {p}"));
+        assert_match("de", &[&short, &full]);
+    }
+    // `burgenländ` is no word.
+    for address in ["Burgenland", "Bgld."] {
+        assert_eq!(variants("de", address), ["burgenland"]);
+    }
+    assert_no_words("de", "Schw. Gmünd", &["schweiz"]);
+}
+
+/// The codes of the Swiss cantons are other words and names too.
+#[test]
+fn swiss_cantons() {
+    for (short, full) in [
+        ("Wil SG", "Wil (Sankt Gallen)"),
+        ("Wil SG", "Wil (St. Gallen)"),
+        ("Wetzikon ZH", "Wetzikon (Zürich)"),
+        ("Reinach AG", "Reinach Aargau"),
+        ("Hergiswil NW", "Hergiswil (Nidwalden)"),
+        ("Romont FR", "Romont (Freiburg)"),
+    ] {
+        assert_match("de", &[short, full]);
+    }
+    for (address, expected) in [
+        ("Siemens AG", "siemens ag"),
+        ("Fr. Müller", "frau müller"),
+        ("Romont FR", "romont fr"),
+        ("Hergiswil NW", "hergiswil nw"),
+        ("Gr. Burgstr. 5", "große burgstraße 5"),
+    ] {
+        assert_all_give("de", &[address], expected);
+    }
+}
+
+/// Short forms with a period that are surnames without it, and letters that are
+/// more often something else.
+#[test]
+fn german_words_that_are_no_places() {
+    for (address, words) in [
+        ("Autohaus Hess", &["hessen", "hessisch"][..]),
+        ("Metzgerei Bayer", &["bayerisch", "bayerische"]),
+        ("Sandra Hann", &["hannoversch"]),
+        ("Musikhaus Holst", &["holstein"]),
+        // "Hinterhaus".
+        ("Littstr. 7 HH", &["hamburg"]),
+        // On the Rhine, the Rigi or the Rübenberge.
+        ("Neustadt a.R.", &["rhein"]),
+    ] {
+        assert_no_words("de", address, words);
+    }
+    // The letter of a house number is not "am".
+    assert_no_words("de", "Hauptstr. 5 a", &["am"]);
+    // As typed too: also initials.
+    assert_all_give("de", &["A.M. Umzüge"], "a m umzüge");
+}
+
+#[test]
+fn care_of() {
+    assert_match(
+        "en",
+        &[
+            "c/o Smith",
+            "C/O Smith",
+            "c / o Smith",
+            "℅ Smith",
+            "care of Smith",
+        ],
+    );
+    // As typed too.
+    assert_match("en", &["c/o Smith", "C O Smith"]);
+    assert_no_words("en", "c/o Smith", &["center", "office"]);
+}
