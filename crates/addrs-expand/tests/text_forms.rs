@@ -9,6 +9,7 @@ use std::sync::LazyLock;
 
 use addrs_expand::{DEFAULT_LIMIT, Expander, Options};
 use proptest::prelude::*;
+use proptest::test_runner::TestCaseError;
 
 static EXPANDER: LazyLock<Expander<Vec<u8>>> =
     LazyLock::new(|| Expander::new(common::lookups("dictionaries")).expect("has `all`"));
@@ -501,6 +502,65 @@ fn numbers(text: &str) -> BTreeSet<&str> {
     parts.filter(|part| !part.is_empty()).collect()
 }
 
+/// The values of the words in `text` that are Roman numerals: `II` and `III`, and a
+/// single `I` if French is one of the languages. [`marked_text`] has no `V` or `X`.
+fn roman_numerals(languages: &str, text: &str) -> Vec<&'static str> {
+    let reads_single = languages.split('+').any(|language| language == "fr");
+    text.split(|c: char| !c.is_ascii_alphanumeric())
+        .filter_map(|word| match word {
+            "I" if reads_single => Some("1"),
+            "II" => Some("2"),
+            "III" => Some("3"),
+            _ => None,
+        })
+        .collect()
+}
+
+/// The numbers in the variants are those of the address, and no punctuation is
+/// left but what has to stay.
+fn check_numbers_and_punctuation(languages: &str, address: &str) -> Result<(), TestCaseError> {
+    let mut typed = numbers(address);
+    if address.contains('½') {
+        typed.extend(["1", "2"]);
+    }
+    typed.extend(roman_numerals(languages, address));
+    for variant in variants(languages, address) {
+        prop_assert!(numbers(&variant).is_subset(&typed), "{:?}", variant);
+        prop_assert!(
+            !variant.contains([',', ':', '(', ')', '"', '`', '’', '–', '−', '°']),
+            "{:?}",
+            variant
+        );
+        let inside: Vec<char> = variant.chars().collect();
+        for (at, _) in inside.iter().enumerate().filter(|(_, c)| **c == '.') {
+            let is_digit = |at: Option<usize>| {
+                at.and_then(|at| inside.get(at))
+                    .is_some_and(char::is_ascii_digit)
+            };
+            prop_assert!(
+                is_digit(at.checked_sub(1)) && is_digit(Some(at + 1)),
+                "{:?}",
+                variant
+            );
+        }
+    }
+    Ok(())
+}
+
+/// Roman numerals are numbers that were typed, too.
+#[test]
+fn roman_numerals_are_typed_numbers() {
+    for languages in ["en", "tr", "en+fr"] {
+        for address in ["II", "II-"] {
+            assert_gives(languages, address, &["2"]);
+            check_numbers_and_punctuation(languages, address).expect("2 was typed");
+        }
+    }
+    // Only French reads a single letter.
+    assert!(roman_numerals("en", "I St").is_empty());
+    assert_eq!(roman_numerals("en+fr", "I St"), ["1"]);
+}
+
 proptest! {
     /// Whatever stands between two numbers, they never become one. And no
     /// punctuation is left but what has to stay.
@@ -509,23 +569,6 @@ proptest! {
         address in marked_text(),
         languages in prop::sample::select(vec!["en", "tr", "en+fr"]),
     ) {
-        let mut typed = numbers(&address);
-        if address.contains('½') {
-            typed.extend(["1", "2"]);
-        }
-        for variant in variants(languages, &address) {
-            prop_assert!(numbers(&variant).is_subset(&typed), "{:?}", variant);
-            prop_assert!(
-                !variant.contains([',', ':', '(', ')', '"', '`', '’', '–', '−', '°']),
-                "{:?}", variant
-            );
-            let inside: Vec<char> = variant.chars().collect();
-            for (at, _) in inside.iter().enumerate().filter(|(_, c)| **c == '.') {
-                let is_digit = |at: Option<usize>| {
-                    at.and_then(|at| inside.get(at)).is_some_and(char::is_ascii_digit)
-                };
-                prop_assert!(is_digit(at.checked_sub(1)) && is_digit(Some(at + 1)), "{:?}", variant);
-            }
-        }
+        check_numbers_and_punctuation(languages, &address)?;
     }
 }
