@@ -345,6 +345,10 @@ impl Ending {
     }
 }
 
+/// The most digits that an ordinal has if its ending depends on what is around it. The
+/// `1012DE` in a Dutch address is a postcode.
+const MAX_DIGITS_WITH_CONDITIONS: usize = 3;
+
 /// `º` and `ª`, which only end an ordinal.
 pub(crate) fn is_ordinal_sign(c: char) -> bool {
     matches!(c, 'º' | 'ª')
@@ -429,6 +433,7 @@ impl Numbers {
             };
             if self.ending(word).is_none()
                 && let Some(ending) = self.endings(word, counts)
+                && ending.start <= MAX_DIGITS_WITH_CONDITIONS
             {
                 out.push((token.bytes.start, ending));
             }

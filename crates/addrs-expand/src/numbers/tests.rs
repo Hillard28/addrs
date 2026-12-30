@@ -318,6 +318,10 @@ fn endings_that_depend_on_what_is_around_them() {
         ("nl", "Dorpsstraat 12e Utrecht", &[]),
         ("nl", "Dorpsstraat 12e", &[]),
         ("nl", "12e, Utrecht", &[]),
+        ("nl", "123e Straat", &["123e"]),
+        ("nl", "Dorpsstraat 5, 1012DE Amsterdam", &[]),
+        ("fr", "1234e étage", &[]),
+        ("es", "Calle Mayor 1234A planta", &[]),
         ("nl", "12e 3511 AB", &[]),
         ("nl", "5-12e Kade", &[]),
         // `before_words`, and a word that only starts like one.

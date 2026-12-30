@@ -118,6 +118,8 @@ in `123 12e Avenue`, and a house in `Dorpsstraat 12e`. They only decide whether 
 in digits is **read**. `write` ignores them: `Cinquième Rue Rouleau` gives `5e rue
 rouleau`, although the `5e` in `5e Rue Rouleau` is not read.
 
+- **At most three digits.** An ending with one of these conditions counts only for a number
+  with up to three digits, in every language: `1012DE` is a Dutch postcode.
 - **A part** starts at the start of the text and after a comma, a semicolon, a bracket or
   a line break, and ends before the next one.
 - **The next word** is divided from the ending by spaces, with or without a period

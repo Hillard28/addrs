@@ -344,6 +344,10 @@ fn houses_with_a_letter_do_not_match_those_without() {
         ("es", "Calle 7A # 12-34", "Calle 7 # 12-34"),
         ("es", "Calle Mayor 12A piso 3", "Calle Mayor 12 piso 3"),
         ("es", "Calle Mayor 12A planta 3", "Calle Mayor 12 planta 3"),
+        ("es", "Calle Sol 12A Pl. España", "Calle Sol 12 Pl. España"),
+        ("es", "12A Pl. Mayor", "12 Pl. Mayor"),
+        ("es", "Calle Sol 12O P.I. Norte", "Calle Sol 12 P.I. Norte"),
+        ("pt", "Rua do Sol 12O PI", "Rua do Sol 12 PI"),
         ("es", "Avenida 6A Calle 22", "Avenida 6 Calle 22"),
         ("es", "Calle 46 607A Calle 103", "Calle 46 607 Calle 103"),
         ("es", "Carrera 21 20A Sur-64", "Carrera 21 20 Sur-64"),
@@ -358,6 +362,37 @@ fn houses_with_a_letter_do_not_match_those_without() {
     ] {
         assert_no_match(language, letter, plain);
         assert_no_match(&format!("{language}+en"), letter, plain);
+    }
+}
+
+/// An ending that depends on what is around it is never read after four digits, which
+/// can be a postcode.
+#[test]
+fn dutch_postcodes() {
+    for [joined, apart, other, none] in [
+        [
+            "Dorpsstraat 5, 1012DE Amsterdam",
+            "Dorpsstraat 5, 1012 DE Amsterdam",
+            "Dorpsstraat 5, 1012STE Amsterdam",
+            "Dorpsstraat 5, 1012 Amsterdam",
+        ],
+        [
+            "Dorpsstraat 5 1012DE Amsterdam",
+            "Dorpsstraat 5 1012 DE Amsterdam",
+            "Dorpsstraat 5 1012STE Amsterdam",
+            "Dorpsstraat 5 1012 Amsterdam",
+        ],
+        [
+            "1012DE Amsterdam",
+            "1012 DE Amsterdam",
+            "1012STE Amsterdam",
+            "1012 Amsterdam",
+        ],
+    ] {
+        assert_match("nl", &[joined, apart]);
+        assert_no_match("nl", joined, other);
+        assert_no_match("nl", joined, none);
+        assert_no_match("nl", other, none);
     }
 }
 
@@ -393,8 +428,11 @@ const NOT_LISTED: &[(&str, &str, &str, &str)] = &[
     ("es", "norte", "n", "a door, or \"número\": `12A N 5`"),
     ("es", "sur", "s", "a door, or `s/n`"),
     ("es", "planta", "p", "also \"puerta\" and \"piso\""),
+    ("es", "planta", "pl", "also \"plaza\": `12A Pl. España`"),
     ("es", "piso", "p", "also \"puerta\" and \"planta\""),
+    ("es", "piso", "pi", "also \"polígono industrial\""),
     ("pt", "piso", "p", "also \"porta\""),
+    ("pt", "piso", "pi", "also the state of Piauí"),
 ];
 
 #[derive(serde::Deserialize)]

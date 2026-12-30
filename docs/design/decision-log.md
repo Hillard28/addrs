@@ -30,7 +30,8 @@ Decision:
 - **An ending of one letter counts only next to certain words**, by the fields
   `before_words`, `before_any_word`, `after` and `then` of the
   [spec](../spec/number-words.md). They only decide whether digits are read as an ordinal,
-  not what words become.
+  not what words become. They never read a number of more than three digits: `1012DE` is a
+  Dutch postcode.
 
   | Ending | Counts |
   | --- | --- |
@@ -48,6 +49,13 @@ Decision:
   | Spanish `o` before `piso`, `nivel`, `sector`, `de` …; Portuguese `o` before `andar`, `piso`, `de` … | anywhere |
   | Italian `a` and `o`; `bis`, `ter`; single `d`, `n`, `r` | never |
 
+- **Short forms with a second meaning** in the dictionaries of the language are not listed
+  if that meaning can follow a house number: Spanish `pl` ("planta", also "plaza": `12A Pl.
+  España`) and `pi` ("piso", also "polígono industrial"), and Portuguese `pi` (also the state
+  of Piauí). Places have 8 `pl` after an `a` in Spain and Mexico, of which the 5 in Mexico are
+  streets and not floors, and no `pi` after an `o`. These stay: Spanish `cl` (also "Colima") and `pte` (also "presidente"),
+  French `et` (also "and") and `ri` (also "raison individuelle"), Portuguese `pav` (also
+  "pavilhão").
 - **What follows a `º`, `ª` or `°` after digits is apart from it** in every language:
   `3ºB` is `3º B`, and `3º2ª` is `3º 2ª`.
 - **No ending is written** in Spanish, Portuguese and Italian, nor for 1 in French: it
@@ -108,9 +116,14 @@ with the town behind. Before, none matched.
 | Netherlands, `Dorpsstraat 12e Utrecht` | 10,000 | 21 |
 | Belgium, the same | 6,897 | 7 |
 | Netherlands, with a comma before the number | 10,000 | 9,584 |
-| Belgium, the same | 6,897 | 6,897 |
+| Belgium, the same | 6,897 | 6,882 |
 | Canada, `12e` before the street | 1,720 | 3 |
 | France `e`; Spain, Italy, Brazil, Portugal and Mexico `a` and `o` | 10,000 at most for each | 0 |
+
+**Dutch postcodes:** 10,000 official addresses with a postcode that ends in `DE` and 10,000
+with any, with the town behind, after a comma, after the house number and at the start of
+the text. `1012DE` and `1012 DE` match in all of them, as before, with Dutch alone and with
+English. With Dutch alone, `1012DE` never matches `1012` or another postcode.
 
 Of the official streets in one postcode that match now, 468 pairs were read by hand. All
 are one name with its number written in two ways.
@@ -131,7 +144,10 @@ Known limits:
 - A Spanish house number at the start (`23A Avenida de la Industria`) is read as an
   ordinal: about 49 places in Spain and 60 in Puerto Rico. Without it, about 3,000 streets
   in Guatemala, El Salvador and Mexico would be lost.
-- `12A planta baja` also matches house 12.
+- `12A planta baja`, `12A Sección Norte` and `12A Etapa II` also match house 12.
+- Spanish `9No` is always "ninth": `Calle 9No 9-38` does not match `Calle 9 No 9-38`. That
+  is 2 places in Colombia and no official street there. In Mexico, all 3 places with a
+  number after `9no` are ordinals (`Callejón 9no. #824`).
 - French `5e Rue Rouleau` is read only after a house number (125 of 9,413 in Canada).
 - An `e` with a space or a hyphen next to it is not read: `202 3 E Ave`, `9e-Rang`. Those
   are the matches lost in Canada.
