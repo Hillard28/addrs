@@ -690,6 +690,23 @@ letter, as `addrs-expand` does. The rules hold for Cyrillic and Latin letters (`
 The Parquet export has the row `с` / `строение` without the condition, so a query that
 puts abbreviations into addresses has to add it.
 
+### Codes of Swiss cantons
+
+`de/toponyms` has the two-letter codes of the Swiss cantons (`SG`, `ZH`, `FR`) as
+variants, and `FL` for Liechtenstein. People write them after the name of a town in
+Switzerland or Liechtenstein: `Wil SG`, `Mauren FL`. Elsewhere they mean something else
+(`Siemens AG`, `Fr. Müller`), so each is `also_literal`. The lookups give the reading
+everywhere, and `addrs-expand` uses it everywhere, with the text as typed.
+
+The standard forms are not only cantons. `Freiburg` is also a city in Germany, and `Bern`,
+`Zürich` and `Luzern` are cities too. A code may take the place of the name only in an
+address in Switzerland (`FL`: in Liechtenstein), after the town, where the name means the
+canton: `Romont (Freiburg)` can become `Romont FR`, but `79098 Freiburg` must not become
+`79098 FR`, and `8001 Zürich` not `8001 ZH`.
+
+The Parquet export has the row `fr` / `freiburg` without this condition, so a query that
+puts abbreviations into addresses has to add it.
+
 ### Parquet export: `dictionaries.zstd.parquet`
 
 One file per build, covering every directory, ZSTD-compressed. One row per

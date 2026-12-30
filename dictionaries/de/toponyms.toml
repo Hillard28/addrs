@@ -1,14 +1,14 @@
 [meta]
 language = "de"
 category = "toponyms"
-sources = ["libpostal"]
+sources = ["libpostal", "addrs"]
 license = "MIT"
 upstream_commit = "25099c506612b34b23b1bfe286ca6321fcf06f35"
 upstream_files = ["resources/dictionaries/de/toponyms.txt"]
 
 [[entry]]
-canonical = "burgenländ"
-variants = ["burgenlaend", "burgenland", "bgld"]
+canonical = "burgenland"
+variants = ["bgld"]
 
 [[entry]]
 canonical = "burgenländische"
@@ -104,3 +104,669 @@ variants = [
 [[entry]]
 canonical = "wiener"
 variants = ["wr"]
+
+[[entry]]
+canonical = "deutschland"
+variants = ["brd", "bundesrepublik deutschland"]
+
+[[entry]]
+canonical = "schweiz"
+
+[[entry]]
+canonical = "liechtenstein"
+variants = ["fl", "fürstentum liechtenstein"]
+also_literal = ["fl"]
+
+[[entry]]
+canonical = "südtirol"
+
+[[entry]]
+canonical = "baden-württemberg"
+variants = ["bawü", "ba-wü", "baden württemberg"]
+
+[[entry]]
+canonical = "bayern"
+
+[[entry]]
+canonical = "berlin"
+variants = ["bln"]
+also_literal = ["bln"]
+
+[[entry]]
+canonical = "brandenburg"
+
+[[entry]]
+canonical = "bremen"
+
+[[entry]]
+canonical = "hamburg"
+
+[[entry]]
+canonical = "hessen"
+variants = ["hess."]
+also_literal = ["hess."]
+ambiguous_with = [{ category = "toponyms", canonical = "hessisch" }]
+
+[[entry]]
+canonical = "mecklenburg-vorpommern"
+variants = ["m-v", "meckpomm", "meck-pomm", "mecklenburg vorpommern"]
+also_literal = ["m-v"]
+
+[[entry]]
+canonical = "niedersachsen"
+variants = ["nds", "nieders."]
+also_literal = ["nieders."]
+
+[[entry]]
+canonical = "nordrhein-westfalen"
+variants = ["nrw", "nordrhein westfalen"]
+
+[[entry]]
+canonical = "rheinland-pfalz"
+variants = ["rlp", "rheinland pfalz"]
+
+[[entry]]
+canonical = "saarland"
+
+[[entry]]
+canonical = "sachsen"
+
+[[entry]]
+canonical = "sachsen-anhalt"
+variants = ["sachsen anhalt"]
+
+[[entry]]
+canonical = "schleswig-holstein"
+variants = ["s-h", "schleswig holstein"]
+also_literal = ["s-h"]
+
+[[entry]]
+canonical = "thüringen"
+variants = ["thür."]
+also_literal = ["thür."]
+ambiguous_with = [{ category = "toponyms", canonical = "thüringer" }]
+
+[[entry]]
+canonical = "kärnten"
+
+[[entry]]
+canonical = "salzburg"
+
+[[entry]]
+canonical = "steiermark"
+variants = ["stmk"]
+
+[[entry]]
+canonical = "tirol"
+
+[[entry]]
+canonical = "vorarlberg"
+variants = ["vlbg"]
+
+[[entry]]
+canonical = "wien"
+
+[[entry]]
+canonical = "aargau"
+variants = ["ag"]
+also_literal = ["ag"]
+ambiguous_with = [{ category = "company_types", canonical = "ag" }]
+
+[[entry]]
+canonical = "appenzell ausserrhoden"
+variants = ["ar"]
+also_literal = ["ar"]
+
+[[entry]]
+canonical = "basel-landschaft"
+variants = ["bl", "baselland"]
+also_literal = ["bl"]
+
+[[entry]]
+canonical = "basel-stadt"
+variants = ["basel stadt"]
+
+[[entry]]
+canonical = "bern"
+variants = ["be"]
+also_literal = ["be"]
+
+[[entry]]
+canonical = "freiburg"
+variants = ["fr"]
+also_literal = ["fr"]
+ambiguous_with = [{ category = "personal_titles", canonical = "frau" }]
+
+[[entry]]
+canonical = "genf"
+variants = ["ge"]
+also_literal = ["ge"]
+
+[[entry]]
+canonical = "glarus"
+variants = ["gl"]
+also_literal = ["gl"]
+
+[[entry]]
+canonical = "graubünden"
+variants = ["gr"]
+also_literal = ["gr"]
+ambiguous_with = [
+  { category = "street_types", canonical = "graben" },
+  { category = "street_types", canonical = "große" },
+]
+
+[[entry]]
+canonical = "jura"
+variants = ["ju"]
+also_literal = ["ju"]
+
+[[entry]]
+canonical = "luzern"
+variants = ["lu"]
+also_literal = ["lu"]
+
+[[entry]]
+canonical = "neuenburg"
+variants = ["ne"]
+also_literal = ["ne"]
+
+[[entry]]
+canonical = "nidwalden"
+variants = ["nw"]
+also_literal = ["nw"]
+ambiguous_with = [{ category = "directionals", canonical = "nordwest" }]
+
+[[entry]]
+canonical = "obwalden"
+variants = ["ow"]
+also_literal = ["ow"]
+
+[[entry]]
+canonical = "sankt gallen"
+variants = ["sg"]
+also_literal = ["sg"]
+
+[[entry]]
+canonical = "schaffhausen"
+variants = ["sh"]
+also_literal = ["sh"]
+
+[[entry]]
+canonical = "schwyz"
+variants = ["sz"]
+also_literal = ["sz"]
+
+[[entry]]
+canonical = "solothurn"
+variants = ["so"]
+also_literal = ["so"]
+ambiguous_with = [{ category = "directionals", canonical = "südost" }]
+
+[[entry]]
+canonical = "tessin"
+variants = ["ti"]
+also_literal = ["ti"]
+
+[[entry]]
+canonical = "thurgau"
+variants = ["tg"]
+also_literal = ["tg"]
+
+[[entry]]
+canonical = "uri"
+variants = ["ur"]
+also_literal = ["ur"]
+
+[[entry]]
+canonical = "waadt"
+variants = ["vd"]
+also_literal = ["vd"]
+ambiguous_with = [{ category = "synonyms", canonical = "vordere" }]
+
+[[entry]]
+canonical = "wallis"
+variants = ["vs"]
+also_literal = ["vs"]
+ambiguous_with = [{ category = "place_names", canonical = "volksschule" }]
+
+[[entry]]
+canonical = "zug"
+variants = ["zg"]
+also_literal = ["zg"]
+
+[[entry]]
+canonical = "zürich"
+variants = ["zh"]
+also_literal = ["zh"]
+
+[[entry]]
+canonical = "oberbayern"
+variants = ["obb.", "oberbay"]
+also_literal = ["obb."]
+
+[[entry]]
+canonical = "niederbayern"
+
+[[entry]]
+canonical = "oberpfalz"
+variants = ["opf", "oberpf"]
+
+[[entry]]
+canonical = "oberfranken"
+variants = ["ofr"]
+
+[[entry]]
+canonical = "mittelfranken"
+variants = ["mittelfr"]
+
+[[entry]]
+canonical = "unterfranken"
+variants = ["ufr", "unterfr"]
+
+[[entry]]
+canonical = "schwaben"
+
+[[entry]]
+canonical = "franken"
+
+[[entry]]
+canonical = "allgäu"
+
+[[entry]]
+canonical = "westfalen"
+variants = ["westf"]
+
+[[entry]]
+canonical = "württemberg"
+variants = ["württ"]
+
+[[entry]]
+canonical = "holstein"
+variants = ["holst."]
+also_literal = ["holst."]
+
+[[entry]]
+canonical = "mecklenburg"
+variants = ["meckl"]
+also_literal = ["meckl"]
+
+[[entry]]
+canonical = "vorpommern"
+
+[[entry]]
+canonical = "ostfriesland"
+variants = ["ostfriesl"]
+
+[[entry]]
+canonical = "nordfriesland"
+
+[[entry]]
+canonical = "erzgebirge"
+variants = ["erzgeb", "erzg"]
+
+[[entry]]
+canonical = "vogtland"
+variants = ["vogtl"]
+
+[[entry]]
+canonical = "oberlausitz"
+variants = ["o. l"]
+also_literal = ["o. l"]
+
+[[entry]]
+canonical = "niederlausitz"
+
+[[entry]]
+canonical = "lausitz"
+
+[[entry]]
+canonical = "westerwald"
+
+[[entry]]
+canonical = "odenwald"
+variants = ["odw", "odenw"]
+
+[[entry]]
+canonical = "schwarzwald"
+variants = ["schwarzw", "schw."]
+also_literal = ["schw."]
+ambiguous_with = [{ category = "toponyms", canonical = "schwäbisch" }]
+
+[[entry]]
+canonical = "taunus"
+
+[[entry]]
+canonical = "eifel"
+
+[[entry]]
+canonical = "hunsrück"
+
+[[entry]]
+canonical = "sauerland"
+
+[[entry]]
+canonical = "siegerland"
+
+[[entry]]
+canonical = "breisgau"
+variants = ["brsg"]
+
+[[entry]]
+canonical = "oberschwaben"
+
+[[entry]]
+canonical = "rheinland"
+variants = ["rhld", "rheinl"]
+
+[[entry]]
+canonical = "rheinhessen"
+
+[[entry]]
+canonical = "ruhrgebiet"
+
+[[entry]]
+canonical = "bodensee"
+
+[[entry]]
+canonical = "sächsische schweiz"
+variants = ["sächs. schw"]
+also_literal = ["sächs. schw"]
+
+[[entry]]
+canonical = "bayerischer wald"
+variants = ["bayer. wald", "bayr. wald", "bay. wald"]
+also_literal = ["bayer. wald", "bayr. wald", "bay. wald"]
+
+[[entry]]
+canonical = "thüringer wald"
+variants = ["thür. wald"]
+also_literal = ["thür. wald"]
+
+[[entry]]
+canonical = "salzkammergut"
+
+[[entry]]
+canonical = "am main"
+variants = ["a. m", "a. main", "a main"]
+also_literal = ["a. m"]
+
+[[entry]]
+canonical = "am rhein"
+variants = ["a. rhein", "a rhein"]
+
+[[entry]]
+canonical = "am neckar"
+variants = ["a. n", "a. neckar", "a neckar"]
+also_literal = ["a. n"]
+
+[[entry]]
+canonical = "am inn"
+variants = ["a. inn", "a inn"]
+
+[[entry]]
+canonical = "am lech"
+variants = ["a. lech", "a lech"]
+
+[[entry]]
+canonical = "am see"
+variants = ["a. see"]
+also_literal = ["a. see"]
+
+[[entry]]
+canonical = "am taunus"
+variants = ["a. ts"]
+also_literal = ["a. ts"]
+
+[[entry]]
+canonical = "am ammersee"
+variants = ["a. ammersee", "a ammersee"]
+
+[[entry]]
+canonical = "am chiemsee"
+variants = ["a. chiemsee", "a chiemsee"]
+
+[[entry]]
+canonical = "am attersee"
+
+[[entry]]
+canonical = "am wörthersee"
+
+[[entry]]
+canonical = "am albis"
+variants = ["a. a", "a a", "a. albis", "a albis"]
+also_literal = ["a. a", "a a"]
+ambiguous_with = [{ category = "place_names", canonical = "auswartiges amt" }]
+
+[[entry]]
+canonical = "im breisgau"
+variants = ["i. br", "i br"]
+also_literal = ["i. br"]
+
+[[entry]]
+canonical = "im erzgebirge"
+
+[[entry]]
+canonical = "im emmental"
+variants = ["i. e"]
+also_literal = ["i. e"]
+
+[[entry]]
+canonical = "in oberbayern"
+variants = ["i. ob"]
+also_literal = ["i. ob"]
+
+[[entry]]
+canonical = "in niederbayern"
+variants = ["i. nb"]
+also_literal = ["i. nb"]
+
+[[entry]]
+canonical = "in bayern"
+variants = ["i. bay"]
+also_literal = ["i. bay"]
+
+[[entry]]
+canonical = "in holstein"
+variants = ["i. h"]
+also_literal = ["i. h"]
+
+[[entry]]
+canonical = "in sachsen"
+variants = ["i. sa"]
+also_literal = ["i. sa"]
+
+[[entry]]
+canonical = "vor der höhe"
+variants = ["v. d. h", "v d h", "v. d. höhe", "v d höhe"]
+also_literal = ["v. d. h", "v d h"]
+
+[[entry]]
+canonical = "vor der rhön"
+variants = ["v. d. rhön", "v d rhön"]
+
+[[entry]]
+canonical = "ob der tauber"
+variants = ["o. d. t", "o d t", "o. d. tauber", "o d tauber"]
+also_literal = ["o. d. t", "o d t"]
+
+[[entry]]
+canonical = "schwäbisch"
+variants = ["schwäb.", "schw."]
+also_literal = ["schwäb.", "schw."]
+ambiguous_with = [{ category = "toponyms", canonical = "schwarzwald" }]
+
+[[entry]]
+canonical = "bayerisch"
+variants = ["bayer.", "bayr."]
+also_literal = ["bayer.", "bayr."]
+ambiguous_with = [
+  { category = "toponyms", canonical = "bayerische" },
+  { category = "toponyms", canonical = "bayerischer" },
+]
+
+[[entry]]
+canonical = "bayerische"
+variants = ["bayer.", "bayr."]
+also_literal = ["bayer.", "bayr."]
+ambiguous_with = [
+  { category = "toponyms", canonical = "bayerisch" },
+  { category = "toponyms", canonical = "bayerischer" },
+]
+
+[[entry]]
+canonical = "bayerischer"
+variants = ["bayer.", "bayr."]
+also_literal = ["bayer.", "bayr."]
+ambiguous_with = [
+  { category = "toponyms", canonical = "bayerisch" },
+  { category = "toponyms", canonical = "bayerische" },
+]
+
+[[entry]]
+canonical = "hessisch"
+variants = ["hess."]
+also_literal = ["hess."]
+ambiguous_with = [{ category = "toponyms", canonical = "hessen" }]
+
+[[entry]]
+canonical = "hannoversch"
+variants = ["hann."]
+also_literal = ["hann."]
+
+[[entry]]
+canonical = "preußisch"
+variants = ["pr."]
+also_literal = ["pr."]
+
+[[entry]]
+canonical = "sächsisch"
+variants = ["sächs."]
+also_literal = ["sächs."]
+ambiguous_with = [{ category = "toponyms", canonical = "sächsische" }]
+
+[[entry]]
+canonical = "sächsische"
+variants = ["sächs."]
+also_literal = ["sächs."]
+ambiguous_with = [{ category = "toponyms", canonical = "sächsisch" }]
+
+[[entry]]
+canonical = "thüringer"
+variants = ["thür."]
+also_literal = ["thür."]
+ambiguous_with = [{ category = "toponyms", canonical = "thüringen" }]
+
+[[entry]]
+canonical = "fränkisch"
+
+[[entry]]
+canonical = "fränkische"
+
+[[entry]]
+canonical = "märkisch"
+
+[[entry]]
+canonical = "märkische"
+
+[[entry]]
+canonical = "bergisch"
+
+[[entry]]
+canonical = "tiroler"
+
+[[entry]]
+canonical = "frankfurt am main"
+variants = [
+  "ffm",
+  "frankfurt/m",
+  "frankfurt/main",
+  "frankfurt main",
+  "frankfurt (main)",
+]
+also_literal = ["frankfurt/m"]
+
+[[entry]]
+canonical = "frankfurt an der oder"
+variants = [
+  "ffo",
+  "frankfurt/o",
+  "frankfurt/oder",
+  "frankfurt oder",
+  "frankfurt (oder)",
+]
+also_literal = ["frankfurt/oder", "frankfurt oder", "frankfurt (oder)"]
+
+[[entry]]
+canonical = "halle an der saale"
+variants = ["halle/s", "halle/saale", "halle saale", "halle (saale)"]
+also_literal = ["halle/saale", "halle saale", "halle (saale)"]
+
+[[entry]]
+canonical = "offenbach am main"
+variants = ["offenbach/m", "offenbach/main", "offenbach main"]
+
+[[entry]]
+canonical = "ludwigshafen am rhein"
+variants = ["ludwigshafen/rh", "ludwigshafen/rhein", "ludwigshafen rhein"]
+
+[[entry]]
+canonical = "mülheim an der ruhr"
+variants = ["mülheim/ruhr", "mülheim ruhr"]
+
+[[entry]]
+canonical = "freiburg im breisgau"
+variants = ["freiburg/breisgau", "freiburg breisgau"]
+
+[[entry]]
+canonical = "limburg an der lahn"
+variants = ["limburg/lahn"]
+
+[[entry]]
+canonical = "landau in der pfalz"
+variants = ["landau/pfalz", "landau pfalz"]
+also_literal = ["landau/pfalz", "landau pfalz"]
+
+[[entry]]
+canonical = "neustadt an der weinstraße"
+variants = ["neustadt/weinstraße", "neustadt/weinstr", "neustadt/w"]
+
+[[entry]]
+canonical = "wittenberg"
+variants = ["lutherstadt wittenberg"]
+also_literal = ["lutherstadt wittenberg"]
+
+[[entry]]
+canonical = "stuttgart"
+variants = ["stgt"]
+
+[[entry]]
+canonical = "düsseldorf"
+variants = ["d'dorf", "ddorf"]
+
+[[entry]]
+canonical = "nürnberg"
+variants = ["nbg"]
+also_literal = ["nbg"]
+
+[[entry]]
+canonical = "regensburg"
+variants = ["rgbg"]
+
+[[entry]]
+canonical = "leipzig"
+variants = ["lpz"]
+also_literal = ["lpz"]
+
+[[entry]]
+canonical = "wuppertal"
+variants = ["wtal"]
+
+[[entry]]
+canonical = "wilhelmshaven"
+variants = ["whv"]
+
+[[entry]]
+canonical = "klagenfurt"
+variants = ["klagenfurt am wörthersee"]
+also_literal = ["klagenfurt am wörthersee"]

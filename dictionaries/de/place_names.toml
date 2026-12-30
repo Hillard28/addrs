@@ -1,7 +1,7 @@
 [meta]
 language = "de"
 category = "place_names"
-sources = ["libpostal"]
+sources = ["libpostal", "addrs"]
 license = "MIT"
 upstream_commit = "25099c506612b34b23b1bfe286ca6321fcf06f35"
 upstream_files = ["resources/dictionaries/de/place_names.txt"]
@@ -30,6 +30,7 @@ variants = ["adac", "a d a c"]
 [[entry]]
 canonical = "auswartiges amt"
 variants = ["aa", "a a"]
+ambiguous_with = [{ category = "toponyms", canonical = "am albis" }]
 
 [[entry]]
 canonical = "bahnhof"
@@ -423,6 +424,7 @@ canonical = "verein"
 [[entry]]
 canonical = "volksschule"
 variants = ["vs"]
+ambiguous_with = [{ category = "toponyms", canonical = "wallis" }]
 
 [[entry]]
 canonical = "vorschule"

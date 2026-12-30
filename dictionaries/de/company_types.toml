@@ -1,7 +1,7 @@
 [meta]
 language = "de"
 category = "company_types"
-sources = ["libpostal"]
+sources = ["libpostal", "addrs"]
 license = "MIT"
 upstream_commit = "25099c506612b34b23b1bfe286ca6321fcf06f35"
 upstream_files = ["resources/dictionaries/de/company_types.txt"]
@@ -9,6 +9,7 @@ upstream_files = ["resources/dictionaries/de/company_types.txt"]
 [[entry]]
 canonical = "ag"
 variants = ["aktiengesellschaft"]
+ambiguous_with = [{ category = "toponyms", canonical = "aargau" }]
 
 [[entry]]
 canonical = "eingetragener verein"

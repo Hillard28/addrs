@@ -101,3 +101,8 @@ canonical = "private bag"
 canonical = "private mail box"
 variants = ["pmb"]
 ambiguous_with = [{ category = "post_office", canonical = "post mail box" }]
+
+[[entry]]
+canonical = "care of"
+variants = ["c/o"]
+also_literal = ["c/o"]

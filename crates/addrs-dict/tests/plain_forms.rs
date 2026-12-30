@@ -48,18 +48,22 @@ const EXCEPTIONS: &[(&str, &[Exception])] = &[
             ("cy", "sŵ", "sw"),
             ("da", "på", "pa"),
             ("da", "sø", "so"),
-            ("da", "ø", "oe"),
             ("de", "oö", "oo"),
             ("et", "üf", "uf"),
             ("et", "üh", "uh"),
             ("nb", "på", "pa"),
             ("nb", "sø", "so"),
-            ("nb", "ø", "oe"),
             ("pl", "mł", "ml"),
             ("sv", "på", "pa"),
             ("sv", "åt", "at"),
-            ("vi", "đl", "dl"),
         ],
+    ),
+    (
+        // Not variants either. `København Ø` gives "koebenhavn oe" already, and
+        // `Oe` was only in names, as initials. `DL` is mostly a road (`DL 14`)
+        // or tourism ("du lịch"), hardly ever "đại lộ".
+        "two letters that mostly mean something else",
+        &[("da", "ø", "oe"), ("nb", "ø", "oe"), ("vi", "đl", "dl")],
     ),
     (
         "differs from a written phrase with another meaning only in its last period",

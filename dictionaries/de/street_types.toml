@@ -1,7 +1,7 @@
 [meta]
 language = "de"
 category = "street_types"
-sources = ["libpostal"]
+sources = ["libpostal", "addrs"]
 license = "MIT"
 upstream_commit = "25099c506612b34b23b1bfe286ca6321fcf06f35"
 upstream_files = [
@@ -63,7 +63,10 @@ ambiguous_with = [{ category = "street_types", canonical = "große" }]
 [[entry]]
 canonical = "graben"
 variants = ["gr"]
-ambiguous_with = [{ category = "street_types", canonical = "große" }]
+ambiguous_with = [
+  { category = "street_types", canonical = "große" },
+  { category = "toponyms", canonical = "graubünden" },
+]
 
 [[entry]]
 canonical = "großser"
@@ -76,6 +79,7 @@ also_literal = ["g"]
 ambiguous_with = [
   { category = "street_types", canonical = "gasse" },
   { category = "street_types", canonical = "graben" },
+  { category = "toponyms", canonical = "graubünden" },
 ]
 
 [[entry]]
