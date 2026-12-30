@@ -29,6 +29,11 @@
 //!    for them (`docs/spec/number-words.md`): `Twenty-Third` gives `23rd`, or the
 //!    words as written. Digits never become words.
 //!
+//!    Roman numerals up to 39 are found in every language except Chinese: `Via XX
+//!    Settembre` gives `via 20 settembre`. A single `I`, `V` or `X` is one only in
+//!    French, Spanish, Portuguese, Italian and Catalan, after a name (`Umberto I`) or
+//!    before an Italian month.
+//!
 //!    In Japanese, the words of a block number are found (`5丁目7番1号`), and the
 //!    kanji numerals in it. Step 5 has their forms.
 //! 2. **Punctuation** is dropped, and leaves a space: `(rear)` gives `rear`.

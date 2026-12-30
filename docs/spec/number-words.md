@@ -4,7 +4,8 @@ The rules for reading numbers in address text: `Twenty-Third St` as `23rd st`,
 `Dritte Straße` as `3 strasse`. This is the format of the files, the checks they
 must pass, how numbers are read with them, and how libpostal's rules are
 converted. English, German, French, Spanish, Portuguese, Italian and Dutch have rules;
-the other languages are #209. Roman numerals are #207.
+the other languages are #209. [Roman numerals](#roman-numerals) are read in nearly every
+language, by rules in the code.
 
 The rules are data of `addrs-expand`, which uses them in
 [expansion](../design/plan.md#normalization-expansion-and-language-detection).
@@ -218,6 +219,47 @@ Street` is `1 1st street`.
   are an ending of an ordinal in the language of the expansion. They are looked up
   as if the space had been typed. The loose forms of transliterated text have them
   apart too.
+
+## Roman numerals
+
+`Via XX Settembre` is `via 20 settembre`. These rules are not in the files: they are in
+`crates/addrs-expand/src/numbers/roman.rs`, for every language except Chinese (`Xi Lu`), and
+also if no language is given.
+
+A numeral is a whole token of the letters I, V and X, in any capitals, in full width or as
+one character (`Ⅻ`), that is written as usual: `IIII` is none. Its value is 1 to 39. The
+letters L, C, D and M are never read: `di`, `cl`, `mc` and `dix` are words or
+abbreviations.
+
+- **Two letters or more** are read wherever they are, except as below.
+- **A single I, V or X** is read only in French, Spanish, Portuguese, Italian and Catalan,
+  and only if both of these hold:
+  - A **name** is right before it, with only spaces between them: a word of two letters or
+    more that is not in the dictionaries, or is there as a given name, a surname or a
+    person. So not after `Rua` or `Quadra`, a number, a numeral or an initial.
+  - After it comes the end of its [part](#ordinal_ending), a number, or a word of the
+    categories `number`, `house_numbers` and `no_number` (`Carlos V s/n`). Not a word
+    (`Francisco I Madero`), and not a period, which makes it an initial.
+- **Italian months:** a single I, V or X right before the full name of a month is read
+  whatever is before it: `Via I Maggio`.
+- **French `Ier`** after a name is 1, whatever follows it: `Place Albert Ier`. One hyphen
+  can stand for the space: `François-Ier`. No other ending is read: `vie` is a word.
+- **`°` and `º`** right after a numeral belong to it: `Umberto I°` is `umberto 1`.
+
+Not read:
+
+- Two letters after a number of four digits and a space, in Dutch or in the Netherlands:
+  `1077 XX` is a postcode.
+- `VI` alone in its part, or in brackets: a province in Spain and in Italy
+  (`Vitoria-Gasteiz, VI, 01005`).
+- Letters with periods between them: `V.I. Lenina`, `12 X.V. Road`.
+- Letters that touch digits, also in the reading that has them apart: `12II`, `100IV`,
+  `1077XX`.
+
+In expansion, a numeral becomes the bare number, so `Umberto I`, `Umberto Primo` and
+`Umberto 1` meet. The numeral as written is always a choice, before the number, and so
+are the readings of a phrase with the same letters (`V` is also "via"). A longer phrase
+of the dictionaries wins over a numeral in it.
 
 ## Converting libpostal's rules
 

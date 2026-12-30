@@ -16,21 +16,6 @@
 # options and the languages given here. A comment says where that is different.
 
 [[disagreement]]
-input = "V XX Sett"
-languages = ["it"]
-expected = ["via 20 settembre"]
-libpostal = [
-  "via xx settembre",
-  "via 20 settembre",
-  "v xx settembre",
-  "520 settembre",
-]
-ours = ["via xx settembre", "v xx settembre"]
-verdict = "pending"
-issue = 207
-reason = "Roman numerals are not read yet."
-
-[[disagreement]]
 # With every option of libpostal off.
 input = "120 E 96th St New York"
 languages = ["en"]

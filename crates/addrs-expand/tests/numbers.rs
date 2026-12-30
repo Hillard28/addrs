@@ -151,6 +151,11 @@ fn numbers_next_to_each_other() {
     assert_no_match("en", "One Twenty-First St", "121st St");
     assert_no_match("en", "20 Third St", "23rd St");
     assert_no_match("en", mile[1], "110 Mile Rd");
+    // The hyphen stays, or is a space.
+    assert_match("en", &["5-Three Mile Rd", "5-3 Mile Rd"]);
+    assert_match("en", &["5-Three Mile Rd", "5 Three Mile Rd"]);
+    assert_no_match("en", "5-Three Mile Rd", "53 Mile Rd");
+    assert_match("pt", &["Avenida Vinte e Um-599", "Avenida 21 599"]);
 }
 
 /// Letters after a number are read as if a space had been typed.

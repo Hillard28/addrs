@@ -2,8 +2,8 @@
 //! more variants than the limit, each once, in NFC, lowercase and with single
 //! spaces, a lower limit gives the first ones of a higher one, and variants
 //! are left out only when the limit is reached. For ASCII text also: two numbers
-//! never become one, except in languages with rules for numbers written as words,
-//! and no punctuation is left but what has to stay.
+//! never become one, except in languages with rules for numbers written as words, no
+//! number is new but those of Roman numerals, and no punctuation is left but what has to stay.
 
 #![no_main]
 
@@ -26,7 +26,7 @@ static EXPANDER: LazyLock<Expander<Vec<u8>>> = LazyLock::new(|| {
 
 /// Languages with different dictionaries, ASCII forms and routes, and one
 /// without a dictionary.
-const LANGUAGES: [&[&str]; 18] = [
+const LANGUAGES: [&[&str]; 19] = [
     &[],
     &["en"],
     &["de-AT"],
@@ -45,6 +45,7 @@ const LANGUAGES: [&[&str]; 18] = [
     &["hi", "en"],
     &["mr"],
     &["ne"],
+    &["ca"],
 ];
 /// Languages in which words become numbers.
 const WITH_NUMBER_WORDS: [&str; 8] = ["en", "de-AT", "en-RU", "es", "pt-BR", "fr", "nl", "it"];
@@ -53,6 +54,31 @@ const COUNTRIES: [Option<&str>; 5] = [None, Some("RU"), Some("CN"), Some("DE"), 
 fn numbers(text: &str) -> HashSet<&str> {
     let parts = text.split(|c: char| !c.is_ascii_digit());
     parts.filter(|part| !part.is_empty()).collect()
+}
+
+/// The values of the words in `text` that are Roman numerals of `min` letters or more, of
+/// I, V and X.
+fn roman_numerals(text: &str, min: usize) -> HashSet<String> {
+    let words = text.split(|c: char| !c.is_ascii_alphanumeric());
+    let value = |word: &str| {
+        let mut values = Vec::new();
+        for c in word.chars() {
+            values.push(match c.to_ascii_lowercase() {
+                'i' => 1,
+                'v' => 5,
+                'x' => 10,
+                _ => return None,
+            });
+        }
+        let next = values.iter().skip(1).chain([&0]);
+        let pairs = values.iter().zip(next);
+        let value: i32 = pairs.map(|(v, next)| if v < next { -v } else { *v }).sum();
+        Some(value.to_string())
+    };
+    words
+        .filter(|word| word.len() >= min)
+        .filter_map(value)
+        .collect()
 }
 
 fuzz_target!(|input: (u8, u8, u8, &str)| {
@@ -74,6 +100,12 @@ fuzz_target!(|input: (u8, u8, u8, &str)| {
         .languages
         .iter()
         .any(|l| WITH_NUMBER_WORDS.contains(l));
+    let min = if options.languages.contains(&"ca") {
+        1
+    } else {
+        2
+    };
+    let romans = roman_numerals(address, min);
     for variant in variants {
         assert!(!variant.is_empty());
         assert!(ComposingNormalizerBorrowed::new_nfc().is_normalized(variant));
@@ -81,7 +113,9 @@ fuzz_target!(|input: (u8, u8, u8, &str)| {
         let words: Vec<_> = variant.split_whitespace().collect();
         assert_eq!(words.join(" "), *variant);
         if address.is_ascii() {
-            assert!(has_number_words || numbers(variant).is_subset(&numbers(address)));
+            let typed = numbers(address);
+            let is_known = |number: &&str| typed.contains(number) || romans.contains(*number);
+            assert!(has_number_words || numbers(variant).iter().all(is_known));
             assert!(!variant.contains(['!', '"', '$', '(', ')', '*', ',', ':', ';', '<', '=']));
             assert!(!variant.contains(['>', '?', '[', '\\', ']', '^', '_', '`', '{', '|', '}']));
         }
