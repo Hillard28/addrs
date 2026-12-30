@@ -69,7 +69,10 @@
 //!    A hyphen stays where both sides have a digit (`12-14`), and where it is a
 //!    minus (`level -1`). A fraction right after a number stays too (`12 1/2`).
 //! 6. **Letters.** Each of these texts as it is, in the ASCII spelling of the
-//!    language, in plain ASCII and without accents. If it is in another
+//!    language, in plain ASCII and without accents. Arabic and Hebrew, which are
+//!    not transliterated, are also given in plain letters: without vowel points,
+//!    and with one letter for those that people write in more than one way
+//!    (`مستشفى القاهرة` gives `مستشفي القاهره`). If it is in another
 //!    script, the same for its transliteration, with the marks that
 //!    transliteration adds (`ploshchadʹ`) and without them.
 //!

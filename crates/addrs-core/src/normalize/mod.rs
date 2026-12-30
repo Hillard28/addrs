@@ -33,7 +33,8 @@
 //! # Forms for expansion
 //!
 //! [`Normalized::accent_free`], [`Normalized::ascii`] and
-//! [`Normalized::ascii_in`] write a text without accents or in plain ASCII.
+//! [`Normalized::ascii_in`] write a text without accents or in plain ASCII, and
+//! [`Normalized::plain_letters`] writes Arabic and Hebrew with fewer letters.
 //! They keep the map. Unlike the match form they are for showing, so they
 //! start from the text itself, through [`Normalized::visible`].
 

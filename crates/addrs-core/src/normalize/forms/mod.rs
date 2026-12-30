@@ -1,4 +1,4 @@
-//! The accent-free and plain-ASCII forms of a text.
+//! The accent-free, plain-ASCII and plain-letter forms of a text.
 
 mod ascii_table;
 #[cfg(test)]
@@ -19,6 +19,8 @@ const RING_ABOVE: char = '\u{30A}';
 const GRAVE: char = '\u{300}';
 const ACUTE: char = '\u{301}';
 const MIDDLE_DOT: &str = "\u{B7}";
+/// Stretches an Arabic word (`قنـا`). Its Script property is Common.
+const TATWEEL: char = '\u{640}';
 
 impl Normalized {
     /// `text` without its [invisible characters](is_ignored), and otherwise
@@ -174,6 +176,80 @@ impl Normalized {
         (form.text != self.ascii().text).then_some(form)
     }
 
+    /// The text with the letters of Arabic and Hebrew that people write in
+    /// more than one way written in one way, or `None` where nothing changes:
+    /// `مُسْتَشْفَى` gives `مستشفي`, `שָׁלוֹם` gives `שלום`.
+    ///
+    /// - Arabic and Hebrew letters lose every combining mark: vowel points,
+    ///   and the hamza and madda of `أ إ آ ؤ ئ ۀ`.
+    /// - These letters become one:
+    ///
+    ///   | Written | Becomes |
+    ///   | --- | --- |
+    ///   | `ٱ` | `ا` |
+    ///   | `ى`, `ی` | `ي` |
+    ///   | `ک` | `ك` |
+    ///   | `ة`, `ہ`, `ھ`, `ە`, `ۃ` | `ه` |
+    ///
+    /// - The tatweel (`ـ`), which only stretches a word, is left out. Two
+    ///   numbers around it get a space.
+    /// - Presentation forms (`ﻻ`, `ﬠ`) become the letters they stand for.
+    ///
+    /// It goes by script, so Persian and Urdu are written with the Arabic
+    /// `ي` and `ك` too. The result is for matching: it is often not the right
+    /// spelling, and words that differ only in these letters become the same
+    /// (`على`, `علي`). A hamza that is a letter of its own (`ء`) stays, and so
+    /// do ZWNJ, digits and punctuation. The result is in NFC.
+    ///
+    /// ```
+    /// use addrs_core::Normalized;
+    ///
+    /// let form = Normalized::visible("القاهرة").plain_letters();
+    /// assert_eq!(form.unwrap().text(), "القاهره");
+    /// assert_eq!(Normalized::visible("Łódź").plain_letters(), None);
+    /// ```
+    pub fn plain_letters(&self) -> Option<Self> {
+        if !self.text.contains(is_arabic_or_hebrew) {
+            return None;
+        }
+        let form = self.rewrite(|base, marks, out| {
+            if base == TATWEEL {
+                return Written::Text;
+            }
+            if is_presentation_form(base) {
+                let mut buffer = [0; 4];
+                let source: &str = base.encode_utf8(&mut buffer);
+                let nfkd = DecomposingNormalizerBorrowed::new_nfkd().normalize(source);
+                if nfkd == source {
+                    return Written::Unchanged;
+                }
+                out.extend(
+                    nfkd.chars()
+                        .filter(|&c| !is_mark(c))
+                        .filter_map(plain_letter),
+                );
+                // A mark by itself is a space with the mark.
+                if out == " " {
+                    out.clear();
+                }
+                return Written::Text;
+            }
+            let is_letter = GeneralCategoryGroup::Letter.contains(category(base));
+            if !is_letter || !is_arabic_or_hebrew(base) {
+                return Written::Unchanged;
+            }
+            let plain = plain_letter(base).unwrap_or(base);
+            if plain == base && marks.is_empty() {
+                return Written::Unchanged;
+            }
+            out.push(plain);
+            Written::Text
+        });
+        let nfc = ComposingNormalizerBorrowed::new_nfc();
+        // A text of nothing but tatweels stays.
+        (!form.text.is_empty() && form.text != nfc.normalize(&self.text)).then_some(form)
+    }
+
     fn ascii_with(&self, rule: Option<LanguageRule>) -> Self {
         self.rewrite(|base, marks, out| {
             let is_latin = script(base) == Script::Latin;
@@ -212,16 +288,22 @@ impl Normalized {
         let mut out = Self::default();
         out.text.reserve(self.text.len());
         let mut written = String::new();
-        // Whether what was written last is a number symbol, and where a
-        // middle dot is that was written last.
+        // Whether what was written last is a number symbol or was left out, and
+        // where a middle dot is that was written last.
         let (mut after_symbol, mut dot) = (false, None);
+        // The stored range of what was left out before anything was written.
+        let mut left_out: Option<StoredRange> = None;
         let mut start = 0;
         while let Some(unit) = self.next_unit(start) {
             start = unit.end;
             let source = self.text.get(unit.clone()).unwrap_or("");
-            let Some(stored) = self.stored_range(unit) else {
+            let Some(mut stored) = self.stored_range(unit) else {
                 continue;
             };
+            if let Some(before) = left_out.take() {
+                stored.chars.start = before.chars.start;
+                stored.bytes.start = before.bytes.start;
+            }
             let decomposed = nfd.normalize(source);
             let mut rest = decomposed.chars();
             let Some(base) = rest.next() else {
@@ -231,6 +313,17 @@ impl Normalized {
             let how = write(base, rest.as_str(), &mut written);
             if how == Written::Unchanged {
                 written.push_str(&nfc.normalize(source));
+            }
+            if written.is_empty() {
+                match out.pieces.last_mut() {
+                    Some(last) => {
+                        last.stored.chars.end = last.stored.chars.end.max(stored.chars.end);
+                        last.stored.bytes.end = last.stored.bytes.end.max(stored.bytes.end);
+                    }
+                    None => left_out = Some(stored),
+                }
+                after_symbol = true;
+                continue;
             }
 
             let is_symbol = how == Written::NumberSymbol;
@@ -308,7 +401,7 @@ impl Normalized {
 enum Written {
     /// Nothing: the unit stays as it is.
     Unchanged,
-    /// Wrote it without some of its marks.
+    /// Wrote it without some of its marks, with other letters, or not at all.
     Text,
     /// Wrote it for the ASCII form, which joins what is around a middle dot.
     Ascii,
@@ -354,6 +447,34 @@ fn is_cyrillic_accent(base: char, mark: char) -> bool {
         GRAVE | ACUTE => "аеєиіоуыэюяѣәөүұАЕЄИІОУЫЭЮЯѢӘӨҮҰ".contains(base),
         _ => false,
     }
+}
+
+fn is_arabic_or_hebrew(c: char) -> bool {
+    // Every one of them is after the Hebrew accents.
+    c >= '\u{590}' && (c == TATWEEL || matches!(script(c), Script::Arabic | Script::Hebrew))
+}
+
+/// Whether `c` is in the blocks for the shapes of Hebrew and Arabic letters.
+/// Not all of them stand for letters: some are symbols without a decomposition.
+fn is_presentation_form(c: char) -> bool {
+    matches!(c, '\u{FB1D}'..='\u{FDFF}' | '\u{FE70}'..='\u{FEFC}')
+}
+
+/// The one letter for those that are written in more than one way. `None` for
+/// what is left out.
+fn plain_letter(c: char) -> Option<char> {
+    Some(match c {
+        TATWEEL => return None,
+        // Alef wasla, which has no decomposition.
+        '\u{671}' => '\u{627}',
+        // Alef maksura and the Persian yeh.
+        '\u{649}' | '\u{6CC}' => '\u{64A}',
+        // The Persian kaf.
+        '\u{6A9}' => '\u{643}',
+        // Teh marbuta; heh goal, heh doachashmee, ae and teh marbuta goal.
+        '\u{629}' | '\u{6C1}' | '\u{6BE}' | '\u{6D5}' | '\u{6C3}' => '\u{647}',
+        c => c,
+    })
 }
 
 /// Appends the ASCII spelling of `c`, a character without marks. Appends
