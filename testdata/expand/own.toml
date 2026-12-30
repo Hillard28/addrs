@@ -1,4 +1,4 @@
-# 40 addresses of our own, for languages and scripts that libpostal's tests do not
+# 44 addresses of our own, for languages and scripts that libpostal's tests do not
 # cover, or hardly. Each is written in two ways, and both must give `expected`.
 #
 # They were written for this suite from general knowledge, and are from no
@@ -10,7 +10,8 @@
 # to libpostal for its output in disagreements.toml. Nothing is detected, and no
 # country is given.
 #
-# Arabic and Hebrew come with #21, more Thai, Lao, Khmer and Burmese with #22.
+# The Arabic, Persian, Urdu and Hebrew ones came with #21, after its rules were
+# chosen. More Thai, Lao, Khmer and Burmese come with #22.
 
 [[case]]
 languages = ["es"]
@@ -211,3 +212,23 @@ expected = "nanjing dong lu 100 hao"
 languages = ["th"]
 inputs = ["ถ.สุขุมวิท 5", "ถนนสุขุมวิท 5"]
 expected = "ถนนสุขุมวิท 5"
+
+[[case]]
+languages = ["ar"]
+inputs = ["12 شارع الإمام أحمد، القاهرة", "12 شارع الامام احمد القاهره"]
+expected = "12 شارع الامام احمد القاهره"
+
+[[case]]
+languages = ["fa"]
+inputs = ["خیابان آزادی، 5", "خيابان ازادي 5"]
+expected = "خيابان ازادي 5"
+
+[[case]]
+languages = ["ur"]
+inputs = ["مال روڈ، لاہور", "مال روڈ لاھور"]
+expected = "مال روڈ لاهور"
+
+[[case]]
+languages = ["he"]
+inputs = ["רְחוֹב הֶרְצֵל 12, חֵיפָה", "רחוב הרצל 12 חיפה"]
+expected = "רחוב הרצל 12 חיפה"

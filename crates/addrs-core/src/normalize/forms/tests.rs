@@ -22,6 +22,12 @@ fn ascii_in(text: &str, language: &str) -> Option<String> {
         .map(|form| form.text)
 }
 
+fn plain_letters(text: &str) -> Option<String> {
+    Normalized::visible(text)
+        .plain_letters()
+        .map(|form| form.text)
+}
+
 /// One entry per input: the string, its form, and each part that changed
 /// with its stored range in code points.
 fn render(inputs: &[&str], form: impl Fn(&Normalized) -> Normalized) -> String {
@@ -111,6 +117,95 @@ fn accents_of_other_scripts() {
         assert_eq!(accent_free(input), nfc.normalize(input));
         assert_eq!(ascii(input), nfc.normalize(input));
     }
+}
+
+#[test]
+fn plain_letters_of_arabic_and_hebrew() {
+    insta::assert_snapshot!(render(
+        &[
+            "شَارِع الإِمَام أحمد آل ٱلسعود",
+            "ا\u{654}حمد ا\u{655}مام ا\u{653}ل",
+            "مؤسسة حدائق مستشفى",
+            "قنـا جـــدّة",
+            "ـقنا",
+            "١٢ـ١٤ 12ـ14 5ـب",
+            "خیابان کوچه",
+            "طبقه\u{654} طبقۀ طبقه",
+            "لاہور لاھور لاهور ھەولێر ۂ ۃ ۓ",
+            "ﻻ ﷲ ﺷﺎﺭﻉ ﭘﺎﺭﮎ ﹰ ﹱ",
+            "שְׁדֵרוֹת רְחוֹב־הֶרְצֵל",
+            "\u{FB2A}ד\u{FB4B} ﬠﬡ ﭏ",
+        ],
+        |text| text.plain_letters().expect("changes")
+    ));
+}
+
+/// Each way to write a word gives the same.
+#[test]
+fn plain_letters_join_spellings() {
+    for spellings in [
+        &["أ", "إ", "آ", "ٱ", "ا", "ا\u{654}", "ﺃ", "ﺍ"][..],
+        &["مؤسسة", "موسسه", "مـوسسة"],
+        &["حدائق", "حدايق"],
+        &["طبقه\u{654}", "طبقۀ", "طبقه"],
+        &["خیابان", "خيابان"],
+        &["جادة", "جاده"],
+        &["لاہور", "لاھور", "لاهور"],
+        &["שָׁלוֹם", "שלום", "\u{FB2A}לום"],
+    ] {
+        let forms: Vec<_> = spellings
+            .iter()
+            .map(|text| plain_letters(text).unwrap_or_else(|| (*text).to_owned()))
+            .collect();
+        assert!(forms.iter().all(|form| *form == forms[0]), "{forms:?}");
+    }
+}
+
+#[test]
+fn plain_letters_leave_the_rest() {
+    for text in [
+        "",
+        "Müller ş",
+        "سينا",
+        "سيناء",
+        "گل\u{200C}ها",
+        "٥ ۵",
+        "רח' ת״ד שד׳ תל־אביב",
+        "ﬁ が नई",
+        "ـ",
+        "ــ",
+        "\u{FD3E}",
+    ] {
+        assert_eq!(plain_letters(text), None, "{text}");
+    }
+    // Marks on anything else stay.
+    let form = plain_letters("é 5\u{64E} ة").expect("has a teh marbuta");
+    assert_eq!(form, "é 5\u{64E} ه");
+}
+
+/// Every code point outside the presentation forms that changes by itself.
+#[test]
+fn plain_letters_by_code_point() {
+    let mut out = String::new();
+    for c in '\0'..=char::MAX {
+        let form = plain_letters(c.encode_utf8(&mut [0; 4]));
+        if is_presentation_form(c) {
+            let nfkc = ComposingNormalizerBorrowed::new_nfkc();
+            let letters = nfkc.normalize(c.encode_utf8(&mut [0; 4])).into_owned();
+            // A mark by itself has a space in its compatibility decomposition,
+            // and is nothing in plain letters.
+            if letters.starts_with([' ', TATWEEL]) {
+                assert_eq!(form, None, "{c:?}");
+            } else {
+                let expected = plain_letters(&letters).unwrap_or(letters);
+                let form = form.unwrap_or_else(|| c.to_string());
+                assert_eq!(form, expected, "{c:?}");
+            }
+        } else if let Some(form) = form {
+            writeln!(out, "{:04X} {c} -> {form}", u32::from(c)).expect("writes");
+        }
+    }
+    insta::assert_snapshot!(out);
 }
 
 #[test]
@@ -415,12 +510,29 @@ fn latin() -> impl Strategy<Value = String> {
     proptest::collection::vec(part, 0..12).prop_map(|parts| parts.concat())
 }
 
+/// Arabic and Hebrew letters and presentation forms, with marks of any kind,
+/// tatweels, digits and a few other letters.
+fn arabic_and_hebrew() -> impl Strategy<Value = String> {
+    let part = prop_oneof![
+        3 => proptest::char::range('\u{620}', '\u{6FF}'),
+        1 => proptest::char::range('\u{590}', '\u{5F4}'),
+        1 => proptest::char::range('\u{FB1D}', '\u{FDFF}'),
+        1 => proptest::char::range('\u{FE70}', '\u{FEFC}'),
+        1 => proptest::char::range('\u{64B}', '\u{65F}'),
+        3 => proptest::sample::select(
+            "ـــ 1٥½eل·\u{301}\u{308}\u{34F}\u{200C}\u{200D}\u{AD}".chars().collect::<Vec<_>>()
+        ),
+    ];
+    proptest::collection::vec(part, 0..12).prop_map(String::from_iter)
+}
+
 const LANGUAGES: [&str; 8] = ["de", "et", "gsw", "da", "nb", "nn", "no", "sv"];
 
 /// Every form of `text`.
 fn forms(text: &Normalized) -> Vec<Normalized> {
     let mut out = vec![text.accent_free(), text.ascii()];
     out.extend(LANGUAGES.iter().filter_map(|l| text.ascii_in(l)));
+    out.extend(text.plain_letters());
     out
 }
 
@@ -436,12 +548,15 @@ proptest! {
     }
 
     #[test]
-    fn forms_are_idempotent(text in prop_oneof![any_text(), accented(), latin()]) {
+    fn forms_are_idempotent(text in prop_oneof![any_text(), accented(), latin(), arabic_and_hebrew()]) {
         let visible = Normalized::visible(&text);
         let once = visible.accent_free();
         prop_assert_eq!(once.accent_free().text, once.text);
         let once = visible.ascii();
         prop_assert_eq!(once.ascii().text, once.text);
+        if let Some(once) = visible.plain_letters() {
+            prop_assert_eq!(once.plain_letters(), None);
+        }
         for language in LANGUAGES {
             if let Some(once) = visible.ascii_in(language) {
                 prop_assert_eq!(once.ascii_in(language), None);
@@ -451,7 +566,7 @@ proptest! {
     }
 
     #[test]
-    fn forms_keep_the_map(text in prop_oneof![any_text(), accented(), latin()]) {
+    fn forms_keep_the_map(text in prop_oneof![any_text(), accented(), latin(), arabic_and_hebrew()]) {
         for form in forms(&Normalized::visible(&text)) {
             check_map(&text, &form)?;
         }
@@ -464,13 +579,14 @@ proptest! {
     }
 
     #[test]
-    fn composition_changes_nothing(text in prop_oneof![accented(), any_text()]) {
+    fn composition_changes_nothing(text in prop_oneof![accented(), any_text(), arabic_and_hebrew()]) {
         let composed = ComposingNormalizerBorrowed::new_nfc().normalize(&text);
         let decomposed = DecomposingNormalizerBorrowed::new_nfd().normalize(&text);
         let texts = |text: &str| -> Vec<Option<String>> {
             let text = Normalized::visible(text);
             let mut out = vec![Some(text.accent_free().text), Some(text.ascii().text)];
             out.extend(LANGUAGES.map(|l| text.ascii_in(l).map(|form| form.text)));
+            out.push(text.plain_letters().map(|form| form.text));
             out
         };
         prop_assert_eq!(texts(&composed), texts(&decomposed));
@@ -478,7 +594,7 @@ proptest! {
     }
 
     #[test]
-    fn forms_are_in_nfc(text in prop_oneof![any_text(), accented(), latin()]) {
+    fn forms_are_in_nfc(text in prop_oneof![any_text(), accented(), latin(), arabic_and_hebrew()]) {
         for form in forms(&Normalized::visible(&text)) {
             prop_assert!(ComposingNormalizerBorrowed::new_nfc().is_normalized(form.text()));
         }
@@ -490,6 +606,19 @@ proptest! {
         prop_assert!(text.ascii().text().is_ascii(), "{}", text.ascii().text());
         for language in LANGUAGES {
             prop_assert!(text.ascii_in(language).is_none_or(|form| form.text().is_ascii()));
+        }
+    }
+
+    /// Leaving a tatweel out never makes one number of two.
+    #[test]
+    fn plain_letters_join_no_numbers(text in arabic_and_hebrew()) {
+        let numbers = |text: &str| {
+            text.split(|c: char| !c.is_numeric()).filter(|n| !n.is_empty()).map(str::to_owned)
+                .collect::<Vec<_>>()
+        };
+        let visible = Normalized::visible(&text);
+        if let Some(form) = visible.plain_letters() {
+            prop_assert_eq!(numbers(form.text()), numbers(visible.text()));
         }
     }
 

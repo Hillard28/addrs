@@ -1,4 +1,4 @@
-//! The accent-free and plain-ASCII forms on any string: no panic, writing a
+//! The accent-free, plain-ASCII and plain-letter forms on any string: no panic, writing a
 //! form of a form changes nothing, composed and decomposed text give the
 //! same, the result is in NFC, and the map covers the stored string in order,
 //! on grapheme cluster boundaries, except for invisible characters.
@@ -31,9 +31,12 @@ fuzz_target!(|text: &str| {
         assert!(nfc.is_normalized(form.text()));
         check_map(text, &boundaries, form);
     }
-    let [accent_free, ascii, in_languages @ ..] = forms.as_slice() else {
-        unreachable!("both forms are always there");
+    let [accent_free, ascii, plain_letters, in_languages @ ..] = forms.as_slice() else {
+        unreachable!("every form has a place");
     };
+    if let Some(form) = plain_letters {
+        assert_eq!(form.plain_letters(), None);
+    }
     let (accent_free, ascii) = (accent_free.as_ref(), ascii.as_ref());
     let accent_free = accent_free.expect("always has a form");
     assert_eq!(accent_free.accent_free().text(), accent_free.text());
@@ -61,9 +64,14 @@ fuzz_target!(|text: &str| {
     }
 });
 
-/// The accent-free form, the ASCII form, and that of each language.
+/// The accent-free form, the ASCII form, the one in plain letters, and the ASCII
+/// form of each language.
 fn forms_of(text: &Normalized) -> Vec<Option<Normalized>> {
-    let mut out = vec![Some(text.accent_free()), Some(text.ascii())];
+    let mut out = vec![
+        Some(text.accent_free()),
+        Some(text.ascii()),
+        text.plain_letters(),
+    ];
     out.extend(LANGUAGES.map(|language| text.ascii_in(language)));
     out
 }

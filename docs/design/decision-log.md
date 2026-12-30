@@ -17,6 +17,88 @@ Affects: plan sections, specs, crates or issues it touches.
 
 <!-- Entries go below this line. -->
 
+## 2026-12-30 — Arabic and Hebrew in plain letters: one form where all spellings meet
+
+Context: Arabic and Hebrew are not transliterated (see "ICU4X transliteration and
+segmentation: partial go"), so `مستشفى المنورة` and `مستشفي المنوره` shared no variant (#21).
+That entry listed the marks, the alefs, `ى` and `ة`. Real addresses differ in more.
+
+Decision: `Normalized::plain_letters` in `addrs-core`, which expansion gives as one more form
+of each text, after the others:
+
+- **Every combining mark on an Arabic or Hebrew letter goes**, after canonical decomposition.
+  There is no list of marks. This covers vowel points, `أ إ آ` → `ا`, `ؤ` → `و`, `ئ` → `ي`, and
+  the Persian `طبقهٔ`, `طبقۀ` and `طبقه`.
+- **One letter for several:** `ٱ` → `ا`; `ى` and Persian `ی` → `ي`; Persian `ک` → `ك`; `ة` and
+  the Urdu and Kurdish `ہ ھ ە ۀ ۂ ۃ` → `ه`.
+- **The tatweel goes** (`قنـا`). Between two numbers it leaves a space: `12ـ14` is not `1214`.
+- **Presentation forms** (U+FB1D to U+FDFF, U+FE70 to U+FEFC) become their ordinary letters:
+  `ﻻ` is `لا`. Before, only the lookup of dictionary phrases read them.
+- **By script, not by language**, so it works without a language too, and Persian is written
+  with Arabic letters in it. It is for matching, not for showing.
+- **All rules at once.** The text as typed stays, and there are no mixtures. The form is made
+  from the plain-ASCII form, so `Café أحمد` and `Cafe احمد` meet. A text that it does not
+  change gets no variant.
+- **The lone hamza stays** (`ء`). It is a letter, and without it `سيناء` (Sinai) would be
+  `سينا` (Sina, as in Ibn Sina).
+- **ZWNJ, digits and punctuation stay.** Digits are #142; ZWNJ and the Hebrew gershayim
+  are #215.
+
+`accent_free` and `ascii` are unchanged, so the versions of the match form and of the plain forms
+are too.
+
+Reason, with addresses of Overture places, 2026-11-18.0. Pairs have the same country, and the
+same town and text once every rule that we considered is applied:
+
+| Rules | Pairs that match, of 7,341 |
+| --- | ---: |
+| Before | 0 |
+| libpostal, with its Latin forms | 6,103 |
+| The first list: marks, alefs, `ى`, `ة` (simulated) | 6,966 |
+| Also `ؤ`, `ئ` and the tatweel (simulated) | 7,185 |
+| Also Persian `ی` and `ک` (simulated) | 7,223 |
+| All of the above, built | 7,253 |
+
+- **What the pairs can't show.** They were chosen with our own candidate rules, so they say
+  how much each rule adds, but not which rules are missing. The choice also ignored ZWNJ,
+  presentation forms and the lone hamza, which makes the total larger than the rules
+  can reach. No pair is Hebrew or from Pakistan, and only 10 are from Iran or Afghanistan.
+- **The 88 that do not match:** 57 need the lone hamza, 22 have a mark that is on no letter
+  (`ِش`), 2 have ZWNJ, and 7 differ in punctuation that stays, such as `+`.
+- **Read by hand:** of 150 pairs that match, none is clearly wrong. One is open: `شارع البشرى` and
+  `شارع البشري` can be two names.
+- **Urdu and Kurdish heh** adds few pairs, but 1,090 of 1,464 addresses from Pakistan have one of
+  these letters, and Lahore is typed `لاہور`, `لاھور` and `لاهور`.
+- **Persian letters:** of 7,654 Iranian addresses in Arabic script, 5,266 have `ی` or `ک`, 1,565 have
+  `ي`, `ى` or `ك`, and 121 have both.
+- **libpostal** drops marks and hamzas too, but `ى` / `ي` and `ة` / `ه` meet only in its rough Latin
+  forms, and not when one address has both differences.
+
+Cost, before and after, for sampled addresses (30,000 ar, 9,386 fa, 1,464 ur, 30,000 he). The
+times are for one address on one thread of the desktop, and are no baseline:
+
+| | Variants | Truncated | Time, µs |
+| --- | ---: | ---: | ---: |
+| ar | 36,113 → 64,952 | 0 → 0 | 41.6 → 49.1 |
+| fa | 11,461 → 21,349 | 0 → 0 | 43.7 → 51.6 |
+| ur | 1,722 → 3,388 | 0 → 0 | 44.3 → 52.8 |
+| he | 38,653 → 39,267 | 0 → 0 | 30.8 → 36.0 |
+| ar with en | 54,000 → 95,224 | 11 → 33 | 86.0 → 102.1 |
+| fa with en | 15,341 → 28,436 | 1 → 6 | 87.3 → 103.8 |
+| ur with en | 3,357 → 6,308 | 2 → 3 | 103.7 → 125.5 |
+| he with en | 46,925 → 47,660 | 1 → 2 | 58.3 → 67.9 |
+
+Known limits:
+
+- Words that differ only in these letters meet: `على` ("on") and `علي` ("Ali").
+- A mark that is on no letter stays: 245 of 361,501 distinct street texts have one.
+- Dictionary phrases are not looked up in plain letters: `جاده` is not found as `جادة`. That is
+  #214, since it changes the dictionary spec. Today no entry loses by it, because each has
+  one spelling, and that one has the same plain letters.
+
+Affects: [plan.md](plan.md#normalization-expansion-and-language-detection) (Unicode
+normalization row); `addrs-core`, `addrs-expand`, `fuzz/`; #90, #142, #214, #215.
+
 ## 2026-12-30 — Roman numerals: two letters everywhere, one letter only after a name
 
 Context: `Via XX Settembre` and `Via 20 Settembre` shared no variant (#207). Open was when a

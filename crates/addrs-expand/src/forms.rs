@@ -1,4 +1,5 @@
-//! The forms of a text: its marks, ASCII, without accents, transliterated.
+//! The forms of a text: its marks, ASCII, without accents, in plain Arabic and
+//! Hebrew letters, transliterated.
 
 use std::borrow::Cow;
 
@@ -160,9 +161,12 @@ impl<'a> Place<'a> {
     }
 }
 
-/// Calls `add` with `text`, its ASCII form in `language`, its plain-ASCII form
-/// and its accent-free form, until it gives `false`. Gives what `add` gave
-/// last.
+/// Calls `add` with `text`, its ASCII form in `language`, its plain-ASCII form,
+/// its accent-free form and, for Arabic and Hebrew, its form in plain letters,
+/// until it gives `false`. Gives what `add` gave last.
+///
+/// The last one is made from the ASCII form, so that `Café أحمد` and `Cafe احمد`
+/// have it in common.
 fn each_plain_form(
     text: String,
     language: Option<&str>,
@@ -173,10 +177,13 @@ fn each_plain_form(
     }
     let visible = Normalized::visible(&text);
     let of_language = language.and_then(|language| visible.ascii_in(language));
+    let ascii = visible.ascii();
+    let plain_letters = ascii.plain_letters();
     let forms = [
         of_language,
-        Some(visible.ascii()),
+        Some(ascii),
         Some(visible.accent_free()),
+        plain_letters,
     ];
     add(text)
         && forms.into_iter().flatten().all(|form| {

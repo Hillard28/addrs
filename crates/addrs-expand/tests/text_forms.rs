@@ -15,7 +15,7 @@ static EXPANDER: LazyLock<Expander<Vec<u8>>> =
 
 /// The variants in `languages`, which are divided by `+`.
 fn variants_up_to(limit: usize, languages: &str, address: &str) -> Vec<String> {
-    let languages: Vec<&str> = languages.split('+').collect();
+    let languages: Vec<&str> = languages.split('+').filter(|l| !l.is_empty()).collect();
     let options = Options {
         languages: &languages,
         limit,
@@ -274,6 +274,46 @@ fn turkish_case() {
         assert_eq!(variants(language, "I\u{307}zmir"), ["izmir"]);
     }
     assert_eq!(variants("en", "ISPARTA"), ["isparta"]);
+}
+
+#[test]
+fn arabic_letters() {
+    for languages in ["ar", "fa", "ur", "en", ""] {
+        for spellings in [
+            &["شَارِع الإمام أحمد", "شارع الامام احمد", "ﺷﺎﺭﻉ الأمام أحمد"][..],
+            &["مستشفى المنورة", "مستشفي المنوره"],
+            &["مؤسسة حدائق", "موسسه حدايق"],
+            &["محـافظة قنـا 5", "محافظة قنا 5"],
+            &["خیابان آزادی ۱۲", "خيابان ازادي ۱۲"],
+            &["طبقه\u{654} ۲", "طبقۀ ۲", "طبقه ۲"],
+            &["لاہور", "لاھور", "لاهور"],
+            &["Café أحمد", "Cafe احمد", "café احمد"],
+        ] {
+            assert_match(languages, spellings);
+        }
+    }
+    // As typed, and in plain letters. No mixtures.
+    assert_eq!(
+        variants("ar", "مستشفى القاهرة"),
+        ["مستشفى القاهرة", "مستشفي القاهره"]
+    );
+    assert_gives("ru", "Невский أحمد", &["невский احمد"]);
+    assert_no_match("ar", "سينا", "سيناء");
+    assert_no_match("ar", "١٢ـ١٤ شارع", "١٢١٤ شارع");
+    assert_no_match("ar", "12ـ14 شارع", "1214 شارع");
+    // Known limit: two words that differ only in these letters.
+    assert_match("ar", &["على", "علي"]);
+}
+
+#[test]
+fn hebrew_points() {
+    for languages in ["he", "he+en", ""] {
+        assert_match(languages, &["שְׁדֵרוֹת הֶרְצֵל 5", "שדרות הרצל 5"]);
+        assert_match(languages, &["\u{FB2A}ד\u{FB4B}ת 5", "שדות 5"]);
+    }
+    assert_match("he", &["קוֹמָה 2", "קומה 2"]);
+    // Nothing to change, so no more variants.
+    assert_eq!(variants("he", "רחוב הרצל"), ["רחוב הרצל"]);
 }
 
 #[test]

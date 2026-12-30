@@ -131,7 +131,7 @@ fn expected_texts() -> BTreeMap<Key, BTreeSet<String>> {
     let own: Own = read("own.toml");
     assert_eq!(libpostal.check.len(), 15, "checks in libpostal.toml");
     assert_eq!(root.case.len(), 68, "inputs in root-inputs.toml");
-    assert_eq!(own.case.len(), 40, "addresses in own.toml");
+    assert_eq!(own.case.len(), 44, "addresses in own.toml");
 
     let mut cases = Vec::new();
     for check in libpostal.check {
